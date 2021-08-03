@@ -17,14 +17,21 @@ dist/
 *.log
 
 # Package files
+jar/
 *.jar
 
 # Maven
 target/
-dist/
 
-# JetBrains IDE
+######################
+# Intellij
+######################
 .idea/
+*.iml
+*.iws
+*.ipr
+*.ids
+*.orig
 
 # Unit test reports
 TEST*.xml
@@ -48,3 +55,5 @@ Thumbs.db
 *.mov
 *.wmv
 
+# added by user
+.txt

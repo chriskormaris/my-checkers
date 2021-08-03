@@ -1,0 +1,12 @@
+package enumeration;
+
+// This enum has NO effect on the code at the moment.
+public enum GameResult {
+	NONE,
+
+	WHITE_WIN,
+	BLACK_WIN,
+
+	NO_PIECE_CAPTURE_DRAW,
+	DRAW_BY_MUTUAL_AGREEMENT
+}

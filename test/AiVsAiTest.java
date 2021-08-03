@@ -1,0 +1,38 @@
+import checkers_gui.CheckersGUI;
+import checkers.CheckersBoard;
+import enumeration.GameMode;
+import org.junit.jupiter.api.Test;
+
+
+class AiVsAiTest {
+
+	@Test
+	public void testAiVsAi() {
+		String title = "AI Vs AI Test";
+
+		@SuppressWarnings("unused")
+		CheckersGUI cbg = new CheckersGUI(title);
+
+		CheckersGUI.gameParameters.gameMode = GameMode.AI_VS_AI;
+		// CheckersGUI.gameParameters.aiType = AiType.RANDOM_AI;
+
+		CheckersGUI.restoreDefaultValues();
+
+		CheckersGUI.placePiecesToCheckersBoard();
+
+		// System.out.println("player: " + CheckersGUI.CheckersBoard.getPlayer());
+		
+		CheckersBoard.printCheckersBoard(CheckersGUI.checkersBoard.getGameBoard());
+
+		CheckersGUI.playAiVsAi();
+		
+		System.out.println();
+
+		System.out.println("*****************************");
+		System.out.println();
+		
+		while (true);
+
+	}
+
+}

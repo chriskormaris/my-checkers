@@ -56,4 +56,5 @@ Thumbs.db
 *.wmv
 
 # added by user
-.txt
+*.txt
+out/

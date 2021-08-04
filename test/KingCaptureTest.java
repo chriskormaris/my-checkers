@@ -7,7 +7,7 @@ class KingCaptureTest {
 
 	@Test
 	public void testKingCapture() {
-		String title = "Man Capture Test";
+		String title = "King Capture Test";
 
 		@SuppressWarnings("unused")
 		CheckersGUI cbg = new CheckersGUI(title);

@@ -16,8 +16,8 @@ import utility.Utilities;
 
 public class CheckersBoard {
 
-	private int numOfRows = CheckersGUI.NUM_OF_ROWS_AND_COLUMNS;
-	private int numOfColumns = CheckersGUI.NUM_OF_ROWS_AND_COLUMNS;
+	private int numOfRows = CheckersGUI.NUM_OF_ROWS;
+	private int numOfColumns = CheckersGUI.NUM_OF_COLUMNS;
 
     /* Immediate move that led to this board. */
     private Move lastMove;

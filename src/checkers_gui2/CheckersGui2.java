@@ -32,7 +32,7 @@ public class CheckersGui2 extends JPanel {
 
 	
 	public CheckersGui2() {
-		super(new GridLayout(CheckersGUI.NUM_OF_ROWS_AND_COLUMNS+2, CheckersGUI.NUM_OF_ROWS_AND_COLUMNS+2));
+		super(new GridLayout(CheckersGUI.NUM_OF_ROWS+2, CheckersGUI.NUM_OF_COLUMNS+2));
 		// CheckersGUI.gameParameters.getGameMode() = Constants.HumanVsRandomAi;
 		
 		if (CheckersGUI.gameParameters.getGameMode() == GameMode.HUMAN_VS_AI) {

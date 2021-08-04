@@ -180,8 +180,7 @@ public abstract class CheckersPiece {
 
 	}
 
-	void getDiagonalCapturePositions(Map<String, Set<String>> nextAndCapturePositions, String currentPosition,
-									 CheckersBoard checkersBoard) {
+	void getDiagonalCapturePositions(Map<String, Set<String>> nextAndCapturePositions, String currentPosition, CheckersBoard checkersBoard) {
 		// System.out.println("getDiagonalCapturePositions!");
 		// System.out.println("currentPosition: " + currentPosition + ", nextAndCapturePositions: " + nextAndCapturePositions);
 
@@ -214,7 +213,7 @@ public abstract class CheckersPiece {
 			if (newRow > checkersBoard.getNumOfRows() - 1) {
 				return;
 			}
-		} if (forwardOrBackwards == Constants.BACKWARDS) {
+		} else if (forwardOrBackwards == Constants.BACKWARDS) {
 			newRow = currentRow - 2;
 			opponentRow = currentRow - 1;
 			if (newRow < 0) {
@@ -228,7 +227,7 @@ public abstract class CheckersPiece {
 			if (newColumn < 0) {
 				return;
 			}
-		} if (leftOrRight == Constants.RIGHT) {
+		} else if (leftOrRight == Constants.RIGHT) {
 			newColumn = currentColumn + 2;
 			opponentColumn = currentColumn + 1;
 			if (newColumn > checkersBoard.getNumOfRows() - 1) {
@@ -245,7 +244,10 @@ public abstract class CheckersPiece {
 		// System.out.println("opponentTile: " + opponentTile + ", opponentPosition: " + opponentPosition);
 
 		if (this.getAllegiance() != opponentTile.getAllegiance() && opponentTile.getAllegiance() != Allegiance.EMPTY
-				&& endTile.getAllegiance() == Allegiance.EMPTY && !nextAndCapturePositions.containsKey(newPosition)) {
+				&& endTile.getAllegiance() == Allegiance.EMPTY
+				&& !nextAndCapturePositions.containsKey(newPosition)) {
+			//		|| (nextAndCapturePositions.containsKey(newPosition) && nextAndCapturePositions.containsKey(currentPosition)
+			//			&& (nextAndCapturePositions.get(currentPosition).size() > nextAndCapturePositions.get(newPosition).size())))) {
 			Set<String> capturePositions;
 			if (nextAndCapturePositions.containsKey(currentPosition)) {
 				capturePositions = new HashSet<>(nextAndCapturePositions.get(currentPosition));
@@ -253,13 +255,13 @@ public abstract class CheckersPiece {
 				capturePositions = new HashSet<>();
 			}
 			capturePositions.add(opponentPosition);
+
 			nextAndCapturePositions.put(newPosition, capturePositions);
 
 			if (newRow == 0 || newRow == checkersBoard.getNumOfRows() - 1) {
 				return;
 			}
 
-			// System.out.println("Getting inside getDiagonalCapturePositions!");
 			getDiagonalCapturePositions(nextAndCapturePositions, newPosition, checkersBoard);
 		}
 

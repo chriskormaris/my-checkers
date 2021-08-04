@@ -36,7 +36,10 @@ public class Man extends CheckersPiece {
 		}
 
 		getDiagonalNoCapturePositions(nextAndCapturePositions, initialPosition, checkersBoard, returnCovers);
+		// System.out.println("nextAndCapturePositions: " + nextAndCapturePositions);
+
 		getDiagonalCapturePositions(nextAndCapturePositions, initialPosition, checkersBoard);
+		// System.out.println("nextAndCapturePositions: " + nextAndCapturePositions);
 
 		return nextAndCapturePositions;
 	}

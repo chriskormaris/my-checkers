@@ -1057,9 +1057,7 @@ public class CheckersGUI {
 			if (hintPositions.contains(endingPosition)) {
 				System.out.println();
 				System.out.println(checkersBoard);
-				
-				// System.out.println("en passant position: " + checkersBoard.getEnPassantPosition());
-				
+
 				if (undoItem != null)
 					undoItem.setEnabled(true);
 				if (redoItem != null)

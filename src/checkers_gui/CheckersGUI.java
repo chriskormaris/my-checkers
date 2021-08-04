@@ -11,6 +11,7 @@ import piece.King;
 import piece.Man;
 import utility.*;
 
+
 import javax.imageio.ImageIO;
 import javax.swing.*;
 import javax.swing.UIManager.LookAndFeelInfo;
@@ -25,8 +26,8 @@ import java.io.BufferedWriter;
 import java.io.File;
 import java.io.FileWriter;
 import java.io.IOException;
-import java.util.List;
 import java.util.*;
+import java.util.List;
 
 import static javax.swing.JOptionPane.PLAIN_MESSAGE;
 import static javax.swing.JOptionPane.QUESTION_MESSAGE;
@@ -847,7 +848,7 @@ public class CheckersGUI {
 
 		startingButtonIsClicked = false;
 		
-		hintPositions = new TreeSet<>();
+		hintPositions = new HashSet<>();
 		
 		if (undoItem != null)
 			undoItem.setEnabled(false);

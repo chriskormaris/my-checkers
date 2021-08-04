@@ -30,15 +30,13 @@ public class CheckersGui2 extends JPanel {
 	
 	// static int SIZE = 75;
 
-	public static JLabel labelMessage = new JLabel("Turn 1, White plays first.");
-	
 	
 	public CheckersGui2() {
 		super(new GridLayout(CheckersGUI.NUM_OF_ROWS_AND_COLUMNS+2, CheckersGUI.NUM_OF_ROWS_AND_COLUMNS+2));
-		// CheckersGUI.gameParameters.gameMode = Constants.HumanVsRandomAi;
+		// CheckersGUI.gameParameters.getGameMode() = Constants.HumanVsRandomAi;
 		
-		if (CheckersGUI.gameParameters.gameMode == GameMode.HUMAN_VS_AI) {
-			CheckersGUI.ai = new MiniMaxAi(CheckersGUI.gameParameters.ai1MaxDepth, Constants.BLACK);
+		if (CheckersGUI.gameParameters.getGameMode() == GameMode.HUMAN_VS_AI) {
+			CheckersGUI.ai = new MiniMaxAi(CheckersGUI.gameParameters.getAi1MaxDepth(), Constants.BLACK);
 		}
 		
 		CheckersGUI.configureGuiStyle();

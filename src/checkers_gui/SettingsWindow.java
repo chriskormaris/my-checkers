@@ -48,7 +48,7 @@ public class SettingsWindow extends JFrame {
 	
 	public SettingsWindow() {
 		super("Settings");
-		
+
 		setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
 		setLayout(null);
 		setSize(width, height);
@@ -56,18 +56,18 @@ public class SettingsWindow extends JFrame {
 		setResizable(false);
 
 		EventHandler handler = new EventHandler();
-		
-		GuiStyle selectedGuiStyle = CheckersGUI.gameParameters.guiStyle;
-		boolean enableSounds = CheckersGUI.gameParameters.enableSounds;
-		Allegiance humanPlayerAllegiance = CheckersGUI.gameParameters.humanPlayerAllegiance;
-		GameMode selectedGameMode = CheckersGUI.gameParameters.gameMode;
-		AiType selectedAiMode = CheckersGUI.gameParameters.aiType;
-		int maxDepth1 = CheckersGUI.gameParameters.ai1MaxDepth - 1;
-		int maxDepth2 = CheckersGUI.gameParameters.ai2MaxDepth - 1;
-		Color selectedWhiteTileColor = CheckersGUI.gameParameters.whiteTileColor;
-		Color selectedBlackTileColor = CheckersGUI.gameParameters.blackTileColor;
-		int numOfCheckers = CheckersGUI.gameParameters.numOfCheckers;
-		int numOfRowsAndColumns = CheckersGUI.gameParameters.numOfRowsAndColumns;
+
+		GuiStyle selectedGuiStyle = CheckersGUI.gameParameters.getGuiStyle();
+		boolean enableSounds = CheckersGUI.gameParameters.isEnableSounds();
+		Allegiance humanPlayerAllegiance = CheckersGUI.gameParameters.getHumanPlayerAllegiance();
+		GameMode selectedGameMode = CheckersGUI.gameParameters.getGameMode();
+		AiType selectedAiMode = CheckersGUI.gameParameters.getAiType();
+		int maxDepth1 = CheckersGUI.gameParameters.getAi1MaxDepth() - 1;
+		int maxDepth2 = CheckersGUI.gameParameters.getAi2MaxDepth() - 1;
+		Color selectedWhiteTileColor = CheckersGUI.gameParameters.getWhiteTileColor();
+		Color selectedBlackTileColor = CheckersGUI.gameParameters.getBlackTileColor();
+		int numOfCheckers = CheckersGUI.gameParameters.getNumOfCheckers();
+		int numOfRowsAndColumns = CheckersGUI.gameParameters.getNumOfRowsAndColumns();
 
 
 		JLabel guiStyleLabel = new JLabel("GUI style");
@@ -82,7 +82,7 @@ public class SettingsWindow extends JFrame {
 		JLabel numOfCheckersLabel = new JLabel("Number of checkers");
 		JLabel numOfRowsAndColumnsLabel = new JLabel("Number of rows & columns");
 
-		
+
 		add(guiStyleLabel);
 		add(enableSoundsLabel);
 		add(humanPlayerAllegianceLabel);
@@ -95,31 +95,31 @@ public class SettingsWindow extends JFrame {
 		add(numOfCheckersLabel);
 		add(numOfRowsAndColumnsLabel);
 
-		
+
 		gui_style_drop_down = new JComboBox<>();
 		gui_style_drop_down.addItem("Cross-platform style");
 		gui_style_drop_down.addItem("Nimbus style");
-		
+
 		if (selectedGuiStyle == GuiStyle.CROSS_PLATFORM_STYLE)
 			gui_style_drop_down.setSelectedIndex(0);
 		else if (selectedGuiStyle == GuiStyle.NIMBUS_STYLE)
 			gui_style_drop_down.setSelectedIndex(1);
-		
-		
+
+
 		enable_sounds_check_box = new JCheckBox();
 		enable_sounds_check_box.setSelected(enableSounds);
-		
-		
+
+
 		human_player_allegiance_drop_down = new JComboBox<>();
 		human_player_allegiance_drop_down.addItem("White");
 		human_player_allegiance_drop_down.addItem("Black");
-		
+
 		if (humanPlayerAllegiance == Allegiance.WHITE)
 			human_player_allegiance_drop_down.setSelectedIndex(0);
 		else if (humanPlayerAllegiance == Allegiance.BLACK)
 			human_player_allegiance_drop_down.setSelectedIndex(1);
-		
-		
+
+
 		game_mode_drop_down = new JComboBox<>();
 		game_mode_drop_down.addItem("Human Vs AI");
 		game_mode_drop_down.addItem("Human Vs Human");
@@ -131,39 +131,39 @@ public class SettingsWindow extends JFrame {
 			game_mode_drop_down.setSelectedIndex(1);
 		else if (selectedGameMode == GameMode.AI_VS_AI)
 			game_mode_drop_down.setSelectedIndex(2);
-		
+
 		ai_type_drop_down = new JComboBox<>();
 		ai_type_drop_down.addItem("Minimax AI");
 		ai_type_drop_down.addItem("Random AI");
-		
+
 		if (selectedAiMode == AiType.MINIMAX_AI)
 			ai_type_drop_down.setSelectedIndex(0);
 		else if (selectedAiMode == AiType.RANDOM_AI)
 			ai_type_drop_down.setSelectedIndex(1);
-		
+
 		max_depth1_drop_down = new JComboBox<>();
 		max_depth1_drop_down.addItem(1);
 		max_depth1_drop_down.addItem(2);
 		max_depth1_drop_down.addItem(3);
-		
+
 		max_depth1_drop_down.setSelectedIndex(maxDepth1);
 
 		max_depth2_drop_down = new JComboBox<>();
 		max_depth2_drop_down.addItem(1);
 		max_depth2_drop_down.addItem(2);
 		max_depth2_drop_down.addItem(3);
-		
+
 		max_depth2_drop_down.setSelectedIndex(maxDepth2);
-		
+
 		white_tile_color_drop_down = new JComboBox<>();
 		white_tile_color_drop_down.addItem("White");
 		white_tile_color_drop_down.addItem("Pink");
-		
+
 		if (selectedWhiteTileColor == Color.WHITE)
 			white_tile_color_drop_down.setSelectedIndex(0);
 		else if (selectedWhiteTileColor == Constants.BRIGHT_PINK)
 			white_tile_color_drop_down.setSelectedIndex(1);
-		
+
 		black_tile_color_drop_down = new JComboBox<>();
 		black_tile_color_drop_down.addItem("Brown");
 		black_tile_color_drop_down.addItem("Dark Green");
@@ -245,7 +245,7 @@ public class SettingsWindow extends JFrame {
 		cancel = new JButton("Cancel");
 		add(apply);
 		add(cancel);
-		
+
 		int distance = 10;
 		apply.setBounds((width / 2) - 110 - (distance / 2), 400, 100, 30);
 		apply.addActionListener(handler);

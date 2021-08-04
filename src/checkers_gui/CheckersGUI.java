@@ -141,11 +141,11 @@ public class CheckersGUI {
 		
 		initializeGui();
 		
-		if (gameParameters.gameMode == GameMode.HUMAN_VS_AI && gameParameters.aiType == AiType.MINIMAX_AI) {
-			if (gameParameters.humanPlayerAllegiance == Allegiance.WHITE) {
-				ai = new MiniMaxAi(gameParameters.ai1MaxDepth, Constants.BLACK);
-			} else if (gameParameters.humanPlayerAllegiance == Allegiance.BLACK) {
-				ai = new MiniMaxAi(gameParameters.ai1MaxDepth, Constants.WHITE);
+		if (gameParameters.getGameMode() == GameMode.HUMAN_VS_AI && gameParameters.getAiType() == AiType.MINIMAX_AI) {
+			if (gameParameters.getHumanPlayerAllegiance() == Allegiance.WHITE) {
+				ai = new MiniMaxAi(gameParameters.getAi1MaxDepth(), Constants.BLACK);
+			} else if (gameParameters.getHumanPlayerAllegiance() == Allegiance.BLACK) {
+				ai = new MiniMaxAi(gameParameters.getAi1MaxDepth(), Constants.WHITE);
 			}
 		}
 
@@ -336,10 +336,10 @@ public class CheckersGUI {
 	public static void configureGuiStyle() {
 		try {
 			// UIManager.setLookAndFeel(UIManager.getSystemLookAndFeelClassName());
-			if (gameParameters.guiStyle == GuiStyle.CROSS_PLATFORM_STYLE) {
+			if (gameParameters.getGuiStyle() == GuiStyle.CROSS_PLATFORM_STYLE) {
 				// Option 1
 				UIManager.setLookAndFeel(UIManager.getCrossPlatformLookAndFeelClassName());
-			} else if (gameParameters.guiStyle == GuiStyle.NIMBUS_STYLE) {
+			} else if (gameParameters.getGuiStyle() == GuiStyle.NIMBUS_STYLE) {
 				// Option 2
 			    for (LookAndFeelInfo info: UIManager.getInstalledLookAndFeels()) {
 			        if ("Nimbus".equals(info.getName())) {
@@ -377,14 +377,14 @@ public class CheckersGUI {
 		String turnMessage = turnTextPane.getText();
 
 		if (checkersBoard.whitePlays() &&
-				(gameParameters.gameMode == GameMode.HUMAN_VS_AI && gameParameters.humanPlayerAllegiance == Allegiance.BLACK
-				|| gameParameters.gameMode == GameMode.AI_VS_AI && gameParameters.aiType == AiType.MINIMAX_AI)) {
+				(gameParameters.getGameMode() == GameMode.HUMAN_VS_AI && gameParameters.getHumanPlayerAllegiance() == Allegiance.BLACK
+				|| gameParameters.getGameMode() == GameMode.AI_VS_AI && gameParameters.getAiType() == AiType.MINIMAX_AI)) {
 	    	whiteMinimaxAiMoveElapsedSecs++;
 			turnMessage += " Minimax AI has been thinking for: " + whiteMinimaxAiMoveElapsedSecs + " secs";
 	    	// System.out.println("whiteMinimaxAiMoveElapsedSecs: " + whiteMinimaxAiMoveElapsedSecs);
 		} else if (checkersBoard.blackPlays() &&
-				(gameParameters.gameMode == GameMode.HUMAN_VS_AI && gameParameters.humanPlayerAllegiance == Allegiance.WHITE
-				|| gameParameters.gameMode == GameMode.AI_VS_AI && gameParameters.aiType == AiType.MINIMAX_AI)) {
+				(gameParameters.getGameMode() == GameMode.HUMAN_VS_AI && gameParameters.getHumanPlayerAllegiance() == Allegiance.WHITE
+				|| gameParameters.getGameMode() == GameMode.AI_VS_AI && gameParameters.getAiType() == AiType.MINIMAX_AI)) {
 			blackMinimaxAiMoveElapsedSecs++;
 			turnMessage += " Minimax AI has been thinking for: " + blackMinimaxAiMoveElapsedSecs + " secs";
 	    	// System.out.println("blackMinimaxAiMoveElapsedSecs: " + blackMinimaxAiMoveElapsedSecs);
@@ -430,7 +430,7 @@ public class CheckersGUI {
 		if (!previousCheckersBoards.isEmpty()) {
 			System.out.println("Undo is pressed!");
 			
-			if (gameParameters.gameMode == GameMode.HUMAN_VS_AI || gameParameters.gameMode == GameMode.HUMAN_VS_HUMAN) {
+			if (gameParameters.getGameMode() == GameMode.HUMAN_VS_AI || gameParameters.getGameMode() == GameMode.HUMAN_VS_HUMAN) {
 				startingButtonIsClicked = false;
 				hideHintPositions(hintPositions);
 			
@@ -439,7 +439,7 @@ public class CheckersGUI {
 				
 				JButton startingButton;
 				Color startingButtonColor;
-				if (gameParameters.gameMode == GameMode.HUMAN_VS_AI && gameParameters.humanPlayerAllegiance == Allegiance.BLACK) {
+				if (gameParameters.getGameMode() == GameMode.HUMAN_VS_AI && gameParameters.getHumanPlayerAllegiance() == Allegiance.BLACK) {
 					startingButton = checkersBoardSquares[startingPositionRow][checkersBoard.getNumOfColumns() - 1 - startingPositionColumn];
 					startingButtonColor = getColorByRowCol(startingPositionRow, checkersBoard.getNumOfColumns() - 1 - startingPositionColumn);
 				} else {
@@ -504,7 +504,7 @@ public class CheckersGUI {
 		if (!redoCheckersBoards.isEmpty()) {
 			System.out.println("Redo is pressed!");
 			
-			if (gameParameters.gameMode == GameMode.HUMAN_VS_AI || gameParameters.gameMode == GameMode.HUMAN_VS_HUMAN) {
+			if (gameParameters.getGameMode() == GameMode.HUMAN_VS_AI || gameParameters.getGameMode() == GameMode.HUMAN_VS_HUMAN) {
 				startingButtonIsClicked = false;
 				hideHintPositions(hintPositions);
 				
@@ -513,7 +513,7 @@ public class CheckersGUI {
 				
 				JButton startingButton;
 				Color startingButtonColor;
-				if (gameParameters.gameMode == GameMode.HUMAN_VS_AI && gameParameters.humanPlayerAllegiance == Allegiance.BLACK) {
+				if (gameParameters.getGameMode() == GameMode.HUMAN_VS_AI && gameParameters.getHumanPlayerAllegiance() == Allegiance.BLACK) {
 					startingButton = checkersBoardSquares[startingPositionRow][checkersBoard.getNumOfColumns() - 1 - startingPositionColumn];
 					startingButtonColor = getColorByRowCol(startingPositionRow, checkersBoard.getNumOfColumns() - 1 - startingPositionColumn);
 				} else {
@@ -677,7 +677,7 @@ public class CheckersGUI {
 				
 				int row;
 				int column;
-				if (gameParameters.gameMode == GameMode.HUMAN_VS_AI && gameParameters.humanPlayerAllegiance == Allegiance.BLACK) {
+				if (gameParameters.getGameMode() == GameMode.HUMAN_VS_AI && gameParameters.getHumanPlayerAllegiance() == Allegiance.BLACK) {
 					row = i;
 					column = checkersBoard.getNumOfColumns() - 1 - j;
 				} else {
@@ -696,7 +696,7 @@ public class CheckersGUI {
 		
 		// fill the top row
 		// Remember: ASCII decimal character code for the character 'A' is 65
-		if (gameParameters.gameMode == GameMode.HUMAN_VS_AI && gameParameters.humanPlayerAllegiance == Allegiance.BLACK) {
+		if (gameParameters.getGameMode() == GameMode.HUMAN_VS_AI && gameParameters.getHumanPlayerAllegiance() == Allegiance.BLACK) {
 			for (int j=checkersBoard.getNumOfColumns()-1; j>=0; j--) {
 				checkersBoardPanel.add(new JLabel(String.valueOf((char) (65+j)), SwingConstants.CENTER));
 			}
@@ -712,14 +712,14 @@ public class CheckersGUI {
 		for (int i=0; i<checkersBoard.getNumOfRows(); i++) {
 			for (int j=0; j<checkersBoard.getNumOfColumns()+1; j++) {
 				if (j == 0) {
-					if (gameParameters.gameMode == GameMode.HUMAN_VS_AI && gameParameters.humanPlayerAllegiance == Allegiance.BLACK) {
+					if (gameParameters.getGameMode() == GameMode.HUMAN_VS_AI && gameParameters.getHumanPlayerAllegiance() == Allegiance.BLACK) {
 						checkersBoardPanel.add(new JLabel("" + (i + 1), SwingConstants.CENTER));
 					} else {
 						checkersBoardPanel.add(new JLabel("" + (checkersBoard.getNumOfRows() - i), SwingConstants.CENTER));
 					}
 					checkersBoardPanel.add(checkersBoardSquares[i][j]);
 				} else if (j == NUM_OF_ROWS_AND_COLUMNS) {
-					if (gameParameters.gameMode == GameMode.HUMAN_VS_AI && gameParameters.humanPlayerAllegiance == Allegiance.BLACK) {
+					if (gameParameters.getGameMode() == GameMode.HUMAN_VS_AI && gameParameters.getHumanPlayerAllegiance() == Allegiance.BLACK) {
 						checkersBoardPanel.add(new JLabel("" + (i + 1), SwingConstants.CENTER));
 					} else {
 						checkersBoardPanel.add(new JLabel("" + (checkersBoard.getNumOfRows() - i), SwingConstants.CENTER));
@@ -732,7 +732,7 @@ public class CheckersGUI {
 		
 		// fill the bottom row
 		checkersBoardPanel.add(new JLabel(""));
-		if (gameParameters.gameMode == GameMode.HUMAN_VS_AI && gameParameters.humanPlayerAllegiance == Allegiance.BLACK) {
+		if (gameParameters.getGameMode() == GameMode.HUMAN_VS_AI && gameParameters.getHumanPlayerAllegiance() == Allegiance.BLACK) {
 			for (int j = NUM_OF_ROWS_AND_COLUMNS -1; j>=0; j--) {
 				checkersBoardPanel.add(new JLabel(String.valueOf((char) (65+j)), SwingConstants.CENTER));
 			}
@@ -772,7 +772,7 @@ public class CheckersGUI {
 		System.out.println("Starting new game!");
 		
 		gameParameters = new GameParameters(newGameParameters);
-		NUM_OF_ROWS_AND_COLUMNS = gameParameters.numOfRowsAndColumns;
+		NUM_OF_ROWS_AND_COLUMNS = gameParameters.getNumOfRowsAndColumns();
 
 		if (undoItem != null)
 			undoItem.setEnabled(false);
@@ -809,15 +809,15 @@ public class CheckersGUI {
 		System.out.println();
 		System.out.println(checkersBoard);
 		
-		if (gameParameters.gameMode == GameMode.HUMAN_VS_AI 
-				&& gameParameters.aiType == AiType.MINIMAX_AI
-				&& gameParameters.humanPlayerAllegiance == Allegiance.BLACK) {
+		if (gameParameters.getGameMode() == GameMode.HUMAN_VS_AI 
+				&& gameParameters.getAiType() == AiType.MINIMAX_AI
+				&& gameParameters.getHumanPlayerAllegiance() == Allegiance.BLACK) {
 			minimaxAiMove(ai);
-		} else if (gameParameters.gameMode == GameMode.HUMAN_VS_AI 
-				&& gameParameters.aiType == AiType.RANDOM_AI
-				&& gameParameters.humanPlayerAllegiance == Allegiance.BLACK) {
+		} else if (gameParameters.getGameMode() == GameMode.HUMAN_VS_AI 
+				&& gameParameters.getAiType() == AiType.RANDOM_AI
+				&& gameParameters.getHumanPlayerAllegiance() == Allegiance.BLACK) {
 			randomAiMove(Allegiance.WHITE);
-		} else if (gameParameters.gameMode == GameMode.AI_VS_AI) {
+		} else if (gameParameters.getGameMode() == GameMode.AI_VS_AI) {
 			playAiVsAi();
 		}
 		
@@ -855,17 +855,17 @@ public class CheckersGUI {
 		if (redoItem != null)
 			redoItem.setEnabled(false);
 		
-		if (gameParameters.gameMode == GameMode.HUMAN_VS_AI) {
-			if (gameParameters.aiType == AiType.MINIMAX_AI) {
-				if (gameParameters.humanPlayerAllegiance == Allegiance.WHITE) {
-					ai = new MiniMaxAi(gameParameters.ai1MaxDepth, Constants.BLACK);
-				} else if (gameParameters.humanPlayerAllegiance == Allegiance.BLACK) {
-					ai = new MiniMaxAi(gameParameters.ai1MaxDepth, Constants.WHITE);
+		if (gameParameters.getGameMode() == GameMode.HUMAN_VS_AI) {
+			if (gameParameters.getAiType() == AiType.MINIMAX_AI) {
+				if (gameParameters.getHumanPlayerAllegiance() == Allegiance.WHITE) {
+					ai = new MiniMaxAi(gameParameters.getAi1MaxDepth(), Constants.BLACK);
+				} else if (gameParameters.getHumanPlayerAllegiance() == Allegiance.BLACK) {
+					ai = new MiniMaxAi(gameParameters.getAi1MaxDepth(), Constants.WHITE);
 				}
-			} else if (gameParameters.aiType == AiType.RANDOM_AI) {
-				if (gameParameters.humanPlayerAllegiance == Allegiance.WHITE) {
+			} else if (gameParameters.getAiType() == AiType.RANDOM_AI) {
+				if (gameParameters.getHumanPlayerAllegiance() == Allegiance.WHITE) {
 					randomAiAllegiance = Allegiance.BLACK;
-				} else if (gameParameters.humanPlayerAllegiance == Allegiance.BLACK) {
+				} else if (gameParameters.getHumanPlayerAllegiance() == Allegiance.BLACK) {
 					randomAiAllegiance = Allegiance.WHITE;
 				}
 			}
@@ -943,7 +943,7 @@ public class CheckersGUI {
 						
 						JButton hintPositionButton;
 						
-						if (gameParameters.gameMode == GameMode.HUMAN_VS_AI && gameParameters.humanPlayerAllegiance == Allegiance.BLACK) {
+						if (gameParameters.getGameMode() == GameMode.HUMAN_VS_AI && gameParameters.getHumanPlayerAllegiance() == Allegiance.BLACK) {
 							hintPositionButton = 
 								checkersBoardSquares[hintPositionRow][checkersBoard.getNumOfColumns() - 1 - hintPositionColumn];
 						} else {
@@ -990,7 +990,7 @@ public class CheckersGUI {
 				
 				JButton startingButton;
 				Color startingButtonColor;
-				if (gameParameters.gameMode == GameMode.HUMAN_VS_AI && gameParameters.humanPlayerAllegiance == Allegiance.BLACK) {
+				if (gameParameters.getGameMode() == GameMode.HUMAN_VS_AI && gameParameters.getHumanPlayerAllegiance() == Allegiance.BLACK) {
 					startingButton = checkersBoardSquares[startingPositionRow][checkersBoard.getNumOfColumns() - 1 - startingPositionColumn];
 					startingButtonColor = getColorByRowCol(startingPositionRow, checkersBoard.getNumOfColumns() - 1 - startingPositionColumn);
 				} else {
@@ -1036,7 +1036,7 @@ public class CheckersGUI {
 				
 				JButton startingButton;
 				Color startingButtonColor;
-				if (gameParameters.gameMode == GameMode.HUMAN_VS_AI && gameParameters.humanPlayerAllegiance == Allegiance.BLACK) {
+				if (gameParameters.getGameMode() == GameMode.HUMAN_VS_AI && gameParameters.getHumanPlayerAllegiance() == Allegiance.BLACK) {
 					startingButton = checkersBoardSquares[startingPositionRow][checkersBoard.getNumOfColumns() - 1 - startingPositionColumn];
 					startingButtonColor = getColorByRowCol(startingPositionRow, checkersBoard.getNumOfColumns() - 1 - startingPositionColumn);
 				} else {
@@ -1051,7 +1051,7 @@ public class CheckersGUI {
 			
 			if (checkForGameOver()) return;
 
-			if (gameParameters.enableSounds)
+			if (gameParameters.isEnableSounds())
 				Utilities.playSound("piece_move.wav");	
 
 			if (hintPositions.contains(endingPosition)) {
@@ -1068,20 +1068,20 @@ public class CheckersGUI {
                 // Change checkersBoard turn.
 				checkersBoard.setHalfMoveNumber(checkersBoard.getHalfMoveNumber() + 1);
 		        checkersBoard.setPlayer(!checkersBoard.getPlayer());
-				if (gameParameters.gameMode == GameMode.HUMAN_VS_HUMAN) {
+				if (gameParameters.getGameMode() == GameMode.HUMAN_VS_HUMAN) {
 					setTurnMessage();
 				}
 								
-                if (gameParameters.gameMode == GameMode.HUMAN_VS_AI) {
+                if (gameParameters.getGameMode() == GameMode.HUMAN_VS_AI) {
 
                     /* MiniMax AI implementation here. */
-                    if (gameParameters.aiType == AiType.MINIMAX_AI) {
+                    if (gameParameters.getAiType() == AiType.MINIMAX_AI) {
                         // System.out.println("INSIDE MINIMAX AI");
                         minimaxAiMove(ai);
                     }
 
                     /* Random AI implementation here. */
-                    else if (gameParameters.aiType == AiType.RANDOM_AI) {
+                    else if (gameParameters.getAiType() == AiType.RANDOM_AI) {
                         // System.out.println("INSIDE RANDOM AI");
                         randomAiMove(randomAiAllegiance);
                     }
@@ -1119,7 +1119,7 @@ public class CheckersGUI {
 						+ (int) Math.ceil((float) checkersBoard.getHalfMoveNumber() / 2) + ". White wins!";
 				turnTextPane.setText(turnMessage);
 
-				if (gameParameters.enableSounds)
+				if (gameParameters.isEnableSounds())
 					Utilities.playSound("win.wav");
 
 				int dialogResult = JOptionPane.showConfirmDialog(gui,
@@ -1143,7 +1143,7 @@ public class CheckersGUI {
 						+ (int) Math.ceil((float) checkersBoard.getHalfMoveNumber() / 2) + ". Black wins!";
 				turnTextPane.setText(turnMessage);
 
-				if (gameParameters.enableSounds)
+				if (gameParameters.isEnableSounds())
 					Utilities.playSound("win.wav");
 
 				int dialogResult = JOptionPane.showConfirmDialog(gui,
@@ -1162,9 +1162,9 @@ public class CheckersGUI {
 		if (checkersBoard.checkForNoPieceCaptureDraw()) {
 			int dialogResult = -1;
 
-			if (!checkersBoard.whitePlays() && gameParameters.humanPlayerAllegiance == Allegiance.WHITE
-				|| !checkersBoard.blackPlays() && gameParameters.humanPlayerAllegiance == Allegiance.BLACK
-				|| gameParameters.gameMode == GameMode.AI_VS_AI) {
+			if (!checkersBoard.whitePlays() && gameParameters.getHumanPlayerAllegiance() == Allegiance.WHITE
+				|| !checkersBoard.blackPlays() && gameParameters.getHumanPlayerAllegiance() == Allegiance.BLACK
+				|| gameParameters.getGameMode() == GameMode.AI_VS_AI) {
 				dialogResult = JOptionPane.showConfirmDialog(gui,
 						(int) Math.ceil(Constants.NO_PIECE_CAPTURE_DRAW_HALF_MOVES_LIMIT / (double) 2) +
 						" full moves have passed without a piece capture! Do you want to declare a draw?",
@@ -1202,18 +1202,18 @@ public class CheckersGUI {
 
 	/*
 	private static void calculateAverageMinimaxAiMoveSecs() {
-		if ((gameParameters.gameMode == GameMode.HUMAN_VS_AI || gameParameters.gameMode == GameMode.AI_VS_AI)
-				&& gameParameters.aiType == AiType.MINIMAX_AI) {
+		if ((gameParameters.getGameMode() == GameMode.HUMAN_VS_AI || gameParameters.getGameMode() == GameMode.AI_VS_AI)
+				&& gameParameters.getAiType() == AiType.MINIMAX_AI) {
 			
 			whiteMinimaxAiMoveAverageSecs = whiteMinimaxAiMoveAverageSecs / Math.ceil((double) checkersBoard.getHalfMoveNumber() / 2.0);
 			blackMinimaxAiMoveAverageSecs = blackMinimaxAiMoveAverageSecs / Math.floor((double) checkersBoard.getHalfMoveNumber() / 2.0);
 			
-			if ((gameParameters.gameMode == GameMode.HUMAN_VS_AI && gameParameters.humanPlayerAllegiance == Allegiance.BLACK 
-					|| gameParameters.gameMode == GameMode.AI_VS_AI))
+			if ((gameParameters.getGameMode() == GameMode.HUMAN_VS_AI && gameParameters.getHumanPlayerAllegiance() == Allegiance.BLACK 
+					|| gameParameters.getGameMode() == GameMode.AI_VS_AI))
 				System.out.println("White Minimax AI move Average seconds: " + whiteMinimaxAiMoveAverageSecs);
 			
-			if ((gameParameters.gameMode == GameMode.HUMAN_VS_AI && gameParameters.humanPlayerAllegiance == Allegiance.WHITE 
-					|| gameParameters.gameMode == GameMode.AI_VS_AI))
+			if ((gameParameters.getGameMode() == GameMode.HUMAN_VS_AI && gameParameters.getHumanPlayerAllegiance() == Allegiance.WHITE 
+					|| gameParameters.getGameMode() == GameMode.AI_VS_AI))
 				System.out.println("Black Minimax AI move Average seconds: " + blackMinimaxAiMoveAverageSecs);
 		}
 	}
@@ -1387,8 +1387,8 @@ public class CheckersGUI {
 	
 	
 	public static void playAiVsAi() {
-		MiniMaxAi ai1 = new MiniMaxAi(gameParameters.ai1MaxDepth, Constants.WHITE);
-		MiniMaxAi ai2 = new MiniMaxAi(gameParameters.ai2MaxDepth, Constants.BLACK);
+		MiniMaxAi ai1 = new MiniMaxAi(gameParameters.getAi1MaxDepth(), Constants.WHITE);
+		MiniMaxAi ai2 = new MiniMaxAi(gameParameters.getAi2MaxDepth(), Constants.BLACK);
 				
 		while (!isGameOver) {
 			System.out.println(turnTextPane.getText());
@@ -1432,7 +1432,7 @@ public class CheckersGUI {
 		previousCapturedPiecesImages.push(aiVsAiNewCapturedPiecesImages);
 		
 		// System.out.println("white plays: " + checkersBoard.whitePlays());
-		if (gameParameters.aiType == AiType.MINIMAX_AI) {
+		if (gameParameters.getAiType() == AiType.MINIMAX_AI) {
 			minimaxAiMove(ai);
 		} else {
 			randomAiMove(allegiance);
@@ -1457,7 +1457,7 @@ public class CheckersGUI {
 				
 				JButton button;
 				Color buttonColor;
-				if (gameParameters.gameMode == GameMode.HUMAN_VS_AI && gameParameters.humanPlayerAllegiance == Allegiance.BLACK) {
+				if (gameParameters.getGameMode() == GameMode.HUMAN_VS_AI && gameParameters.getHumanPlayerAllegiance() == Allegiance.BLACK) {
 					button = checkersBoardSquares[row][checkersBoard.getNumOfColumns() - 1 - column];
 					buttonColor = getColorByRowCol(row, checkersBoard.getNumOfColumns() - 1 - column);
 				} else {
@@ -1481,9 +1481,9 @@ public class CheckersGUI {
 		if ((column % 2 == 1 && row % 2 == 1)
 				//) {
 			|| (column % 2 == 0 && row % 2 == 0)) {
-			color = gameParameters.whiteTileColor;
+			color = gameParameters.getWhiteTileColor();
 		} else {
-			color = gameParameters.blackTileColor;
+			color = gameParameters.getBlackTileColor();
 		}
 		return color;
 	}
@@ -1531,7 +1531,7 @@ public class CheckersGUI {
 		// System.out.println("checkersBoardSquares.length: " + checkersBoardSquares.length);
 		// System.out.println("checkersBoardSquares[0].length: " + checkersBoardSquares[0].length);
 		
-		if (gameParameters.gameMode == GameMode.HUMAN_VS_AI && gameParameters.humanPlayerAllegiance == Allegiance.BLACK) {
+		if (gameParameters.getGameMode() == GameMode.HUMAN_VS_AI && gameParameters.getHumanPlayerAllegiance() == Allegiance.BLACK) {
 			checkersBoardSquares[row][checkersBoard.getNumOfColumns() - 1 - column].setIcon(pieceImage);
 		} else {
 			checkersBoardSquares[NUM_OF_ROWS_AND_COLUMNS - 1 - row][column].setIcon(pieceImage);
@@ -1555,7 +1555,7 @@ public class CheckersGUI {
 		ImageIcon icon = new ImageIcon(new BufferedImage(
 				Constants.CHESS_SQUARE_PIXEL_SIZE, Constants.CHESS_SQUARE_PIXEL_SIZE, BufferedImage.TYPE_INT_ARGB));
 		
-		if (gameParameters.gameMode == GameMode.HUMAN_VS_AI && gameParameters.humanPlayerAllegiance == Allegiance.BLACK) {
+		if (gameParameters.getGameMode() == GameMode.HUMAN_VS_AI && gameParameters.getHumanPlayerAllegiance() == Allegiance.BLACK) {
 			checkersBoardSquares[row][checkersBoard.getNumOfColumns() - 1 - column].setIcon(icon);
 		} else {
 			checkersBoardSquares[NUM_OF_ROWS_AND_COLUMNS - 1 - row][column].setIcon(icon);
@@ -1576,14 +1576,14 @@ public class CheckersGUI {
 		placePieceToPosition("F2", new Man(Allegiance.WHITE));
 		placePieceToPosition("H2", new Man(Allegiance.WHITE));
 
-		if (gameParameters.numOfCheckers == 12) {
+		if (gameParameters.getNumOfCheckers() == 12) {
             placePieceToPosition("A3", new Man(Allegiance.WHITE));
             placePieceToPosition("C3", new Man(Allegiance.WHITE));
             placePieceToPosition("E3", new Man(Allegiance.WHITE));
             placePieceToPosition("G3", new Man(Allegiance.WHITE));
         }
 
-		if (gameParameters.numOfCheckers == 12) {
+		if (gameParameters.getNumOfCheckers() == 12) {
 			placePieceToPosition("B6", new Man(Allegiance.BLACK));
 			placePieceToPosition("D6", new Man(Allegiance.BLACK));
 			placePieceToPosition("F6", new Man(Allegiance.BLACK));
@@ -1670,7 +1670,7 @@ public class CheckersGUI {
 				
 				int row;
 				int column;
-				if (gameParameters.gameMode == GameMode.HUMAN_VS_AI && gameParameters.humanPlayerAllegiance == Allegiance.BLACK) {
+				if (gameParameters.getGameMode() == GameMode.HUMAN_VS_AI && gameParameters.getHumanPlayerAllegiance() == Allegiance.BLACK) {
 					row = i;
 					column = checkersBoard.getNumOfColumns() - 1 - j;
 				} else {

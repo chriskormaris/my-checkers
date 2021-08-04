@@ -13,7 +13,7 @@ class HumanVsHumanTest {
 		@SuppressWarnings("unused")
 		CheckersGUI cbg = new CheckersGUI(title);
 
-		CheckersGUI.gameParameters.gameMode = GameMode.HUMAN_VS_HUMAN;
+		CheckersGUI.gameParameters.setGameMode(GameMode.HUMAN_VS_HUMAN);
 
 		CheckersGUI.restoreDefaultValues();
 

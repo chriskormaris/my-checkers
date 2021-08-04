@@ -8,8 +8,39 @@ import enumeration.GameMode;
 import enumeration.GuiStyle;
 
 public class GameParameters {
-	
-	
+
+	/* Default values */
+	private GuiStyle guiStyle = GuiStyle.CROSS_PLATFORM_STYLE;
+	// public static GuiStyle guiStyle = GuiStyle.NIMBUS_STYLE;
+
+	private boolean enableSounds = true;
+
+	private Allegiance humanPlayerAllegiance = Allegiance.WHITE;
+
+	private GameMode gameMode = GameMode.HUMAN_VS_AI;
+	// private static GameMode gameMode = GameMode.HUMAN_VS_RANDOM_AI;
+	// private static GameMode gameMode = GameMode.HUMAN_VS_HUMAN;
+	// private static GameMode gameMode = GameMode.MINIMAX_AI_VS_MINIMAX_AI;
+
+	private AiType aiType = AiType.MINIMAX_AI;
+	// private static AiType aiType = AiType.RANDOM_AI;
+
+	private int ai1MaxDepth = Constants.DEFAULT_MAX_DEPTH;
+	private int ai2MaxDepth = Constants.DEFAULT_MAX_DEPTH;
+
+	private Color whiteTileColor = Color.WHITE;
+	// private Color whiteTileColor = Color.PINK;
+
+	private Color blackTileColor = Constants.BROWN;
+	// private Color blackTileColor = Constants.DARK_GREEN;
+	// private Color blackTileColor = Color.BLACK;
+	// private Color blackTileColor = Color.DARK_GRAY;
+	// private Color blackTileColor = Color.GRAY;
+
+	private int numOfCheckers = Constants.DEFAULT_NUM_OF_CHECKERS;  // the number of checkers
+
+	private int numOfRowsAndColumns = Constants.DEFAULT_NUM_OF_ROWS_AND_COLUMNS;  // the number of rows and columns
+
 	// Default constructor
 	public GameParameters() {
 		
@@ -20,7 +51,7 @@ public class GameParameters {
 		this.guiStyle = otherGameParameters.guiStyle;
 		this.enableSounds = otherGameParameters.enableSounds;
 		this.humanPlayerAllegiance = otherGameParameters.humanPlayerAllegiance;
-		this.gameMode = otherGameParameters.gameMode;
+		this.gameMode = otherGameParameters.getGameMode();
 		this.aiType = otherGameParameters.aiType;
 		this.ai1MaxDepth = otherGameParameters.ai1MaxDepth;
 		this.ai2MaxDepth = otherGameParameters.ai2MaxDepth;
@@ -46,37 +77,92 @@ public class GameParameters {
 		this.numOfRowsAndColumns = numOfRows;
 	}
 
+	public GuiStyle getGuiStyle() {
+		return guiStyle;
+	}
 
-	/* Default values */
-	public GuiStyle guiStyle = GuiStyle.CROSS_PLATFORM_STYLE;
-	// public static GuiStyle guiStyle = GuiStyle.NIMBUS_STYLE;
-	
-	public boolean enableSounds = true;
-	
-	public Allegiance humanPlayerAllegiance = Allegiance.WHITE;
-	
-	public GameMode gameMode = GameMode.HUMAN_VS_AI;
-	// public static GameMode gameMode = GameMode.HUMAN_VS_RANDOM_AI;
-	// public static GameMode gameMode = GameMode.HUMAN_VS_HUMAN;
-	// public static GameMode gameMode = GameMode.MINIMAX_AI_VS_MINIMAX_AI;
-	
-	public AiType aiType = AiType.MINIMAX_AI;
-	// public static AiType aiType = AiType.RANDOM_AI;
-	
-	public int ai1MaxDepth = Constants.DEFAULT_MAX_DEPTH;
-	public int ai2MaxDepth = Constants.DEFAULT_MAX_DEPTH;
-	
-	public Color whiteTileColor = Color.WHITE;
-	// public Color whiteTileColor = Color.PINK;
+	public void setGuiStyle(GuiStyle guiStyle) {
+		this.guiStyle = guiStyle;
+	}
 
-	public Color blackTileColor = Constants.BROWN;
-	// public Color blackTileColor = Constants.DARK_GREEN;
-	// public Color blackTileColor = Color.BLACK;
-	// public Color blackTileColor = Color.DARK_GRAY;
-	// public Color blackTileColor = Color.GRAY;
+	public boolean isEnableSounds() {
+		return enableSounds;
+	}
 
-	public int numOfCheckers = Constants.DEFAULT_NUM_OF_CHECKERS;  // the number of checkers
+	public void setEnableSounds(boolean enableSounds) {
+		this.enableSounds = enableSounds;
+	}
 
-	public int numOfRowsAndColumns = Constants.DEFAULT_NUM_OF_ROWS_AND_COLUMNS;  // the number of rows and columns
+	public Allegiance getHumanPlayerAllegiance() {
+		return humanPlayerAllegiance;
+	}
+
+	public void setHumanPlayerAllegiance(Allegiance humanPlayerAllegiance) {
+		this.humanPlayerAllegiance = humanPlayerAllegiance;
+	}
+
+	public GameMode getGameMode() {
+		return gameMode;
+	}
+
+	public void setGameMode(GameMode gameMode) {
+		this.gameMode = gameMode;
+	}
+
+	public AiType getAiType() {
+		return aiType;
+	}
+
+	public void setAiType(AiType aiType) {
+		this.aiType = aiType;
+	}
+
+	public int getAi1MaxDepth() {
+		return ai1MaxDepth;
+	}
+
+	public void setAi1MaxDepth(int ai1MaxDepth) {
+		this.ai1MaxDepth = ai1MaxDepth;
+	}
+
+	public int getAi2MaxDepth() {
+		return ai2MaxDepth;
+	}
+
+	public void setAi2MaxDepth(int ai2MaxDepth) {
+		this.ai2MaxDepth = ai2MaxDepth;
+	}
+
+	public Color getWhiteTileColor() {
+		return whiteTileColor;
+	}
+
+	public void setWhiteTileColor(Color whiteTileColor) {
+		this.whiteTileColor = whiteTileColor;
+	}
+
+	public Color getBlackTileColor() {
+		return blackTileColor;
+	}
+
+	public void setBlackTileColor(Color blackTileColor) {
+		this.blackTileColor = blackTileColor;
+	}
+
+	public int getNumOfCheckers() {
+		return numOfCheckers;
+	}
+
+	public void setNumOfCheckers(int numOfCheckers) {
+		this.numOfCheckers = numOfCheckers;
+	}
+
+	public int getNumOfRowsAndColumns() {
+		return numOfRowsAndColumns;
+	}
+
+	public void setNumOfRowsAndColumns(int numOfRowsAndColumns) {
+		this.numOfRowsAndColumns = numOfRowsAndColumns;
+	}
 
 }

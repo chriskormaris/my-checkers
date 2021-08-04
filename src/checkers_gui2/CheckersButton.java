@@ -24,9 +24,9 @@ public class CheckersButton extends JButton {
 		// this.setBorderPainted(false);
 		
 		if ((i / N + i % N) % 2 == 1) {
-			this.setBackground(CheckersGUI.gameParameters.blackTileColor);
+			this.setBackground(CheckersGUI.gameParameters.getBlackTileColor());
 		} else {
-			this.setBackground(CheckersGUI.gameParameters.whiteTileColor);
+			this.setBackground(CheckersGUI.gameParameters.getWhiteTileColor());
 		}
 		
 	}

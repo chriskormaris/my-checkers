@@ -14,8 +14,8 @@ class HumanVsRandomAiTest {
 		@SuppressWarnings("unused")
 		CheckersGUI cbg = new CheckersGUI(title);
 
-		CheckersGUI.gameParameters.gameMode = GameMode.HUMAN_VS_AI;
-		CheckersGUI.gameParameters.aiType = AiType.RANDOM_AI;
+		CheckersGUI.gameParameters.setGameMode(GameMode.HUMAN_VS_AI);
+		CheckersGUI.gameParameters.setAiType(AiType.RANDOM_AI);
 
 		CheckersGUI.restoreDefaultValues();
 

@@ -13,8 +13,8 @@ class AiVsAiTest {
 		@SuppressWarnings("unused")
 		CheckersGUI cbg = new CheckersGUI(title);
 
-		CheckersGUI.gameParameters.gameMode = GameMode.AI_VS_AI;
-		// CheckersGUI.gameParameters.aiType = AiType.RANDOM_AI;
+		CheckersGUI.gameParameters.setGameMode(GameMode.AI_VS_AI);
+		// CheckersGUI.gameParameters.setAiType(AiType.RANDOM_AI);
 
 		CheckersGUI.restoreDefaultValues();
 

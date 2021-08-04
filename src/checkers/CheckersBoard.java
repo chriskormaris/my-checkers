@@ -286,7 +286,7 @@ public class CheckersBoard {
  	 		} else {  // a capture has occurred
  	 			halfMoveClock = 0;
  	 		}
-	 	 		
+
  	 		// If a checkersPiece capture has occurred.
  	 		if (capturePositions.size() > 0) {
 

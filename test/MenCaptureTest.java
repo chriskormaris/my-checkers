@@ -9,13 +9,12 @@ class MenCaptureTest {
 
 	@Test
 	public void testManCapture() {
-		String title = "Man Capture Test";
+		String title = "Men Capture Test";
 
 		@SuppressWarnings("unused")
 		CheckersGUI cbg = new CheckersGUI(title);
 
 		// String startingPosition = "8/m1m1m1m1/8/m1m1m1m1/1M1M1M1M/M1M1M1M1/8/M1M1M1M1 w 0 1";
-		// TODO: bug when Man is promoted to King! It disappears!
 		String startingPosition = "8/m1m1m1m1/8/m1m1k1m1/3M4/m1m1m1m1/8/8 w 0 1";
 
 		CheckersGUI.placePiecesToCheckersBoard(startingPosition);

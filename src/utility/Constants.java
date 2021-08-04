@@ -100,7 +100,7 @@ public class Constants {
 		+ "\nThe game ends in a draw if:\n"
 		+ "50 turns have passed and neither player has captured any opponent's checkers piece, and then the player that plays next decides to declare a draw.\n"
 		+ "\nThe checkers pieces can move on the checkers board as follows:\n"
-		+ "  1) The Man can move one tile forward left or right diagonally if not capturing oppononent's pieces.\n"
+		+ "  1) The Man can move one tile forward left or right diagonally if not capturing opponent's pieces.\n"
 		+ "     It can only move backwards if it makes a capture move.\n"
 		+ "     If a Man reaches the final row of the opponent's side of the checkers board, the player can promote it to a King.\n"
 		+ "  2) The King can move any number of tiles diagonally. It is the strongest piece in the game.\n"

@@ -274,7 +274,7 @@ public class CheckersGUI {
 
 		exitItem.addActionListener(e -> System.exit(0));
 		
-		howToPlayItem.addActionListener(e -> JOptionPane.showMessageDialog(frame, Constants.rules, "How to Play",
+		howToPlayItem.addActionListener(e -> JOptionPane.showMessageDialog(frame, Constants.RULES, "How to Play",
 										JOptionPane.INFORMATION_MESSAGE));
 		
 		aboutItem.addActionListener(e -> {

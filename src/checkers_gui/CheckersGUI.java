@@ -1095,21 +1095,15 @@ public class CheckersGUI {
 	}
 	
 	
-	public static void configureCapturedPiecesImages(CheckersPiece endTile) {
- 		ImageIcon pieceImage = null;
- 		
-		if (endTile.getAllegiance() == Allegiance.WHITE) {
-			pieceImage = CheckersGUI.preparePieceIcon(Constants.WHITE_MAN_IMG_PATH, Constants.CAPTURED_PIECE_PIXEL_SIZE);
- 		} else if (endTile.getAllegiance() == Allegiance.BLACK) {
-			pieceImage = CheckersGUI.preparePieceIcon(Constants.BLACK_MAN_IMG_PATH, Constants.CAPTURED_PIECE_PIXEL_SIZE);
-		}
-		
-		if (endTile.getAllegiance() == Allegiance.WHITE) {
+	public static void configureCapturedPiecesImages(boolean capturedWhiteOrBlack) {
+		if (capturedWhiteOrBlack == Constants.WHITE) {
+			ImageIcon pieceImage = CheckersGUI.preparePieceIcon(Constants.WHITE_MAN_IMG_PATH, Constants.CAPTURED_PIECE_PIXEL_SIZE);
 			CheckersGUI.capturedPiecesImages[checkersBoard.getWhiteCapturedPiecesCounter()].setIcon(pieceImage);
-		} else if (endTile.getAllegiance() == Allegiance.BLACK) {
+		} else if (capturedWhiteOrBlack == Constants.BLACK) {
+			ImageIcon pieceImage = CheckersGUI.preparePieceIcon(Constants.BLACK_MAN_IMG_PATH, Constants.CAPTURED_PIECE_PIXEL_SIZE);
 			CheckersGUI.capturedPiecesImages[31 - checkersBoard.getBlackCapturedPiecesCounter() - 1].setIcon(pieceImage);
 		}
-		
+
 		setScoreMessage();
  	}
 	

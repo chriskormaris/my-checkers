@@ -276,12 +276,6 @@ public class CheckersBoard {
  				
 				}
 
-				if (endTile.getAllegiance() == Allegiance.WHITE) {
-					score -= Constants.MAN_VALUE;
-				} else if (endTile.getAllegiance() == Allegiance.BLACK) {
-					score += Constants.MAN_VALUE;
-				}
-
  			}
 
  			setCovers();
@@ -294,29 +288,22 @@ public class CheckersBoard {
  	 		}
 	 	 		
  	 		// If a checkersPiece capture has occurred.
- 	 		if (checkersPiece.getAllegiance() != endTile.getAllegiance()
- 	 				&& !(endTile instanceof EmptyTile)) {
- 	 			
- 	 			if (endTile.getAllegiance() == Allegiance.WHITE) {
- 		 			if (endTile instanceof Man) {
- 	 	                score -= Constants.MAN_VALUE;
- 		 			}
- 	 	 		} else if (endTile.getAllegiance() == Allegiance.BLACK) {
- 	 	 			if (endTile instanceof Man) {
- 	 	 				score += Constants.MAN_VALUE;
- 	 	 			}
- 	 			}
- 	 			
- 	 			if (displayMove) {
- 	 				CheckersGUI.configureCapturedPiecesImages(endTile);
- 	 			}
+ 	 		if (capturePositions.size() > 0) {
 
-				if (endTile.getAllegiance() == Allegiance.WHITE) {
-					this.whiteCapturedPiecesCounter++;
-				} else if (endTile.getAllegiance() == Allegiance.BLACK) {
+				if (checkersPiece.getAllegiance() == Allegiance.WHITE && capturePositions.size() > 0) {
+					score += capturePositions.size();
+					if (displayMove) {
+						CheckersGUI.configureCapturedPiecesImages(Constants.BLACK);
+					}
 					this.blackCapturedPiecesCounter++;
+				} else if (checkersPiece.getAllegiance() == Allegiance.BLACK && capturePositions.size() > 0) {
+					score -= capturePositions.size();
+					if (displayMove) {
+						CheckersGUI.configureCapturedPiecesImages(Constants.WHITE);
+					}
+					this.whiteCapturedPiecesCounter++;
 				}
-				
+
  	 		}
  	 		
  		}

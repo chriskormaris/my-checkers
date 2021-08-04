@@ -12,8 +12,6 @@ class KingCaptureTest {
 		@SuppressWarnings("unused")
 		CheckersGUI cbg = new CheckersGUI(title);
 
-		// String startingPosition = "1p1p1p1p/p1p1p1p1/1p1p1p1p/8/8/P1P1P1P1/1P1P1P1P/P1P1P1P1 w 0 1";
-
 		// String startingPosition = "1k1k1k1k/k1k1k1k1/1k1k1k1k/8/8/K1K1K1K1/1K1K1K1K/K1K1K1K1 w 0 1";
 		// String startingPosition = "8/k1k1k1k1/8/k1k1k1k1/1K1K1K1K/K1K1K1K1/8/K1K1K1K1 w 0 1";
 
@@ -22,11 +20,11 @@ class KingCaptureTest {
 
 		// String startingPosition = "8/8/8/k1k1k1k1/8/K1K1K1K1/8/K1K1K1K1 w 0 1";
 		// String startingPosition = "8/8/1k1k1k1k/8/8/K1K1K1K1/8/K1K1K1K1 w 0 1";
-		String startingPosition = "8/8/8/8/1k1k1k1k/K1K1K1K1/8/K1K1K1K1 w 0 1";
+		// String startingPosition = "8/8/8/8/1k1k1k1k/K1K1K1K1/8/K1K1K1K1 w 0 1";
 
 		// String startingPosition = "8/8/1k1k1k1k/8/1K1K1K1K/K1K1K1K1/8/K1K1K1K1 w 0 1";
 
-		// String startingPosition = "8/m1m1m1m1/8/m1m1k1m1/3K4/m1m1m1m1/8/8 w 0 1";
+		String startingPosition = "8/m1m1m1m1/8/m1m1k1m1/3K4/m1m1m1m1/8/8 w 0 1";
 		// String startingPosition = "8/m1m1m1m1/8/m1m1m1m1/5K2/m1m1m1m1/8/8 w 0 1";
 
 		// String startingPosition = "8/m1m1m1m1/1m1m1m1m/8/3K4/m1m1m1m1/1m1m1m1m/8 w 0 1";

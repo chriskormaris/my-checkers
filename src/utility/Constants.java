@@ -102,7 +102,7 @@ public class Constants {
 		+ "\nThe checkers pieces can move on the checkers board as follows:\n"
 		+ "  1) The Man can move one tile forward left or right diagonally if not capturing oppononent's pieces.\n"
 		+ "     It can only move backwards if it makes a capture move.\n"
-		+ "     If a Man reaches the final row οf the opponent's side of the checkers board, the player can promote it to a King.\n"
+		+ "     If a Man reaches the final row of the opponent's side of the checkers board, the player can promote it to a King.\n"
 		+ "  2) The King can move any number of tiles diagonally. It is the strongest piece in the game.\n"
 		+ "\nIf a player has at least one capture move to make, he must make it and he can't make a no capture move that turn.\n"
 		+ "If there are two opponent's pieces next to each other in the same diagonal, the player cannot jump over them and thus he can't capture them.\n";

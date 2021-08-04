@@ -48,17 +48,17 @@ public class GameParameters {
 	
 	// Copy constructor
 	public GameParameters(GameParameters otherGameParameters) {
-		this.guiStyle = otherGameParameters.guiStyle;
-		this.enableSounds = otherGameParameters.enableSounds;
-		this.humanPlayerAllegiance = otherGameParameters.humanPlayerAllegiance;
+		this.guiStyle = otherGameParameters.getGuiStyle();
+		this.enableSounds = otherGameParameters.isEnableSounds();
+		this.humanPlayerAllegiance = otherGameParameters.getHumanPlayerAllegiance();
 		this.gameMode = otherGameParameters.getGameMode();
-		this.aiType = otherGameParameters.aiType;
-		this.ai1MaxDepth = otherGameParameters.ai1MaxDepth;
-		this.ai2MaxDepth = otherGameParameters.ai2MaxDepth;
-		this.whiteTileColor = otherGameParameters.whiteTileColor;
-		this.blackTileColor = otherGameParameters.blackTileColor;
-		this.numOfCheckers = otherGameParameters.numOfCheckers;
-		this.numOfRowsAndColumns = otherGameParameters.numOfRowsAndColumns;
+		this.aiType = otherGameParameters.getAiType();
+		this.ai1MaxDepth = otherGameParameters.getAi1MaxDepth();
+		this.ai2MaxDepth = otherGameParameters.getAi2MaxDepth();
+		this.whiteTileColor = otherGameParameters.getWhiteTileColor();
+		this.blackTileColor = otherGameParameters.getBlackTileColor();
+		this.numOfCheckers = otherGameParameters.getNumOfCheckers();
+		this.numOfRowsAndColumns = otherGameParameters.getNumOfRowsAndColumns();
 	}
 	
 	

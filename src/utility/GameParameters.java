@@ -9,7 +9,6 @@ import enumeration.GuiStyle;
 
 public class GameParameters {
 
-	/* Default values */
 	private GuiStyle guiStyle;
 
 	private boolean enableSounds;

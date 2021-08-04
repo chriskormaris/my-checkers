@@ -161,7 +161,7 @@ public class CheckersBoard {
         List<String> positionsList = move.getPositions();
 
 		// previous position
-		String previousPosition = positionsList.get(0);
+		// String previousPosition = positionsList.get(0);
 		
         // next position
         String nextPosition = positionsList.get(1);

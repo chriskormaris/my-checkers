@@ -105,7 +105,7 @@ public class CheckersGUI {
 	public static Stack<JLabel[]> redoCapturedPiecesImages = new Stack<>();
 	
 	public static boolean startingButtonIsClicked = false;
-	public static Set<String> hintPositions = new TreeSet<>();
+	public static Set<String> hintPositions = new HashSet<>();
 	private static Map<String, Set<String>> nextAndCapturePositions = new HashMap<>();
 
 	public static boolean buttonsEnabled = true;

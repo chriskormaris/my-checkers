@@ -89,7 +89,8 @@ public class Constants {
 	public static final double ATTACK_MULTIPLIER = 2;
 	public static final double WIN_VALUE = Integer.MAX_VALUE;
 
-	public static final String rules = "The game of checkers is strictly played by 2 players, White and Black.\n"
+	public static final String rules =
+		"The game of checkers is strictly played by 2 players, White and Black.\n"
 		+ "In this variation the checkers board is 8x8 and it consists of 8, or 12 (the default) for each player.\n"
 		+ "There are 2 different checkers piece types: 1) Man, 2) King. White always plays first.\n"
 		+ "A checkers piece can only move to an empty diagonal tile, capturing one or more opponent's checkers pieces or none at all.\n"

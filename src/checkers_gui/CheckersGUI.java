@@ -11,7 +11,6 @@ import piece.King;
 import piece.Man;
 import utility.*;
 
-
 import javax.imageio.ImageIO;
 import javax.swing.*;
 import javax.swing.UIManager.LookAndFeelInfo;
@@ -1224,7 +1223,7 @@ public class CheckersGUI {
 		String randomAiEndingPosition = "";
 
 		// This map is used for the Random AI implementation.
-		Map<String, Set<String>> randomStartingEndingPositions = new TreeMap<>();
+		Map<String, Set<String>> randomStartingEndingPositions = new HashMap<>();
 		
 		/* STEP 1. Random starting position. */
 		if (checkersBoard.whitePlays() && aiAllegiance == Allegiance.WHITE

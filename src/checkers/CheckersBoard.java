@@ -43,18 +43,6 @@ public class CheckersBoard {
      */
 	private CheckersPiece[][] gameBoard;
 
-	/* A board with:
-	 * 1 for areas covered by white pieces.
-	 * 0 for areas not covered by white pieces.
-	 */ 
-	private int[][] tilesCoveredByWhite;
-
-	/* A board with:
-	 * 1 for areas covered by black pieces.
-	 * 0 for areas not covered by black pieces.
-	 */
-	private int[][] tilesCoveredByBlack;
-
 	/* The player who plays next. True is for White. False is for Black. 
 	 * The player who control the white pieces plays first. */
 	private boolean player;
@@ -90,9 +78,6 @@ public class CheckersBoard {
 		}
 		
     	// this.gameBoard = PositionUtilities.createGameBoard(this, Constants.DEFAULT_STARTING_PIECES);
-    	
-		this.tilesCoveredByWhite = new int[numOfRows][numOfColumns];
-		this.tilesCoveredByBlack = new int[numOfRows][numOfColumns];
 
 		this.player = Constants.WHITE;  // White plays first.
 
@@ -117,24 +102,6 @@ public class CheckersBoard {
         for (int i=0; i<n1; i++) {
             for (int j=0; j<n2; j++) {
             	this.gameBoard[i][j] = otherBoard.getGameBoard()[i][j];
-            }
-		}
-        
-		n1 = otherBoard.getTilesCoveredByWhite().length;
-		n2 = otherBoard.getTilesCoveredByWhite()[0].length;
-		this.tilesCoveredByWhite = new int[n1][n2];
-        for (int i=0; i<n1; i++) {
-            for (int j=0; j<n2; j++) {
-            	this.tilesCoveredByWhite[i][j] = otherBoard.getTilesCoveredByWhite()[i][j];
-            }
-		}
-        
-		n1 = otherBoard.getTilesCoveredByBlack().length;
-		n2 = otherBoard.getTilesCoveredByBlack()[0].length;
-		this.tilesCoveredByBlack = new int[n1][n2];
-        for (int i=0; i<n1; i++) {
-            for (int j=0; j<n2; j++) {
-            	this.tilesCoveredByBlack[i][j] = otherBoard.getTilesCoveredByBlack()[i][j];
             }
 		}
 
@@ -499,7 +466,6 @@ public class CheckersBoard {
 		}
 
 		/* Add to the score the sum of the values of all the pieces of each player. */
-		/* Lower the score, for each checkersPiece covered by the opponent. */
 		int whiteLegalMoves = 0;
 		int blackLegalMoves = 0;
 		for (int i = 0; i < numOfRows; i++) {
@@ -743,34 +709,6 @@ public class CheckersBoard {
 			for (int j=0; j<n2; j++) {
 				this.gameBoard[i][j] = gameBoard[i][j];
 			}
-		}
-	}
-	
-	public int[][] getTilesCoveredByWhite() {
-		return tilesCoveredByWhite;
-	}
-
-	public void setTilesCoveredByWhite(int[][] tilesCoveredByWhite) {
-		int n1 = tilesCoveredByWhite.length;
-		int n2 = tilesCoveredByWhite[0].length;
-		this.tilesCoveredByWhite = new int[n1][n2];
-		for (int i=0; i<n1; i++) {
-			for (int j=0; j<n2; j++) {
-				this.tilesCoveredByWhite[i][j] = tilesCoveredByWhite[i][j];
-			}
-		}
-	}
-
-	public int[][] getTilesCoveredByBlack() {
-		return tilesCoveredByBlack;
-	}
-
-	public void setTilesCoveredByBlack(int[][] tilesCoveredByBlack) {
-		int n1 = tilesCoveredByBlack.length;
-		int n2 = tilesCoveredByBlack[0].length;
-		this.tilesCoveredByBlack = new int[n1][n2];
-		for (int i=0; i<n1; i++) {
-			System.arraycopy(tilesCoveredByBlack[i], 0, this.tilesCoveredByBlack[i], 0, n2);
 		}
 	}
 

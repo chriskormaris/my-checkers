@@ -1036,8 +1036,9 @@ public class CheckersGUI {
 			
 			if (checkForGameOver()) return;
 
-			if (gameParameters.isEnableSounds())
-				Utilities.playSound("piece_move.wav");	
+			if (gameParameters.isEnableSounds()) {
+				Utilities.playSound("piece_move.wav");
+			}
 
 			if (hintPositions.contains(endingPosition)) {
 				System.out.println();
@@ -1102,8 +1103,9 @@ public class CheckersGUI {
 						+ (int) Math.ceil((float) checkersBoard.getHalfMoveNumber() / 2) + ". White wins!";
 				turnTextPane.setText(turnMessage);
 
-				if (gameParameters.isEnableSounds())
+				if (gameParameters.isEnableSounds()) {
 					Utilities.playSound("win.wav");
+				}
 
 				int dialogResult = JOptionPane.showConfirmDialog(gui,
 						"White wins! Black has no moves. Start a new game?", "Win", JOptionPane.YES_NO_OPTION);
@@ -1126,8 +1128,9 @@ public class CheckersGUI {
 						+ (int) Math.ceil((float) checkersBoard.getHalfMoveNumber() / 2) + ". Black wins!";
 				turnTextPane.setText(turnMessage);
 
-				if (gameParameters.isEnableSounds())
+				if (gameParameters.isEnableSounds()) {
 					Utilities.playSound("win.wav");
+				}
 
 				int dialogResult = JOptionPane.showConfirmDialog(gui,
 						"Black wins! White has no moves. Start a new game?", "Win", JOptionPane.YES_NO_OPTION);

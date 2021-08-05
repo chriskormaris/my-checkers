@@ -547,8 +547,9 @@ public class CheckersGUI {
 			setTurnMessage();
 			setScoreMessage();
 			
-			if (undoItem != null)
+			if (undoItem != null) {
 				undoItem.setEnabled(true);
+			}
 		}
 	}
 	
@@ -587,8 +588,9 @@ public class CheckersGUI {
 	
 	
 	private static void initializeTurnTextPaneBar() {
-		if (tools != null)
+		if (tools != null) {
 			gui.remove(tools);
+		}
 		
 		tools = new JToolBar();
 		tools.setFloatable(false);
@@ -616,8 +618,9 @@ public class CheckersGUI {
 	
 	
 	public static void initializeCheckersBoardPanel() {
-		if (checkersBoardPanel != null)
+		if (checkersBoardPanel != null) {
 			gui.remove(checkersBoardPanel);
+		}
 		checkersBoardPanel = new JPanel(new GridLayout(NUM_OF_ROWS +2, NUM_OF_COLUMNS +2));
 		checkersBoardPanel.setBorder(new LineBorder(Color.BLACK));
 		checkersBoardPanel.setPreferredSize(new Dimension(WIDTH, HEIGHT - 100));
@@ -626,8 +629,9 @@ public class CheckersGUI {
 	
 	
 	public static void initializeCapturedPiecesPanel() {		
-		if (capturedPiecesPanel != null)
+		if (capturedPiecesPanel != null) {
 			gui.remove(capturedPiecesPanel);
+		}
 		capturedPiecesPanel = new JPanel();
 		gui.add(capturedPiecesPanel, BorderLayout.SOUTH);
 	}
@@ -759,10 +763,12 @@ public class CheckersGUI {
 		NUM_OF_ROWS = gameParameters.getNumOfRowsAndColumns();
 		NUM_OF_COLUMNS = gameParameters.getNumOfRowsAndColumns();
 
-		if (undoItem != null)
+		if (undoItem != null) {
 			undoItem.setEnabled(false);
-		if (redoItem != null)
+		}
+		if (redoItem != null) {
 			redoItem.setEnabled(false);
+		}
 		
 		configureGuiStyle();
 		
@@ -835,10 +841,12 @@ public class CheckersGUI {
 		
 		hintPositions = new HashSet<>();
 		
-		if (undoItem != null)
+		if (undoItem != null) {
 			undoItem.setEnabled(false);
-		if (redoItem != null)
+		}
+		if (redoItem != null) {
 			redoItem.setEnabled(false);
+		}
 		
 		if (gameParameters.getGameMode() == GameMode.HUMAN_VS_AI) {
 			if (gameParameters.getAiType() == AiType.MINIMAX_AI) {
@@ -948,7 +956,7 @@ public class CheckersGUI {
 
 						if (checkersPiece instanceof Man &&
 							(checkersPiece.getAllegiance() == Allegiance.WHITE && hintPositionRow == NUM_OF_ROWS - 1
-									|| checkersPiece.getAllegiance() == Allegiance.BLACK && hintPositionRow == 0)) {
+							 || checkersPiece.getAllegiance() == Allegiance.BLACK && hintPositionRow == 0)) {
 							changeTileColor(hintPositionButton, Color.GREEN);
 						}
 
@@ -970,8 +978,7 @@ public class CheckersGUI {
 			endingPosition = position;
 			// System.out.println("endingPosition: " + endingPosition);
 			
-			if (startingPosition.equals(endingPosition)
-				|| !hintPositions.contains(endingPosition)) {
+			if (startingPosition.equals(endingPosition) || !hintPositions.contains(endingPosition)) {
 				
 				JButton startingButton;
 				Color startingButtonColor;
@@ -988,9 +995,9 @@ public class CheckersGUI {
 				
 				startingButtonIsClicked = false;
 				return;
-			} 
+			}
 			
-			else if (!startingPosition.equals(endingPosition)) {
+			else {
 				if (hintPositions.contains(endingPosition)) {
 					
 					previousCheckersBoards.push(new CheckersBoard(checkersBoard));
@@ -1044,10 +1051,12 @@ public class CheckersGUI {
 				System.out.println();
 				System.out.println(checkersBoard);
 
-				if (undoItem != null)
+				if (undoItem != null) {
 					undoItem.setEnabled(true);
-				if (redoItem != null)
+				}
+				if (redoItem != null) {
 					redoItem.setEnabled(false);
+				}
 				
                 // Change checkersBoard turn.
 				checkersBoard.setHalfMoveNumber(checkersBoard.getHalfMoveNumber() + 1);
@@ -1211,10 +1220,12 @@ public class CheckersGUI {
 		if (dialogResult == JOptionPane.YES_OPTION) {
 			startNewGame();
 		} else {
-			if (undoItem != null)
+			if (undoItem != null) {
 				undoItem.setEnabled(true);
-			if (redoItem != null)
+			}
+			if (redoItem != null) {
 				redoItem.setEnabled(false);
+			}
 			disableCheckersBoardSquares();
 		}
 	}
@@ -1296,7 +1307,7 @@ public class CheckersGUI {
 		boolean captureMoveExists = checkersBoard.checkIfCapturePositionExists(playerAllegiance);
 		int currentRow = Utilities.getRowFromPosition(randomAiStartingPosition);
 		int currentColumn = Utilities.getColumnFromPosition(randomAiStartingPosition);
-		CheckersPiece checkersPiece = checkersBoard.getGameBoard()[currentRow][currentColumn];
+		// CheckersPiece checkersPiece = checkersBoard.getGameBoard()[currentRow][currentColumn];
 		Map<String, Set<String>> nextAndCapturePositions = checkersBoard.getNextAndCapturePositions(randomAiStartingPosition);
 		if (captureMoveExists) {
 			checkersBoard.removeNoCapturePositions(nextAndCapturePositions);
@@ -1401,8 +1412,9 @@ public class CheckersGUI {
 			}
 		}
 		
-		if (undoItem != null)
+		if (undoItem != null) {
 			undoItem.setEnabled(true);
+		}
 	}
 	
 
@@ -1584,8 +1596,6 @@ public class CheckersGUI {
 		placePieceToPosition("F8", new Man(Allegiance.BLACK));
 		placePieceToPosition("H8", new Man(Allegiance.BLACK));
 
-		checkersBoard.setCovers();
-		
 		setTurnMessage();
 	}
 	
@@ -1598,8 +1608,7 @@ public class CheckersGUI {
 				placePieceToPosition(piecePosition, checkersBoard.getGameBoard()[i][j]);
 			}
 		}
-		checkersBoard.setCovers();
-		
+
 		setTurnMessage();
 	}
 
@@ -1619,7 +1628,6 @@ public class CheckersGUI {
                 placePieceToPosition(piecePosition, checkersBoard.getGameBoard()[i][j]);
             }
         }
-        checkersBoard.setCovers();
 
         setTurnMessage();
     }
@@ -1642,7 +1650,6 @@ public class CheckersGUI {
 				// checkersBoardSquares[i][j].setBorderPainted(false);
 				
 				checkersBoard.getGameBoard()[checkersBoard.getNumOfRows() - 1 - i][j] = new EmptyTile();
-				checkersBoard.setCovers();
 			}
 		}
 	}

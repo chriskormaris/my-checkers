@@ -56,23 +56,23 @@ public abstract class CheckersPiece {
 	
 	public abstract CheckersPiece makeCopy();
 
-	public abstract Map<String, Set<String>> getNextAndCapturePositions(String position, CheckersBoard checkersBoard, boolean returnCovers);
+	public abstract Map<String, Set<String>> getNextAndCapturePositions(String position, CheckersBoard checkersBoard);
 
 
 
 	void getDiagonalNoCapturePositions(Map<String, Set<String>> nextNoCapturePositions, String currentPosition,
-									   CheckersBoard checkersBoard, boolean returnCovers) {
+									   CheckersBoard checkersBoard) {
 		// System.out.println("currentPosition: " + currentPosition);
 
 		if (this.getAllegiance() == Allegiance.WHITE || this instanceof King) {
 
 			// Find all the forward left diagonal positions.
 			getDiagonalNoCapturePositionsGivenDirection(nextNoCapturePositions, currentPosition, checkersBoard,
-					returnCovers, Constants.FORWARD, Constants.LEFT);
+														Constants.FORWARD, Constants.LEFT);
 
 			// Find all the forward right diagonal positions.
 			getDiagonalNoCapturePositionsGivenDirection(nextNoCapturePositions, currentPosition, checkersBoard,
-					returnCovers, Constants.FORWARD, Constants.RIGHT);
+														Constants.FORWARD, Constants.RIGHT);
 
 		}
 
@@ -80,11 +80,11 @@ public abstract class CheckersPiece {
 
 			// Find all the backwards right diagonal positions.
 			getDiagonalNoCapturePositionsGivenDirection(nextNoCapturePositions, currentPosition, checkersBoard,
-					returnCovers, Constants.BACKWARDS, Constants.RIGHT);
+														Constants.BACKWARDS, Constants.RIGHT);
 
 			// Find all the backwards left diagonal positions.
 			getDiagonalNoCapturePositionsGivenDirection(nextNoCapturePositions, currentPosition, checkersBoard,
-					returnCovers, Constants.BACKWARDS, Constants.LEFT);
+														Constants.BACKWARDS, Constants.LEFT);
 
 		}
 
@@ -92,8 +92,7 @@ public abstract class CheckersPiece {
 
 
 	void getDiagonalNoCapturePositionsGivenDirection(Map<String, Set<String>> nextNoCapturePositions, String currentPosition,
-													 CheckersBoard checkersBoard, boolean returnCovers,
-													 boolean forwardOrBackwards, boolean leftOrRight) {
+													 CheckersBoard checkersBoard, boolean forwardOrBackwards, boolean leftOrRight) {
 		// System.out.println("currentPosition: " + currentPosition + ", nextAndCapturePositions: " + nextAndCapturePositions);
 
 		String newPosition;
@@ -157,7 +156,7 @@ public abstract class CheckersPiece {
 			CheckersPiece endTile = checkersBoard.getGameBoard()[newRow][newColumn];
 			// System.out.println("endTile: " + endTile);
 
-			if ((endTile instanceof EmptyTile || counter == 1 && returnCovers) && !nextNoCapturePositions.containsKey(newPosition)) {
+			if (endTile instanceof EmptyTile && !nextNoCapturePositions.containsKey(newPosition)) {
 				Set<String> capturePositions;
 				if (nextNoCapturePositions.containsKey(currentPosition)) {
 					capturePositions = new HashSet<>(nextNoCapturePositions.get(currentPosition));

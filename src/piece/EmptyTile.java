@@ -18,7 +18,7 @@ public class EmptyTile extends CheckersPiece {
 	}
 	
 	@Override
-	public Map<String, Set<String>> getNextAndCapturePositions(String position, CheckersBoard checkersBoard, boolean returnCovers) {
+	public Map<String, Set<String>> getNextAndCapturePositions(String position, CheckersBoard checkersBoard) {
 		return new HashMap<>();
 	}
 

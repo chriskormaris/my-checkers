@@ -104,8 +104,6 @@ public class CheckersBoard {
 		
 		this.score = 0;
 		this.lastCapturedPiecesValue = 0;
-
-		setCovers();
 	}
     
     
@@ -278,8 +276,6 @@ public class CheckersBoard {
 
  			}
 
- 			setCovers();
- 			
  			// Increase the halfMoveClock if no capture has occurred.
  	 		if (capturePositions.size() == 0) {
  	 			halfMoveClock++;
@@ -501,57 +497,6 @@ public class CheckersBoard {
 		else if (lastMovedPiece.getAllegiance() == Allegiance.BLACK && this.lastCapturedPiecesValue != 0) {
 			blackScore += this.lastCapturedPiecesValue;
 		}
-		/*
-    	// Check if a White checkersPiece captured a Black checkersPiece, which means that the score has increased.
-    	if (lastMovedPiece.getAllegiance() == Allegiance.WHITE && this.lastCapturedPiecesValue != 0) {
-			// System.out.println("White captured a Black checkersPiece.");
-			// If the White checkersPiece is covered, and it has no cover.
-			if (this.tilesCoveredByBlack[endRow][endColumn] == 1 && this.tilesCoveredByWhite[endRow][endColumn] == 0) {
-				whiteScore += 5 * (this.lastCapturedPiecesValue - lastMovedCheckersPieceValue);
-				// whiteScore += 1;
-			} 
-			// If the White checkersPiece is covered, and it has cover.
-			else if (this.tilesCoveredByBlack[endRow][endColumn] == 1 && this.tilesCoveredByWhite[endRow][endColumn] == 1) {
-	    		whiteScore += 10 * (this.lastCapturedPiecesValue - lastMovedCheckersPieceValue);
-				// whiteScore += 1;
-			}
-			// If the White checkersPiece is not covered, and it has no cover.
-			else if (this.tilesCoveredByBlack[endRow][endColumn] == 0 && this.tilesCoveredByWhite[endRow][endColumn] == 0) {
-				whiteScore += 80 * this.lastCapturedPiecesValue;
-				// whiteScore += 1;
-			}
-			// If the White checkersPiece is not covered, and it has cover.
-			else if (this.tilesCoveredByBlack[endRow][endColumn] == 0 && this.tilesCoveredByWhite[endRow][endColumn] == 1) {
-				whiteScore += 100 * this.lastCapturedPiecesValue;
-				// whiteScore += 2;
-			}
-		}
-    	// If a Black checkersPiece captured a White checkersPiece, which means that the score has decreased.
-    	else if (lastMovedPiece.getAllegiance() == Allegiance.BLACK && this.lastCapturedPiecesValue != 0) {
-			// System.out.println("Black captured a White checkersPiece.");
-    		// If the Black checkersPiece is covered, and it has no cover.
-			if (this.tilesCoveredByWhite[endRow][endColumn] == 1 && this.tilesCoveredByBlack[endRow][endColumn] == 0) {
-				blackScore += 5 * (this.lastCapturedPiecesValue - lastMovedCheckersPieceValue);
-				// blackScore += 1;
-			} 
-			// If the Black checkersPiece is covered, and it has cover.
-			else if (this.tilesCoveredByWhite[endRow][endColumn] == 1 && this.tilesCoveredByBlack[endRow][endColumn] == 1) {
-				blackScore += 10 * (this.lastCapturedPiecesValue - lastMovedCheckersPieceValue);
-				// blackScore += 1;
-			}
-			// If the Black checkersPiece is not covered, and it has no cover.
-			else if (this.tilesCoveredByWhite[endRow][endColumn] == 0 && this.tilesCoveredByBlack[endRow][endColumn] == 0) {
-				blackScore += 80 * this.lastCapturedPiecesValue;
-				// blackScore += 1;
-			}
-			// If the Black checkersPiece is not covered, and it has cover.
-			else if (this.tilesCoveredByWhite[endRow][endColumn] == 0 && this.tilesCoveredByBlack[endRow][endColumn] == 1) {
-				blackScore += 100 * this.lastCapturedPiecesValue;
-				// blackScore += 2;
-			}
-		}
-    	*/
-
 
 		/* Add to the score the sum of the values of all the pieces of each player. */
 		/* Lower the score, for each checkersPiece covered by the opponent. */
@@ -566,66 +511,7 @@ public class CheckersBoard {
 				}
 			}
 		}
-		/*
-		for (int i = 0; i< numOfRows; i++) {
-			for (int j = 0; j< numOfColumns; j++) {
-				
-				// Lower the score if the checkersPiece is covered by the opponent.
-				// Else, if the checkersPiece is not covered, increment the score.
-		    	// If the checkersPiece is White.
-				if (this.gameBoard[i][j].getAllegiance() == Allegiance.WHITE) {
-					// If the White checkersPiece is covered, and it has no cover.
-					if (this.tilesCoveredByBlack[i][j] == 1 && this.tilesCoveredByWhite[i][j] == 0) {
-						whiteScore -= 50 * valueBoard[i][j];
-						// whiteScore -= Constants.ATTACK_MULTIPLIER * valueBoard[i][j];
-					}
-					// If the White checkersPiece is covered, and it has cover.
-					else if (this.tilesCoveredByBlack[i][j] == 1 && this.tilesCoveredByWhite[i][j] == 1) {
-			    		whiteScore -= 20 * valueBoard[i][j];
-						// whiteScore -= Constants.ATTACK_MULTIPLIER * valueBoard[i][j];
-					}
-					// If the White checkersPiece is not covered, and it has no cover.
-					else if (this.tilesCoveredByBlack[i][j] == 0 && this.tilesCoveredByWhite[i][j] == 0) {
-						// whiteScore += valueBoard[i][j];
-						whiteScore += valueBoard[i][j];
-					}
-					// If the White checkersPiece is not covered, and it has cover.
-					else if (this.tilesCoveredByBlack[i][j] == 0 && this.tilesCoveredByWhite[i][j] == 1) {
-						// whiteScore += valueBoard[i][j];
-						whiteScore += valueBoard[i][j];
-					}
-				}
-		    	// If the checkersPiece is Black.
-				if (this.gameBoard[i][j].getAllegiance() == Allegiance.BLACK) {
-					// If the Black checkersPiece is covered, and it has no cover.
-					if (this.tilesCoveredByWhite[i][j] == 1 && this.tilesCoveredByBlack[i][j] == 0) {
-						blackScore -= 50 * valueBoard[i][j];
-						// blackScore -= Constants.ATTACK_MULTIPLIER * valueBoard[i][j];
-					}
-					// If the Black checkersPiece is covered, and it has cover.
-					else if (this.tilesCoveredByWhite[i][j] == 1 && this.tilesCoveredByBlack[i][j] == 1) {
-						blackScore -= 20 * valueBoard[i][j];
-						// blackScore -= Constants.ATTACK_MULTIPLIER * valueBoard[i][j];
-					}
-					// If the Black checkersPiece is not covered, and it has no cover.
-					else if (this.tilesCoveredByWhite[i][j] == 0 && this.tilesCoveredByBlack[i][j] == 0) {
-						// blackScore += valueBoard[i][j];
-						blackScore += valueBoard[i][j];
-					}
-					// If the Black checkersPiece is not covered, and it has cover.
-					else if (this.tilesCoveredByWhite[i][j] == 0 && this.tilesCoveredByBlack[i][j] == 1) {
-						// blackScore += valueBoard[i][j];
-						blackScore += valueBoard[i][j];
-					}
-				}
-				
-				whiteLegalMoves += countLegalMovesFromRowCol(i, j, Constants.WHITE);
-				blackLegalMoves += countLegalMovesFromRowCol(i, j, Constants.BLACK);
-				
-			}
-		}
-		*/
-		
+
     	whiteScore += Constants.MOBILITY_MULTIPLIER * whiteLegalMoves;
     	blackScore += Constants.MOBILITY_MULTIPLIER * blackLegalMoves;
 
@@ -719,7 +605,7 @@ public class CheckersBoard {
 		int column = Utilities.getColumnFromPosition(position);
 		CheckersPiece checkersPiece = this.getGameBoard()[row][column];
 
-		return checkersPiece.getNextAndCapturePositions(position, this, false);
+		return checkersPiece.getNextAndCapturePositions(position, this);
 	}
 
 
@@ -730,7 +616,7 @@ public class CheckersBoard {
 				CheckersPiece currentCheckersPiece = this.getGameBoard()[i][j];
 				if (allegiance == currentCheckersPiece.getAllegiance()) {
 					String currentPosition = Utilities.getPositionByRowCol(i, j);
-					Map<String, Set<String>> currentNextAndCapturePositions = currentCheckersPiece.getNextAndCapturePositions(currentPosition, this, false);
+					Map<String, Set<String>> currentNextAndCapturePositions = currentCheckersPiece.getNextAndCapturePositions(currentPosition, this);
 					Set<String> currentNextPositions = currentNextAndCapturePositions.keySet();
 					for (String currentNextPosition : currentNextPositions) {
 						Set<String> currentCapturePositions = currentNextAndCapturePositions.get(currentNextPosition);
@@ -759,47 +645,6 @@ public class CheckersBoard {
 		}
 	}
 
-
-	// It should be called after we move any checkersPiece in the this.
-	// For many checkersPiece moves at once we only need to call this method once in the end
-	// (for example when calling the initial state of the checkersBoard).
-	public void setCovers() {
-		
-		// First, remove all the covered areas.
-		for (int i=0; i<numOfRows; i++) {
-			for (int j=0; j<numOfColumns; j++) {
-				this.tilesCoveredByWhite[i][j] = 0;
-				this.tilesCoveredByBlack[i][j] = 0;
-			}
-		}
-		
-		for (int i = 0; i< numOfRows; i++) {
-			for (int j = 0; j< numOfColumns; j++) {
-
-				CheckersPiece checkersPiece = this.gameBoard[i][j];
-				String position = Utilities.getPositionByRowCol(i, j);
-
-				Map<String, Set<String>> nextAndCapturePositions = checkersPiece.getNextAndCapturePositions(position, this, true);
-				Set<String> coverPositions = nextAndCapturePositions.keySet();
-
-				// System.out.println("position: " + position + ", coverPositions: " + coverPositions);
-				
-				if (coverPositions.size() != 0) {
-					for (String coverPosition: coverPositions) {
-						int row = Utilities.getRowFromPosition(coverPosition);
-						int column = Utilities.getColumnFromPosition(coverPosition);
-						if (checkersPiece.getAllegiance() == Allegiance.WHITE)
-							this.tilesCoveredByWhite[row][column] = 1;
-						else if (checkersPiece.getAllegiance() == Allegiance.BLACK)
-							this.tilesCoveredByBlack[row][column] = 1;
-					}
-				}
-					
-			}
-		}
-		
-	}
-	
 
 	// Check if White wins!
 	public boolean checkForWhiteWin() {

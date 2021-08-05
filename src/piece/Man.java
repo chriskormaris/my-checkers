@@ -19,7 +19,7 @@ public class Man extends CheckersPiece {
 	}
 	
 	@Override
-	public Map<String, Set<String>> getNextAndCapturePositions(String initialPosition, CheckersBoard checkersBoard, boolean returnCovers) {
+	public Map<String, Set<String>> getNextAndCapturePositions(String initialPosition, CheckersBoard checkersBoard) {
 		// System.out.println("initialPosition: " + initialPosition);
 
 		Map<String, Set<String>> nextAndCapturePositions = new HashMap<>();
@@ -35,7 +35,7 @@ public class Man extends CheckersPiece {
 			return nextAndCapturePositions;
 		}
 
-		getDiagonalNoCapturePositions(nextAndCapturePositions, initialPosition, checkersBoard, returnCovers);
+		getDiagonalNoCapturePositions(nextAndCapturePositions, initialPosition, checkersBoard);
 		// System.out.println("nextAndCapturePositions: " + nextAndCapturePositions);
 
 		getDiagonalCapturePositions(nextAndCapturePositions, initialPosition, checkersBoard);

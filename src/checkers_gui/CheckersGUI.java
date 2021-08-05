@@ -929,24 +929,22 @@ public class CheckersGUI {
 						JButton hintPositionButton;
 						
 						if (gameParameters.getGameMode() == GameMode.HUMAN_VS_AI && gameParameters.getHumanPlayerAllegiance() == Allegiance.BLACK) {
-							hintPositionButton = 
-								checkersBoardSquares[hintPositionRow][checkersBoard.getNumOfColumns() - 1 - hintPositionColumn];
+							hintPositionButton = checkersBoardSquares[hintPositionRow][checkersBoard.getNumOfColumns() - 1 - hintPositionColumn];
 						} else {
-							hintPositionButton = 
-								checkersBoardSquares[NUM_OF_ROWS - 1 - hintPositionRow][hintPositionColumn];
+							hintPositionButton = checkersBoardSquares[NUM_OF_ROWS - 1 - hintPositionRow][hintPositionColumn];
 						}
 						
 						// System.out.println("startingPiece: " + startingPiece);
 						// System.out.println("hint position: " + hintPosition);
 						
 						CheckersPiece hintPositionPiece = checkersBoard.getGameBoard()[hintPositionRow][hintPositionColumn];
-						
-						if (checkersPiece.getAllegiance() != hintPositionPiece.getAllegiance()
-							&& hintPositionPiece.getAllegiance() != Allegiance.EMPTY) {
+
+						Set<String> capturePositions = nextAndCapturePositions.get(hintPosition);
+						if (capturePositions.size() > 0) {
 							changeTileColor(hintPositionButton, Color.RED);
 						} else if (checkersPiece instanceof Man &&
-									(checkersPiece.getAllegiance() == Allegiance.WHITE && hintPositionRow == NUM_OF_ROWS - 1
-									|| checkersPiece.getAllegiance() == Allegiance.BLACK && hintPositionRow == 0)) {
+							(checkersPiece.getAllegiance() == Allegiance.WHITE && hintPositionRow == NUM_OF_ROWS - 1
+							 || checkersPiece.getAllegiance() == Allegiance.BLACK && hintPositionRow == 0)) {
 							changeTileColor(hintPositionButton, Color.GREEN);
 						} else if (hintPositionPiece instanceof EmptyTile) {
 							changeTileColor(hintPositionButton, Color.BLUE);

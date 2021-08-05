@@ -74,12 +74,12 @@ public class Constants {
 
 	public static final String WHITE_IMG_PATH = "images/white/";
 
-	public static final String WHITE_MAN_IMG_PATH = WHITE_IMG_PATH + "pawn.png";
+	public static final String WHITE_MAN_IMG_PATH = WHITE_IMG_PATH + "man.png";
 	public static final String WHITE_KING_IMG_PATH = WHITE_IMG_PATH + "king.png";
 
 	public static final String BLACK_IMG_PATH = "images/black/";
 
-	public static final String BLACK_MAN_IMG_PATH = BLACK_IMG_PATH + "pawn.png";
+	public static final String BLACK_MAN_IMG_PATH = BLACK_IMG_PATH + "man.png";
 	public static final String BLACK_KING_IMG_PATH = BLACK_IMG_PATH + "king.png";
 
 	public static final double MAN_VALUE = 1;

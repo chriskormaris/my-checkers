@@ -942,14 +942,16 @@ public class CheckersGUI {
 						Set<String> capturePositions = nextAndCapturePositions.get(hintPosition);
 						if (capturePositions.size() > 0) {
 							changeTileColor(hintPositionButton, Color.RED);
-						} else if (checkersPiece instanceof Man &&
-							(checkersPiece.getAllegiance() == Allegiance.WHITE && hintPositionRow == NUM_OF_ROWS - 1
-							 || checkersPiece.getAllegiance() == Allegiance.BLACK && hintPositionRow == 0)) {
-							changeTileColor(hintPositionButton, Color.GREEN);
 						} else if (hintPositionPiece instanceof EmptyTile) {
 							changeTileColor(hintPositionButton, Color.BLUE);
 						}
-						
+
+						if (checkersPiece instanceof Man &&
+							(checkersPiece.getAllegiance() == Allegiance.WHITE && hintPositionRow == NUM_OF_ROWS - 1
+									|| checkersPiece.getAllegiance() == Allegiance.BLACK && hintPositionRow == 0)) {
+							changeTileColor(hintPositionButton, Color.GREEN);
+						}
+
 					}
 				}
 				

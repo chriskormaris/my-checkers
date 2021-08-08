@@ -244,8 +244,8 @@ public abstract class CheckersPiece {
 		if (this.getAllegiance() != opponentTile.getAllegiance() && opponentTile.getAllegiance() != Allegiance.EMPTY
 				&& endTile.getAllegiance() == Allegiance.EMPTY
 				&& !nextAndCapturePositions.containsKey(newPosition)) {
-			//		|| (nextAndCapturePositions.containsKey(newPosition) && nextAndCapturePositions.containsKey(currentPosition)
-			//			&& (nextAndCapturePositions.get(currentPosition).size() > nextAndCapturePositions.get(newPosition).size())))) {
+			//	|| (nextAndCapturePositions.containsKey(newPosition) && nextAndCapturePositions.containsKey(currentPosition)
+			//		&& (nextAndCapturePositions.get(currentPosition).size() > nextAndCapturePositions.get(newPosition).size()))) {
 			Set<String> capturePositions;
 			if (nextAndCapturePositions.containsKey(currentPosition)) {
 				capturePositions = new HashSet<>(nextAndCapturePositions.get(currentPosition));

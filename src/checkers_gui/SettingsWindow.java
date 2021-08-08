@@ -198,8 +198,11 @@ public class SettingsWindow extends JFrame {
 		} else if (numOfCheckers == 12) {
 			num_of_checkers_drop_down.setSelectedIndex(1);
 		}
-		// else if (numOfCheckers == 30) {
+		// else if (numOfCheckers == 20) {
 		//	num_of_checkers_drop_down.setSelectedIndex(2);
+		// }
+		// else if (numOfCheckers == 30) {
+		//	num_of_checkers_drop_down.setSelectedIndex(3);
 		// }
 
 		/*
@@ -209,8 +212,10 @@ public class SettingsWindow extends JFrame {
 
 		if (numOfRowsAndColumns == 8) {
 			num_of_rows_and_columns_drop_down.setSelectedIndex(0);
-		} else if (numOfRowsAndColumns == 12) {
+		} else if (numOfRowsAndColumns == 10) {
 			num_of_rows_and_columns_drop_down.setSelectedIndex(1);
+		} else if (numOfRowsAndColumns == 12) {
+			num_of_rows_and_columns_drop_down.setSelectedIndex(2);
 		}
 		*/
 

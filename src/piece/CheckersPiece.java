@@ -130,7 +130,7 @@ public abstract class CheckersPiece {
 			if (leftOrRight == Constants.LEFT) {
 				newColumn = currentColumn - counter;
 				if (newColumn < 0) {
-					break;
+					return;
 				}
 
 				previousNewColumn = currentColumn - counter + 1;
@@ -140,7 +140,7 @@ public abstract class CheckersPiece {
 			} else if (leftOrRight == Constants.RIGHT) {
 				newColumn = currentColumn + counter;
 				if (newColumn > checkersBoard.getNumOfColumns() - 1) {
-					break;
+					return;
 				}
 
 				previousNewColumn = currentColumn + counter - 1;

@@ -106,7 +106,7 @@ public class King extends CheckersPiece {
 			if (leftOrRight == Constants.LEFT) {
 				newColumn = column - counter;
 				if (newColumn < 0) {
-					break;
+					return;
 				}
 
 				previousNewColumn = column - counter + 1;
@@ -116,7 +116,7 @@ public class King extends CheckersPiece {
 			} else if (leftOrRight == Constants.RIGHT) {
 				newColumn = column + counter;
 				if (newColumn > checkersBoard.getNumOfColumns() - 1) {
-					break;
+					return;
 				}
 
 				previousNewColumn = column + counter - 1;
@@ -128,10 +128,8 @@ public class King extends CheckersPiece {
 			String newPosition = Utilities.getPositionByRowCol(newRow, newColumn);
 
 			CheckersPiece currentCheckerPiece = checkersBoard.getGameBoard()[newRow][newColumn];
-			if (newRow < 0 || newRow > checkersBoard.getNumOfRows() - 1
-				|| newColumn < 0 || newColumn > checkersBoard.getNumOfColumns() - 1
-				// If there are two pieces of the same Allegiance next to each other, in the same diagonal, then stop.
-				|| checkersBoard.getGameBoard()[previousNewRow][previousNewColumn].getAllegiance() == currentCheckerPiece.getAllegiance()
+			// If there are two pieces of the same Allegiance next to each other, in the same diagonal, then stop.
+			if (checkersBoard.getGameBoard()[previousNewRow][previousNewColumn].getAllegiance() == currentCheckerPiece.getAllegiance()
 					&& currentCheckerPiece.getAllegiance() != Allegiance.EMPTY) {
 				return;
 			}

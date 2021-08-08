@@ -582,10 +582,11 @@ public class CheckersBoard {
 				if (allegiance == currentCheckersPiece.getAllegiance()) {
 					String currentPosition = Utilities.getPositionByRowCol(i, j);
 					Map<String, Set<String>> currentNextAndCapturePositions = currentCheckersPiece.getNextAndCapturePositions(currentPosition, this);
+					
 					Set<String> currentNextPositions = currentNextAndCapturePositions.keySet();
 					for (String currentNextPosition : currentNextPositions) {
 						Set<String> currentCapturePositions = currentNextAndCapturePositions.get(currentNextPosition);
-						if (currentCapturePositions.size() > 0) {
+						if (currentCapturePositions != null && currentCapturePositions.size() > 0) {
 							return true;
 						}
 					}

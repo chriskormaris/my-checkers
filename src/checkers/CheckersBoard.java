@@ -576,7 +576,6 @@ public class CheckersBoard {
 
 
 	public boolean checkIfCapturePositionExists(Allegiance allegiance) {
-    	boolean capturePositionExists = false;
 		for (int i=0; i<numOfRows; i++) {
 			for (int j=0; j<numOfColumns; j++) {
 				CheckersPiece currentCheckersPiece = this.getGameBoard()[i][j];
@@ -587,14 +586,14 @@ public class CheckersBoard {
 					for (String currentNextPosition : currentNextPositions) {
 						Set<String> currentCapturePositions = currentNextAndCapturePositions.get(currentNextPosition);
 						if (currentCapturePositions.size() > 0) {
-							capturePositionExists = true;
+							return true;
 						}
 					}
 				}
 			}
 		}
 
-		return capturePositionExists;
+		return false;
 	}
 
 

@@ -76,8 +76,10 @@ public class King extends CheckersPiece {
 		int column = Utilities.getColumnFromPosition(initialPosition);
 
 		int newColumn = 0;
+		int previousNewRow = 0; int previousNewColumn = 0;
 
 		int counter = 1;
+
 		List<Integer> is = null;
 		if (forwardOrBackwards == Constants.FORWARD) {
 			is = IntStream.range(row+1, checkersBoard.getNumOfRows()).boxed().collect(Collectors.toList());
@@ -89,31 +91,55 @@ public class King extends CheckersPiece {
 		Set<String> capturePositions = new HashSet<>();
 		for (Integer newRow : is) {
 
+			if (forwardOrBackwards == Constants.FORWARD) {
+				previousNewRow = newRow - 1;
+				if (previousNewRow < 0) {
+					previousNewRow = 0;
+				}
+			} else if (forwardOrBackwards == Constants.BACKWARDS) {
+				previousNewRow = newRow + 1;
+				if (previousNewRow > checkersBoard.getNumOfRows() - 1) {
+					previousNewRow = checkersBoard.getNumOfRows() - 1;
+				}
+			}
+
 			if (leftOrRight == Constants.LEFT) {
 				newColumn = column - counter;
 				if (newColumn < 0) {
 					break;
+				}
+
+				previousNewColumn = column - counter + 1;
+				if (previousNewColumn < 0) {
+					previousNewColumn = 0;
 				}
 			} else if (leftOrRight == Constants.RIGHT) {
 				newColumn = column + counter;
 				if (newColumn > checkersBoard.getNumOfColumns() - 1) {
 					break;
 				}
+
+				previousNewColumn = column + counter - 1;
+				if (previousNewColumn > checkersBoard.getNumOfColumns() - 1) {
+					previousNewColumn = checkersBoard.getNumOfColumns() - 1;
+				}
 			}
 
 			String newPosition = Utilities.getPositionByRowCol(newRow, newColumn);
 
+			CheckersPiece currentCheckerPiece = checkersBoard.getGameBoard()[newRow][newColumn];
 			if (newRow < 0 || newRow > checkersBoard.getNumOfRows() - 1
-				|| newColumn < 0 || newColumn > checkersBoard.getNumOfColumns() - 1) {
+				|| newColumn < 0 || newColumn > checkersBoard.getNumOfColumns() - 1
+				// If there are two pieces of the same Allegiance next to each other, in the same diagonal, then stop.
+				|| checkersBoard.getGameBoard()[previousNewRow][previousNewColumn].getAllegiance() == currentCheckerPiece.getAllegiance()
+					&& currentCheckerPiece.getAllegiance() != Allegiance.EMPTY) {
 				return;
 			}
 
-			CheckersPiece currentCheckerPiece = checkersBoard.getGameBoard()[newRow][newColumn];
 			if (this.getAllegiance() != currentCheckerPiece.getAllegiance()
 					&& currentCheckerPiece.getAllegiance() != Allegiance.EMPTY) {
 				capturePositions.add(newPosition);
-			} else if (currentCheckerPiece.getAllegiance() == Allegiance.EMPTY
-					&& mergedNextPositions.containsKey(newPosition)) {
+			} else if (currentCheckerPiece.getAllegiance() == Allegiance.EMPTY) {
 				mergedNextPositions.put(newPosition, new HashSet<>(capturePositions));
 			}
 			counter++;

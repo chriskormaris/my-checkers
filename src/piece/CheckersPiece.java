@@ -115,18 +115,6 @@ public abstract class CheckersPiece {
 
 		for (Integer newRow : is) {
 
-			if (leftOrRight == Constants.LEFT) {
-				newColumn = currentColumn - counter;
-				if (newColumn < 0) {
-					break;
-				}
-			} else if (leftOrRight == Constants.RIGHT) {
-				newColumn = currentColumn + counter;
-				if (newColumn > checkersBoard.getNumOfColumns() - 1) {
-					break;
-				}
-			}
-
 			if (forwardOrBackwards == Constants.FORWARD) {
 				previousNewRow = newRow - 1;
 				if (previousNewRow < 0) {
@@ -140,16 +128,27 @@ public abstract class CheckersPiece {
 			}
 
 			if (leftOrRight == Constants.LEFT) {
+				newColumn = currentColumn - counter;
+				if (newColumn < 0) {
+					break;
+				}
+
 				previousNewColumn = currentColumn - counter + 1;
 				if (previousNewColumn < 0) {
 					previousNewColumn = 0;
 				}
 			} else if (leftOrRight == Constants.RIGHT) {
-				previousNewColumn = currentColumn + counter + 1;
+				newColumn = currentColumn + counter;
+				if (newColumn > checkersBoard.getNumOfColumns() - 1) {
+					break;
+				}
+
+				previousNewColumn = currentColumn + counter - 1;
 				if (previousNewColumn > checkersBoard.getNumOfColumns() - 1) {
 					previousNewColumn = checkersBoard.getNumOfColumns() - 1;
 				}
 			}
+
 			// System.out.println("newRow: " + newRow + ", newColumn: " + newColumn);
 			newPosition = Utilities.getPositionByRowCol(newRow, newColumn);
 			// System.out.println("newPosition: " + newPosition);

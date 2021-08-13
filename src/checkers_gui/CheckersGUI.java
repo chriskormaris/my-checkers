@@ -454,8 +454,8 @@ public class CheckersGUI {
 			}
 			
 			// This is true if any terminal state has occurred.
-			// The terminal states are: "draw", "stalemate draw" & "win"
-			if (!buttonsEnabled) {
+			// The terminal states are: "draw", & "win"
+			if (!buttonsEnabled && gameParameters.getGameMode() != GameMode.AI_VS_AI) {
 				enableCheckersBoardButtons();
 			}
 			

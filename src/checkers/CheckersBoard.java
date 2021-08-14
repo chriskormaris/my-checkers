@@ -382,14 +382,12 @@ public class CheckersBoard {
 		return counter;
 		
     }
-    
-    
-    private int countLegalMovesFromRowCol(int row, int column, boolean player) {
 
-		Allegiance playerAllegiance = player == Constants.WHITE ? Allegiance.WHITE : Allegiance.BLACK;
-		boolean captureMoveExists = checkIfCapturePositionExists(playerAllegiance);
+
+	private int countLegalMovesFromRowCol(int row, int column, boolean player, boolean captureMoveExists) {
+
 		int counter = 0;
-	    if (rowColContainsPlayerPiece(row, column, player)) {
+		if (rowColContainsPlayerPiece(row, column, player)) {
 			String initialPosition = Utilities.getPositionByRowCol(row, column);
 
 			Map<String, Set<String>> nextAndCapturePositions = getNextAndCapturePositions(initialPosition);
@@ -402,19 +400,16 @@ public class CheckersBoard {
 			if (nextPositions.size() != 0) {
 				counter += nextPositions.size();
 			}
-			
+
 		}
-	    
-	    return counter;
-    
-    }
+
+		return counter;
+	}
 
 
-	/*
-     * We use a heuristic function that takes into consideration 
+	/* We use a heuristic function that takes into consideration
      * how close we are to a win and the importance of 
-     * the opponent's pieces we capture.
-     */
+     * the opponent's pieces we capture. */
     public double evaluate() {
 		// System.out.println("EVALUATE!");
 		int whiteScore = 0;
@@ -427,7 +422,6 @@ public class CheckersBoard {
 		if (this.isBlackWin) return -Constants.WIN_VALUE;
 		// if (checkForNoPieceCaptureDraw()) return 0;
 
-
 		// String startPosition = lastMove.getPositions().get(0);
 		String endPosition = lastMove.getPositions().get(1);
 		// int endRow = Utilities.getRowFromPosition(endPosition);
@@ -435,7 +429,6 @@ public class CheckersBoard {
 		CheckersPiece lastMovedPiece = Utilities.getCheckersPieceFromPosition(this.gameBoard, endPosition);
 		// double lastMovedCheckersPieceValue = Utilities.getCheckersPieceValue(lastMovedPiece);
 		// System.out.println("lastPiece: " + Utilities.getPieceNameByValue(lastPiece));
-
 
 		/* DEBUGGING. */
 		// System.out.println(lastMove);
@@ -466,8 +459,10 @@ public class CheckersBoard {
 		}
 
 		/* Add to the score the sum of the values of all the pieces of each player. */
-		int whiteLegalMoves = 0;
-		int blackLegalMoves = 0;
+		// boolean whiteCaptureMoveExists = checkIfCapturePositionExists(Allegiance.WHITE);
+		// boolean blackCaptureMoveExists = checkIfCapturePositionExists(Allegiance.BLACK);
+		// int whiteLegalMoves = 0;
+		// int blackLegalMoves = 0;
 		for (int i = 0; i < numOfRows; i++) {
 			for (int j = 0; j < numOfColumns; j++) {
 				if (this.gameBoard[i][j].getAllegiance() == Allegiance.WHITE) {
@@ -475,11 +470,25 @@ public class CheckersBoard {
 				} if (this.gameBoard[i][j].getAllegiance() == Allegiance.BLACK) {
 					blackScore += valueBoard[i][j];
 				}
+
+				// whiteLegalMoves += countLegalMovesFromRowCol(i, j, Constants.WHITE, whiteCaptureMoveExists);
+				// blackLegalMoves += countLegalMovesFromRowCol(i, j, Constants.BLACK, blackCaptureMoveExists);
 			}
 		}
 
-    	whiteScore += Constants.MOBILITY_MULTIPLIER * whiteLegalMoves;
-    	blackScore += Constants.MOBILITY_MULTIPLIER * blackLegalMoves;
+		/*
+		if (whiteCaptureMoveExists) {
+			whiteScore += Constants.ATTACK_MULTIPLIER * whiteLegalMoves;
+		} else {
+			whiteScore += Constants.MOBILITY_MULTIPLIER * whiteLegalMoves;
+		}
+
+		if (blackCaptureMoveExists) {
+			blackScore += Constants.ATTACK_MULTIPLIER * blackLegalMoves;
+		} else {
+			blackScore += Constants.MOBILITY_MULTIPLIER * blackLegalMoves;
+		}
+		*/
 
 		return whiteScore - blackScore;
 	}

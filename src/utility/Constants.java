@@ -85,8 +85,8 @@ public class Constants {
 	public static final double MAN_VALUE = 1;
 	public static final double KING_VALUE = 10;
 
-	public static final double MOBILITY_MULTIPLIER = 2;
-	public static final double ATTACK_MULTIPLIER = 2;
+	public static final double MOBILITY_MULTIPLIER = 1;
+	public static final double ATTACK_MULTIPLIER = 1;
 	public static final double WIN_VALUE = Integer.MAX_VALUE;
 
 	public static final String RULES =

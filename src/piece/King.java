@@ -130,7 +130,7 @@ public class King extends CheckersPiece {
 			CheckersPiece currentCheckerPiece = checkersBoard.getGameBoard()[newRow][newColumn];
 			// If there are two pieces next to each other, in the same diagonal, then stop.
 			if (checkersBoard.getGameBoard()[previousNewRow][previousNewColumn].getAllegiance() != Allegiance.EMPTY
-				&& currentCheckerPiece.getAllegiance() != Allegiance.EMPTY) {
+					&& currentCheckerPiece.getAllegiance() != Allegiance.EMPTY) {
 				return;
 			}
 

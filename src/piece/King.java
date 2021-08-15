@@ -128,9 +128,9 @@ public class King extends CheckersPiece {
 			String newPosition = Utilities.getPositionByRowCol(newRow, newColumn);
 
 			CheckersPiece currentCheckerPiece = checkersBoard.getGameBoard()[newRow][newColumn];
-			// If there are two pieces of the same Allegiance next to each other, in the same diagonal, then stop.
-			if (checkersBoard.getGameBoard()[previousNewRow][previousNewColumn].getAllegiance() == currentCheckerPiece.getAllegiance()
-					&& currentCheckerPiece.getAllegiance() != Allegiance.EMPTY) {
+			// If there are two pieces next to each other, in the same diagonal, then stop.
+			if (checkersBoard.getGameBoard()[previousNewRow][previousNewColumn].getAllegiance() != Allegiance.EMPTY
+				&& currentCheckerPiece.getAllegiance() != Allegiance.EMPTY) {
 				return;
 			}
 

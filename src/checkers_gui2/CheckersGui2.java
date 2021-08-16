@@ -44,12 +44,12 @@ public class CheckersGui2 extends JPanel {
 		// this.setPreferredSize(new Dimension(N * SIZE, N * SIZE));
 		this.setPreferredSize(new Dimension(WIDTH, HEIGHT));
 		
-		// this.initializeCheckersBoardPanel();
+		// this.initializeCheckerBoardPanel();
 		
 		CheckersGUI.isCheckersGui2 = true;
 		CheckersGUI.checkerBoardPanel = this;
 		CheckersGUI.gui.add(CheckersGUI.checkerBoardPanel);
-		CheckersGUI.initializeCheckersBoardSquareButtons();
+		CheckersGUI.initializeCheckerBoardSquareButtons();
 		
 		CheckersGUI.initializeCapturedCheckersPanel();
 		CheckersGUI.initializeCapturedCheckersImages();
@@ -57,7 +57,7 @@ public class CheckersGui2 extends JPanel {
 	
 	
 	/*
-	private void initializeCheckersBoardPanel() {
+	private void initializeCheckerBoardPanel() {
 
 		for (int i=0; i<N; i++) {
 			for (int j=0; j<N; j++) {
@@ -131,7 +131,7 @@ public class CheckersGui2 extends JPanel {
 		f.setResizable(false);
 		f.setVisible(true);
 		
-		CheckersGUI.placeCheckersToCheckersBoard();
+		CheckersGUI.placeCheckersToCheckerBoard();
 		System.out.println(CheckersGUI.checkerBoard);
 	}
 	

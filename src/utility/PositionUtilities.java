@@ -9,7 +9,7 @@ import checker.EmptyTile;
 public class PositionUtilities {
 	
 	
-	public static CheckerBoard getCheckersBoardFromPosition(String position) throws InvalidPositionFormatException {
+	public static CheckerBoard getCheckerBoardFromPosition(String position) throws InvalidPositionFormatException {
 		CheckerBoard checkerBoard = new CheckerBoard();
 		
 		position = position.trim();
@@ -42,7 +42,7 @@ public class PositionUtilities {
 			halfMoveNumber -= 1;
 		}
 		
-		// set the CheckersBoard parameters, according to the given position
+		// set the CheckerBoard parameters, according to the given position
 		checkerBoard.setGameBoard(gameBoard);
 		
 		checkerBoard.setPlayer(playerFlag);
@@ -97,13 +97,13 @@ public class PositionUtilities {
 	
 	public static Checker getCheckerByChar(char checkerChar) {
 		try {
-			if (checkerChar == Constants.WHITE_MAN) {
+			if (checkerChar == Constants.WHITE_PIECE) {
 				return new checker.Piece(Allegiance.WHITE);
 			} else if (checkerChar == Constants.WHITE_KING) {
 				return new King(Allegiance.WHITE);
 			}
 			
-			if (checkerChar == Constants.BLACK_MAN) {
+			if (checkerChar == Constants.BLACK_PIECE) {
 				return new checker.Piece(Allegiance.BLACK);
 			} else if (checkerChar == Constants.BLACK_KING) {
 				return new King(Allegiance.BLACK);
@@ -124,7 +124,7 @@ public class PositionUtilities {
 			
 			if (checker.getAllegiance() == Allegiance.WHITE) {
 				if (checker instanceof checker.Piece) {
-					return Constants.WHITE_MAN;
+					return Constants.WHITE_PIECE;
 				} else if (checker instanceof King) {
 					return Constants.WHITE_KING;
 				}
@@ -132,7 +132,7 @@ public class PositionUtilities {
 
 			else if (checker.getAllegiance() == Allegiance.BLACK) {
 				if (checker instanceof checker.Piece) {
-					return Constants.BLACK_MAN;
+					return Constants.BLACK_PIECE;
 				} else if (checker instanceof King) {
 					return Constants.BLACK_KING;
 				}
@@ -153,7 +153,7 @@ public class PositionUtilities {
 	}
 
 	
-	public static String getPositionFromCheckersBoard(CheckerBoard checkerBoard) {
+	public static String getPositionFromCheckerBoard(CheckerBoard checkerBoard) {
 		StringBuilder position = new StringBuilder();
 		
 		/* Step 1: Append the checkers gameBoard checkers positions */

@@ -26,13 +26,13 @@ public abstract class Checker {
 		this.allegiance = allegiance;
 		if (allegiance == Allegiance.WHITE) {
 			if (this instanceof Piece) {
-				this.checkerChar = Constants.WHITE_MAN;
+				this.checkerChar = Constants.WHITE_PIECE;
 			} else if (this instanceof King) {
 				this.checkerChar = Constants.WHITE_KING;
 			}
 		} else if (allegiance == Allegiance.BLACK) {
 			if (this instanceof Piece) {
-				this.checkerChar = Constants.BLACK_MAN;
+				this.checkerChar = Constants.BLACK_PIECE;
 			} else if (this instanceof King) {
 				this.checkerChar = Constants.BLACK_KING;
 			}

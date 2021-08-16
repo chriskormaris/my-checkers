@@ -23,7 +23,7 @@ public class CheckerBoard {
     
     
     /*
-     * The CheckersBoard's gameBoard:
+     * The CheckerBoard's gameBoard:
      * 
      *      A     B     C     D     E     F     G     H
      *   _________________________________________________
@@ -179,7 +179,7 @@ public class CheckerBoard {
 	 	// 	System.out.println("endTile:" + endTile);
  		// }
 
- 		// Allow only valid moves, for all the checkers checkers.
+ 		// Allow only valid moves, for all the checkers.
  		// Move only if the tile is empty or the tile contains an opponent checker.
  		// Also allow promotion moves.
  		// System.out.println("hintPositions: " + hintPositions);
@@ -434,7 +434,7 @@ public class CheckerBoard {
 		// System.out.println("lastCapturedCheckersValue: " + this.lastCapturedCheckersValue);
 
 		// System.out.println("gameBoard");
-		// printCheckersBoard(gameBoard);
+		// printCheckerBoard(gameBoard);
 
 		// Calculate the values of each checker and store them in the "valueBoard" array.
 		int n1 = numOfRows;
@@ -546,7 +546,7 @@ public class CheckerBoard {
 	}
 	
 	
-    public void emptyTheCheckersBoard() {
+    public void emptyTheCheckerBoard() {
         for (int i = 0; i< numOfRows; i++) {
             for (int j = 0; j< numOfColumns; j++) {
                 gameBoard[i][j] = new EmptyTile();
@@ -805,11 +805,11 @@ public class CheckerBoard {
 	}
 
 	// It prints the checkers board on the console.
-   	public static void printCheckersBoard(Checker[][] checkerBoard) {
-		System.out.println(getCheckersBoardString(checkerBoard));
+   	public static void printCheckerBoard(Checker[][] checkerBoard) {
+		System.out.println(getCheckerBoardString(checkerBoard));
 	}
    	
-   	public static String getCheckersBoardString(Checker[][] checkerBoard) {
+   	public static String getCheckerBoardString(Checker[][] checkerBoard) {
    		StringBuilder output = new StringBuilder();
    		output.append("    A   B   C   D   E   F   G   H\n");
    		output.append("  ---------------------------------\n");
@@ -831,7 +831,7 @@ public class CheckerBoard {
    	
    	@Override
    	public String toString() {
-   		return getCheckersBoardString(this.gameBoard);
+   		return getCheckerBoardString(this.gameBoard);
    	}
    	
 }

@@ -39,11 +39,11 @@ class KingCaptureTest {
 
 		// String startingPosition = "3K4/4p3/5P2/8/5p1p/P7/8/8 w 0 1";
 
-		CheckersGUI.placeCheckersToCheckersBoard(startingPosition);
+		CheckersGUI.placeCheckersToCheckerBoard(startingPosition);
 
-		// System.out.println("player: " + CheckersGUI.CheckersBoard.getPlayer());
+		// System.out.println("player: " + CheckersGUI.CheckerBoard.getPlayer());
 		
-		CheckerBoard.printCheckersBoard(CheckersGUI.checkerBoard.getGameBoard());
+		CheckerBoard.printCheckerBoard(CheckersGUI.checkerBoard.getGameBoard());
 
 		System.out.println();
 

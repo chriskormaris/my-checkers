@@ -17,11 +17,11 @@ class HumanVsHumanTest {
 
 		CheckersGUI.restoreDefaultValues();
 
-		CheckersGUI.placeCheckersToCheckersBoard();
+		CheckersGUI.placeCheckersToCheckerBoard();
 
-		// System.out.println("player: " + CheckersGUI.CheckersBoard.getPlayer());
+		// System.out.println("player: " + CheckersGUI.CheckerBoard.getPlayer());
 
-		CheckerBoard.printCheckersBoard(CheckersGUI.checkerBoard.getGameBoard());
+		CheckerBoard.printCheckerBoard(CheckersGUI.checkerBoard.getGameBoard());
 
 		System.out.println();
 

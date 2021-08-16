@@ -58,7 +58,7 @@ public class CheckersGUI {
 	public static String zeroScoreText = "Score: 0";
 	
 	// The position (0, 0) of the checkerBoardSquares,
-	// corresponds to the position (checkerBoard.getNumOfColumns() - 1, 0) of the CheckersBoard's gameBoard.
+	// corresponds to the position (checkerBoard.getNumOfColumns() - 1, 0) of the CheckerBoard's gameBoard.
 	public static JButton[][] checkerBoardSquares;
 	
 	// 30 captured checkers at maximum, 
@@ -94,7 +94,7 @@ public class CheckersGUI {
 	public static String startingPosition = "";
 	public static String endingPosition = "";
 	
-	// These stacks of "CheckersBoard" objects are used to handle the "undo" and "redo" functionality.
+	// These stacks of "CheckerBoard" objects are used to handle the "undo" and "redo" functionality.
 	public static Stack<CheckerBoard> previousCheckerBoards = new Stack<>();
 	public static Stack<CheckerBoard> redoCheckerBoards = new Stack<>();
 
@@ -224,7 +224,7 @@ public class CheckersGUI {
 			if (position != null) {
 				// gameParameters.numOfRows = Constants.DEFAULT_NUM_OF_ROWS;
 				startNewGame();
-				placeCheckersToCheckersBoard(position);
+				placeCheckersToCheckerBoard(position);
 			}
 
 		});
@@ -235,7 +235,7 @@ public class CheckersGUI {
 							"Export Position", QUESTION_MESSAGE, null, null,
 							"exported_position.txt");
 
-			String position = PositionUtilities.getPositionFromCheckersBoard(checkerBoard);
+			String position = PositionUtilities.getPositionFromCheckerBoard(checkerBoard);
 
 			BufferedWriter bw = null;
 			try {
@@ -267,7 +267,7 @@ public class CheckersGUI {
             if (savedCheckerBoard != null) {
                 startNewGame();
 				checkerBoard = savedCheckerBoard;
-				CheckersGUI.placeCheckersToCheckersBoard(checkerBoard);
+				CheckersGUI.placeCheckersToCheckerBoard(checkerBoard);
             }
         });
 
@@ -445,7 +445,7 @@ public class CheckersGUI {
 			checkerBoard = previousCheckerBoards.pop();
 			
 
-			// Display the "undo" captured checkers checkers icons.
+			// Display the "undo" captured checkers icons.
 			initializeCapturedCheckersPanel();
 			capturedCheckersImages = previousCapturedCheckersImages.pop();
 			for (int i=0; i<31; i++) {
@@ -455,7 +455,7 @@ public class CheckersGUI {
 			// This is true if any terminal state has occurred.
 			// The terminal states are: "draw", & "win"
 			if (!buttonsEnabled && gameParameters.getGameMode() != GameMode.AI_VS_AI) {
-				enableCheckersBoardButtons();
+				enableCheckerBoardButtons();
 			}
 			
 			// Display the "undo" checkers board.
@@ -520,7 +520,7 @@ public class CheckersGUI {
 			CheckerBoard redoCheckerBoard = redoCheckerBoards.pop();
 			
 
-			// Display the "redo" captured checkers checkers icons.
+			// Display the "redo" captured checkers icons.
 			initializeCapturedCheckersPanel();
 			capturedCheckersImages = redoCapturedCheckersImages.pop();
 			for (int i=0; i<31; i++) {
@@ -578,8 +578,8 @@ public class CheckersGUI {
 		
 		initializeTurnTextPaneBar();
 		
-		initializeCheckersBoardPanel();
-		initializeCheckersBoardSquareButtons();
+		initializeCheckerBoardPanel();
+		initializeCheckerBoardSquareButtons();
 				
 		initializeCapturedCheckersPanel();
 		initializeCapturedCheckersImages();
@@ -616,7 +616,7 @@ public class CheckersGUI {
 	}
 	
 	
-	public static void initializeCheckersBoardPanel() {
+	public static void initializeCheckerBoardPanel() {
 		if (checkerBoardPanel != null) {
 			gui.remove(checkerBoardPanel);
 		}
@@ -636,7 +636,7 @@ public class CheckersGUI {
 	}
 	
 	
-	public static void initializeCheckersBoardSquareButtons() {
+	public static void initializeCheckerBoardSquareButtons() {
 
 		checkerBoardSquares = new JButton[checkerBoard.getNumOfRows()][checkerBoard.getNumOfColumns()];
 		
@@ -647,7 +647,7 @@ public class CheckersGUI {
 				JButton button = new JButton();
 				button.setMargin(buttonMargin);
 				
-				// Our checkers checkers are 64x64 px in size, so we'll
+				// Our checkers are 64x64 px in size, so we'll
 				// "fill this in" using a transparent icon...
 				ImageIcon icon = new ImageIcon(new BufferedImage(
 						Constants.CHESS_SQUARE_PIXEL_SIZE, Constants.CHESS_SQUARE_PIXEL_SIZE, BufferedImage.TYPE_INT_ARGB));
@@ -734,7 +734,7 @@ public class CheckersGUI {
 
 		capturedCheckersImages = new JLabel[31];
 		
-		// Create the captured checkers checkers icons.
+		// Create the captured checkers icons.
 		for (int i=0; i<31; i++) {
 			capturedCheckersImages[i] = new JLabel();
 			
@@ -746,7 +746,7 @@ public class CheckersGUI {
 				capturedCheckersImages[i].setIcon(icon);
 				
 				// This is for TESTING.
-				// ImageIcon checkerImage = CheckersGUI.prepareCheckerIcon(Constants.WHITE_MAN_IMG_PATH, Constants.CAPTURED_PIECE_PIXEL_SIZE);
+				// ImageIcon checkerImage = CheckersGUI.prepareCheckerIcon(Constants.WHITE_PIECE_IMG_PATH, Constants.CAPTURED_PIECE_PIXEL_SIZE);
 				// CheckersGUI.capturedCheckersImages[i].setIcon(checkerImage);
 			}
 
@@ -774,11 +774,11 @@ public class CheckersGUI {
 		/* If running "CheckersGUI.java", you must use this! */
 		checkerBoardPanel.removeAll();
 		if (!isCheckersGui2) {
-			initializeCheckersBoardPanel();
+			initializeCheckerBoardPanel();
 			initializeCapturedCheckersPanel();
 		}
 
-		initializeCheckersBoardSquareButtons();
+		initializeCheckerBoardSquareButtons();
 		initializeCapturedCheckersImages();
 		
 		//* If running "CheckersGui2.java", you must use this! */
@@ -786,15 +786,15 @@ public class CheckersGUI {
 		checkerBoardPanel.repaint();
 		
 		// if (!buttonsEnabled)
-		//	enableCheckersBoardButtons();
+		//	enableCheckerBoardButtons();
 		
 		restoreDefaultValues();
 		
 		// The call of the following method is important.
 		// Consider the case where the number of rows has been changed.
-		makeCheckersBoardSquaresEmpty();
+		makeCheckerBoardSquaresEmpty();
 		
-		placeCheckersToCheckersBoard();
+		placeCheckersToCheckerBoard();
 		
 		System.out.println();
 		System.out.println(checkerBoard);
@@ -1012,7 +1012,7 @@ public class CheckersGUI {
 					redoCapturedCheckersImages.clear();
 										
 					// System.out.println("startingPositionGameBoard: ");
-					// CheckersBoard.printCheckersBoard(startingPositionCheckersBoard.getGameBoard());
+					// CheckerBoard.printCheckerBoard(startingPositionCheckerBoard.getGameBoard());
 					
 					// checkerBoard.moveCheckerFromAPositionToAnother(startingPosition, endingPosition, true);
 
@@ -1089,10 +1089,10 @@ public class CheckersGUI {
 	
 	public static void configureCapturedCheckersImages(boolean capturedWhiteOrBlack) {
 		if (capturedWhiteOrBlack == Constants.WHITE) {
-			ImageIcon checkerImage = CheckersGUI.prepareCheckerIcon(Constants.WHITE_MAN_IMG_PATH, Constants.CAPTURED_PIECE_PIXEL_SIZE);
+			ImageIcon checkerImage = CheckersGUI.prepareCheckerIcon(Constants.WHITE_PIECE_IMG_PATH, Constants.CAPTURED_PIECE_PIXEL_SIZE);
 			CheckersGUI.capturedCheckersImages[checkerBoard.getWhiteCapturedCheckersCounter()].setIcon(checkerImage);
 		} else if (capturedWhiteOrBlack == Constants.BLACK) {
-			ImageIcon checkerImage = CheckersGUI.prepareCheckerIcon(Constants.BLACK_MAN_IMG_PATH, Constants.CAPTURED_PIECE_PIXEL_SIZE);
+			ImageIcon checkerImage = CheckersGUI.prepareCheckerIcon(Constants.BLACK_PIECE_IMG_PATH, Constants.CAPTURED_PIECE_PIXEL_SIZE);
 			CheckersGUI.capturedCheckersImages[31 - checkerBoard.getBlackCapturedCheckersCounter() - 1].setIcon(checkerImage);
 		}
 
@@ -1225,7 +1225,7 @@ public class CheckersGUI {
 			if (redoItem != null) {
 				redoItem.setEnabled(false);
 			}
-			disableCheckersBoardSquares();
+			disableCheckerBoardSquares();
 		}
 	}
 
@@ -1503,7 +1503,7 @@ public class CheckersGUI {
 		
 		if (checker.getAllegiance() == Allegiance.WHITE) {
 			if (checker instanceof checker.Piece) {
-				imagePath = Constants.WHITE_MAN_IMG_PATH;
+				imagePath = Constants.WHITE_PIECE_IMG_PATH;
 			} else if (checker instanceof King) {
 				imagePath = Constants.WHITE_KING_IMG_PATH;
 			}
@@ -1511,7 +1511,7 @@ public class CheckersGUI {
 		
 		else if (checker.getAllegiance() == Allegiance.BLACK) {
 			if (checker instanceof checker.Piece) {
-				imagePath = Constants.BLACK_MAN_IMG_PATH;
+				imagePath = Constants.BLACK_PIECE_IMG_PATH;
 			} else if (checker instanceof King) {
 				imagePath = Constants.BLACK_KING_IMG_PATH;
 			}
@@ -1547,7 +1547,7 @@ public class CheckersGUI {
 		int column = Utilities.getColumnFromPosition(position);
 		int row = Utilities.getRowFromPosition(position);
 		
-		// Our checkers checkers are 64x64 px in size, so we'll
+		// Our checkers are 64x64 px in size, so we'll
 		// 'fill this in' using a transparent icon.
 		ImageIcon icon = new ImageIcon(new BufferedImage(
 				Constants.CHESS_SQUARE_PIXEL_SIZE, Constants.CHESS_SQUARE_PIXEL_SIZE, BufferedImage.TYPE_INT_ARGB));
@@ -1562,7 +1562,7 @@ public class CheckersGUI {
 	}
 	
 	
-	public static void placeCheckersToCheckersBoard() {
+	public static void placeCheckersToCheckerBoard() {
 
 		placeCheckerToPosition("A1", new checker.Piece(Allegiance.WHITE));
 		placeCheckerToPosition("C1", new checker.Piece(Allegiance.WHITE));
@@ -1599,7 +1599,7 @@ public class CheckersGUI {
 	}
 	
 	
-	public static void placeCheckersToCheckersBoard(CheckerBoard checkerBoard) {
+	public static void placeCheckersToCheckerBoard(CheckerBoard checkerBoard) {
 
 		for (int i=0; i<checkerBoard.getNumOfRows(); i++) {
 			for (int j=0; j<checkerBoard.getNumOfColumns(); j++) {
@@ -1612,10 +1612,10 @@ public class CheckersGUI {
 	}
 
 	
-    public static void placeCheckersToCheckersBoard(String position) {
+    public static void placeCheckersToCheckerBoard(String position) {
 
         try {
-            checkerBoard = PositionUtilities.getCheckersBoardFromPosition(position);
+            checkerBoard = PositionUtilities.getCheckerBoardFromPosition(position);
         } catch (InvalidPositionFormatException ex) {
             System.err.println(ex.getMessage());
             System.exit(1);
@@ -1632,12 +1632,12 @@ public class CheckersGUI {
     }
     
     
-	public static void makeCheckersBoardSquaresEmpty() {
+	public static void makeCheckerBoardSquaresEmpty() {
 		for (int i=0; i<checkerBoard.getNumOfRows(); i++) {
 			for (int j=0; j<checkerBoard.getNumOfColumns(); j++) {
 				// checkerBoardSquares[i][j].setEnabled(true);
 				
-				// Our checkers checkers are 64x64 px in size, so we'll
+				// Our checkers are 64x64 px in size, so we'll
 				// 'fill this in' using a transparent icon.
 				ImageIcon icon = new ImageIcon(new BufferedImage(
 						Constants.CHESS_SQUARE_PIXEL_SIZE, Constants.CHESS_SQUARE_PIXEL_SIZE, BufferedImage.TYPE_INT_ARGB));
@@ -1654,7 +1654,7 @@ public class CheckersGUI {
 	}
 	
 	
-	public static void enableCheckersBoardButtons() {
+	public static void enableCheckerBoardButtons() {
 		for (int i=0; i<NUM_OF_ROWS; i++) {
 			for (int j=0; j<NUM_OF_COLUMNS; j++) {
 				JButton button = checkerBoardSquares[i][j];
@@ -1677,7 +1677,7 @@ public class CheckersGUI {
 	}
 	
 	
-	public static void disableCheckersBoardSquares() {
+	public static void disableCheckerBoardSquares() {
 		for (int i=0; i<NUM_OF_ROWS; i++) {
 			for (int j=0; j<NUM_OF_COLUMNS; j++) {
 				// checkerBoardSquares[i][j].setEnabled(false);
@@ -1697,7 +1697,7 @@ public class CheckersGUI {
 	public static void main(String[] args) {
 		@SuppressWarnings("unused")
 		CheckersGUI cbg = new CheckersGUI(TITLE);
-		CheckersGUI.placeCheckersToCheckersBoard();
+		CheckersGUI.placeCheckersToCheckerBoard();
 		
 		System.out.println(checkerBoard);
 	}

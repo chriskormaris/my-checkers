@@ -4,7 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
 
-import checkers.CheckersBoard;
+import checkers.CheckerBoard;
 import checkers.Move;
 import utility.Constants;
 
@@ -43,37 +43,37 @@ public class MiniMaxAi {
 	}
 	
     // Initiates the minimax algorithm
-	public Move miniMax(CheckersBoard checkersBoard) {
+	public Move miniMax(CheckerBoard checkerBoard) {
         // If White plays, then it wants to maximize the heuristics value.
         if (aiPlayer == Constants.WHITE) {
-            return max(new CheckersBoard(checkersBoard), 0);
+            return max(new CheckerBoard(checkerBoard), 0);
         }
         // If Black plays, then it wants to minimize the heuristics value.
         else {
-            return min(new CheckersBoard(checkersBoard), 0);
+            return min(new CheckerBoard(checkerBoard), 0);
         }
 	}
 
     // The max and min functions are called interchangeably, one after another until a max depth is reached
-	public Move max(CheckersBoard checkersBoard, int depth) {
+	public Move max(CheckerBoard checkerBoard, int depth) {
         Random r = new Random();
 
         /* If MAX is called on a state that is terminal or after a maximum depth is reached,
          * then a heuristic is calculated on the state and the move returned.
          */
-		if ((checkersBoard.checkForTerminalState()) || (depth == maxDepth)) {
-			Move lastMove = new Move(checkersBoard.getLastMove());
+		if ((checkerBoard.checkForTerminalState()) || (depth == maxDepth)) {
+			Move lastMove = new Move(checkerBoard.getLastMove());
 			// System.out.println("max, depth: " + depth + ", lastMove -> " + lastMove);
 			return lastMove;
 		}
         // The children-moves of the state are calculated
-        List<CheckersBoard> children = new ArrayList<>(checkersBoard.getChildren(Constants.WHITE));
+        List<CheckerBoard> children = new ArrayList<>(checkerBoard.getChildren(Constants.WHITE));
         if (children.size() == 1) {
         	return children.get(0).getLastMove();
 		}
         
         Move maxMove = new Move(Integer.MIN_VALUE);
-		for (CheckersBoard child : children) {
+		for (CheckerBoard child : children) {
             // And for each child min is called, on a lower depth
 			Move move = min(child, depth + 1);
             // The child-move with the greatest value is selected and returned by max
@@ -97,21 +97,21 @@ public class MiniMaxAi {
 	}
 	
     // Min works similarly to max
-	public Move min(CheckersBoard checkersBoard, int depth) {
+	public Move min(CheckerBoard checkerBoard, int depth) {
         Random r = new Random();
 
-		if ((checkersBoard.checkForTerminalState()) || (depth == maxDepth)) {
-			Move lastMove = new Move(checkersBoard.getLastMove());
+		if ((checkerBoard.checkForTerminalState()) || (depth == maxDepth)) {
+			Move lastMove = new Move(checkerBoard.getLastMove());
 			// System.out.println("min, depth: " + depth + ", lastMove -> " + lastMove);
 			return lastMove;
 		}
-        List<CheckersBoard> children = new ArrayList<>(checkersBoard.getChildren(Constants.BLACK));
+        List<CheckerBoard> children = new ArrayList<>(checkerBoard.getChildren(Constants.BLACK));
         if (children.size() == 1) {
         	return children.get(0).getLastMove();
 		}
         
         Move minMove = new Move(Integer.MAX_VALUE);
-		for (CheckersBoard child : children) {
+		for (CheckerBoard child : children) {
 			Move move = max(child, depth + 1);
 			if(move.getValue() <= minMove.getValue()) {
                 if ((move.getValue() == minMove.getValue())) {
@@ -132,18 +132,18 @@ public class MiniMaxAi {
     }
 	
 	// Initiates the minimax Alpha-Beta Pruning algorithm
-	public Move miniMaxAlphaBeta(CheckersBoard checkersBoard) {
+	public Move miniMaxAlphaBeta(CheckerBoard checkerBoard) {
         // If White plays, then it wants to maximize the heuristics value.
         if (aiPlayer == Constants.WHITE) {
         	
-        	Move maxMove = maxAlphaBeta(new CheckersBoard(checkersBoard), 0, Double.MAX_VALUE, Integer.MIN_VALUE);
+        	Move maxMove = maxAlphaBeta(new CheckerBoard(checkerBoard), 0, Double.MAX_VALUE, Integer.MIN_VALUE);
         	// System.out.println("miniMax maxMove -> " + maxMove);
         	
             return maxMove;
         }
         // If Black plays, then it wants to minimize the heuristics value.
         else {
-        	Move minMove = minAlphaBeta(new CheckersBoard(checkersBoard), 0, Integer.MIN_VALUE, Integer.MAX_VALUE);
+        	Move minMove = minAlphaBeta(new CheckerBoard(checkerBoard), 0, Integer.MIN_VALUE, Integer.MAX_VALUE);
         	// System.out.println("miniMax minMove -> " + minMove);
         	
         	return minMove;
@@ -151,25 +151,25 @@ public class MiniMaxAi {
 	}
 
     // The max and min functions are called interchangeably, one after another until a max depth is reached.
-	public Move maxAlphaBeta(CheckersBoard checkersBoard, int depth, double a, double b) {
+	public Move maxAlphaBeta(CheckerBoard checkerBoard, int depth, double a, double b) {
         Random r = new Random();
         
         /* If MAX is called on a state that is terminal or after a maximum depth is reached,
          * then a heuristic is calculated on the state and the move returned.
          */
-		if ((checkersBoard.checkForTerminalState()) || (depth == maxDepth)) {
-			Move lastMove = new Move(checkersBoard.getLastMove());
+		if ((checkerBoard.checkForTerminalState()) || (depth == maxDepth)) {
+			Move lastMove = new Move(checkerBoard.getLastMove());
 			// System.out.println("max, depth: " + depth + ", lastMove -> " + lastMove);
 			return lastMove;
 		}
         // The children-moves of the state are calculated
-        List<CheckersBoard> children = new ArrayList<>(checkersBoard.getChildren(Constants.WHITE));
+        List<CheckerBoard> children = new ArrayList<>(checkerBoard.getChildren(Constants.WHITE));
         if (children.size() == 1) {
         	return children.get(0).getLastMove();
 		}
         
 		Move maxMove = new Move(Integer.MIN_VALUE);
-		for (CheckersBoard child : children) {
+		for (CheckerBoard child : children) {
 		
             // And for each child min is called, on a lower depth
 			Move move = minAlphaBeta(child, depth + 1, a, b);
@@ -203,21 +203,21 @@ public class MiniMaxAi {
 	}
 
     // Min works similarly to max
-	public Move minAlphaBeta(CheckersBoard checkersBoard, int depth, double a, double b) {
+	public Move minAlphaBeta(CheckerBoard checkerBoard, int depth, double a, double b) {
         Random r = new Random();
 
-		if ((checkersBoard.checkForTerminalState()) || (depth == maxDepth)) {
-			Move lastMove = new Move(checkersBoard.getLastMove());
+		if ((checkerBoard.checkForTerminalState()) || (depth == maxDepth)) {
+			Move lastMove = new Move(checkerBoard.getLastMove());
 			// System.out.println("min, depth: " + depth + ", lastMove -> " + lastMove);
 			return lastMove;
 		}
-        List<CheckersBoard> children = new ArrayList<>(checkersBoard.getChildren(Constants.BLACK));
+        List<CheckerBoard> children = new ArrayList<>(checkerBoard.getChildren(Constants.BLACK));
         if (children.size() == 1) {
         	return children.get(0).getLastMove();
 		}
         
         Move minMove = new Move(Integer.MAX_VALUE);
-		for (CheckersBoard child : children) {
+		for (CheckerBoard child : children) {
 			Move move = maxAlphaBeta(child, depth + 1, a, b);
 			if (move.getValue() <= minMove.getValue()) {
                 if ((move.getValue() == minMove.getValue())) {

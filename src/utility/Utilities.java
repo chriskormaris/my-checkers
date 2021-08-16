@@ -7,9 +7,8 @@ import javax.sound.sampled.AudioInputStream;
 import javax.sound.sampled.AudioSystem;
 import javax.sound.sampled.Clip;
 
-import piece.CheckersPiece;
-import piece.Man;
-import piece.King;
+import checker.Checker;
+import checker.King;
 
 
 public class Utilities {
@@ -48,18 +47,18 @@ public class Utilities {
 	}
 	
 	
-	public static CheckersPiece getCheckersPieceFromPosition(CheckersPiece[][] gameBoard, String position) {
+	public static Checker getCheckerFromPosition(Checker[][] gameBoard, String position) {
 		int row = getRowFromPosition(position);
 		int column = getColumnFromPosition(position);
 		return gameBoard[row][column];
 	}
 	
 	
-	public static CheckersPiece[][] copyGameBoard(CheckersPiece[][] otherGameBoard) {
+	public static Checker[][] copyGameBoard(Checker[][] otherGameBoard) {
 		int n1 = otherGameBoard.length;
 		int n2 = otherGameBoard[0].length;
 		
-		CheckersPiece[][] newGameBoard = new CheckersPiece[n1][n2];
+		Checker[][] newGameBoard = new Checker[n1][n2];
 		for (int i=0; i<n1; i++) {
 			for (int j=0; j<n2; j++) {
 				newGameBoard[i][j] = otherGameBoard[i][j].makeCopy();
@@ -69,14 +68,14 @@ public class Utilities {
 	}
 	
 	
-	public static boolean checkEqualGameBoards(CheckersPiece[][] gameBoard, CheckersPiece[][] otherGameBoard) {
+	public static boolean checkEqualGameBoards(Checker[][] gameBoard, Checker[][] otherGameBoard) {
 		int n1 = gameBoard.length;
 		int n2 = gameBoard[0].length;
 		
 		for (int i=0; i<n1; i++) {
 			for (int j=0; j<n2; j++) {
 				if (!(gameBoard[i][j].getAllegiance() == otherGameBoard[i][j].getAllegiance()
-					  && gameBoard[i][j].getCheckersPieceChar() == otherGameBoard[i][j].getCheckersPieceChar())) {
+					  && gameBoard[i][j].getCheckerChar() == otherGameBoard[i][j].getCheckerChar())) {
 					return false;
 				}
 			}
@@ -104,11 +103,11 @@ public class Utilities {
    	}
    	
    	
-   	public static double getCheckersPieceValue(CheckersPiece checkersPiece) {
+   	public static double getCheckerValue(Checker checker) {
    		double value = 0;
-		if (checkersPiece instanceof Man) {
+		if (checker instanceof checker.Piece) {
 			value = Constants.MAN_VALUE;
-		} else if (checkersPiece instanceof King) {
+		} else if (checker instanceof King) {
 			value = Constants.KING_VALUE;
 		}
    		return value;

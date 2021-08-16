@@ -1,5 +1,5 @@
 import checkers_gui.CheckersGUI;
-import checkers.CheckersBoard;
+import checkers.CheckerBoard;
 import enumeration.GameMode;
 import org.junit.jupiter.api.Test;
 
@@ -18,11 +18,11 @@ class AiVsAiTest {
 
 		CheckersGUI.restoreDefaultValues();
 
-		CheckersGUI.placePiecesToCheckersBoard();
+		CheckersGUI.placeCheckersToCheckersBoard();
 
 		// System.out.println("player: " + CheckersGUI.CheckersBoard.getPlayer());
 		
-		CheckersBoard.printCheckersBoard(CheckersGUI.checkersBoard.getGameBoard());
+		CheckerBoard.printCheckersBoard(CheckersGUI.checkerBoard.getGameBoard());
 
 		CheckersGUI.playAiVsAi();
 		

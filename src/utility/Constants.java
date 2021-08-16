@@ -8,7 +8,7 @@ public class Constants {
 
 	private Constants() { }  // Prevents instantiation.
 
-	public static final String VERSION = "1.0.3";
+	public static final String VERSION = "1.1.0";
 
 	public static final Dimension SCREEN_SIZE = Toolkit.getDefaultToolkit().getScreenSize();
 
@@ -61,25 +61,25 @@ public class Constants {
 	public static final boolean LEFT = true;
 	public static final boolean RIGHT = false;
 
-	public static final char WHITE_MAN = 'M';
+	public static final char WHITE_MAN = 'P';
 	public static final char WHITE_KING = 'K';
 
-	public static final char BLACK_MAN = 'm';
+	public static final char BLACK_MAN = 'p';
 	public static final char BLACK_KING = 'k';
 
-	public static final String DEFAULT_STARTING_PIECES = "1m1m1m1m/m1m1m1m1/1m1m1m1m/8/8/M1M1M1M1/1M1M1M1M/M1M1M1M1";
+	public static final String DEFAULT_STARTING_PIECES = "1p1p1p1p/p1p1p1p1/1p1p1p1p/8/8/P1P1P1P1/1P1P1P1P/P1P1P1P1";
 	public static final String DEFAULT_STARTING_POSITION = DEFAULT_STARTING_PIECES + " w 0 1";
 
 	public static final String ICON_PATH = "images/icon.png";
 
 	public static final String WHITE_IMG_PATH = "images/white/";
 
-	public static final String WHITE_MAN_IMG_PATH = WHITE_IMG_PATH + "man.png";
+	public static final String WHITE_MAN_IMG_PATH = WHITE_IMG_PATH + "piece.png";
 	public static final String WHITE_KING_IMG_PATH = WHITE_IMG_PATH + "king.png";
 
 	public static final String BLACK_IMG_PATH = "images/black/";
 
-	public static final String BLACK_MAN_IMG_PATH = BLACK_IMG_PATH + "man.png";
+	public static final String BLACK_MAN_IMG_PATH = BLACK_IMG_PATH + "piece.png";
 	public static final String BLACK_KING_IMG_PATH = BLACK_IMG_PATH + "king.png";
 
 	public static final double MAN_VALUE = 1;
@@ -92,19 +92,19 @@ public class Constants {
 	public static final String RULES =
 		"The game of checkers is strictly played by 2 players, White and Black.\n"
 		+ "In this variation the checkers board is 8x8 and it consists of 8, or 12 (the default) for each player.\n"
-		+ "There are 2 different checkers piece types: 1) \"Man\", 2) \"King\". White always plays first.\n"
-		+ "A checkers piece can only move to an empty diagonal tile, capturing one or more opponent's checkers pieces or none at all.\n"
-		+ "It can jump diagonally over opponent's checkers pieces, to capture them.\n"
+		+ "There are 2 different checkers checker types: 1) \"Piece\", 2) \"King\". White always plays first.\n"
+		+ "A checkers checker can only move to an empty diagonal tile, capturing one or more opponent's checkers checkers or none at all.\n"
+		+ "It can jump diagonally over opponent's checkers checkers, to capture them.\n"
 		+ "\nTo win the game you must:\n"
-		+ "Make the opponent run out of moves, either by trapping its pieces, just so they can't move, or by capturing them all.\n"
+		+ "Make the opponent run out of moves, either by trapping its checkers, just so they can't move, or by capturing them all.\n"
 		+ "\nThe game ends in a draw if:\n"
-		+ "50 turns have passed and neither player has captured any opponent's checkers piece, and then the player that plays next decides to declare a draw.\n"
-		+ "\nThe checkers pieces can move on the checkers board as follows:\n"
-		+ "  1) The \"Man\" can move one tile forward left or right diagonally if not capturing opponent's pieces.\n"
+		+ "50 turns have passed and neither player has captured any opponent's checkers checker, and then the player that plays next decides to declare a draw.\n"
+		+ "\nThe checkers checkers can move on the checkers board as follows:\n"
+		+ "  1) The \"Piece\" can move one tile forward left or right diagonally if not capturing opponent's checkers.\n"
 		+ "     It can move backwards only if it makes a capture move.\n"
-		+ "     If a \"Man\" reaches the final row of the opponent's side of the checkers board, the player can promote it to a \"King\".\n"
-		+ "  2) The \"King\" can move diagonally any number of tiles. It is the strongest piece in the game.\n"
+		+ "     If a \"Piece\" reaches the final row of the opponent's side of the checkers board, the player can promote it to a \"King\".\n"
+		+ "  2) The \"King\" can move diagonally any number of tiles. It is the strongest checker in the game.\n"
 		+ "\nIf a player has at least one capture move to make, he must make it and he can't make a no capture move that turn.\n"
-		+ "If there are two opponent's pieces next to each other in the same diagonal, the player cannot jump over them and thus he can't capture them.";
+		+ "If there are two checkers next to each other in the same diagonal, another checker can't jump over them and thus, it can't make a capture move.";
 
 }

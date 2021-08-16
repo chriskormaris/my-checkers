@@ -6,15 +6,14 @@ import javax.swing.JOptionPane;
 
 import checkers_gui.CheckersGUI;
 import enumeration.Allegiance;
-import piece.CheckersPiece;
-import piece.King;
-import piece.EmptyTile;
-import piece.Man;
+import checker.Checker;
+import checker.King;
+import checker.EmptyTile;
 import utility.Constants;
 import utility.Utilities;
 
 
-public class CheckersBoard {
+public class CheckerBoard {
 
 	private int numOfRows = CheckersGUI.NUM_OF_ROWS;
 	private int numOfColumns = CheckersGUI.NUM_OF_COLUMNS;
@@ -41,14 +40,14 @@ public class CheckersBoard {
 	 * 
 	 * E.g: A1 = (0,0), H8 = (7,7), B3 = (2,1), C2 = (1,2) etc.
      */
-	private CheckersPiece[][] gameBoard;
+	private Checker[][] gameBoard;
 
 	/* The player who plays next. True is for White. False is for Black. 
-	 * The player who control the white pieces plays first. */
+	 * The player who control the white checkers plays first. */
 	private boolean player;
 
 	/* This variable is used to determine a draw, 
-	 * if no checkersPiece has been captured in 50 fullmoves (100 halfMoves). */
+	 * if no checker has been captured in 50 fullmoves (100 halfMoves). */
 	private int halfMoveClock;
 
 	/* 1 fullmove corresponds to 2 halfMoves. */
@@ -58,19 +57,19 @@ public class CheckersBoard {
 	private boolean isWhiteWin;
 	private boolean isBlackWin;
 
-	private int whiteCapturedPiecesCounter;
-	private int blackCapturedPiecesCounter;
+	private int whiteCapturedCheckersCounter;
+	private int blackCapturedCheckersCounter;
 	
 	private int score;
-	private double lastCapturedPiecesValue;
+	private double lastCapturedCheckersValue;
 
 	
-    public CheckersBoard() {
+    public CheckerBoard() {
     	this.lastMove = new Move();
 
     	int n1 = numOfRows;
     	int n2 = numOfColumns;
-    	this.gameBoard = new CheckersPiece[n1][n2];
+    	this.gameBoard = new Checker[n1][n2];
         for (int i=0; i<n1; i++) {
             for (int j=0; j<n2; j++) {
             	this.gameBoard[i][j] = new EmptyTile();
@@ -84,21 +83,21 @@ public class CheckersBoard {
 		this.halfMoveClock = 0;
 		this.halfMoveNumber = 1;
 		
-		this.whiteCapturedPiecesCounter = 0;
-		this.blackCapturedPiecesCounter = 0;
+		this.whiteCapturedCheckersCounter = 0;
+		this.blackCapturedCheckersCounter = 0;
 		
 		this.score = 0;
-		this.lastCapturedPiecesValue = 0;
+		this.lastCapturedCheckersValue = 0;
 	}
     
     
     // Copy constructor
-    public CheckersBoard(CheckersBoard otherBoard) {
+    public CheckerBoard(CheckerBoard otherBoard) {
 		this.lastMove = new Move(otherBoard.lastMove);
 		
 		int n1 = otherBoard.getGameBoard().length;
 		int n2 = otherBoard.getGameBoard()[0].length;
-		this.gameBoard = new CheckersPiece[n1][n2];
+		this.gameBoard = new Checker[n1][n2];
         for (int i=0; i<n1; i++) {
             for (int j=0; j<n2; j++) {
             	this.gameBoard[i][j] = otherBoard.getGameBoard()[i][j];
@@ -113,11 +112,11 @@ public class CheckersBoard {
 		this.isWhiteWin = otherBoard.isWhiteWin();
 		this.isBlackWin = otherBoard.isBlackWin();
 
-		this.whiteCapturedPiecesCounter = otherBoard.getWhiteCapturedPiecesCounter();
-		this.blackCapturedPiecesCounter = otherBoard.getBlackCapturedPiecesCounter();
+		this.whiteCapturedCheckersCounter = otherBoard.getWhiteCapturedCheckersCounter();
+		this.blackCapturedCheckersCounter = otherBoard.getBlackCapturedCheckersCounter();
 		
 		this.score = otherBoard.getScore();
-		this.lastCapturedPiecesValue = otherBoard.getLastCapturedPiecesValue();
+		this.lastCapturedCheckersValue = otherBoard.getLastCapturedCheckersValue();
 	}
     
 
@@ -139,7 +138,7 @@ public class CheckersBoard {
 					int row = Utilities.getRowFromPosition(capturePosition);
 					int column = Utilities.getColumnFromPosition(capturePosition);
 					if (displayMove) {
-						CheckersGUI.placePieceToPosition(capturePosition, new EmptyTile());
+						CheckersGUI.placeCheckerToPosition(capturePosition, new EmptyTile());
 					} else {
 						this.gameBoard[row][column] = new EmptyTile();
 					}
@@ -147,7 +146,7 @@ public class CheckersBoard {
 			}
 		}
 		
-		movePieceFromAPositionToAnother(move, displayMove);
+		moveCheckerFromAPositionToAnother(move, displayMove);
 		
 		this.lastMove = new Move(move);
 	}
@@ -156,7 +155,7 @@ public class CheckersBoard {
     // The parameter "displayMove" should be set to true when we
  	// make the move on the actual board. If the method is called
  	// while searching for a win, then the parameter "displayMove" should be set to false.
- 	public void movePieceFromAPositionToAnother(Move move, boolean displayMove) {
+ 	public void moveCheckerFromAPositionToAnother(Move move, boolean displayMove) {
  		// System.out.println("startPosition: " + startPosition);
  		// System.out.println("endPosition: " + endPosition);
 
@@ -166,75 +165,75 @@ public class CheckersBoard {
 
  		int rowStart = Utilities.getRowFromPosition(positionStart);
  		int columnStart = Utilities.getColumnFromPosition(positionStart);
- 		CheckersPiece checkersPiece = this.gameBoard[rowStart][columnStart];
+ 		Checker checker = this.gameBoard[rowStart][columnStart];
  		// if (displayMove) {
 	 	// 	System.out.println("rowStart: " + rowStart + ", columnStart: " + columnStart);
-	 	// 	System.out.println("checkersPiece:" + checkersPiece);
+	 	// 	System.out.println("checker:" + checker);
  		// }
  		
  		int rowEnd = Utilities.getRowFromPosition(positionEnd);
  		int columnEnd = Utilities.getColumnFromPosition(positionEnd);
- 		CheckersPiece endTile = this.gameBoard[rowEnd][columnEnd];
+ 		Checker endTile = this.gameBoard[rowEnd][columnEnd];
  		// if (displayMove) {
 	 	// 	System.out.println("rowEnd: " + rowEnd + ", columnEnd: " + columnEnd);
 	 	// 	System.out.println("endTile:" + endTile);
  		// }
 
- 		// Allow only valid moves, for all the checkers pieces.
- 		// Move only if the tile is empty or the tile contains an opponent checkersPiece.
+ 		// Allow only valid moves, for all the checkers checkers.
+ 		// Move only if the tile is empty or the tile contains an opponent checker.
  		// Also allow promotion moves.
  		// System.out.println("hintPositions: " + hintPositions);
  		if (endTile instanceof EmptyTile || 
- 				checkersPiece.getAllegiance() != endTile.getAllegiance()) {
+ 				checker.getAllegiance() != endTile.getAllegiance()) {
 
  			for (String capturePosition : getLastMove().getCapturePositions()) {
  				int captureRow = Utilities.getRowFromPosition(capturePosition);
  				int captureColumn = Utilities.getColumnFromPosition(capturePosition);
- 				CheckersPiece capturePiece = this.gameBoard[captureRow][captureColumn];
+ 				Checker captureChecker = this.gameBoard[captureRow][captureColumn];
 
-				if (checkersPiece.getAllegiance() == Allegiance.WHITE) {
-					this.lastCapturedPiecesValue += Utilities.getCheckersPieceValue(capturePiece);
-				} else if (checkersPiece.getAllegiance() == Allegiance.BLACK) {
-					this.lastCapturedPiecesValue -= Utilities.getCheckersPieceValue(capturePiece);
+				if (checker.getAllegiance() == Allegiance.WHITE) {
+					this.lastCapturedCheckersValue += Utilities.getCheckerValue(captureChecker);
+				} else if (checker.getAllegiance() == Allegiance.BLACK) {
+					this.lastCapturedCheckersValue -= Utilities.getCheckerValue(captureChecker);
 				}
 
 			}
 
  			if (displayMove) {
 				// System.out.println("before move board: " + this);
-				CheckersGUI.removePieceFromPosition(positionStart);
-				// System.out.println("after remove piece board: " + this);
-				CheckersGUI.placePieceToPosition(positionEnd, checkersPiece);
+				CheckersGUI.removeCheckerFromPosition(positionStart);
+				// System.out.println("after remove checker board: " + this);
+				CheckersGUI.placeCheckerToPosition(positionEnd, checker);
 				// System.out.println("after move board: " + this);
 			} else {
 				this.gameBoard[rowStart][columnStart] = new EmptyTile();
- 				this.gameBoard[rowEnd][columnEnd] = checkersPiece;
+ 				this.gameBoard[rowEnd][columnEnd] = checker;
 			}
 
- 			// Implementation of "man promotion" here.
- 			if (checkersPiece instanceof Man) {
+ 			// Implementation of "piece promotion" here.
+ 			if (checker instanceof checker.Piece) {
 
-				if (checkersPiece.getAllegiance() == Allegiance.WHITE && rowEnd == numOfRows -1
-					|| checkersPiece.getAllegiance() == Allegiance.BLACK && rowEnd == 0) {
+				if (checker.getAllegiance() == Allegiance.WHITE && rowEnd == numOfRows -1
+					|| checker.getAllegiance() == Allegiance.BLACK && rowEnd == 0) {
 
- 					CheckersPiece king = null;
+ 					Checker king = null;
  					
- 					if (checkersPiece.getAllegiance() == Allegiance.WHITE) {
+ 					if (checker.getAllegiance() == Allegiance.WHITE) {
  						king = new King(Allegiance.WHITE);
- 					} else if (checkersPiece.getAllegiance() == Allegiance.BLACK) {
+ 					} else if (checker.getAllegiance() == Allegiance.BLACK) {
  						king = new King(Allegiance.BLACK);
  					}
 
 	 				if (displayMove) {
-						if (checkersPiece.getAllegiance() == Allegiance.WHITE) {
-							JOptionPane.showMessageDialog(null, "Promoting White Man to King",
-									"White Man promotion", JOptionPane.INFORMATION_MESSAGE);
-						} else if (checkersPiece.getAllegiance() == Allegiance.BLACK) {
-							JOptionPane.showMessageDialog(null, "Promoting Black Man to King",
-									"Black Man promotion", JOptionPane.INFORMATION_MESSAGE);
+						if (checker.getAllegiance() == Allegiance.WHITE) {
+							JOptionPane.showMessageDialog(null, "Promoting White Piece to King",
+									"White Piece promotion", JOptionPane.INFORMATION_MESSAGE);
+						} else if (checker.getAllegiance() == Allegiance.BLACK) {
+							JOptionPane.showMessageDialog(null, "Promoting Black Piece to King",
+									"Black Piece promotion", JOptionPane.INFORMATION_MESSAGE);
 						}
 
-						CheckersGUI.placePieceToPosition(positionEnd, king);
+						CheckersGUI.placeCheckerToPosition(positionEnd, king);
 	 				} else {
 						this.gameBoard[rowEnd][columnEnd] = king;
 					}
@@ -250,21 +249,21 @@ public class CheckersBoard {
  	 			halfMoveClock = 0;
  	 		}
 
- 	 		// If a checkersPiece capture has occurred.
+ 	 		// If a checker capture has occurred.
  	 		if (capturePositions.size() > 0) {
 
-				if (checkersPiece.getAllegiance() == Allegiance.WHITE && capturePositions.size() > 0) {
+				if (checker.getAllegiance() == Allegiance.WHITE && capturePositions.size() > 0) {
 					score += capturePositions.size();
 					if (displayMove) {
-						CheckersGUI.configureCapturedPiecesImages(Constants.BLACK);
+						CheckersGUI.configureCapturedCheckersImages(Constants.BLACK);
 					}
-					this.blackCapturedPiecesCounter++;
-				} else if (checkersPiece.getAllegiance() == Allegiance.BLACK && capturePositions.size() > 0) {
+					this.blackCapturedCheckersCounter++;
+				} else if (checker.getAllegiance() == Allegiance.BLACK && capturePositions.size() > 0) {
 					score -= capturePositions.size();
 					if (displayMove) {
-						CheckersGUI.configureCapturedPiecesImages(Constants.WHITE);
+						CheckersGUI.configureCapturedCheckersImages(Constants.WHITE);
 					}
-					this.whiteCapturedPiecesCounter++;
+					this.whiteCapturedCheckersCounter++;
 				}
 
  	 		}
@@ -274,20 +273,20 @@ public class CheckersBoard {
  	}
  	
  	
-    // Checks whether a given tile (with given row and column) contains a checkersPiece of the given player.
-    // White pieces have positive values. Black pieces have negative values.
-    private boolean rowColContainsPlayerPiece(int row, int column, boolean player) {
+    // Checks whether a given tile (with given row and column) contains a checker of the given player.
+    // White checkers have positive values. Black checkers have negative values.
+    private boolean rowColContainsPlayerChecker(int row, int column, boolean player) {
 		return player == Constants.WHITE && gameBoard[row][column].getAllegiance() == Allegiance.WHITE
 				|| player == Constants.BLACK && gameBoard[row][column].getAllegiance() == Allegiance.BLACK;
 	}
     
     /* Generates the children of the state
      * Any square in the board that is empty, 
-     * or is an opponent checkersPiece, results to a child.
+     * or is an opponent checker, results to a child.
      * Some special cases include "en passant" and castling.
      */
-    public List<CheckersBoard> getChildren(boolean player) {
-        List<CheckersBoard> children = new ArrayList<>();
+    public List<CheckerBoard> getChildren(boolean player) {
+        List<CheckerBoard> children = new ArrayList<>();
         
         // int childPlayer = (getLastPlayer() == Constants.WHITE) ? Constants.BLACK : Constants.BLACK;
         
@@ -298,8 +297,8 @@ public class CheckersBoard {
 		boolean captureMoveExists = checkIfCapturePositionExists(playerAllegiance);
 		for (int row = 0; row< numOfRows; row++) {
 			for (int column = 0; column< numOfColumns; column++) {
-				CheckersPiece currentCheckersPiece = this.gameBoard[row][column];
-				if (currentCheckersPiece.getAllegiance() == playerAllegiance) {
+				Checker currentChecker = this.gameBoard[row][column];
+				if (currentChecker.getAllegiance() == playerAllegiance) {
 					String initialPosition = Utilities.getPositionByRowCol(row, column);
 
 					Map<String, Set<String>> nextAndCapturePositions = getNextAndCapturePositions(initialPosition);
@@ -313,7 +312,7 @@ public class CheckersBoard {
 					if (nextPositions.size() != 0) {
 				        for (String nextPosition: nextPositions) {
 				        	// System.out.println(initialPosition + ": " + nextPositions);
-							CheckersBoard child = new CheckersBoard(this);
+							CheckerBoard child = new CheckerBoard(this);
 
 							List<String> moves = new ArrayList<>();
 		                    moves.add(initialPosition);
@@ -361,8 +360,8 @@ public class CheckersBoard {
 		int counter = 0;
 		for (int row = 0; row< numOfRows; row++) {
 			for (int column = 0; column< numOfColumns; column++) {
-				CheckersPiece currentCheckersPiece = this.gameBoard[row][column];
-				if (currentCheckersPiece.getAllegiance() == playerAllegiance) {
+				Checker currentChecker = this.gameBoard[row][column];
+				if (currentChecker.getAllegiance() == playerAllegiance) {
 					String initialPosition = Utilities.getPositionByRowCol(row, column);
 
 					Map<String, Set<String>> nextAndCapturePositions = getNextAndCapturePositions(initialPosition);
@@ -387,7 +386,7 @@ public class CheckersBoard {
 	private int countLegalMovesFromRowCol(int row, int column, boolean player, boolean captureMoveExists) {
 
 		int counter = 0;
-		if (rowColContainsPlayerPiece(row, column, player)) {
+		if (rowColContainsPlayerChecker(row, column, player)) {
 			String initialPosition = Utilities.getPositionByRowCol(row, column);
 
 			Map<String, Set<String>> nextAndCapturePositions = getNextAndCapturePositions(initialPosition);
@@ -409,7 +408,7 @@ public class CheckersBoard {
 
 	/* We use a heuristic function that takes into consideration
      * how close we are to a win and the importance of 
-     * the opponent's pieces we capture. */
+     * the opponent's checkers we capture. */
     public double evaluate() {
 		// System.out.println("EVALUATE!");
 		int whiteScore = 0;
@@ -420,45 +419,45 @@ public class CheckersBoard {
 
 		if (this.isWhiteWin) return Constants.WIN_VALUE;
 		if (this.isBlackWin) return -Constants.WIN_VALUE;
-		// if (checkForNoPieceCaptureDraw()) return 0;
+		// if (checkForNoCheckerCaptureDraw()) return 0;
 
 		// String startPosition = lastMove.getPositions().get(0);
 		String endPosition = lastMove.getPositions().get(1);
 		// int endRow = Utilities.getRowFromPosition(endPosition);
 		// int endColumn = Utilities.getColumnFromPosition(endPosition);
-		CheckersPiece lastMovedPiece = Utilities.getCheckersPieceFromPosition(this.gameBoard, endPosition);
-		// double lastMovedCheckersPieceValue = Utilities.getCheckersPieceValue(lastMovedPiece);
-		// System.out.println("lastPiece: " + Utilities.getPieceNameByValue(lastPiece));
+		Checker lastMovedChecker = Utilities.getCheckerFromPosition(this.gameBoard, endPosition);
+		// double lastMovedCheckerValue = Utilities.getCheckerValue(lastMovedChecker);
+		// System.out.println("lastChecker: " + Utilities.getCheckerNameByValue(lastChecker));
 
 		/* DEBUGGING. */
 		// System.out.println(lastMove);
-		// System.out.println("lastCapturedPiecesValue: " + this.lastCapturedPiecesValue);
+		// System.out.println("lastCapturedCheckersValue: " + this.lastCapturedCheckersValue);
 
 		// System.out.println("gameBoard");
 		// printCheckersBoard(gameBoard);
 
-		// Calculate the values of each checkersPiece and store them in the "valueBoard" array.
+		// Calculate the values of each checker and store them in the "valueBoard" array.
 		int n1 = numOfRows;
 		int n2 = numOfColumns;
 		double[][] valueBoard = new double[n1][n2];
 		for (int i = 0; i < n1; i++) {
 			for (int j = 0; j < n2; j++) {
 				/* In the beginning, these sum up to 12, for each player. */
-				valueBoard[i][j] = Utilities.getCheckersPieceValue(this.gameBoard[i][j]);
+				valueBoard[i][j] = Utilities.getCheckerValue(this.gameBoard[i][j]);
 			}
 		}
 
 		/* Evaluation for a capture move. */
-		// Check if a White checkersPiece captured a Black checkersPiece, which means that the score has increased.
-		if (lastMovedPiece.getAllegiance() == Allegiance.WHITE && this.lastCapturedPiecesValue != 0) {
-			whiteScore += this.lastCapturedPiecesValue;
+		// Check if a White checker captured a Black checker, which means that the score has increased.
+		if (lastMovedChecker.getAllegiance() == Allegiance.WHITE && this.lastCapturedCheckersValue != 0) {
+			whiteScore += this.lastCapturedCheckersValue;
 		}
-		// If a Black checkersPiece captured a White checkersPiece, which means that the score has decreased.
-		else if (lastMovedPiece.getAllegiance() == Allegiance.BLACK && this.lastCapturedPiecesValue != 0) {
-			blackScore += this.lastCapturedPiecesValue;
+		// If a Black checker captured a White checker, which means that the score has decreased.
+		else if (lastMovedChecker.getAllegiance() == Allegiance.BLACK && this.lastCapturedCheckersValue != 0) {
+			blackScore += this.lastCapturedCheckersValue;
 		}
 
-		/* Add to the score the sum of the values of all the pieces of each player. */
+		/* Add to the score the sum of the values of all the checkers of each player. */
 		// boolean whiteCaptureMoveExists = checkIfCapturePositionExists(Allegiance.WHITE);
 		// boolean blackCaptureMoveExists = checkIfCapturePositionExists(Allegiance.BLACK);
 		// int whiteLegalMoves = 0;
@@ -496,16 +495,16 @@ public class CheckersBoard {
     
     @SuppressWarnings("unused")
     // Might be used to determine if we are in a late game state.
-	private int getPlayerNumOfPiecesLeft(boolean player) {
-    	int numOfPieces = 0;
+	private int getPlayerNumOfCheckersLeft(boolean player) {
+    	int numOfCheckers = 0;
     	for (int i = 0; i< numOfRows; i++) {
     		for (int j = 0; j< numOfColumns; j++) {
     			if ((player == Constants.WHITE && gameBoard[i][j].getAllegiance() == Allegiance.WHITE)
     				|| (player == Constants.BLACK && gameBoard[i][j].getAllegiance() == Allegiance.BLACK))
-    				numOfPieces++;
+    				numOfCheckers++;
     		}
     	}
-    	return numOfPieces;
+    	return numOfCheckers;
     }
     
     
@@ -532,7 +531,7 @@ public class CheckersBoard {
 
     	if (checkForBlackWin()) return true;
 
-    	// if (checkForNoPieceCaptureDraw()) return true;
+    	// if (checkForNoCheckerCaptureDraw()) return true;
 
         return false;
     }
@@ -540,7 +539,7 @@ public class CheckersBoard {
 
 	public boolean isTerminalState() {
 		if (isWhiteWin() || isBlackWin()) {
-			// || checkForNoPieceCaptureDraw()()) {
+			// || checkForNoCheckerCaptureDraw()()) {
 			return true;
 		}
 		return false;
@@ -578,19 +577,19 @@ public class CheckersBoard {
 		// that corresponds to the given position String.
 		int row = Utilities.getRowFromPosition(position);
 		int column = Utilities.getColumnFromPosition(position);
-		CheckersPiece checkersPiece = this.getGameBoard()[row][column];
+		Checker checker = this.getGameBoard()[row][column];
 
-		return checkersPiece.getNextAndCapturePositions(position, this);
+		return checker.getNextAndCapturePositions(position, this);
 	}
 
 
 	public boolean checkIfCapturePositionExists(Allegiance allegiance) {
 		for (int i=0; i<numOfRows; i++) {
 			for (int j=0; j<numOfColumns; j++) {
-				CheckersPiece currentCheckersPiece = this.getGameBoard()[i][j];
-				if (allegiance == currentCheckersPiece.getAllegiance()) {
+				Checker currentChecker = this.getGameBoard()[i][j];
+				if (allegiance == currentChecker.getAllegiance()) {
 					String currentPosition = Utilities.getPositionByRowCol(i, j);
-					Map<String, Set<String>> currentNextAndCapturePositions = currentCheckersPiece.getNextAndCapturePositions(currentPosition, this);
+					Map<String, Set<String>> currentNextAndCapturePositions = currentChecker.getNextAndCapturePositions(currentPosition, this);
 					
 					Set<String> currentNextPositions = currentNextAndCapturePositions.keySet();
 					for (String currentNextPosition : currentNextPositions) {
@@ -628,8 +627,8 @@ public class CheckersBoard {
 		boolean captureMoveExists = checkIfCapturePositionExists(Allegiance.BLACK);
 		for (int i=0; i<numOfRows; i++) {
 			for (int j=0; j<numOfColumns; j++) {
-				CheckersPiece currentCheckersPiece = this.gameBoard[i][j];
-				if (currentCheckersPiece.getAllegiance() == Allegiance.BLACK) {
+				Checker currentChecker = this.gameBoard[i][j];
+				if (currentChecker.getAllegiance() == Allegiance.BLACK) {
 					String position = Utilities.getPositionByRowCol(i, j);
 
 					Map<String, Set<String>> nextAndCapturePositions = getNextAndCapturePositions(position);
@@ -658,8 +657,8 @@ public class CheckersBoard {
 		boolean captureMoveExists = checkIfCapturePositionExists(Allegiance.WHITE);
 		for (int i=0; i<numOfRows; i++) {
 			for (int j=0; j<numOfColumns; j++) {
-				CheckersPiece currentCheckersPiece = this.gameBoard[i][j];
-				if (currentCheckersPiece.getAllegiance() == Allegiance.WHITE) {
+				Checker currentChecker = this.gameBoard[i][j];
+				if (currentChecker.getAllegiance() == Allegiance.WHITE) {
 					String position = Utilities.getPositionByRowCol(i, j);
 
 					Map<String, Set<String>> nextAndCapturePositions = getNextAndCapturePositions(position);
@@ -706,14 +705,14 @@ public class CheckersBoard {
 		this.lastMove.setValue(lastMove.getValue());
 	}
 
-	public CheckersPiece[][] getGameBoard() {
+	public Checker[][] getGameBoard() {
 		return gameBoard;
 	}
 
-	public void setGameBoard(CheckersPiece[][] gameBoard) {
+	public void setGameBoard(Checker[][] gameBoard) {
 		int n1 = gameBoard.length;
 		int n2 = gameBoard[0].length;
-		this.gameBoard = new CheckersPiece[n1][n2];
+		this.gameBoard = new Checker[n1][n2];
 		for (int i=0; i<n1; i++) {
 			for (int j=0; j<n2; j++) {
 				this.gameBoard[i][j] = gameBoard[i][j];
@@ -769,24 +768,24 @@ public class CheckersBoard {
 		this.halfMoveClock = halfMoveClock;
 	}
 	
-	public boolean checkForNoPieceCaptureDraw() {
+	public boolean checkForNoCheckerCaptureDraw() {
 		return this.halfMoveClock >= Constants.NO_PIECE_CAPTURE_DRAW_HALF_MOVES_LIMIT;
 	}
 
-	public int getWhiteCapturedPiecesCounter() {
-		return whiteCapturedPiecesCounter;
+	public int getWhiteCapturedCheckersCounter() {
+		return whiteCapturedCheckersCounter;
 	}
 
-	public void setWhiteCapturedPiecesCounter(int whiteCapturedPiecesCounter) {
-		this.whiteCapturedPiecesCounter = whiteCapturedPiecesCounter;
+	public void setWhiteCapturedCheckersCounter(int whiteCapturedCheckersCounter) {
+		this.whiteCapturedCheckersCounter = whiteCapturedCheckersCounter;
 	}
 
-	public int getBlackCapturedPiecesCounter() {
-		return blackCapturedPiecesCounter;
+	public int getBlackCapturedCheckersCounter() {
+		return blackCapturedCheckersCounter;
 	}
 
-	public void setBlackCapturedPiecesCounter(int blackCapturedPiecesCounter) {
-		this.blackCapturedPiecesCounter = blackCapturedPiecesCounter;
+	public void setBlackCapturedCheckersCounter(int blackCapturedCheckersCounter) {
+		this.blackCapturedCheckersCounter = blackCapturedCheckersCounter;
 	}
 	
 	public int getScore() {
@@ -797,29 +796,29 @@ public class CheckersBoard {
 		this.score = score;
 	}
 	
-	public double getLastCapturedPiecesValue() {
-		return lastCapturedPiecesValue;
+	public double getLastCapturedCheckersValue() {
+		return lastCapturedCheckersValue;
 	}
 
-	public void setLastCapturedPiecesValue(int lastCapturedPiecesValue) {
-		this.lastCapturedPiecesValue = lastCapturedPiecesValue;
+	public void setLastCapturedCheckersValue(int lastCapturedCheckersValue) {
+		this.lastCapturedCheckersValue = lastCapturedCheckersValue;
 	}
 
 	// It prints the checkers board on the console.
-   	public static void printCheckersBoard(CheckersPiece[][] checkersBoard) {
-		System.out.println(getCheckersBoardString(checkersBoard));
+   	public static void printCheckersBoard(Checker[][] checkerBoard) {
+		System.out.println(getCheckersBoardString(checkerBoard));
 	}
    	
-   	public static String getCheckersBoardString(CheckersPiece[][] checkersBoard) {
+   	public static String getCheckersBoardString(Checker[][] checkerBoard) {
    		StringBuilder output = new StringBuilder();
    		output.append("    A   B   C   D   E   F   G   H\n");
    		output.append("  ---------------------------------\n");
-   		int n1 = checkersBoard.length;
-   		int n2 = checkersBoard[0].length;
+   		int n1 = checkerBoard.length;
+   		int n2 = checkerBoard[0].length;
 		for (int i=0; i<n1; i++) {
 			output.append(n1 - i).append(" |");
 			for (int j=0; j<n2; j++) {
-				output.append(" ").append(checkersBoard[n1 - 1 - i][j].getCheckersPieceChar()).append(" |");
+				output.append(" ").append(checkerBoard[n1 - 1 - i][j].getCheckerChar()).append(" |");
 			}
 			output.append(" ").append(n1 - i).append("\n");
 		}

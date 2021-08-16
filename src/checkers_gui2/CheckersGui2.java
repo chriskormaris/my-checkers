@@ -47,12 +47,12 @@ public class CheckersGui2 extends JPanel {
 		// this.initializeCheckersBoardPanel();
 		
 		CheckersGUI.isCheckersGui2 = true;
-		CheckersGUI.checkersBoardPanel = this;
-		CheckersGUI.gui.add(CheckersGUI.checkersBoardPanel);
+		CheckersGUI.checkerBoardPanel = this;
+		CheckersGUI.gui.add(CheckersGUI.checkerBoardPanel);
 		CheckersGUI.initializeCheckersBoardSquareButtons();
 		
-		CheckersGUI.initializeCapturedPiecesPanel();
-		CheckersGUI.initializeCapturedPiecesImages();
+		CheckersGUI.initializeCapturedCheckersPanel();
+		CheckersGUI.initializeCapturedCheckersImages();
 	}
 	
 	
@@ -61,9 +61,9 @@ public class CheckersGui2 extends JPanel {
 
 		for (int i=0; i<N; i++) {
 			for (int j=0; j<N; j++) {
-				// checkersBoardSquares[i][j] = new CheckersButton(i*N + j);
-				CheckersGUI.checkersBoardSquares[i][j] = new CheckersButton(i, j);
-				JButton button = CheckersGUI.checkersBoardSquares[i][j];
+				// checkerBoardSquares[i][j] = new CheckersButton(i*N + j);
+				CheckersGUI.checkerBoardSquares[i][j] = new CheckersButton(i, j);
+				JButton button = CheckersGUI.checkerBoardSquares[i][j];
 				
 				int row = 7 - i;
 				int column = j;
@@ -73,7 +73,7 @@ public class CheckersGui2 extends JPanel {
 					}
 				});
 				
-				// this.add(checkersBoardSquares[i][j]);
+				// this.add(checkerBoardSquares[i][j]);
 			}
 		}
 		
@@ -88,19 +88,19 @@ public class CheckersGui2 extends JPanel {
 		
 		add(new JLabel(""));
 		
-		// fill the black non-pawn piece row
+		// fill the black non-pawn checker row
 		for (int i=0; i<N; i++) {
 			for (int j=0; j<N+1; j++) {
 				switch (j) {
 					case 0:
 						add(new JLabel("" + (N - i), SwingConstants.CENTER));
-						add(CheckersGUI.checkersBoardSquares[i][j]);
+						add(CheckersGUI.checkerBoardSquares[i][j]);
 						break;
 					case N:
 						add(new JLabel("" + (N - i), SwingConstants.CENTER));
 						break;
 					default:
-						add(CheckersGUI.checkersBoardSquares[i][j]);
+						add(CheckersGUI.checkerBoardSquares[i][j]);
 				}
 			}
 		}
@@ -131,8 +131,8 @@ public class CheckersGui2 extends JPanel {
 		f.setResizable(false);
 		f.setVisible(true);
 		
-		CheckersGUI.placePiecesToCheckersBoard();
-		System.out.println(CheckersGUI.checkersBoard);
+		CheckersGUI.placeCheckersToCheckersBoard();
+		System.out.println(CheckersGUI.checkerBoard);
 	}
 	
 }

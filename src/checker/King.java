@@ -1,6 +1,6 @@
-package piece;
+package checker;
 
-import checkers.CheckersBoard;
+import checkers.CheckerBoard;
 import enumeration.Allegiance;
 import utility.Constants;
 import utility.Utilities;
@@ -10,19 +10,19 @@ import java.util.stream.Collectors;
 import java.util.stream.IntStream;
 
 
-public class King extends CheckersPiece {
+public class King extends Checker {
 	
 	public King(Allegiance allegiance) {
 		super(allegiance);
 	}
 
 	@Override
-	public CheckersPiece makeCopy() {
+	public Checker makeCopy() {
 		return new King(super.getAllegiance());
 	}
 
 	@Override
-	public Map<String, Set<String>> getNextAndCapturePositions(String initialPosition, CheckersBoard checkersBoard) {
+	public Map<String, Set<String>> getNextAndCapturePositions(String initialPosition, CheckerBoard checkerBoard) {
 		// System.out.println("initialPosition: " + initialPosition);
 
 		Map<String, Set<String>> nextAndCapturePositions = new HashMap<>();
@@ -31,17 +31,17 @@ public class King extends CheckersPiece {
 		// that corresponds to the given initialPosition String.
 		int row = Utilities.getRowFromPosition(initialPosition);
 		int column = Utilities.getColumnFromPosition(initialPosition);
-		CheckersPiece checkersPiece = checkersBoard.getGameBoard()[row][column];
+		Checker checker = checkerBoard.getGameBoard()[row][column];
 
-		if (!(checkersPiece instanceof King)) {
+		if (!(checker instanceof King)) {
 			return nextAndCapturePositions;
 		}
 
 		Map<String, Set<String>> nextNoCapturePositions = new HashMap<>();
-		getDiagonalNoCapturePositions(nextNoCapturePositions, initialPosition, checkersBoard);
+		getDiagonalNoCapturePositions(nextNoCapturePositions, initialPosition, checkerBoard);
 		// System.out.println("nextNoCapturePositions: " + nextNoCapturePositions);
 
-		getDiagonalCapturePositions(nextAndCapturePositions, initialPosition, checkersBoard);
+		getDiagonalCapturePositions(nextAndCapturePositions, initialPosition, checkerBoard);
 		// System.out.println("nextAndCapturePositions: " + nextAndCapturePositions);
 
 		// Merge two HashMaps into one, keeping the values of the HashMap "nextAndCapturePositions",
@@ -50,27 +50,27 @@ public class King extends CheckersPiece {
 		nextAndCapturePositions.forEach((key, value) -> mergedNextPositions.merge(key, value, (v1, v2) -> new HashSet<>(v2)));
 		// System.out.println("mergedNextPositions: " + mergedNextPositions);
 
-		// If the next position is after an opponent's piece position,
-		// we should set all the opponent pieces to there as capture pieces.
+		// If the next position is after an opponent's checker position,
+		// we should set all the opponent checkers to there as capture checkers.
 
 		// Forward left positions.
-		updateMergedNextPositions(mergedNextPositions, initialPosition, checkersBoard, Constants.FORWARD, Constants.LEFT);
+		updateMergedNextPositions(mergedNextPositions, initialPosition, checkerBoard, Constants.FORWARD, Constants.LEFT);
 
 		// Forward right positions.
-		updateMergedNextPositions(mergedNextPositions, initialPosition, checkersBoard, Constants.FORWARD, Constants.RIGHT);
+		updateMergedNextPositions(mergedNextPositions, initialPosition, checkerBoard, Constants.FORWARD, Constants.RIGHT);
 
 		// Backwards right positions.
-		updateMergedNextPositions(mergedNextPositions, initialPosition, checkersBoard, Constants.BACKWARDS, Constants.RIGHT);
+		updateMergedNextPositions(mergedNextPositions, initialPosition, checkerBoard, Constants.BACKWARDS, Constants.RIGHT);
 
 		// Backwards left positions.
-		updateMergedNextPositions(mergedNextPositions, initialPosition, checkersBoard, Constants.BACKWARDS, Constants.LEFT);
+		updateMergedNextPositions(mergedNextPositions, initialPosition, checkerBoard, Constants.BACKWARDS, Constants.LEFT);
 
 		// System.out.println("mergedNextPositions: " + mergedNextPositions);
 		return mergedNextPositions;
 	}
 
 
-	void updateMergedNextPositions(Map<String, Set<String>> mergedNextPositions, String initialPosition, CheckersBoard checkersBoard,
+	void updateMergedNextPositions(Map<String, Set<String>> mergedNextPositions, String initialPosition, CheckerBoard checkerBoard,
 								   boolean forwardOrBackwards, boolean leftOrRight) {
 		int row = Utilities.getRowFromPosition(initialPosition);
 		int column = Utilities.getColumnFromPosition(initialPosition);
@@ -82,7 +82,7 @@ public class King extends CheckersPiece {
 
 		List<Integer> is = null;
 		if (forwardOrBackwards == Constants.FORWARD) {
-			is = IntStream.range(row+1, checkersBoard.getNumOfRows()).boxed().collect(Collectors.toList());
+			is = IntStream.range(row+1, checkerBoard.getNumOfRows()).boxed().collect(Collectors.toList());
 		} else if (forwardOrBackwards == Constants.BACKWARDS) {
 			is = IntStream.range(0, row).boxed().collect(Collectors.toList());
 			Collections.reverse(is);
@@ -98,8 +98,8 @@ public class King extends CheckersPiece {
 				}
 			} else if (forwardOrBackwards == Constants.BACKWARDS) {
 				previousNewRow = newRow + 1;
-				if (previousNewRow > checkersBoard.getNumOfRows() - 1) {
-					previousNewRow = checkersBoard.getNumOfRows() - 1;
+				if (previousNewRow > checkerBoard.getNumOfRows() - 1) {
+					previousNewRow = checkerBoard.getNumOfRows() - 1;
 				}
 			}
 
@@ -115,29 +115,29 @@ public class King extends CheckersPiece {
 				}
 			} else if (leftOrRight == Constants.RIGHT) {
 				newColumn = column + counter;
-				if (newColumn > checkersBoard.getNumOfColumns() - 1) {
+				if (newColumn > checkerBoard.getNumOfColumns() - 1) {
 					return;
 				}
 
 				previousNewColumn = column + counter - 1;
-				if (previousNewColumn > checkersBoard.getNumOfColumns() - 1) {
-					previousNewColumn = checkersBoard.getNumOfColumns() - 1;
+				if (previousNewColumn > checkerBoard.getNumOfColumns() - 1) {
+					previousNewColumn = checkerBoard.getNumOfColumns() - 1;
 				}
 			}
 
 			String newPosition = Utilities.getPositionByRowCol(newRow, newColumn);
 
-			CheckersPiece currentCheckerPiece = checkersBoard.getGameBoard()[newRow][newColumn];
-			// If there are two pieces next to each other, in the same diagonal, then stop.
-			if (checkersBoard.getGameBoard()[previousNewRow][previousNewColumn].getAllegiance() != Allegiance.EMPTY
-					&& currentCheckerPiece.getAllegiance() != Allegiance.EMPTY) {
+			Checker currentCheckerChecker = checkerBoard.getGameBoard()[newRow][newColumn];
+			// If there are two checkers next to each other, in the same diagonal, then stop.
+			if (checkerBoard.getGameBoard()[previousNewRow][previousNewColumn].getAllegiance() != Allegiance.EMPTY
+					&& currentCheckerChecker.getAllegiance() != Allegiance.EMPTY) {
 				return;
 			}
 
-			if (this.getAllegiance() != currentCheckerPiece.getAllegiance()
-					&& currentCheckerPiece.getAllegiance() != Allegiance.EMPTY) {
+			if (this.getAllegiance() != currentCheckerChecker.getAllegiance()
+					&& currentCheckerChecker.getAllegiance() != Allegiance.EMPTY) {
 				capturePositions.add(newPosition);
-			} else if (currentCheckerPiece.getAllegiance() == Allegiance.EMPTY) {
+			} else if (currentCheckerChecker.getAllegiance() == Allegiance.EMPTY) {
 				mergedNextPositions.put(newPosition, new HashSet<>(capturePositions));
 			}
 			counter++;

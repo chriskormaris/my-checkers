@@ -1,25 +1,25 @@
-package piece;
+package checker;
 
 import java.util.*;
 
-import checkers.CheckersBoard;
+import checkers.CheckerBoard;
 import enumeration.Allegiance;
 import utility.Utilities;
 
 
-public class Man extends CheckersPiece {
+public class Piece extends Checker {
 
-	public Man(Allegiance allegiance) {
+	public Piece(Allegiance allegiance) {
 		super(allegiance);
 	}
 
 	@Override
-	public CheckersPiece makeCopy() {
-		return new Man(super.getAllegiance());
+	public Checker makeCopy() {
+		return new checker.Piece(super.getAllegiance());
 	}
 	
 	@Override
-	public Map<String, Set<String>> getNextAndCapturePositions(String initialPosition, CheckersBoard checkersBoard) {
+	public Map<String, Set<String>> getNextAndCapturePositions(String initialPosition, CheckerBoard checkerBoard) {
 		// System.out.println("initialPosition: " + initialPosition);
 
 		Map<String, Set<String>> nextAndCapturePositions = new HashMap<>();
@@ -29,16 +29,16 @@ public class Man extends CheckersPiece {
 		// that corresponds to the given initialPosition String.
 		int row = Utilities.getRowFromPosition(initialPosition);
 		int column = Utilities.getColumnFromPosition(initialPosition);
-		CheckersPiece checkersPiece = checkersBoard.getGameBoard()[row][column];
+		Checker checker = checkerBoard.getGameBoard()[row][column];
 
-		if (!(checkersPiece instanceof Man)) {
+		if (!(checker instanceof checker.Piece)) {
 			return nextAndCapturePositions;
 		}
 
-		getDiagonalNoCapturePositions(nextAndCapturePositions, initialPosition, checkersBoard);
+		getDiagonalNoCapturePositions(nextAndCapturePositions, initialPosition, checkerBoard);
 		// System.out.println("nextAndCapturePositions: " + nextAndCapturePositions);
 
-		getDiagonalCapturePositions(nextAndCapturePositions, initialPosition, checkersBoard);
+		getDiagonalCapturePositions(nextAndCapturePositions, initialPosition, checkerBoard);
 		// System.out.println("nextAndCapturePositions: " + nextAndCapturePositions);
 
 		return nextAndCapturePositions;

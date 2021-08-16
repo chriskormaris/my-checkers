@@ -1,4 +1,4 @@
-import checkers.CheckersBoard;
+import checkers.CheckerBoard;
 import checkers_gui.CheckersGUI;
 import enumeration.AiType;
 import enumeration.GameMode;
@@ -19,11 +19,11 @@ class HumanVsRandomAiTest {
 
 		CheckersGUI.restoreDefaultValues();
 
-		CheckersGUI.placePiecesToCheckersBoard();
+		CheckersGUI.placeCheckersToCheckersBoard();
 
 		// System.out.println("player: " + CheckersGUI.CheckersBoard.getPlayer());
 		
-		CheckersBoard.printCheckersBoard(CheckersGUI.checkersBoard.getGameBoard());
+		CheckerBoard.printCheckersBoard(CheckersGUI.checkerBoard.getGameBoard());
 
 		System.out.println();
 

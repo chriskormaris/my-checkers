@@ -256,7 +256,7 @@ public class CheckerBoard {
 					this.score += capturePositions.size();
 					for (int i = 0; i < capturePositions.size(); i++) {
 						if (displayMove) {
-							CheckersGUI.addCapturedChecker(Constants.BLACK);
+							CheckersGUI.addCapturedCheckerImage(Constants.BLACK);
 						}
 						this.blackCapturedCheckersCounter++;
 					}
@@ -264,7 +264,7 @@ public class CheckerBoard {
 					this.score -= capturePositions.size();
 					for (int i=0; i<capturePositions.size(); i++) {
 						if (displayMove) {
-							CheckersGUI.addCapturedChecker(Constants.WHITE);
+							CheckersGUI.addCapturedCheckerImage(Constants.WHITE);
 						}
 						this.whiteCapturedCheckersCounter++;
 					}

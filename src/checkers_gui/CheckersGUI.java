@@ -1087,7 +1087,7 @@ public class CheckersGUI {
 	}
 	
 	
-	public static void addCapturedChecker(boolean capturedWhiteOrBlack) {
+	public static void addCapturedCheckerImage(boolean capturedWhiteOrBlack) {
 		if (capturedWhiteOrBlack == Constants.WHITE) {
 			ImageIcon checkerImage = prepareCheckerIcon(Constants.WHITE_PIECE_IMG_PATH, Constants.CAPTURED_PIECE_PIXEL_SIZE);
 			capturedCheckersImages[checkerBoard.getWhiteCapturedCheckersCounter()].setIcon(checkerImage);

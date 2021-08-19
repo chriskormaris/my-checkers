@@ -267,7 +267,7 @@ public class CheckersGUI {
             if (savedCheckerBoard != null) {
                 startNewGame();
 				checkerBoard = savedCheckerBoard;
-				CheckersGUI.placeCheckersToCheckerBoard(checkerBoard);
+				placeCheckersToCheckerBoard(checkerBoard);
             }
         });
 
@@ -380,11 +380,11 @@ public class CheckersGUI {
 	
 	public static void setScoreMessage() {
 		if (checkerBoard.getScore() == 0) {
-			CheckersGUI.capturedCheckersImages[15].setText(zeroScoreText);
+			capturedCheckersImages[15].setText(zeroScoreText);
 		} else if (checkerBoard.getScore() > 0) {
-			CheckersGUI.capturedCheckersImages[15].setText("White: +" + checkerBoard.getScore());
+			capturedCheckersImages[15].setText("White: +" + checkerBoard.getScore());
 		} else if (checkerBoard.getScore() < 0) {
-			CheckersGUI.capturedCheckersImages[15].setText("Black: +" + (-checkerBoard.getScore()));
+			capturedCheckersImages[15].setText("Black: +" + (-checkerBoard.getScore()));
 		}
 	}
 
@@ -739,15 +739,15 @@ public class CheckersGUI {
 			capturedCheckersImages[i] = new JLabel();
 			
 			if (i == 15) {
-				CheckersGUI.capturedCheckersImages[i].setText(zeroScoreText);
+				capturedCheckersImages[i].setText(zeroScoreText);
 			} else {
 				// We'll "fill this in" using a transparent icon...
 				ImageIcon icon = new ImageIcon(new BufferedImage(Constants.CAPTURED_PIECE_PIXEL_SIZE, Constants.CAPTURED_PIECE_PIXEL_SIZE, BufferedImage.TYPE_INT_ARGB));
 				capturedCheckersImages[i].setIcon(icon);
 				
 				// This is for TESTING.
-				// ImageIcon checkerImage = CheckersGUI.prepareCheckerIcon(Constants.WHITE_PIECE_IMG_PATH, Constants.CAPTURED_PIECE_PIXEL_SIZE);
-				// CheckersGUI.capturedCheckersImages[i].setIcon(checkerImage);
+				// ImageIcon checkerImage = prepareCheckerIcon(Constants.WHITE_PIECE_IMG_PATH, Constants.CAPTURED_PIECE_PIXEL_SIZE);
+				// capturedCheckersImages[i].setIcon(checkerImage);
 			}
 
 		    capturedCheckersPanel.add(capturedCheckersImages[i]);
@@ -1087,13 +1087,13 @@ public class CheckersGUI {
 	}
 	
 	
-	public static void configureCapturedCheckersImages(boolean capturedWhiteOrBlack) {
+	public static void addCapturedChecker(boolean capturedWhiteOrBlack) {
 		if (capturedWhiteOrBlack == Constants.WHITE) {
-			ImageIcon checkerImage = CheckersGUI.prepareCheckerIcon(Constants.WHITE_PIECE_IMG_PATH, Constants.CAPTURED_PIECE_PIXEL_SIZE);
-			CheckersGUI.capturedCheckersImages[checkerBoard.getWhiteCapturedCheckersCounter()].setIcon(checkerImage);
+			ImageIcon checkerImage = prepareCheckerIcon(Constants.WHITE_PIECE_IMG_PATH, Constants.CAPTURED_PIECE_PIXEL_SIZE);
+			capturedCheckersImages[checkerBoard.getWhiteCapturedCheckersCounter()].setIcon(checkerImage);
 		} else if (capturedWhiteOrBlack == Constants.BLACK) {
-			ImageIcon checkerImage = CheckersGUI.prepareCheckerIcon(Constants.BLACK_PIECE_IMG_PATH, Constants.CAPTURED_PIECE_PIXEL_SIZE);
-			CheckersGUI.capturedCheckersImages[31 - checkerBoard.getBlackCapturedCheckersCounter() - 1].setIcon(checkerImage);
+			ImageIcon checkerImage = prepareCheckerIcon(Constants.BLACK_PIECE_IMG_PATH, Constants.CAPTURED_PIECE_PIXEL_SIZE);
+			capturedCheckersImages[31 - checkerBoard.getBlackCapturedCheckersCounter() - 1].setIcon(checkerImage);
 		}
 
 		setScoreMessage();
@@ -1517,7 +1517,7 @@ public class CheckersGUI {
 			}
 		}
 		
-		ImageIcon checkerImage = CheckersGUI.prepareCheckerIcon(imagePath, Constants.CHESS_SQUARE_PIXEL_SIZE);
+		ImageIcon checkerImage = prepareCheckerIcon(imagePath, Constants.CHESS_SQUARE_PIXEL_SIZE);
 		
 		// int column = (int) Character.toUpperCase(position.charAt(0)) - 65;
 		// int row = N - Character.getNumericValue(position.charAt(1));
@@ -1697,7 +1697,7 @@ public class CheckersGUI {
 	public static void main(String[] args) {
 		@SuppressWarnings("unused")
 		CheckersGUI cbg = new CheckersGUI(TITLE);
-		CheckersGUI.placeCheckersToCheckerBoard();
+		placeCheckersToCheckerBoard();
 		
 		System.out.println(checkerBoard);
 	}

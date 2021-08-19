@@ -253,17 +253,21 @@ public class CheckerBoard {
  	 		if (capturePositions.size() > 0) {
 
 				if (checker.getAllegiance() == Allegiance.WHITE && capturePositions.size() > 0) {
-					score += capturePositions.size();
-					if (displayMove) {
-						CheckersGUI.configureCapturedCheckersImages(Constants.BLACK);
+					this.score += capturePositions.size();
+					for (int i = 0; i < capturePositions.size(); i++) {
+						if (displayMove) {
+							CheckersGUI.addCapturedChecker(Constants.BLACK);
+						}
+						this.blackCapturedCheckersCounter++;
 					}
-					this.blackCapturedCheckersCounter++;
 				} else if (checker.getAllegiance() == Allegiance.BLACK && capturePositions.size() > 0) {
-					score -= capturePositions.size();
-					if (displayMove) {
-						CheckersGUI.configureCapturedCheckersImages(Constants.WHITE);
+					this.score -= capturePositions.size();
+					for (int i=0; i<capturePositions.size(); i++) {
+						if (displayMove) {
+							CheckersGUI.addCapturedChecker(Constants.WHITE);
+						}
+						this.whiteCapturedCheckersCounter++;
 					}
-					this.whiteCapturedCheckersCounter++;
 				}
 
  	 		}

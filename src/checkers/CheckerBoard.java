@@ -244,9 +244,9 @@ public class CheckerBoard {
 
  			// Increase the halfMoveClock if no capture has occurred.
  	 		if (capturePositions.size() == 0) {
- 	 			halfMoveClock++;
+				this.halfMoveClock++;
  	 		} else {  // a capture has occurred
- 	 			halfMoveClock = 0;
+				this.halfMoveClock = 0;
  	 		}
 
  	 		// If a checker capture has occurred.

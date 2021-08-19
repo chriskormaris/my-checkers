@@ -1419,7 +1419,7 @@ public class CheckersGUI {
 
 	private static void aiVsAiMove(MiniMaxAi ai) {
 
-		Allegiance allegiance = ai.getAiPlayer() == Constants.WHITE ? Allegiance.WHITE : Allegiance.BLACK;
+		Allegiance allegiance = (ai.getAiPlayer() == Constants.WHITE) ? Allegiance.WHITE : Allegiance.BLACK;
 
 		previousCheckerBoards.push(new CheckerBoard(checkerBoard));
 		

@@ -1388,7 +1388,7 @@ public class CheckersGUI {
 				
 		while (!isGameOver) {
 			System.out.println(turnTextPane.getText());
-			aiVsAiMove(ai1, Allegiance.WHITE);
+			aiVsAiMove(ai1);
 			
 			if (!isGameOver) {
 				System.out.println(turnTextPane.getText());
@@ -1399,7 +1399,7 @@ public class CheckersGUI {
 					e.printStackTrace();
 				}
 				
-				aiVsAiMove(ai2, Allegiance.BLACK);
+				aiVsAiMove(ai2);
 			}
 			
 			if (!isGameOver) {
@@ -1417,7 +1417,9 @@ public class CheckersGUI {
 	}
 	
 
-	private static void aiVsAiMove(MiniMaxAi ai, Allegiance allegiance) {
+	private static void aiVsAiMove(MiniMaxAi ai) {
+
+		Allegiance allegiance = ai.getAiPlayer() == Constants.WHITE ? Allegiance.WHITE : Allegiance.BLACK;
 
 		previousCheckerBoards.push(new CheckerBoard(checkerBoard));
 		

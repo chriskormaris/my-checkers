@@ -52,7 +52,7 @@ public class CheckersGUI {
 	public static JPanel checkerBoardPanel;
 	public static JPanel capturedCheckersPanel;
 	
-	public static String firstTurnText = "Move number: 1. White plays first.";
+	public static String firstTurnText = "Turn: 1. White plays first.";
 	public static JTextPane turnTextPane = new JTextPane();
 	
 	public static String zeroScoreText = "Score: 0";
@@ -345,7 +345,7 @@ public class CheckersGUI {
 		if (checkerBoard.getHalfMoveNumber() == 1) {
     		turnTextPane.setText(firstTurnText);
         } else {
-            String turnMessage = "Move number: " + (int) Math.ceil((float) checkerBoard.getHalfMoveNumber() / 2) + ". ";
+            String turnMessage = "Turn: " + (int) Math.ceil((float) checkerBoard.getHalfMoveNumber() / 2) + ". ";
             turnMessage += (checkerBoard.whitePlays()) ? "White plays." : "Black plays.";
 
     		turnTextPane.setText(turnMessage);

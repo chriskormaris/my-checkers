@@ -773,7 +773,7 @@ public class CheckerBoard {
 	}
 	
 	public boolean checkForNoCheckerCaptureDraw() {
-		return this.halfMoveClock >= Constants.NO_PIECE_CAPTURE_DRAW_HALF_MOVES_LIMIT;
+		return this.halfMoveClock >= Constants.NO_PIECE_CAPTURE_DRAW_MOVES_LIMIT * 2;
 	}
 
 	public int getWhiteCapturedCheckersCounter() {

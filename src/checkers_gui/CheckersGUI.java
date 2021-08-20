@@ -1078,7 +1078,7 @@ public class CheckersGUI {
 				if (gameParameters.getGameMode() == GameMode.HUMAN_VS_HUMAN) {
 					setTurnMessage();
 				}
-								
+
                 if (gameParameters.getGameMode() == GameMode.HUMAN_VS_AI) {
 
                     /* MiniMax AI implementation here. */

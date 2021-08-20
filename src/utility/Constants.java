@@ -15,7 +15,7 @@ public class Constants {
 	public static final int DEFAULT_HEIGHT = (int) SCREEN_SIZE.getHeight() - 60;
 	public static final int DEFAULT_WIDTH = DEFAULT_HEIGHT + 40;
 
-	public static final int CHESS_SQUARE_PIXEL_SIZE = 48;
+	public static final int CHECKER_SQUARE_PIXEL_SIZE = 48;
 	public static final int CAPTURED_PIECE_PIXEL_SIZE = 16;
 
 	/* the default number of rows, (this may not always be 8) */

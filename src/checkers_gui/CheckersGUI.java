@@ -89,7 +89,7 @@ public class CheckersGUI {
 	// of the JButton array "checkerBoardSquares".
 	public static CheckerBoard checkerBoard = new CheckerBoard();
 
-	public static CheckerBoard savedCheckerBoard;
+	public static String savedStartingPosition;
 
 	public static String startingPosition = "";
 	public static String endingPosition = "";
@@ -121,7 +121,11 @@ public class CheckersGUI {
 	public static boolean isCheckersGui2;
 
 	public static JLabel[] aiVsAiNewCapturedCheckersImages;
-	
+
+	// These stack of 2d "Checker" arrays is used to check for a threefold repetition of a checker board position.
+	public static Stack<Checker[][]> halfMoveGameBoards = new Stack<>();
+	public static Stack<Checker[][]> redoHalfMoveGameBoards = new Stack<>();
+
 	public static GameResult gameResult;
 
 	// public static int whiteMinimaxAiMoveElapsedSecs;
@@ -258,16 +262,15 @@ public class CheckersGUI {
 
 		saveCheckpointItem.addActionListener(e -> {
             if (!checkerBoard.isTerminalState()) {
-                savedCheckerBoard = new CheckerBoard(checkerBoard);
-                loadCheckpointItem.setEnabled(true);
+				savedStartingPosition = PositionUtilities.getPositionFromCheckerBoard(checkerBoard);
+				loadCheckpointItem.setEnabled(true);
             }
         });
 		
 		loadCheckpointItem.addActionListener(e -> {				
-            if (savedCheckerBoard != null) {
-                startNewGame();
-				checkerBoard = savedCheckerBoard;
-				placeCheckersToCheckerBoard(checkerBoard);
+            if (savedStartingPosition != null) {
+				startNewGame();
+				placeCheckersToCheckerBoard(savedStartingPosition);
             }
         });
 
@@ -287,7 +290,7 @@ public class CheckersGUI {
             } catch (IOException ex) {
                 ex.printStackTrace();
             }
-            Image dImg = img.getScaledInstance(Constants.CHESS_SQUARE_PIXEL_SIZE, Constants.CHESS_SQUARE_PIXEL_SIZE, Image.SCALE_SMOOTH);
+            Image dImg = img.getScaledInstance(Constants.CHECKER_SQUARE_PIXEL_SIZE, Constants.CHECKER_SQUARE_PIXEL_SIZE, Image.SCALE_SMOOTH);
             ImageIcon icon1 = new ImageIcon(dImg);
             
             JOptionPane.showMessageDialog(frame, label, "About", PLAIN_MESSAGE, icon1);
@@ -443,7 +446,10 @@ public class CheckersGUI {
 			redoCapturedCheckersImages.push(newCapturedCheckersImages);
 			
 			checkerBoard = previousCheckerBoards.pop();
-			
+
+			Checker[][] halfMoveGameBoard = halfMoveGameBoards.pop();
+			redoHalfMoveGameBoards.push(Utilities.copyGameBoard(halfMoveGameBoard));
+			// System.out.println("size of halfMoveGameBoards: " + halfMoveGameBoards.size());
 
 			// Display the "undo" captured checkers icons.
 			initializeCapturedCheckersPanel();
@@ -508,7 +514,10 @@ public class CheckersGUI {
 			}
 			
 			previousCheckerBoards.push(new CheckerBoard(checkerBoard));
-			
+
+			Checker[][] halfMoveGameBoard = redoHalfMoveGameBoards.pop();
+			halfMoveGameBoards.push(Utilities.copyGameBoard(halfMoveGameBoard));
+			// System.out.println("size of halfMoveGameBoards: " + halfMoveGameBoards.size());
 
 			// Push to the previousCapturedCheckersImages Stack.
 			JLabel[] newCapturedCheckersImages = new JLabel[31];
@@ -518,7 +527,6 @@ public class CheckersGUI {
 			previousCapturedCheckersImages.push(newCapturedCheckersImages);
 			
 			CheckerBoard redoCheckerBoard = redoCheckerBoards.pop();
-			
 
 			// Display the "redo" captured checkers icons.
 			initializeCapturedCheckersPanel();
@@ -538,7 +546,13 @@ public class CheckersGUI {
 				}
 			}
 
+			boolean isHalfMoveGameOver = checkForHalfMoveGameOver();
+
 			checkerBoard = redoCheckerBoard;
+
+			if (!isHalfMoveGameOver) {
+				checkForGameOver();
+			}
 
 			System.out.println();
 			System.out.println(checkerBoard);
@@ -650,7 +664,7 @@ public class CheckersGUI {
 				// Our checkers are 64x64 px in size, so we'll
 				// "fill this in" using a transparent icon...
 				ImageIcon icon = new ImageIcon(new BufferedImage(
-						Constants.CHESS_SQUARE_PIXEL_SIZE, Constants.CHESS_SQUARE_PIXEL_SIZE, BufferedImage.TYPE_INT_ARGB));
+						Constants.CHECKER_SQUARE_PIXEL_SIZE, Constants.CHECKER_SQUARE_PIXEL_SIZE, BufferedImage.TYPE_INT_ARGB));
 				button.setIcon(icon);
 				
 				Color color = getColorByRowCol(i, j);
@@ -835,6 +849,8 @@ public class CheckersGUI {
 		redoCheckerBoards.clear();
 		redoCapturedCheckersImages.clear();
 
+		halfMoveGameBoards.clear();
+		redoHalfMoveGameBoards.clear();
 
 		startingButtonIsClicked = false;
 		
@@ -1022,6 +1038,11 @@ public class CheckersGUI {
 					Move move = new Move(startingPosition, endingPosition, capturePositions);
 					checkerBoard.makeMove(move, true);
 
+					// Store the checker board of the HalfMove that was just made.
+					Checker[][] halfMoveGameBoard = Utilities.copyGameBoard(checkerBoard.getGameBoard());
+					halfMoveGameBoards.push(halfMoveGameBoard);
+					// System.out.println("size of halfMoveGameBoards: " + halfMoveGameBoards.size());
+
 					hideHintPositions(hintPositions);
 				}
 				
@@ -1168,6 +1189,65 @@ public class CheckersGUI {
 			// System.out.println("dialogResult:" + dialogResult);
 			if (dialogResult == JOptionPane.YES_OPTION) {
 				gameResult = GameResult.NO_CAPTURE_DRAW;
+				showDeclareDrawDialog();
+				return true;
+			}
+
+		}
+
+		return checkForHalfMoveGameOver();
+	}
+
+
+	public static boolean checkForThreefoldRepetitionDraw() {
+
+		if (!halfMoveGameBoards.isEmpty()) {
+			int N = halfMoveGameBoards.size();
+			for (int i=0; i<N - 1; i++) {
+				int numOfRepeats = 0;
+				for (int j=i; j<N; j++) {
+					// Skip the iteration where i=j,
+					// and the last iteration, if the number of repeats found is less than 2.
+					// The number of comparisons will be: (N 2) = N * (N-1) / 2
+					if (i != j && !(numOfRepeats < 2 && j == N - 1)) {
+						// System.out.println("i: " + i + ", j: " + j);
+						Checker[][] halfMoveGameBoard1 = halfMoveGameBoards.get(i);
+						Checker[][] halfMoveGameBoard2 = halfMoveGameBoards.get(j);
+						if (Utilities.checkEqualGameBoards(halfMoveGameBoard1, halfMoveGameBoard2)) {
+							// System.out.println("i: " + i + ", j: " + j);
+							// CheckerBoard.printCheckerBoard(halfMoveGameBoard1);
+							numOfRepeats++;
+						}
+					}
+				}
+				// System.out.println("numOfRepeats: " + numOfRepeats);
+				if (numOfRepeats >= 3) return true;
+			}
+		}
+
+		return false;
+	}
+
+
+	private static boolean checkForHalfMoveGameOver() {
+
+		// Three-fold repetition draw rule implementation.
+		// This situation occurs when we end up with the same checker board position 3 different times
+		// at any time in the game, not necessarily successively.
+		if (checkForThreefoldRepetitionDraw()) {
+			int dialogResult = -1;
+
+			if (!checkerBoard.whitePlays() && gameParameters.getHumanPlayerAllegiance() == Allegiance.WHITE
+					|| !checkerBoard.blackPlays() && gameParameters.getHumanPlayerAllegiance() == Allegiance.BLACK
+					|| gameParameters.getGameMode() == GameMode.AI_VS_AI) {
+				dialogResult = JOptionPane.showConfirmDialog(gui,
+						"Threefold repetition of the same checker board position has occurred! "
+								+ "Do you want to declare a draw?", "Draw", JOptionPane.YES_NO_OPTION);
+			}
+
+			// System.out.println("dialogResult:" + dialogResult);
+			if (dialogResult == JOptionPane.YES_OPTION) {
+				gameResult = GameResult.THREEFOLD_REPETITION_DRAW;
 				showDeclareDrawDialog();
 				return true;
 			}
@@ -1436,6 +1516,7 @@ public class CheckersGUI {
 		} else {
 			randomAiMove(allegiance);
 		}
+		halfMoveGameBoards.push(Utilities.copyGameBoard(checkerBoard.getGameBoard()));
 
 		setTurnMessage();
 		setScoreMessage();
@@ -1519,7 +1600,7 @@ public class CheckersGUI {
 			}
 		}
 		
-		ImageIcon checkerImage = prepareCheckerIcon(imagePath, Constants.CHESS_SQUARE_PIXEL_SIZE);
+		ImageIcon checkerImage = prepareCheckerIcon(imagePath, Constants.CHECKER_SQUARE_PIXEL_SIZE);
 		
 		// int column = (int) Character.toUpperCase(position.charAt(0)) - 65;
 		// int row = N - Character.getNumericValue(position.charAt(1));
@@ -1552,7 +1633,7 @@ public class CheckersGUI {
 		// Our checkers are 64x64 px in size, so we'll
 		// 'fill this in' using a transparent icon.
 		ImageIcon icon = new ImageIcon(new BufferedImage(
-				Constants.CHESS_SQUARE_PIXEL_SIZE, Constants.CHESS_SQUARE_PIXEL_SIZE, BufferedImage.TYPE_INT_ARGB));
+				Constants.CHECKER_SQUARE_PIXEL_SIZE, Constants.CHECKER_SQUARE_PIXEL_SIZE, BufferedImage.TYPE_INT_ARGB));
 		
 		if (gameParameters.getGameMode() == GameMode.HUMAN_VS_AI && gameParameters.getHumanPlayerAllegiance() == Allegiance.BLACK) {
 			checkerBoardSquares[row][checkerBoard.getNumOfColumns() - 1 - column].setIcon(icon);
@@ -1598,6 +1679,9 @@ public class CheckersGUI {
 		placeCheckerToPosition("H8", new checker.Piece(Allegiance.BLACK));
 
 		setTurnMessage();
+
+		Checker[][] halfMoveGameBoard = Utilities.copyGameBoard(checkerBoard.getGameBoard());
+		halfMoveGameBoards.push(halfMoveGameBoard);
 	}
 	
 	
@@ -1611,6 +1695,9 @@ public class CheckersGUI {
 		}
 
 		setTurnMessage();
+
+		Checker[][] halfMoveGameBoard = Utilities.copyGameBoard(checkerBoard.getGameBoard());
+		halfMoveGameBoards.push(halfMoveGameBoard);
 	}
 
 	
@@ -1631,6 +1718,9 @@ public class CheckersGUI {
         }
 
         setTurnMessage();
+
+		Checker[][] halfMoveGameBoard = Utilities.copyGameBoard(checkerBoard.getGameBoard());
+		halfMoveGameBoards.push(halfMoveGameBoard);
     }
     
     
@@ -1642,7 +1732,7 @@ public class CheckersGUI {
 				// Our checkers are 64x64 px in size, so we'll
 				// 'fill this in' using a transparent icon.
 				ImageIcon icon = new ImageIcon(new BufferedImage(
-						Constants.CHESS_SQUARE_PIXEL_SIZE, Constants.CHESS_SQUARE_PIXEL_SIZE, BufferedImage.TYPE_INT_ARGB));
+						Constants.CHECKER_SQUARE_PIXEL_SIZE, Constants.CHECKER_SQUARE_PIXEL_SIZE, BufferedImage.TYPE_INT_ARGB));
 				checkerBoardSquares[i][j].setIcon(icon);
 				
 				Color color = getColorByRowCol(i, j);

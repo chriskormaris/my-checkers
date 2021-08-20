@@ -546,14 +546,6 @@ public class CheckersGUI {
 				}
 			}
 
-			boolean isHalfMoveGameOver = checkForHalfMoveGameOver();
-
-			checkerBoard = redoCheckerBoard;
-
-			if (!isHalfMoveGameOver) {
-				checkForGameOver();
-			}
-
 			System.out.println();
 			System.out.println(checkerBoard);
 			
@@ -563,6 +555,8 @@ public class CheckersGUI {
 			if (undoItem != null) {
 				undoItem.setEnabled(true);
 			}
+
+			checkForGameOver();
 		}
 	}
 	
@@ -1102,7 +1096,6 @@ public class CheckersGUI {
                 }
                 
 				setScoreMessage();
-				
 			}
 		}
 	}

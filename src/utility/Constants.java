@@ -29,8 +29,8 @@ public class Constants {
 	/* this could be 1, 2 or 3 at maximum */
 	public static final int DEFAULT_MAX_DEPTH = 2;
 
-	public static final int NO_PIECE_CAPTURE_DRAW_MOVES_LIMIT = 50;
-	public static final int MIDDLE_GAME_MOVES_THRESHOLD = 12;
+	public static final int NO_CAPTURE_DRAW_MOVES_LIMIT = 50;
+	// public static final int MIDDLE_GAME_MOVES_THRESHOLD = 12;
 
 	public static final long AI_MOVE_MILLISECONDS = 250;
 

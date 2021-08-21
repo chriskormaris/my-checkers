@@ -30,7 +30,9 @@ public class Constants {
 	public static final int DEFAULT_MAX_DEPTH = 2;
 
 	public static final int NO_CAPTURE_DRAW_MOVES_LIMIT = 50;
+	public static final int NO_CAPTURE_DRAW_HALF_MOVES_LIMIT = NO_CAPTURE_DRAW_MOVES_LIMIT * 2;
 	// public static final int MIDDLE_GAME_MOVES_THRESHOLD = 12;
+	// public static final int MIDDLE_GAME_HALF_MOVES_THRESHOLD = MIDDLE_GAME_MOVES_THRESHOLD * 2;
 
 	public static final long AI_MOVE_MILLISECONDS = 250;
 
@@ -85,8 +87,8 @@ public class Constants {
 	public static final double PIECE_VALUE = 1;
 	public static final double KING_VALUE = 10;
 
-	public static final double MOBILITY_MULTIPLIER = 1;
-	public static final double ATTACK_MULTIPLIER = 1;
+	// public static final double MOBILITY_MULTIPLIER = 1;
+	// public static final double ATTACK_MULTIPLIER = 1;
 	public static final double WIN_VALUE = Integer.MAX_VALUE;
 
 	public static final String RULES =

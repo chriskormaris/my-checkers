@@ -2,7 +2,7 @@ package checker;
 
 import java.util.*;
 
-import checkers.CheckerBoard;
+import checker_board.CheckerBoard;
 import enumeration.Allegiance;
 
 

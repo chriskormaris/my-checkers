@@ -1,8 +1,8 @@
 package checkers_gui;
 
 
-import checkers.CheckerBoard;
-import checkers.Move;
+import checker_board.CheckerBoard;
+import checker_board.Move;
 import enumeration.*;
 import minimax_ai.MiniMaxAi;
 import checker.Checker;
@@ -402,9 +402,8 @@ public class CheckersGUI {
 
 		    	updateMinimaxAiMoveElapsedSecs();
 				
-				frame.paint(frame.getGraphics());
-				frame.revalidate();
-				frame.repaint();
+				checkerBoardPanel.revalidate();
+				checkerBoardPanel.repaint();
 		    }
 		}, 0, 1000);
 		
@@ -1411,9 +1410,8 @@ public class CheckersGUI {
 
 		setTurnMessage();
 
-		frame.paint(frame.getGraphics());
-		frame.revalidate();
-		frame.repaint();
+		checkerBoardPanel.revalidate();
+		checkerBoardPanel.repaint();
 
 		Move aiMove;
 		if (checkerBoard.whitePlays()) {
@@ -1485,7 +1483,6 @@ public class CheckersGUI {
 	
 
 	private static void aiVsAiMove(MiniMaxAi ai) {
-
 		Allegiance allegiance = (ai.getAiPlayer() == Constants.WHITE) ? Allegiance.WHITE : Allegiance.BLACK;
 
 		previousCheckerBoards.push(new CheckerBoard(checkerBoard));
@@ -1507,10 +1504,9 @@ public class CheckersGUI {
 
 		setTurnMessage();
 		setScoreMessage();
-		
-		frame.paint(frame.getGraphics());
-		frame.revalidate();
-		frame.repaint();
+
+		checkerBoardPanel.revalidate();
+		checkerBoardPanel.repaint();
 	}
 
 

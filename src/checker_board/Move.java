@@ -1,4 +1,4 @@
-package checkers;
+package checker_board;
 
 import java.util.ArrayList;
 import java.util.HashSet;

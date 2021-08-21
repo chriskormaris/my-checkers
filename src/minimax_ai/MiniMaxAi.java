@@ -4,8 +4,8 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
 
-import checkers.CheckerBoard;
-import checkers.Move;
+import checker_board.CheckerBoard;
+import checker_board.Move;
 import utility.Constants;
 
 public class MiniMaxAi {

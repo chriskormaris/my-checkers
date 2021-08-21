@@ -1,4 +1,4 @@
-import checkers.CheckerBoard;
+import checker_board.CheckerBoard;
 import checkers_gui.CheckersGUI;
 import org.junit.jupiter.api.Test;
 

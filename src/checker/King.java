@@ -1,6 +1,6 @@
 package checker;
 
-import checkers.CheckerBoard;
+import checker_board.CheckerBoard;
 import enumeration.Allegiance;
 import utility.Constants;
 import utility.Utilities;

@@ -4,7 +4,7 @@ import java.util.*;
 import java.util.stream.Collectors;
 import java.util.stream.IntStream;
 
-import checkers.CheckerBoard;
+import checker_board.CheckerBoard;
 import enumeration.Allegiance;
 import utility.Constants;
 import utility.Utilities;

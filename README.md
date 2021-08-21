@@ -1,6 +1,6 @@
 # My Checkers #
 
-A traditional checkers game implementation using Minimax AI, with Alpha-Beta Pruning. 
+A traditional checker_board game implementation using Minimax AI, with Alpha-Beta Pruning. 
 
 © Created by: Christos Kormaris, Athens 2021
 

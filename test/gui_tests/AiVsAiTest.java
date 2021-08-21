@@ -1,3 +1,5 @@
+package gui_tests;
+
 import gui.CheckersGUI;
 import checker_board.CheckerBoard;
 import enumeration.GameMode;

@@ -1,3 +1,5 @@
+package gui_tests;
+
 import checker_board.CheckerBoard;
 import gui.CheckersGUI;
 import org.junit.jupiter.api.Test;

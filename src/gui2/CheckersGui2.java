@@ -1,4 +1,4 @@
-package checkers_gui2;
+package gui2;
 
 
 import java.awt.Dimension;
@@ -7,10 +7,9 @@ import java.awt.Toolkit;
 
 /*  www.java2s.com*/
 import javax.swing.JFrame;
-import javax.swing.JLabel;
 import javax.swing.JPanel;
 
-import checkers_gui.CheckersGUI;
+import gui.CheckersGUI;
 import enumeration.GameMode;
 import minimax_ai.MiniMaxAi;
 import utility.Constants;

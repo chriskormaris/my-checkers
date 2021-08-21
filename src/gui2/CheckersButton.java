@@ -1,10 +1,10 @@
-package checkers_gui2;
+package gui2;
 
 import java.awt.Color;
 
 import javax.swing.JButton;
 
-import checkers_gui.CheckersGUI;
+import gui.CheckersGUI;
 
 
 public class CheckersButton extends JButton {

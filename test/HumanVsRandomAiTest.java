@@ -1,5 +1,5 @@
 import checker_board.CheckerBoard;
-import checkers_gui.CheckersGUI;
+import gui.CheckersGUI;
 import enumeration.AiType;
 import enumeration.GameMode;
 import org.junit.jupiter.api.Test;

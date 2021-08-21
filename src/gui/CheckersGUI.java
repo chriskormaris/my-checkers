@@ -1,4 +1,4 @@
-package checkers_gui;
+package gui;
 
 
 import checker_board.CheckerBoard;

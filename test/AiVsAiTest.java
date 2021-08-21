@@ -1,4 +1,4 @@
-import checkers_gui.CheckersGUI;
+import gui.CheckersGUI;
 import checker_board.CheckerBoard;
 import enumeration.GameMode;
 import org.junit.jupiter.api.Test;

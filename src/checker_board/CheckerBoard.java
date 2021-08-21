@@ -4,7 +4,7 @@ import java.util.*;
 
 import javax.swing.JOptionPane;
 
-import checkers_gui.CheckersGUI;
+import gui.CheckersGUI;
 import enumeration.Allegiance;
 import checker.Checker;
 import checker.King;

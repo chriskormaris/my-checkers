@@ -410,7 +410,8 @@ public class CheckersGUI {
 		return timer;
 	}
 	*/
-	
+
+
 	private static void undoLastMove() {
 		if (!previousCheckerBoards.isEmpty()) {
 			System.out.println("Undo is pressed!");

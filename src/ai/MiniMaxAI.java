@@ -1,4 +1,4 @@
-package minimax_ai;
+package ai;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -8,22 +8,23 @@ import checker_board.CheckerBoard;
 import checker_board.Move;
 import utility.Constants;
 
-public class MiniMaxAi {
+public class MiniMaxAI extends AI {
 
 	// Variable that holds the maximum depth the MiniMaxAi algorithm will reach for this player.
 	private int maxDepth;
 
-    // Variable that holds which player played last; the opposite player of the one that plays.
-	private boolean aiPlayer;
+	private boolean alphaBeta;
 
-	public MiniMaxAi() {
+	public MiniMaxAI() {
+        super(Constants.BLACK);
 		maxDepth = 2;
-		aiPlayer = Constants.BLACK;
+        alphaBeta = true;
 	}
 	
-	public MiniMaxAi(int maxDepth, boolean aiPlayer) {
+	public MiniMaxAI(int maxDepth, boolean aiPlayer, boolean alphaBeta) {
+        super(aiPlayer);
 		this.maxDepth = maxDepth;
-		this.aiPlayer = aiPlayer;
+        this.alphaBeta = true;
 	}
 
 	public int getMaxDepth() {
@@ -34,18 +35,27 @@ public class MiniMaxAi {
 		this.maxDepth = maxDepth;
 	}
 
-	public boolean getAiPlayer() {
-		return aiPlayer;
-	}
+    public boolean isAlphaBeta() {
+        return alphaBeta;
+    }
 
-	public void setAiPlayer(boolean aiPlayer) {
-		this.aiPlayer = aiPlayer;
-	}
-	
+    public void setAlphaBeta(boolean alphaBeta) {
+        this.alphaBeta = alphaBeta;
+    }
+
+    @Override
+    public Move getNextMove(CheckerBoard checkerBoard) {
+        if (alphaBeta) {
+            return miniMaxAlphaBeta(checkerBoard);
+        } else {
+            return miniMax(checkerBoard);
+        }
+    }
+
     // Initiates the minimax algorithm
 	public Move miniMax(CheckerBoard checkerBoard) {
         // If White plays, then it wants to maximize the heuristics value.
-        if (aiPlayer == Constants.WHITE) {
+        if (getAiPlayer() == Constants.WHITE) {
             return max(new CheckerBoard(checkerBoard), 0);
         }
         // If Black plays, then it wants to minimize the heuristics value.
@@ -134,7 +144,7 @@ public class MiniMaxAi {
 	// Initiates the minimax Alpha-Beta Pruning algorithm
 	public Move miniMaxAlphaBeta(CheckerBoard checkerBoard) {
         // If White plays, then it wants to maximize the heuristics value.
-        if (aiPlayer == Constants.WHITE) {
+        if (getAiPlayer() == Constants.WHITE) {
         	
         	Move maxMove = maxAlphaBeta(new CheckerBoard(checkerBoard), 0, Double.MAX_VALUE, Integer.MIN_VALUE);
         	// System.out.println("miniMax maxMove -> " + maxMove);

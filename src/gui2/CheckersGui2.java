@@ -9,9 +9,11 @@ import java.awt.Toolkit;
 import javax.swing.JFrame;
 import javax.swing.JPanel;
 
+import ai.RandomChoiceAI;
+import enumeration.AiType;
 import gui.CheckersGUI;
 import enumeration.GameMode;
-import minimax_ai.MiniMaxAi;
+import ai.MiniMaxAI;
 import utility.Constants;
 
 
@@ -33,9 +35,13 @@ public class CheckersGui2 extends JPanel {
 	public CheckersGui2() {
 		super(new GridLayout(CheckersGUI.NUM_OF_ROWS+2, CheckersGUI.NUM_OF_COLUMNS+2));
 		// CheckersGUI.gameParameters.getGameMode() = Constants.HumanVsRandomAi;
-		
+
 		if (CheckersGUI.gameParameters.getGameMode() == GameMode.HUMAN_VS_AI) {
-			CheckersGUI.ai = new MiniMaxAi(CheckersGUI.gameParameters.getAi1MaxDepth(), Constants.BLACK);
+			if (CheckersGUI.gameParameters.getAiType() == AiType.MINIMAX_AI) {
+				CheckersGUI.miniMaxAI = new MiniMaxAI(CheckersGUI.gameParameters.getAi1MaxDepth(), Constants.BLACK, true);
+			} else if (CheckersGUI.gameParameters.getAiType() == AiType.RANDOM_AI) {
+				CheckersGUI.randomChoiceAI = new RandomChoiceAI(Constants.BLACK);
+			}
 		}
 		
 		CheckersGUI.configureGuiStyle();

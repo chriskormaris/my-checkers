@@ -1,10 +1,12 @@
 package gui;
 
 
+import ai.AI;
+import ai.RandomChoiceAI;
 import checker_board.CheckerBoard;
 import checker_board.Move;
 import enumeration.*;
-import minimax_ai.MiniMaxAi;
+import ai.MiniMaxAI;
 import checker.Checker;
 import checker.EmptyTile;
 import checker.King;
@@ -25,7 +27,6 @@ import java.io.File;
 import java.io.FileWriter;
 import java.io.IOException;
 import java.util.*;
-import java.util.List;
 
 import static javax.swing.JOptionPane.PLAIN_MESSAGE;
 import static javax.swing.JOptionPane.QUESTION_MESSAGE;
@@ -109,10 +110,10 @@ public class CheckersGUI {
 	public static boolean buttonsEnabled = true;
 	
 	// This variable is used for the implementation of "Human Vs MiniMax AI".
-	public static MiniMaxAi ai;
+	public static AI miniMaxAI;
 	
 	// This variable is used for the implementation of "Human Vs Random AI".
-	public static Allegiance randomAiAllegiance;
+	public static AI randomChoiceAI;
 	
 	// This variable is used for the implementation of MiniMax AI Vs MiniMax AI.
 	public static boolean isGameOver;
@@ -144,11 +145,19 @@ public class CheckersGUI {
 		
 		initializeGui();
 		
-		if (gameParameters.getGameMode() == GameMode.HUMAN_VS_AI && gameParameters.getAiType() == AiType.MINIMAX_AI) {
-			if (gameParameters.getHumanPlayerAllegiance() == Allegiance.WHITE) {
-				ai = new MiniMaxAi(gameParameters.getAi1MaxDepth(), Constants.BLACK);
-			} else if (gameParameters.getHumanPlayerAllegiance() == Allegiance.BLACK) {
-				ai = new MiniMaxAi(gameParameters.getAi1MaxDepth(), Constants.WHITE);
+		if (gameParameters.getGameMode() == GameMode.HUMAN_VS_AI) {
+			if (gameParameters.getAiType() == AiType.MINIMAX_AI) {
+				if (gameParameters.getHumanPlayerAllegiance() == Allegiance.WHITE) {
+					miniMaxAI = new MiniMaxAI(gameParameters.getAi1MaxDepth(), Constants.BLACK, true);
+				} else if (gameParameters.getHumanPlayerAllegiance() == Allegiance.BLACK) {
+					miniMaxAI = new MiniMaxAI(gameParameters.getAi1MaxDepth(), Constants.WHITE, true);
+				}
+			} else if (gameParameters.getAiType() == AiType.RANDOM_AI) {
+				if (gameParameters.getHumanPlayerAllegiance() == Allegiance.WHITE) {
+					randomChoiceAI = new RandomChoiceAI(Constants.BLACK);
+				} else if (gameParameters.getHumanPlayerAllegiance() == Allegiance.BLACK) {
+					randomChoiceAI = new RandomChoiceAI(Constants.WHITE);
+				}
 			}
 		}
 
@@ -807,14 +816,13 @@ public class CheckersGUI {
 		System.out.println();
 		System.out.println(checkerBoard);
 		
-		if (gameParameters.getGameMode() == GameMode.HUMAN_VS_AI 
-				&& gameParameters.getAiType() == AiType.MINIMAX_AI
+		if (gameParameters.getGameMode() == GameMode.HUMAN_VS_AI
 				&& gameParameters.getHumanPlayerAllegiance() == Allegiance.BLACK) {
-			minimaxAiMove(ai);
-		} else if (gameParameters.getGameMode() == GameMode.HUMAN_VS_AI 
-				&& gameParameters.getAiType() == AiType.RANDOM_AI
-				&& gameParameters.getHumanPlayerAllegiance() == Allegiance.BLACK) {
-			randomAiMove(Allegiance.WHITE);
+			if (gameParameters.getAiType() == AiType.MINIMAX_AI) {
+				aiMove(miniMaxAI);
+			} else if (gameParameters.getAiType() == AiType.RANDOM_AI) {
+				aiMove(randomChoiceAI);
+			}
 		} else if (gameParameters.getGameMode() == GameMode.AI_VS_AI) {
 			playAiVsAi();
 		}
@@ -860,15 +868,15 @@ public class CheckersGUI {
 		if (gameParameters.getGameMode() == GameMode.HUMAN_VS_AI) {
 			if (gameParameters.getAiType() == AiType.MINIMAX_AI) {
 				if (gameParameters.getHumanPlayerAllegiance() == Allegiance.WHITE) {
-					ai = new MiniMaxAi(gameParameters.getAi1MaxDepth(), Constants.BLACK);
+					miniMaxAI = new MiniMaxAI(gameParameters.getAi1MaxDepth(), Constants.BLACK, true);
 				} else if (gameParameters.getHumanPlayerAllegiance() == Allegiance.BLACK) {
-					ai = new MiniMaxAi(gameParameters.getAi1MaxDepth(), Constants.WHITE);
+					miniMaxAI = new MiniMaxAI(gameParameters.getAi1MaxDepth(), Constants.WHITE, true);
 				}
 			} else if (gameParameters.getAiType() == AiType.RANDOM_AI) {
 				if (gameParameters.getHumanPlayerAllegiance() == Allegiance.WHITE) {
-					randomAiAllegiance = Allegiance.BLACK;
+					randomChoiceAI = new RandomChoiceAI(Constants.BLACK);
 				} else if (gameParameters.getHumanPlayerAllegiance() == Allegiance.BLACK) {
-					randomAiAllegiance = Allegiance.WHITE;
+					randomChoiceAI = new RandomChoiceAI(Constants.WHITE);
 				}
 			}
 		}
@@ -1084,13 +1092,13 @@ public class CheckersGUI {
                     /* MiniMax AI implementation here. */
                     if (gameParameters.getAiType() == AiType.MINIMAX_AI) {
                         // System.out.println("INSIDE MINIMAX AI");
-                        minimaxAiMove(ai);
+                        aiMove(miniMaxAI);
                     }
 
                     /* Random AI implementation here. */
                     else if (gameParameters.getAiType() == AiType.RANDOM_AI) {
                         // System.out.println("INSIDE RANDOM AI");
-                        randomAiMove(randomAiAllegiance);
+						aiMove(randomChoiceAI);
                     }
                     
                 }
@@ -1297,110 +1305,9 @@ public class CheckersGUI {
 		}
 	}
 
-
-	public static void randomAiMove(Allegiance aiAllegiance) {
-
-		String randomAiStartingPosition = "";
-		String randomAiEndingPosition = "";
-
-		// This map is used for the Random AI implementation.
-		Map<String, Set<String>> randomStartingEndingPositions = new HashMap<>();
-		
-		/* STEP 1. Random starting position. */
-		if (checkerBoard.whitePlays() && aiAllegiance == Allegiance.WHITE
-				|| 
-			checkerBoard.blackPlays() && aiAllegiance == Allegiance.BLACK) {
-			for (int i = 0; i< NUM_OF_ROWS; i++) {
-				for (int j = 0; j< NUM_OF_COLUMNS; j++) {
-				    Checker currentChecker = checkerBoard.getGameBoard()[i][j];
-					if (aiAllegiance == Allegiance.WHITE && currentChecker.getAllegiance() == Allegiance.WHITE
-						|| aiAllegiance == Allegiance.BLACK && currentChecker.getAllegiance() == Allegiance.BLACK) {
-						
-						String randomStartingPosition = Utilities.getPositionByRowCol(i, j);
-
-						Allegiance playerAllegiance = checkerBoard.whitePlays() ? Allegiance.WHITE : Allegiance.BLACK;
-						boolean captureMoveExists = checkerBoard.checkIfCapturePositionExists(playerAllegiance);
-						Map<String, Set<String>> nextAndCapturePositions = checkerBoard.getNextAndCapturePositions(randomAiStartingPosition);
-						if (captureMoveExists) {
-							checkerBoard.removeNoCapturePositions(nextAndCapturePositions);
-						}
-
-						Set<String> randomEndingPositions = nextAndCapturePositions.keySet();
-
-						if (randomEndingPositions.size() > 0) {
-							randomStartingEndingPositions.put(randomStartingPosition, randomEndingPositions);
-							// System.out.println("randomStartingPosition: " + randomStartingPosition + " -> " + randomEndingPositions);
-						}
-						
-					}
-				}
-			}
-
-			Random r = new Random();
-			List<String> keys = new ArrayList<>(randomStartingEndingPositions.keySet());
-			if (randomStartingEndingPositions.size() > 0) {
-				int randomStartingPositionIndex = r.nextInt(randomStartingEndingPositions.size());
-				// System.out.println("randomStartingPositionIndex: " + randomStartingPositionIndex);
-				randomAiStartingPosition = keys.get(randomStartingPositionIndex);
-			}
-			
-		}
-
-		// System.out.println("random starting position: " + randomAiStartingPosition);
-		
-		
-		/* STEP 2. Random ending position. */
-		Set<String> possibleEndingPositions = randomStartingEndingPositions.get(randomAiStartingPosition);
-
-		
-		// Get a random element from the set.
-		Random r = new Random();
-		int randomEndingPositionIndex = r.nextInt(possibleEndingPositions.size());
-		// System.out.println("randomEndingPositionIndex: " + randomEndingPositionIndex);
-		int i = 0;
-		for (String possibleEndingPosition: possibleEndingPositions) {
-		    if (i == randomEndingPositionIndex) {
-		    	randomAiEndingPosition = possibleEndingPosition;
-		    	break;
-		    }
-		    i++;
-		}
-		// System.out.println("random ending position: " + randomAiEndingPosition);
-		
-		// checkerBoard.moveCheckerFromAPositionToAnother(randomAiStartingPosition, randomAiEndingPosition, true);
-		// hideHintPositions(possibleEndingPositions);
-
-		Allegiance playerAllegiance = checkerBoard.whitePlays() ? Allegiance.WHITE : Allegiance.BLACK;
-		boolean captureMoveExists = checkerBoard.checkIfCapturePositionExists(playerAllegiance);
-		int currentRow = Utilities.getRowFromPosition(randomAiStartingPosition);
-		int currentColumn = Utilities.getColumnFromPosition(randomAiStartingPosition);
-		// Checker checker = checkerBoard.getGameBoard()[currentRow][currentColumn];
-		Map<String, Set<String>> nextAndCapturePositions = checkerBoard.getNextAndCapturePositions(randomAiStartingPosition);
-		if (captureMoveExists) {
-			checkerBoard.removeNoCapturePositions(nextAndCapturePositions);
-		}
-
-		Set<String> capturePositions = nextAndCapturePositions.get(randomAiEndingPosition);
-
-		Move move = new Move(randomAiStartingPosition, randomAiEndingPosition, capturePositions, checkerBoard.evaluate());
-		
-		checkerBoard.makeMove(move, true);
-		
-		isGameOver = checkForGameOver();
-		if (isGameOver) return;
-
-		checkerBoard.setHalfMoveNumber(checkerBoard.getHalfMoveNumber() + 1);
-        checkerBoard.setPlayer(!checkerBoard.getPlayer());
-
-        setTurnMessage();
-		
-		System.out.println();
-		System.out.println(checkerBoard);
-	}
-	
 	
 	// Gets called after the human player makes a move. It makes a Minimax AI move.
-	public static void minimaxAiMove(MiniMaxAi ai) {
+	public static void aiMove(AI ai) {
 		/*
 		if (checkerBoard.whitePlays()) {
 			whiteMinimaxAiMoveElapsedSecs = -1;
@@ -1408,19 +1315,12 @@ public class CheckersGUI {
 			blackMinimaxAiMoveElapsedSecs = -1;
 		}
 		Timer timer = initializeMinimaxAiMoveTimer();
-		 */
-
 		setTurnMessage();
-
 		checkerBoardPanel.revalidate();
 		checkerBoardPanel.repaint();
+		 */
 
-		Move aiMove;
-		if (checkerBoard.whitePlays()) {
-			aiMove = ai.miniMax(checkerBoard);
-		} else {
-			aiMove = ai.miniMaxAlphaBeta(checkerBoard);
-		}
+		Move aiMove = ai.getNextMove(checkerBoard);
 		System.out.println("aiMove: " + aiMove);
 		// System.out.println("lastCapturedCheckerValue: " + checkerBoard.getLastCapturedCheckersValue());
 		
@@ -1450,9 +1350,16 @@ public class CheckersGUI {
 	
 	
 	public static void playAiVsAi() {
-		MiniMaxAi ai1 = new MiniMaxAi(gameParameters.getAi1MaxDepth(), Constants.WHITE);
-		MiniMaxAi ai2 = new MiniMaxAi(gameParameters.getAi2MaxDepth(), Constants.BLACK);
-				
+		AI ai1 = null;
+		AI ai2 = null;
+		if (gameParameters.getAiType() == AiType.MINIMAX_AI) {
+			ai1 = new MiniMaxAI(gameParameters.getAi1MaxDepth(), Constants.WHITE, false);
+			ai2 = new MiniMaxAI(gameParameters.getAi2MaxDepth(), Constants.BLACK, true);
+		} else if (gameParameters.getAiType() == AiType.RANDOM_AI) {
+			ai1 = new RandomChoiceAI(Constants.WHITE);
+			ai2 = new RandomChoiceAI(Constants.BLACK);
+		}
+
 		while (!isGameOver) {
 			System.out.println(turnTextPane.getText());
 			aiVsAiMove(ai1);
@@ -1484,7 +1391,7 @@ public class CheckersGUI {
 	}
 	
 
-	private static void aiVsAiMove(MiniMaxAi ai) {
+	private static void aiVsAiMove(AI ai) {
 		Allegiance allegiance = (ai.getAiPlayer() == Constants.WHITE) ? Allegiance.WHITE : Allegiance.BLACK;
 
 		previousCheckerBoards.push(new CheckerBoard(checkerBoard));
@@ -1497,11 +1404,7 @@ public class CheckersGUI {
 		previousCapturedCheckersImages.push(aiVsAiNewCapturedCheckersImages);
 		
 		// System.out.println("white plays: " + checkerBoard.whitePlays());
-		if (gameParameters.getAiType() == AiType.MINIMAX_AI) {
-			minimaxAiMove(ai);
-		} else {
-			randomAiMove(allegiance);
-		}
+		aiMove(ai);
 		halfMoveGameBoards.push(Utilities.copyGameBoard(checkerBoard.getGameBoard()));
 
 		setTurnMessage();

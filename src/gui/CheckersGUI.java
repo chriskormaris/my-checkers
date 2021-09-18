@@ -37,6 +37,7 @@ public class CheckersGUI {
     private static final String TITLE = "My Checkers Game";
     private static final int HEIGHT = Constants.DEFAULT_HEIGHT;
     private static final int WIDTH = Constants.DEFAULT_WIDTH;
+
     public static GameParameters gameParameters = new GameParameters();
     public static GameParameters newGameParameters = new GameParameters(gameParameters);
     public static int NUM_OF_ROWS = Constants.DEFAULT_NUM_OF_ROWS_AND_COLUMNS;
@@ -61,32 +62,41 @@ public class CheckersGUI {
     // 30 captured checkers at maximum,
     // plus 1 label for displaying the score = 31 labels size.
     public static JLabel[] capturedCheckersImages;
+
     // The position (0, 0) of the "checkerBoard.getGameBoard()" is the lower left button
     // of the JButton array "checkerBoardSquares".
     // The position (checkerBoard.getNumOfRows()-1, 0) of the "checkerBoard.getGameBoard()" is the upper left button
     // of the JButton array "checkerBoardSquares".
     public static CheckerBoard checkerBoard = new CheckerBoard();
+
     public static String savedStartingPosition;
     public static String startingPosition = "";
     public static String endingPosition = "";
+
     // These stacks of "CheckerBoard" objects are used to handle the "undo" and "redo" functionality.
     public static Stack<CheckerBoard> previousCheckerBoards = new Stack<>();
     public static Stack<CheckerBoard> redoCheckerBoards = new Stack<>();
+
     // These stacks of "JLabel" arrays are used to handle the "undo" and "redo" functionality.
     public static Stack<JLabel[]> previousCapturedCheckersImages = new Stack<>();
     public static Stack<JLabel[]> redoCapturedCheckersImages = new Stack<>();
     public static boolean startingButtonIsClicked = false;
     public static Set<String> hintPositions = new HashSet<>();
     public static boolean buttonsEnabled = true;
+
     // This variable is used for the implementation of "Human Vs MiniMax AI".
     public static AI miniMaxAI;
+
     // This variable is used for the implementation of "Human Vs Random AI".
     public static AI randomChoiceAI;
+
     // This variable is used for the implementation of MiniMax AI Vs MiniMax AI.
     public static boolean isGameOver;
+
     // This variable is true if the main is running from "CheckersGui2" class.
     public static boolean isCheckersGui2;
     public static JLabel[] aiVsAiNewCapturedCheckersImages;
+
     // These stack of 2d "Checker" arrays is used to check for a threefold repetition of a checker board position.
     public static Stack<Checker[][]> halfMoveGameBoards = new Stack<>();
     public static Stack<Checker[][]> redoHalfMoveGameBoards = new Stack<>();

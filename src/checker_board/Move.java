@@ -10,8 +10,8 @@ import java.util.Set;
  * and we need to keep the moves as well as the states.
  */
 public class Move {
-	
-	private double value;
+
+    private double value;
 
     // In this list we are going to keep 2 String objects.
     // The first one is starting position and
@@ -21,12 +21,12 @@ public class Move {
     private Set<String> capturePositions;
 
     public Move() {
-    	this.positions = new ArrayList<>();
-		this.positions.add("A1");
-		this.positions.add("A1");
+        this.positions = new ArrayList<>();
+        this.positions.add("A1");
+        this.positions.add("A1");
         this.capturePositions = new HashSet<>();
-		this.value = 0;
-	}
+        this.value = 0;
+    }
 
     public Move(List<String> positions, Set<String> capturePositions) {
         this.positions = new ArrayList<>(positions);
@@ -49,7 +49,7 @@ public class Move {
         }
         this.value = 0;
     }
-    
+
     public Move(String startingPosition, String endingPosition, Set<String> capturePositions, double value) {
         this.positions = new ArrayList<>();
         this.positions.add(startingPosition);
@@ -61,14 +61,14 @@ public class Move {
         }
         this.value = value;
     }
-    
-	public Move(int value) {
-		this.positions = new ArrayList<>();
-		this.positions.add("A1");
-		this.positions.add("A1");
+
+    public Move(int value) {
+        this.positions = new ArrayList<>();
+        this.positions.add("A1");
+        this.positions.add("A1");
         this.capturePositions = new HashSet<>();
         this.value = value;
-	}
+    }
 
     public Move(Move otherMove) {
         this.positions = new ArrayList<>(otherMove.positions);
@@ -80,13 +80,13 @@ public class Move {
         this.value = otherMove.value;
     }
 
-	public double getValue() {
-		return value;
-	}
+    public double getValue() {
+        return value;
+    }
 
-	public void setValue(double value) {
-		this.value = value;
-	}
+    public void setValue(double value) {
+        this.value = value;
+    }
 
     public List<String> getPositions() {
         return positions;
@@ -106,7 +106,7 @@ public class Move {
 
     @Override
     public String toString() {
-		return "startingPosition: " + positions.get(0) + ", endingPosition: " + positions.get(1)
+        return "startingPosition: " + positions.get(0) + ", endingPosition: " + positions.get(1)
                 + ", capturePositions: " + capturePositions + ", value: " + value;
     }
 

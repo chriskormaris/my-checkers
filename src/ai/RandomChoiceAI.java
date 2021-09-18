@@ -84,7 +84,7 @@ public class RandomChoiceAI extends AI {
         int randomEndingPositionIndex = r.nextInt(possibleEndingPositions.size());
         // System.out.println("randomEndingPositionIndex: " + randomEndingPositionIndex);
         int i = 0;
-        for (String possibleEndingPosition: possibleEndingPositions) {
+        for (String possibleEndingPosition : possibleEndingPositions) {
             if (i == randomEndingPositionIndex) {
                 randomAiEndingPosition = possibleEndingPosition;
                 break;

@@ -11,137 +11,138 @@ import java.util.stream.IntStream;
 
 
 public class King extends Checker {
-	
-	public King(Allegiance allegiance) {
-		super(allegiance);
-	}
 
-	@Override
-	public Checker makeCopy() {
-		return new King(super.getAllegiance());
-	}
+    public King(Allegiance allegiance) {
+        super(allegiance);
+    }
 
-	@Override
-	public Map<String, Set<String>> getNextAndCapturePositions(String initialPosition, CheckerBoard checkerBoard) {
-		// System.out.println("initialPosition: " + initialPosition);
+    @Override
+    public Checker makeCopy() {
+        return new King(super.getAllegiance());
+    }
 
-		Map<String, Set<String>> nextAndCapturePositions = new HashMap<>();
+    @Override
+    public Map<String, Set<String>> getNextAndCapturePositions(String initialPosition, CheckerBoard checkerBoard) {
+        // System.out.println("initialPosition: " + initialPosition);
 
-		// First, find the row && the column
-		// that corresponds to the given initialPosition String.
-		int row = Utilities.getRowFromPosition(initialPosition);
-		int column = Utilities.getColumnFromPosition(initialPosition);
-		Checker checker = checkerBoard.getGameBoard()[row][column];
+        Map<String, Set<String>> nextAndCapturePositions = new HashMap<>();
 
-		if (!(checker instanceof King)) {
-			return nextAndCapturePositions;
-		}
+        // First, find the row && the column
+        // that corresponds to the given initialPosition String.
+        int row = Utilities.getRowFromPosition(initialPosition);
+        int column = Utilities.getColumnFromPosition(initialPosition);
+        Checker checker = checkerBoard.getGameBoard()[row][column];
 
-		Map<String, Set<String>> nextNoCapturePositions = new HashMap<>();
-		getDiagonalNoCapturePositions(nextNoCapturePositions, initialPosition, checkerBoard);
-		// System.out.println("nextNoCapturePositions: " + nextNoCapturePositions);
+        if (!(checker instanceof King)) {
+            return nextAndCapturePositions;
+        }
 
-		getDiagonalCapturePositions(nextAndCapturePositions, initialPosition, checkerBoard);
-		// System.out.println("nextAndCapturePositions: " + nextAndCapturePositions);
+        Map<String, Set<String>> nextNoCapturePositions = new HashMap<>();
+        getDiagonalNoCapturePositions(nextNoCapturePositions, initialPosition, checkerBoard);
+        // System.out.println("nextNoCapturePositions: " + nextNoCapturePositions);
 
-		// Merge two HashMaps into one, keeping the values of the HashMap "nextAndCapturePositions",
-		// where the keys are the same.
-		Map<String, Set<String>> mergedNextPositions = new HashMap<>(nextNoCapturePositions);
-		nextAndCapturePositions.forEach((key, value) -> mergedNextPositions.merge(key, value, (v1, v2) -> new HashSet<>(v2)));
-		// System.out.println("mergedNextPositions: " + mergedNextPositions);
+        getDiagonalCapturePositions(nextAndCapturePositions, initialPosition, checkerBoard);
+        // System.out.println("nextAndCapturePositions: " + nextAndCapturePositions);
 
-		// If the next position is after an opponent's checker position,
-		// we should set all the opponent checkers to there as capture checkers.
+        // Merge two HashMaps into one, keeping the values of the HashMap "nextAndCapturePositions",
+        // where the keys are the same.
+        Map<String, Set<String>> mergedNextPositions = new HashMap<>(nextNoCapturePositions);
+        nextAndCapturePositions.forEach((key, value) -> mergedNextPositions.merge(key, value, (v1, v2) -> new HashSet<>(v2)));
+        // System.out.println("mergedNextPositions: " + mergedNextPositions);
 
-		// Forward left positions.
-		updateMergedNextPositions(mergedNextPositions, initialPosition, checkerBoard, Constants.FORWARD, Constants.LEFT);
+        // If the next position is after an opponent's checker position,
+        // we should set all the opponent checkers to there as capture checkers.
 
-		// Forward right positions.
-		updateMergedNextPositions(mergedNextPositions, initialPosition, checkerBoard, Constants.FORWARD, Constants.RIGHT);
+        // Forward left positions.
+        updateMergedNextPositions(mergedNextPositions, initialPosition, checkerBoard, Constants.FORWARD, Constants.LEFT);
 
-		// Backwards right positions.
-		updateMergedNextPositions(mergedNextPositions, initialPosition, checkerBoard, Constants.BACKWARDS, Constants.RIGHT);
+        // Forward right positions.
+        updateMergedNextPositions(mergedNextPositions, initialPosition, checkerBoard, Constants.FORWARD, Constants.RIGHT);
 
-		// Backwards left positions.
-		updateMergedNextPositions(mergedNextPositions, initialPosition, checkerBoard, Constants.BACKWARDS, Constants.LEFT);
+        // Backwards right positions.
+        updateMergedNextPositions(mergedNextPositions, initialPosition, checkerBoard, Constants.BACKWARDS, Constants.RIGHT);
 
-		// System.out.println("mergedNextPositions: " + mergedNextPositions);
-		return mergedNextPositions;
-	}
+        // Backwards left positions.
+        updateMergedNextPositions(mergedNextPositions, initialPosition, checkerBoard, Constants.BACKWARDS, Constants.LEFT);
+
+        // System.out.println("mergedNextPositions: " + mergedNextPositions);
+        return mergedNextPositions;
+    }
 
 
-	void updateMergedNextPositions(Map<String, Set<String>> mergedNextPositions, String initialPosition, CheckerBoard checkerBoard,
-								   boolean forwardOrBackwards, boolean leftOrRight) {
-		int row = Utilities.getRowFromPosition(initialPosition);
-		int column = Utilities.getColumnFromPosition(initialPosition);
+    void updateMergedNextPositions(Map<String, Set<String>> mergedNextPositions, String initialPosition, CheckerBoard checkerBoard,
+                                   boolean forwardOrBackwards, boolean leftOrRight) {
+        int row = Utilities.getRowFromPosition(initialPosition);
+        int column = Utilities.getColumnFromPosition(initialPosition);
 
-		int newColumn = 0;
-		int previousNewRow = 0; int previousNewColumn = 0;
+        int newColumn = 0;
+        int previousNewRow = 0;
+        int previousNewColumn = 0;
 
-		int counter = 1;
+        int counter = 1;
 
-		List<Integer> is = null;
-		if (forwardOrBackwards == Constants.FORWARD) {
-			is = IntStream.range(row+1, checkerBoard.getNumOfRows()).boxed().collect(Collectors.toList());
-		} else if (forwardOrBackwards == Constants.BACKWARDS) {
-			is = IntStream.range(0, row).boxed().collect(Collectors.toList());
-			Collections.reverse(is);
-		}
+        List<Integer> is = null;
+        if (forwardOrBackwards == Constants.FORWARD) {
+            is = IntStream.range(row + 1, checkerBoard.getNumOfRows()).boxed().collect(Collectors.toList());
+        } else if (forwardOrBackwards == Constants.BACKWARDS) {
+            is = IntStream.range(0, row).boxed().collect(Collectors.toList());
+            Collections.reverse(is);
+        }
 
-		Set<String> capturePositions = new HashSet<>();
-		for (Integer newRow : is) {
+        Set<String> capturePositions = new HashSet<>();
+        for (Integer newRow : is) {
 
-			if (forwardOrBackwards == Constants.FORWARD) {
-				previousNewRow = newRow - 1;
-				if (previousNewRow < 0) {
-					previousNewRow = 0;
-				}
-			} else if (forwardOrBackwards == Constants.BACKWARDS) {
-				previousNewRow = newRow + 1;
-				if (previousNewRow > checkerBoard.getNumOfRows() - 1) {
-					previousNewRow = checkerBoard.getNumOfRows() - 1;
-				}
-			}
+            if (forwardOrBackwards == Constants.FORWARD) {
+                previousNewRow = newRow - 1;
+                if (previousNewRow < 0) {
+                    previousNewRow = 0;
+                }
+            } else if (forwardOrBackwards == Constants.BACKWARDS) {
+                previousNewRow = newRow + 1;
+                if (previousNewRow > checkerBoard.getNumOfRows() - 1) {
+                    previousNewRow = checkerBoard.getNumOfRows() - 1;
+                }
+            }
 
-			if (leftOrRight == Constants.LEFT) {
-				newColumn = column - counter;
-				if (newColumn < 0) {
-					return;
-				}
+            if (leftOrRight == Constants.LEFT) {
+                newColumn = column - counter;
+                if (newColumn < 0) {
+                    return;
+                }
 
-				previousNewColumn = column - counter + 1;
-				if (previousNewColumn < 0) {
-					previousNewColumn = 0;
-				}
-			} else if (leftOrRight == Constants.RIGHT) {
-				newColumn = column + counter;
-				if (newColumn > checkerBoard.getNumOfColumns() - 1) {
-					return;
-				}
+                previousNewColumn = column - counter + 1;
+                if (previousNewColumn < 0) {
+                    previousNewColumn = 0;
+                }
+            } else if (leftOrRight == Constants.RIGHT) {
+                newColumn = column + counter;
+                if (newColumn > checkerBoard.getNumOfColumns() - 1) {
+                    return;
+                }
 
-				previousNewColumn = column + counter - 1;
-				if (previousNewColumn > checkerBoard.getNumOfColumns() - 1) {
-					previousNewColumn = checkerBoard.getNumOfColumns() - 1;
-				}
-			}
+                previousNewColumn = column + counter - 1;
+                if (previousNewColumn > checkerBoard.getNumOfColumns() - 1) {
+                    previousNewColumn = checkerBoard.getNumOfColumns() - 1;
+                }
+            }
 
-			String newPosition = Utilities.getPositionByRowCol(newRow, newColumn);
+            String newPosition = Utilities.getPositionByRowCol(newRow, newColumn);
 
-			Checker currentCheckerChecker = checkerBoard.getGameBoard()[newRow][newColumn];
-			// If there are two checkers next to each other, in the same diagonal, then stop.
-			if (checkerBoard.getGameBoard()[previousNewRow][previousNewColumn].getAllegiance() != Allegiance.EMPTY
-					&& currentCheckerChecker.getAllegiance() != Allegiance.EMPTY) {
-				return;
-			}
+            Checker currentCheckerChecker = checkerBoard.getGameBoard()[newRow][newColumn];
+            // If there are two checkers next to each other, in the same diagonal, then stop.
+            if (checkerBoard.getGameBoard()[previousNewRow][previousNewColumn].getAllegiance() != Allegiance.EMPTY
+                    && currentCheckerChecker.getAllegiance() != Allegiance.EMPTY) {
+                return;
+            }
 
-			if (this.getAllegiance() != currentCheckerChecker.getAllegiance()
-					&& currentCheckerChecker.getAllegiance() != Allegiance.EMPTY) {
-				capturePositions.add(newPosition);
-			} else if (currentCheckerChecker.getAllegiance() == Allegiance.EMPTY) {
-				mergedNextPositions.put(newPosition, new HashSet<>(capturePositions));
-			}
-			counter++;
-		}
-	}
+            if (this.getAllegiance() != currentCheckerChecker.getAllegiance()
+                    && currentCheckerChecker.getAllegiance() != Allegiance.EMPTY) {
+                capturePositions.add(newPosition);
+            } else if (currentCheckerChecker.getAllegiance() == Allegiance.EMPTY) {
+                mergedNextPositions.put(newPosition, new HashSet<>(capturePositions));
+            }
+            counter++;
+        }
+    }
 
 }

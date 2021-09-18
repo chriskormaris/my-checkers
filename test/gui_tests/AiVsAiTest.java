@@ -8,33 +8,33 @@ import org.junit.jupiter.api.Test;
 
 class AiVsAiTest {
 
-	@Test
-	public void testAiVsAi() {
-		String title = "AI Vs AI Test";
+    @Test
+    public void testAiVsAi() {
+        String title = "AI Vs AI Test";
 
-		@SuppressWarnings("unused")
-		CheckersGUI cbg = new CheckersGUI(title);
+        @SuppressWarnings("unused")
+        CheckersGUI cbg = new CheckersGUI(title);
 
-		CheckersGUI.gameParameters.setGameMode(GameMode.AI_VS_AI);
-		// CheckersGUI.gameParameters.setAiType(AiType.RANDOM_AI);
+        CheckersGUI.gameParameters.setGameMode(GameMode.AI_VS_AI);
+        // CheckersGUI.gameParameters.setAiType(AiType.RANDOM_AI);
 
-		CheckersGUI.restoreDefaultValues();
+        CheckersGUI.restoreDefaultValues();
 
-		CheckersGUI.placeCheckersToCheckerBoard();
+        CheckersGUI.placeCheckersToCheckerBoard();
 
-		// System.out.println("player: " + CheckersGUI.CheckerBoard.getPlayer());
-		
-		CheckerBoard.printCheckerBoard(CheckersGUI.checkerBoard.getGameBoard());
+        // System.out.println("player: " + CheckersGUI.CheckerBoard.getPlayer());
 
-		CheckersGUI.playAiVsAi();
-		
-		System.out.println();
+        CheckerBoard.printCheckerBoard(CheckersGUI.checkerBoard.getGameBoard());
 
-		System.out.println("*****************************");
-		System.out.println();
-		
-		while (true);
+        CheckersGUI.playAiVsAi();
 
-	}
+        System.out.println();
+
+        System.out.println("*****************************");
+        System.out.println();
+
+        while (true) ;
+
+    }
 
 }

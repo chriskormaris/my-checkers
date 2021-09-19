@@ -1278,7 +1278,7 @@ public class CheckersGUI {
 		setTurnMessage();
 		checkerBoardPanel.revalidate();
 		checkerBoardPanel.repaint();
-		 */
+		*/
 
         Move aiMove = ai.getNextMove(checkerBoard);
         System.out.println("aiMove: " + aiMove);

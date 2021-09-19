@@ -238,13 +238,7 @@ public class CheckerBoard {
                 if (checker.getAllegiance() == Allegiance.WHITE && rowEnd == numOfRows - 1
                         || checker.getAllegiance() == Allegiance.BLACK && rowEnd == 0) {
 
-                    Checker king = null;
-
-                    if (checker.getAllegiance() == Allegiance.WHITE) {
-                        king = new King(Allegiance.WHITE);
-                    } else if (checker.getAllegiance() == Allegiance.BLACK) {
-                        king = new King(Allegiance.BLACK);
-                    }
+                    Checker king = new King(checker.getAllegiance());
 
                     if (displayMove) {
                         if (checker.getAllegiance() == Allegiance.WHITE) {

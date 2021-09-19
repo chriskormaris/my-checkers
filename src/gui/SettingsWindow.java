@@ -68,8 +68,8 @@ public class SettingsWindow extends JFrame {
         JLabel humanPlayerAllegianceLabel = new JLabel("Human Player Allegiance");
         JLabel gameModeLabel = new JLabel("Game mode");
         JLabel aiTypeLabel = new JLabel("AI type");
-        JLabel maxDepth1Label = new JLabel("Minimax AI 1 depth");
-        JLabel maxDepth2Label = new JLabel("Minimax AI 2 depth (AiVsAi)");
+        JLabel maxDepth1Label = new JLabel("MiniMax AI 1 depth");
+        JLabel maxDepth2Label = new JLabel("MiniMax AI 2 depth (AIvsAI)");
         JLabel whiteTileColorLabel = new JLabel("White tile color");
         JLabel blackTileColorLabel = new JLabel("Black tile color");
         JLabel numOfCheckersLabel = new JLabel("Number of checkers");
@@ -142,6 +142,8 @@ public class SettingsWindow extends JFrame {
         max_depth1_drop_down.addItem(1);
         max_depth1_drop_down.addItem(2);
         max_depth1_drop_down.addItem(3);
+        max_depth1_drop_down.addItem(4);
+        max_depth1_drop_down.addItem(5);
 
         max_depth1_drop_down.setSelectedIndex(maxDepth1);
 
@@ -149,6 +151,8 @@ public class SettingsWindow extends JFrame {
         max_depth2_drop_down.addItem(1);
         max_depth2_drop_down.addItem(2);
         max_depth2_drop_down.addItem(3);
+        max_depth2_drop_down.addItem(4);
+        max_depth2_drop_down.addItem(5);
 
         max_depth2_drop_down.setSelectedIndex(maxDepth2);
 

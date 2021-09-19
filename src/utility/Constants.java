@@ -6,7 +6,7 @@ import java.awt.Toolkit;
 
 public class Constants {
 
-    public static final String VERSION = "1.2.1";
+    public static final String VERSION = "1.2.2";
     public static final Dimension SCREEN_SIZE = Toolkit.getDefaultToolkit().getScreenSize();
     public static final int DEFAULT_HEIGHT = (int) SCREEN_SIZE.getHeight() - 60;
     public static final int DEFAULT_WIDTH = DEFAULT_HEIGHT + 40;
@@ -20,8 +20,8 @@ public class Constants {
     public static final int DEFAULT_NUM_OF_CHECKERS = 12;
 
     // public static final int DEFAULT_NUM_OF_ROWS_AND_COLUMNS = 12;
-    /* this could be 1, 2 or 3 at maximum */
-    public static final int DEFAULT_MAX_DEPTH = 2;
+    /* this could be 1, 2, 3, 4 or 5 at maximum */
+    public static final int DEFAULT_MAX_DEPTH = 4;
 
     // public static final int DEFAULT_NUM_OF_CHECKERS = 16;
 

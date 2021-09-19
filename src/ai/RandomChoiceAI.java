@@ -9,9 +9,6 @@ import utility.Utilities;
 
 import java.util.*;
 
-import static gui.CheckersGUI.NUM_OF_COLUMNS;
-import static gui.CheckersGUI.NUM_OF_ROWS;
-
 public class RandomChoiceAI extends AI {
 
     public RandomChoiceAI() {
@@ -36,8 +33,8 @@ public class RandomChoiceAI extends AI {
         if (checkerBoard.whitePlays() && getAiPlayer() == Constants.WHITE
                 ||
                 checkerBoard.blackPlays() && getAiPlayer() == Constants.BLACK) {
-            for (int i = 0; i < NUM_OF_ROWS; i++) {
-                for (int j = 0; j < NUM_OF_COLUMNS; j++) {
+            for (int i = 0; i < checkerBoard.getNumOfRows(); i++) {
+                for (int j = 0; j < checkerBoard.getNumOfColumns(); j++) {
                     Checker currentChecker = checkerBoard.getGameBoard()[i][j];
                     if (getAiPlayer() == Constants.WHITE && currentChecker.getAllegiance() == Allegiance.WHITE
                             || getAiPlayer() == Constants.BLACK && currentChecker.getAllegiance() == Allegiance.BLACK) {

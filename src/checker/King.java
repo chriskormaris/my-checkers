@@ -128,17 +128,18 @@ public class King extends Checker {
 
             String newPosition = Utilities.getPositionByRowCol(newRow, newColumn);
 
-            Checker currentCheckerChecker = checkerBoard.getGameBoard()[newRow][newColumn];
+            Checker currentChecker = checkerBoard.getGameBoard()[newRow][newColumn];
             // If there are two checkers next to each other, in the same diagonal, then stop.
             if (checkerBoard.getGameBoard()[previousNewRow][previousNewColumn].getAllegiance() != Allegiance.EMPTY
-                    && currentCheckerChecker.getAllegiance() != Allegiance.EMPTY) {
+                    && currentChecker.getAllegiance() != Allegiance.EMPTY
+                || currentChecker.getAllegiance() == this.getAllegiance()) {
                 return;
             }
 
-            if (this.getAllegiance() != currentCheckerChecker.getAllegiance()
-                    && currentCheckerChecker.getAllegiance() != Allegiance.EMPTY) {
+            if (this.getAllegiance() != currentChecker.getAllegiance()
+                    && currentChecker.getAllegiance() != Allegiance.EMPTY) {
                 capturePositions.add(newPosition);
-            } else if (currentCheckerChecker.getAllegiance() == Allegiance.EMPTY) {
+            } else if (currentChecker.getAllegiance() == Allegiance.EMPTY) {
                 mergedNextPositions.put(newPosition, new HashSet<>(capturePositions));
             }
             counter++;

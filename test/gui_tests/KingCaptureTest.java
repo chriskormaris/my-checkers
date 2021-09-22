@@ -1,6 +1,7 @@
 package gui_tests;
 
 import checker_board.CheckerBoard;
+import enumeration.GameMode;
 import gui.CheckersGUI;
 import org.junit.jupiter.api.Test;
 
@@ -13,6 +14,9 @@ class KingCaptureTest {
 
         @SuppressWarnings("unused")
         CheckersGUI cbg = new CheckersGUI(title);
+
+        CheckersGUI.newGameParameters.setGameMode(GameMode.HUMAN_VS_HUMAN);
+        CheckersGUI.startNewGame();
 
         // String startingPosition = "1k1k1k1k/k1k1k1k1/1k1k1k1k/8/8/K1K1K1K1/1K1K1K1K/K1K1K1K1 w 0 1";
         // String startingPosition = "8/k1k1k1k1/8/k1k1k1k1/1K1K1K1K/K1K1K1K1/8/K1K1K1K1 w 0 1";
@@ -40,6 +44,10 @@ class KingCaptureTest {
         // String startingPosition = "3K1p2/8/1p1P4/8/5p1p/P7/8/8 w 0 1";
 
         // String startingPosition = "3K4/4p3/5P2/8/5p1p/P7/8/8 w 0 1";
+
+        // String startingPosition = "8/8/8/6P1/8/2p5/8/k7 w 0 1";
+        // String startingPosition = "8/8/5p2/8/8/2P5/8/K7 w 0 1";
+        // String startingPosition = "8/8/8/6k1/8/2P5/8/K7 w 0 1";
 
         CheckersGUI.placeCheckersToCheckerBoard(startingPosition);
 

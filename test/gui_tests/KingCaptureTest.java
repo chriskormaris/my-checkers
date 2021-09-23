@@ -30,12 +30,12 @@ class KingCaptureTest {
 
         // String startingPosition = "8/8/1k1k1k1k/8/1K1K1K1K/K1K1K1K1/8/K1K1K1K1 w 0 1";
 
-        // String startingPosition = "8/p1p1p1p1/8/p1p1k1p1/3K4/p1p1p1p1/8/8 w 0 1";
+        String startingPosition = "8/p1p1p1p1/8/p1p1k1p1/3K4/p1p1p1p1/8/8 w 0 1";
         // String startingPosition = "8/p1p1p1p1/8/p1p1k1p1/3K4/p1p1p1p1/1p1p1p1p/8 w 0 1";
         // String startingPosition = "8/2K5/1p1p1p1p/p1p1k1p1/8/p1p1p1p1/8/8 w 0 1";
         // String startingPosition = "8/p1p1p1p1/8/p1p1p1p1/5K2/p1p1p1p1/8/8 w 0 1";
 
-        String startingPosition = "7p/p1p1p3/5p2/p1p3p1/3K4/p1p1p1p1/8/8 w 0 1";
+        // String startingPosition = "7p/p1p1p3/5p2/p1p3p1/3K4/p1p1p1p1/8/8 w 0 1";
         // String startingPosition = "8/p1p1p1p1/5p2/p1p3p1/3K4/p1p1p1p1/8/8 w 0 1";
 
         // String startingPosition = "8/p1p1p1p1/1p1p1p1p/8/3K4/p1p1p1p1/1p1p1p1p/8 w 0 1";

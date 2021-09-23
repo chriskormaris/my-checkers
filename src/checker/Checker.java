@@ -246,17 +246,26 @@ public abstract class Checker {
         if (this.getAllegiance() != opponentTile.getAllegiance() && opponentTile.getAllegiance() != Allegiance.EMPTY
                 && endTile.getAllegiance() == Allegiance.EMPTY
                 && !nextAndCapturePositions.containsKey(newPosition)) {
-            //	|| (nextAndCapturePositions.containsKey(newPosition) && nextAndCapturePositions.containsKey(currentPosition)
-            //		&& (nextAndCapturePositions.get(currentPosition).size() > nextAndCapturePositions.get(newPosition).size()))) {
+            // || (nextAndCapturePositions.containsKey(newPosition) && nextAndCapturePositions.containsKey(currentPosition)
+            // 		&& (nextAndCapturePositions.get(currentPosition).size() > nextAndCapturePositions.get(newPosition).size()))) {
             Set<String> capturePositions;
-            if (nextAndCapturePositions.containsKey(currentPosition)) {
-                capturePositions = new HashSet<>(nextAndCapturePositions.get(currentPosition));
-            } else {
-                capturePositions = new HashSet<>();
-            }
-            capturePositions.add(opponentPosition);
+            // if (!nextAndCapturePositions.containsKey(newPosition)) {
+                if (nextAndCapturePositions.containsKey(currentPosition)) {
+                    capturePositions = new HashSet<>(nextAndCapturePositions.get(currentPosition));
+                } else {
+                    capturePositions = new HashSet<>();
+                }
+                capturePositions.add(opponentPosition);
 
-            nextAndCapturePositions.put(newPosition, capturePositions);
+                nextAndCapturePositions.put(newPosition, capturePositions);
+            /*
+            } else {
+                capturePositions = new HashSet<>(nextAndCapturePositions.get(currentPosition));
+                capturePositions.add(opponentPosition);
+                nextAndCapturePositions.put(newPosition, capturePositions);
+                nextAndCapturePositions.remove(currentPosition);
+            }
+            */
 
             if (newRow == 0 || newRow == checkerBoard.getNumOfRows() - 1) {
                 return;

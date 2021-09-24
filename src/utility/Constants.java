@@ -8,6 +8,7 @@ public class Constants {
 
     public static final String VERSION = "1.2.3";
     public static final Dimension SCREEN_SIZE = Toolkit.getDefaultToolkit().getScreenSize();
+
     public static final int DEFAULT_HEIGHT = (int) SCREEN_SIZE.getHeight() - 60;
     public static final int DEFAULT_WIDTH = DEFAULT_HEIGHT + 40;
     public static final int CHECKER_SQUARE_PIXEL_SIZE = 48;
@@ -38,6 +39,7 @@ public class Constants {
     public static final Color DARK_GREEN = new Color(37, 82, 59);
 
     public static final boolean WHITE = true;
+    public static final boolean BLACK = false;
 
     // NOT USED
 	/*
@@ -53,7 +55,6 @@ public class Constants {
     };
     */
 
-    public static final boolean BLACK = false;
     public static final boolean FORWARD = true;
     public static final boolean BACKWARDS = false;
     public static final boolean LEFT = true;

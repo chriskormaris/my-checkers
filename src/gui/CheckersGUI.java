@@ -1350,8 +1350,6 @@ public class CheckersGUI {
     }
 
     private static void aiVsAiMove(AI ai) {
-        Allegiance allegiance = (ai.getAiPlayer() == Constants.WHITE) ? Allegiance.WHITE : Allegiance.BLACK;
-
         previousCheckerBoards.push(new CheckerBoard(checkerBoard));
 
         // Push to the previousCapturedCheckersImages Stack.
@@ -1368,8 +1366,9 @@ public class CheckersGUI {
         setTurnMessage();
         setScoreMessage();
 
-        checkerBoardPanel.revalidate();
-        checkerBoardPanel.repaint();
+        frame.revalidate();
+        frame.repaint();
+        frame.paint(frame.getGraphics());
     }
 
     public static void hideHintPositions(Set<String> positionsToHide) {

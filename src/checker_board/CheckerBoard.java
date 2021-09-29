@@ -242,10 +242,10 @@ public class CheckerBoard {
 
                     if (displayMove) {
                         if (checker.getAllegiance() == Allegiance.WHITE) {
-                            JOptionPane.showMessageDialog(null, "Promoting White Piece to King",
+                            JOptionPane.showMessageDialog(null, "Promoting White Piece to King!",
                                     "White Piece Promotion", JOptionPane.INFORMATION_MESSAGE);
                         } else if (checker.getAllegiance() == Allegiance.BLACK) {
-                            JOptionPane.showMessageDialog(null, "Promoting Black Piece to King",
+                            JOptionPane.showMessageDialog(null, "Promoting Black Piece to King!",
                                     "Black Piece Promotion", JOptionPane.INFORMATION_MESSAGE);
                         }
 

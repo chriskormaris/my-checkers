@@ -15,8 +15,8 @@ import utility.Utilities;
 
 public class CheckerBoard {
 
-    private int numOfRows = CheckersGUI.NUM_OF_ROWS;
-    private int numOfColumns = CheckersGUI.NUM_OF_COLUMNS;
+    private int numOfRows;
+    private int numOfColumns;
 
     /* Immediate move that led to this board. */
     private Move lastMove;
@@ -47,10 +47,10 @@ public class CheckerBoard {
     private boolean player;
 
     /* This variable is used to determine a draw,
-     * if no checker has been captured in 50 fullmoves (100 halfMoves). */
+     * if no checker has been captured in 50 fullMoves (100 halfMoves). */
     private int halfMoveClock;
 
-    /* 1 fullmove corresponds to 2 halfMoves. */
+    /* 1 fullMove corresponds to 2 halfMoves. */
     private int halfMoveNumber;
 
     /* These variables are also used for the "undo" functionality. */
@@ -65,13 +65,18 @@ public class CheckerBoard {
 
 
     public CheckerBoard() {
+        this(Constants.DEFAULT_NUM_OF_ROWS_AND_COLUMNS);
+    }
+
+    public CheckerBoard(int numOfRowsAndColumns) {
+        this.numOfRows = numOfRowsAndColumns;
+        this.numOfColumns = numOfRowsAndColumns;
+
         this.lastMove = new Move();
 
-        int n1 = numOfRows;
-        int n2 = numOfColumns;
-        this.gameBoard = new Checker[n1][n2];
-        for (int i = 0; i < n1; i++) {
-            for (int j = 0; j < n2; j++) {
+        this.gameBoard = new Checker[numOfRows][numOfColumns];
+        for (int i = 0; i < numOfRows; i++) {
+            for (int j = 0; j < numOfColumns; j++) {
                 this.gameBoard[i][j] = new EmptyTile();
             }
         }
@@ -93,13 +98,14 @@ public class CheckerBoard {
 
     // Copy constructor
     public CheckerBoard(CheckerBoard otherBoard) {
+        this.numOfRows = otherBoard.getNumOfRows();
+        this.numOfColumns = otherBoard.getNumOfColumns();
+
         this.lastMove = new Move(otherBoard.lastMove);
 
-        int n1 = otherBoard.getGameBoard().length;
-        int n2 = otherBoard.getGameBoard()[0].length;
-        this.gameBoard = new Checker[n1][n2];
-        for (int i = 0; i < n1; i++) {
-            for (int j = 0; j < n2; j++) {
+        this.gameBoard = new Checker[numOfRows][numOfColumns];
+        for (int i = 0; i < numOfRows; i++) {
+            for (int j = 0; j < numOfColumns; j++) {
                 this.gameBoard[i][j] = otherBoard.getGameBoard()[i][j];
             }
         }

@@ -800,7 +800,7 @@ public class CheckersGUI {
 
     // Restores all the default values.
     public static void restoreDefaultValues() {
-        checkerBoard = new CheckerBoard();
+        checkerBoard = new CheckerBoard(gameParameters.getNumOfRowsAndColumns());
 		/*
 		halfMoveGameBoard = new Checker[gameParameters.numOfRows][NUM_OF_ROWS_AND_COLUMNS];
 

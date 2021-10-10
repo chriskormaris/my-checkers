@@ -24,6 +24,7 @@ public class SettingsWindow extends JFrame {
 
     public static int width = 450;
     public static int height = 490;
+
     private final JComboBox<String> gui_style_drop_down;
     private final JCheckBox enable_sounds_check_box;
     private final JComboBox<String> human_player_allegiance_drop_down;
@@ -35,6 +36,7 @@ public class SettingsWindow extends JFrame {
     // private final JComboBox<Integer> num_of_rows_and_columns_drop_down;
     private final JComboBox<String> black_tile_color_drop_down;
     private final JComboBox<Integer> num_of_checkers_drop_down;
+
     private final JButton apply;
     private final JButton cancel;
 

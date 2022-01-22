@@ -1,8 +1,8 @@
 package gui_tests;
 
-import gui.CheckersGUI;
-import checker_board.CheckerBoard;
-import enumeration.GameMode;
+import com.chriskormaris.mycheckers.api.checker_board.CheckerBoard;
+import com.chriskormaris.mycheckers.api.enumeration.GameMode;
+import com.chriskormaris.mycheckers.gui.CheckersGUI;
 import org.junit.jupiter.api.Test;
 
 

@@ -1,0 +1,13 @@
+package com.chriskormaris.mycheckers.api.enumeration;
+
+// This enum has NO effect on the code at the moment.
+public enum GameResult {
+    NONE,
+
+    WHITE_WIN,
+    BLACK_WIN,
+
+    NO_CAPTURE_DRAW,
+    THREEFOLD_REPETITION_DRAW
+    // DRAW_BY_MUTUAL_AGREEMENT
+}

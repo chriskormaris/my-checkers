@@ -107,8 +107,6 @@ public class CheckersGUI {
     // This variable is used for the implementation of MiniMax AI Vs MiniMax AI.
     public static boolean isGameOver;
 
-    // This variable is true if the main is running from "CheckersGui2" class.
-    public static boolean isCheckersGui2;
     public static JLabel[] aiVsAiNewCapturedCheckersImages;
 
     // These stack of 2d "Checker" arrays is used to check for a threefold repetition of a checker board position.
@@ -773,20 +771,16 @@ public class CheckersGUI {
 
         /* If running "CheckersGUI.java", you must use this! */
         checkerBoardPanel.removeAll();
-        if (!isCheckersGui2) {
-            initializeCheckerBoardPanel();
-            initializeCapturedCheckersPanel();
-        }
+
+        initializeCheckerBoardPanel();
+        initializeCapturedCheckersPanel();
 
         initializeCheckerBoardSquareButtons();
         initializeCapturedCheckersImages();
 
-        //* If running "CheckersGui2.java", you must use this! */
-        checkerBoardPanel.revalidate();
-        checkerBoardPanel.repaint();
-
-        // if (!buttonsEnabled)
-        //	enableCheckerBoardButtons();
+        // if (!buttonsEnabled) {
+        //     enableCheckerBoardButtons();
+        // }
 
         restoreDefaultValues();
 

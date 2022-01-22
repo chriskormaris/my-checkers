@@ -1,16 +1,18 @@
 package checker_board;
 
-import java.util.*;
-
-import javax.swing.JOptionPane;
-
-import gui.CheckersGUI;
-import enumeration.Allegiance;
 import checker.Checker;
-import checker.King;
 import checker.EmptyTile;
+import checker.King;
+import enumeration.Allegiance;
 import utility.Constants;
 import utility.Utilities;
+
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
 
 
 public class CheckerBoard {
@@ -63,6 +65,10 @@ public class CheckerBoard {
     private int score;
     private double lastCapturedCheckersValue;
 
+    private Set<String> positionsToRemove;
+    private Map<String, Checker> checkersToPlace;
+
+    private Set<Checker> capturedCheckers;
 
     public CheckerBoard() {
         this(Constants.DEFAULT_NUM_OF_ROWS_AND_COLUMNS);
@@ -93,6 +99,10 @@ public class CheckerBoard {
 
         this.score = 0;
         this.lastCapturedCheckersValue = 0;
+
+        this.positionsToRemove = new HashSet<>();
+        this.checkersToPlace = new HashMap<>();
+        this.capturedCheckers = new HashSet<>();
     }
 
 
@@ -123,6 +133,10 @@ public class CheckerBoard {
 
         this.score = otherBoard.getScore();
         this.lastCapturedCheckersValue = otherBoard.getLastCapturedCheckersValue();
+
+        this.positionsToRemove = new HashSet<>(otherBoard.getPositionsToRemove());
+        this.checkersToPlace = new HashMap<>(otherBoard.getCheckersToPlace());
+        this.capturedCheckers = new HashSet<>(otherBoard.getCapturedCheckers());
     }
 
     // It prints the checkers board on the console.
@@ -151,32 +165,7 @@ public class CheckerBoard {
 
     // Make a move; it places a letter in the board
     public void makeMove(Move move, boolean displayMove) {
-        List<String> positionsList = move.getPositions();
-
-        // previous position
-        // String previousPosition = positionsList.get(0);
-
-        // next position
-        String nextPosition = positionsList.get(1);
-
-        Set<String> capturePositions = move.getCapturePositions();
-
-        if (capturePositions.size() != 0) {
-            for (String capturePosition : capturePositions) {
-                if (!capturePosition.equals(nextPosition)) {
-                    int row = Utilities.getRowFromPosition(capturePosition);
-                    int column = Utilities.getColumnFromPosition(capturePosition);
-                    if (displayMove) {
-                        CheckersGUI.placeCheckerToPosition(capturePosition, new EmptyTile());
-                    } else {
-                        this.gameBoard[row][column] = new EmptyTile();
-                    }
-                }
-            }
-        }
-
         moveCheckerFromAPositionToAnother(move, displayMove);
-
         this.lastMove = new Move(move);
     }
 
@@ -190,6 +179,17 @@ public class CheckerBoard {
         String positionStart = move.getPositions().get(0);
         String positionEnd = move.getPositions().get(1);
         Set<String> capturePositions = move.getCapturePositions();
+
+        // Remove captured checkers implementation here.
+        if (capturePositions.size() > 0) {
+            for (String capturePosition : capturePositions) {
+                if (!capturePosition.equals(positionEnd)) {
+                    int row = Utilities.getRowFromPosition(capturePosition);
+                    int column = Utilities.getColumnFromPosition(capturePosition);
+                    this.gameBoard[row][column] = new EmptyTile();
+                }
+            }
+        }
 
         int rowStart = Utilities.getRowFromPosition(positionStart);
         int columnStart = Utilities.getColumnFromPosition(positionStart);
@@ -227,41 +227,19 @@ public class CheckerBoard {
 
             }
 
+            this.gameBoard[rowStart][columnStart] = new EmptyTile();
+            this.gameBoard[rowEnd][columnEnd] = checker;
             if (displayMove) {
-                // System.out.println("before move board: " + this);
-                CheckersGUI.removeCheckerFromPosition(positionStart);
-                // System.out.println("after remove checker board: " + this);
-                CheckersGUI.placeCheckerToPosition(positionEnd, checker);
-                // System.out.println("after move board: " + this);
-            } else {
-                this.gameBoard[rowStart][columnStart] = new EmptyTile();
-                this.gameBoard[rowEnd][columnEnd] = checker;
+                positionsToRemove.add(positionStart);
+                checkersToPlace.put(positionEnd, checker);
             }
 
             // Implementation of "piece promotion" here.
             if (checker instanceof checker.Piece) {
-
-                if (checker.getAllegiance() == Allegiance.WHITE && rowEnd == numOfRows - 1
-                        || checker.getAllegiance() == Allegiance.BLACK && rowEnd == 0) {
-
-                    Checker king = new King(checker.getAllegiance());
-
-                    if (displayMove) {
-                        if (checker.getAllegiance() == Allegiance.WHITE) {
-                            JOptionPane.showMessageDialog(null, "Promoting White Piece to King!",
-                                    "White Piece Promotion", JOptionPane.INFORMATION_MESSAGE);
-                        } else if (checker.getAllegiance() == Allegiance.BLACK) {
-                            JOptionPane.showMessageDialog(null, "Promoting Black Piece to King!",
-                                    "Black Piece Promotion", JOptionPane.INFORMATION_MESSAGE);
-                        }
-
-                        CheckersGUI.placeCheckerToPosition(positionEnd, king);
-                    } else {
-                        this.gameBoard[rowEnd][columnEnd] = king;
-                    }
-
+                if ((checker.getAllegiance() == Allegiance.WHITE && rowEnd == numOfRows - 1
+                        || checker.getAllegiance() == Allegiance.BLACK && rowEnd == 0) && !displayMove) {
+                    this.gameBoard[rowEnd][columnEnd] = new King(checker.getAllegiance());
                 }
-
             }
 
             // Increase the halfMoveClock if no capture has occurred.
@@ -273,29 +251,21 @@ public class CheckerBoard {
 
             // If a checker capture has occurred.
             if (capturePositions.size() > 0) {
-
-                if (checker.getAllegiance() == Allegiance.WHITE && capturePositions.size() > 0) {
-                    this.score += capturePositions.size();
-                    for (int i = 0; i < capturePositions.size(); i++) {
-                        if (displayMove) {
-                            CheckersGUI.addCapturedCheckerImage(Constants.BLACK);
-                        }
-                        this.blackCapturedCheckersCounter++;
-                    }
-                } else if (checker.getAllegiance() == Allegiance.BLACK && capturePositions.size() > 0) {
-                    this.score -= capturePositions.size();
-                    for (int i = 0; i < capturePositions.size(); i++) {
-                        if (displayMove) {
-                            CheckersGUI.addCapturedCheckerImage(Constants.WHITE);
-                        }
-                        this.whiteCapturedCheckersCounter++;
-                    }
-                }
-
+                updateScoreAfterCheckersCapture(checker, capturePositions);
             }
 
         }
 
+    }
+
+    private void updateScoreAfterCheckersCapture(Checker checker, Set<String> capturePositions) {
+        // System.out.println("capturePositions.size(): " + capturePositions.size());
+        // System.out.println("capturePositions: " + capturePositions);
+        if (checker.getAllegiance() == Allegiance.WHITE) {
+            this.score += capturePositions.size();
+        } else if (checker.getAllegiance() == Allegiance.BLACK) {
+            this.score -= capturePositions.size();
+        }
     }
 
     // Checks whether a given tile (with given row and column) contains a checker of the given player.
@@ -783,16 +753,16 @@ public class CheckerBoard {
         return whiteCapturedCheckersCounter;
     }
 
-    public void setWhiteCapturedCheckersCounter(int whiteCapturedCheckersCounter) {
-        this.whiteCapturedCheckersCounter = whiteCapturedCheckersCounter;
+    public void incrementWhiteCapturedCheckersCounter() {
+        this.whiteCapturedCheckersCounter++;
     }
 
     public int getBlackCapturedCheckersCounter() {
         return blackCapturedCheckersCounter;
     }
 
-    public void setBlackCapturedCheckersCounter(int blackCapturedCheckersCounter) {
-        this.blackCapturedCheckersCounter = blackCapturedCheckersCounter;
+    public void incrementBlackCapturedCheckersCounter() {
+        this.blackCapturedCheckersCounter++;
     }
 
     public int getScore() {
@@ -809,6 +779,30 @@ public class CheckerBoard {
 
     public void setLastCapturedCheckersValue(int lastCapturedCheckersValue) {
         this.lastCapturedCheckersValue = lastCapturedCheckersValue;
+    }
+
+    public Set<String> getPositionsToRemove() {
+        return positionsToRemove;
+    }
+
+    public void setPositionsToRemove(Set<String> positionsToRemove) {
+        this.positionsToRemove = new HashSet<>(positionsToRemove);
+    }
+
+    public Map<String, Checker> getCheckersToPlace() {
+        return checkersToPlace;
+    }
+
+    public void setCheckersToPlace(Map<String, Checker> checkersToPlace) {
+        this.checkersToPlace = new HashMap<>(checkersToPlace);
+    }
+
+    public Set<Checker> getCapturedCheckers() {
+        return capturedCheckers;
+    }
+
+    public void setCapturedCheckers(Set<Checker> capturedCheckers) {
+        this.capturedCheckers = new HashSet<Checker>(capturedCheckers);
     }
 
     @Override

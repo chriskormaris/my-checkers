@@ -2,15 +2,25 @@ package gui;
 
 
 import ai.AI;
-import ai.RandomChoiceAI;
-import checker_board.CheckerBoard;
-import checker_board.Move;
-import enumeration.*;
 import ai.MiniMaxAI;
+import ai.RandomChoiceAI;
 import checker.Checker;
 import checker.EmptyTile;
 import checker.King;
-import utility.*;
+import checker.Piece;
+import checker_board.CheckerBoard;
+import checker_board.Move;
+import enumeration.AiType;
+import enumeration.Allegiance;
+import enumeration.GameMode;
+import enumeration.GameResult;
+import enumeration.GuiStyle;
+import utility.Constants;
+import utility.GameParameters;
+import utility.InvalidPositionFormatException;
+import utility.PositionUtilities;
+import utility.ResourceLoader;
+import utility.Utilities;
 
 import javax.imageio.ImageIO;
 import javax.swing.*;
@@ -26,7 +36,11 @@ import java.io.BufferedWriter;
 import java.io.File;
 import java.io.FileWriter;
 import java.io.IOException;
-import java.util.*;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Map;
+import java.util.Set;
+import java.util.Stack;
 
 import static javax.swing.JOptionPane.PLAIN_MESSAGE;
 import static javax.swing.JOptionPane.QUESTION_MESSAGE;
@@ -332,11 +346,11 @@ public class CheckersGUI {
                     }
                 }
             }
-        } catch (Exception e1) {
+        } catch (Exception ex1) {
             try {
                 UIManager.setLookAndFeel(UIManager.getCrossPlatformLookAndFeelClassName());
-            } catch (Exception e2) {
-                e2.printStackTrace();
+            } catch (Exception ex2) {
+                ex2.printStackTrace();
             }
         }
     }
@@ -938,7 +952,7 @@ public class CheckersGUI {
                             changeTileColor(hintPositionButton, Color.BLUE);
                         }
 
-                        if (checker instanceof checker.Piece &&
+                        if (checker instanceof Piece &&
                                 (checker.getAllegiance() == Allegiance.WHITE && hintPositionRow == NUM_OF_ROWS - 1
                                         || checker.getAllegiance() == Allegiance.BLACK && hintPositionRow == 0)) {
                             changeTileColor(hintPositionButton, Color.GREEN);
@@ -1003,7 +1017,7 @@ public class CheckersGUI {
                     // System.out.println("capturePositions: " + capturePositions);
 
                     Move move = new Move(startingPosition, endingPosition, capturePositions);
-                    checkerBoard.makeMove(move, true);
+                    makeDisplayMove(move);
 
                     // Store the checker board of the HalfMove that was just made.
                     Checker[][] halfMoveGameBoard = Utilities.copyGameBoard(checkerBoard.getGameBoard());
@@ -1071,6 +1085,71 @@ public class CheckersGUI {
                 setScoreMessage();
             }
         }
+    }
+
+    private static void makeDisplayMove(Move move) {
+        String positionStart = move.getPositions().get(0);
+        int rowStart = Utilities.getRowFromPosition(positionStart);
+        int columnStart = Utilities.getColumnFromPosition(positionStart);
+        Checker startingChecker = checkerBoard.getGameBoard()[rowStart][columnStart];
+
+        String positionEnd = move.getPositions().get(1);
+        int rowEnd = Utilities.getRowFromPosition(positionEnd);
+
+        Set<String> capturePositions = move.getCapturePositions();
+
+        checkerBoard.makeMove(move, true);
+
+        // Remove captured checkers implementation here.
+        if (capturePositions.size() > 0) {
+            for (String capturePosition : capturePositions) {
+                if (!capturePosition.equals(positionEnd)) {
+                    checkerBoard.getCheckersToPlace().put(capturePosition, new EmptyTile());
+                }
+            }
+        }
+
+        // Implementation of "piece promotion" here.
+        if (startingChecker instanceof Piece
+                && (startingChecker.getAllegiance() == Allegiance.WHITE && rowEnd == NUM_OF_ROWS - 1
+                || startingChecker.getAllegiance() == Allegiance.BLACK && rowEnd == 0)) {
+
+            if (startingChecker.getAllegiance() == Allegiance.WHITE) {
+                JOptionPane.showMessageDialog(null, "Promoting White Piece to King!",
+                        "White Piece Promotion", JOptionPane.INFORMATION_MESSAGE);
+            } else if (startingChecker.getAllegiance() == Allegiance.BLACK) {
+                JOptionPane.showMessageDialog(null, "Promoting Black Piece to King!",
+                        "Black Piece Promotion", JOptionPane.INFORMATION_MESSAGE);
+            }
+
+            Checker king = new King(startingChecker.getAllegiance());
+            checkerBoard.getCheckersToPlace().put(positionEnd, king);
+        }
+
+        // Add captured pieces to "capturedCheckersPanel".
+        if (capturePositions.size() > 0) {
+            if (startingChecker.getAllegiance() == Allegiance.WHITE) {
+                for (int i = 0; i < capturePositions.size(); i++) {
+                    addCapturedCheckerImage(Constants.BLACK);
+                    checkerBoard.incrementBlackCapturedCheckersCounter();
+                }
+            } else if (startingChecker.getAllegiance() == Allegiance.BLACK) {
+                for (int i = 0; i < capturePositions.size(); i++) {
+                    addCapturedCheckerImage(Constants.WHITE);
+                    checkerBoard.incrementWhiteCapturedCheckersCounter();
+                }
+            }
+        }
+
+        for (String position : checkerBoard.getPositionsToRemove()) {
+            removeCheckerFromPosition(position);
+        }
+        for (String position : checkerBoard.getCheckersToPlace().keySet()) {
+            Checker checkerToPlace = checkerBoard.getCheckersToPlace().get(position);
+            placeCheckerToPosition(position, checkerToPlace);
+        }
+        checkerBoard.getPositionsToRemove().clear();
+        checkerBoard.getCheckersToPlace().clear();
     }
 
     public static void addCapturedCheckerImage(boolean capturedWhiteOrBlack) {
@@ -1284,7 +1363,7 @@ public class CheckersGUI {
         System.out.println("aiMove: " + aiMove);
         // System.out.println("lastCapturedCheckerValue: " + checkerBoard.getLastCapturedCheckersValue());
 
-        checkerBoard.makeMove(aiMove, true);
+        makeDisplayMove(aiMove);
         System.out.println("board value after aiMove -> " + checkerBoard.evaluate());
 
 		/*
@@ -1425,13 +1504,13 @@ public class CheckersGUI {
         String imagePath = "";
 
         if (checker.getAllegiance() == Allegiance.WHITE) {
-            if (checker instanceof checker.Piece) {
+            if (checker instanceof Piece) {
                 imagePath = Constants.WHITE_PIECE_IMG_PATH;
             } else if (checker instanceof King) {
                 imagePath = Constants.WHITE_KING_IMG_PATH;
             }
         } else if (checker.getAllegiance() == Allegiance.BLACK) {
-            if (checker instanceof checker.Piece) {
+            if (checker instanceof Piece) {
                 imagePath = Constants.BLACK_PIECE_IMG_PATH;
             } else if (checker instanceof King) {
                 imagePath = Constants.BLACK_KING_IMG_PATH;
@@ -1483,36 +1562,36 @@ public class CheckersGUI {
 
     public static void placeCheckersToCheckerBoard() {
 
-        placeCheckerToPosition("A1", new checker.Piece(Allegiance.WHITE));
-        placeCheckerToPosition("C1", new checker.Piece(Allegiance.WHITE));
-        placeCheckerToPosition("E1", new checker.Piece(Allegiance.WHITE));
-        placeCheckerToPosition("G1", new checker.Piece(Allegiance.WHITE));
-        placeCheckerToPosition("B2", new checker.Piece(Allegiance.WHITE));
-        placeCheckerToPosition("D2", new checker.Piece(Allegiance.WHITE));
-        placeCheckerToPosition("F2", new checker.Piece(Allegiance.WHITE));
-        placeCheckerToPosition("H2", new checker.Piece(Allegiance.WHITE));
+        placeCheckerToPosition("A1", new Piece(Allegiance.WHITE));
+        placeCheckerToPosition("C1", new Piece(Allegiance.WHITE));
+        placeCheckerToPosition("E1", new Piece(Allegiance.WHITE));
+        placeCheckerToPosition("G1", new Piece(Allegiance.WHITE));
+        placeCheckerToPosition("B2", new Piece(Allegiance.WHITE));
+        placeCheckerToPosition("D2", new Piece(Allegiance.WHITE));
+        placeCheckerToPosition("F2", new Piece(Allegiance.WHITE));
+        placeCheckerToPosition("H2", new Piece(Allegiance.WHITE));
 
         if (gameParameters.getNumOfCheckers() == 12) {
-            placeCheckerToPosition("A3", new checker.Piece(Allegiance.WHITE));
-            placeCheckerToPosition("C3", new checker.Piece(Allegiance.WHITE));
-            placeCheckerToPosition("E3", new checker.Piece(Allegiance.WHITE));
-            placeCheckerToPosition("G3", new checker.Piece(Allegiance.WHITE));
+            placeCheckerToPosition("A3", new Piece(Allegiance.WHITE));
+            placeCheckerToPosition("C3", new Piece(Allegiance.WHITE));
+            placeCheckerToPosition("E3", new Piece(Allegiance.WHITE));
+            placeCheckerToPosition("G3", new Piece(Allegiance.WHITE));
         }
 
         if (gameParameters.getNumOfCheckers() == 12) {
-            placeCheckerToPosition("B6", new checker.Piece(Allegiance.BLACK));
-            placeCheckerToPosition("D6", new checker.Piece(Allegiance.BLACK));
-            placeCheckerToPosition("F6", new checker.Piece(Allegiance.BLACK));
-            placeCheckerToPosition("H6", new checker.Piece(Allegiance.BLACK));
+            placeCheckerToPosition("B6", new Piece(Allegiance.BLACK));
+            placeCheckerToPosition("D6", new Piece(Allegiance.BLACK));
+            placeCheckerToPosition("F6", new Piece(Allegiance.BLACK));
+            placeCheckerToPosition("H6", new Piece(Allegiance.BLACK));
         }
-        placeCheckerToPosition("A7", new checker.Piece(Allegiance.BLACK));
-        placeCheckerToPosition("C7", new checker.Piece(Allegiance.BLACK));
-        placeCheckerToPosition("E7", new checker.Piece(Allegiance.BLACK));
-        placeCheckerToPosition("G7", new checker.Piece(Allegiance.BLACK));
-        placeCheckerToPosition("B8", new checker.Piece(Allegiance.BLACK));
-        placeCheckerToPosition("D8", new checker.Piece(Allegiance.BLACK));
-        placeCheckerToPosition("F8", new checker.Piece(Allegiance.BLACK));
-        placeCheckerToPosition("H8", new checker.Piece(Allegiance.BLACK));
+        placeCheckerToPosition("A7", new Piece(Allegiance.BLACK));
+        placeCheckerToPosition("C7", new Piece(Allegiance.BLACK));
+        placeCheckerToPosition("E7", new Piece(Allegiance.BLACK));
+        placeCheckerToPosition("G7", new Piece(Allegiance.BLACK));
+        placeCheckerToPosition("B8", new Piece(Allegiance.BLACK));
+        placeCheckerToPosition("D8", new Piece(Allegiance.BLACK));
+        placeCheckerToPosition("F8", new Piece(Allegiance.BLACK));
+        placeCheckerToPosition("H8", new Piece(Allegiance.BLACK));
 
         setTurnMessage();
 

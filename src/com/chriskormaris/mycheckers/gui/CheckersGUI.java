@@ -1128,12 +1128,12 @@ public class CheckersGUI {
         if (capturePositions.size() > 0) {
             if (startingChecker.getAllegiance() == Allegiance.WHITE) {
                 for (int i = 0; i < capturePositions.size(); i++) {
-                    addCapturedCheckerImage(Constants.BLACK);
+                    addCapturedCheckerImage(Allegiance.BLACK);
                     checkerBoard.incrementBlackCapturedCheckersCounter();
                 }
             } else if (startingChecker.getAllegiance() == Allegiance.BLACK) {
                 for (int i = 0; i < capturePositions.size(); i++) {
-                    addCapturedCheckerImage(Constants.WHITE);
+                    addCapturedCheckerImage(Allegiance.WHITE);
                     checkerBoard.incrementWhiteCapturedCheckersCounter();
                 }
             }
@@ -1150,11 +1150,11 @@ public class CheckersGUI {
         checkerBoard.getCheckersToPlace().clear();
     }
 
-    public static void addCapturedCheckerImage(boolean capturedWhiteOrBlack) {
-        if (capturedWhiteOrBlack == Constants.WHITE) {
+    public static void addCapturedCheckerImage(Allegiance allegiance) {
+        if (allegiance == Allegiance.WHITE) {
             ImageIcon checkerImage = prepareCheckerIcon(GuiConstants.WHITE_PIECE_IMG_PATH, GuiConstants.CAPTURED_PIECE_PIXEL_SIZE);
             capturedCheckersImages[checkerBoard.getWhiteCapturedCheckersCounter()].setIcon(checkerImage);
-        } else if (capturedWhiteOrBlack == Constants.BLACK) {
+        } else if (allegiance == Allegiance.BLACK) {
             ImageIcon checkerImage = prepareCheckerIcon(GuiConstants.BLACK_PIECE_IMG_PATH, GuiConstants.CAPTURED_PIECE_PIXEL_SIZE);
             capturedCheckersImages[31 - checkerBoard.getBlackCapturedCheckersCounter() - 1].setIcon(checkerImage);
         }

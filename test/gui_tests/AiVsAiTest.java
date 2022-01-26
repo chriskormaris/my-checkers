@@ -20,7 +20,7 @@ class AiVsAiTest {
 
         CheckersGUI.restoreDefaultValues();
 
-        CheckersGUI.placePiecesToStartingPositions();
+        CheckersGUI.placeCheckersToStartingPositions();
 
         // System.out.println("player: " + CheckersGUI.CheckerBoard.getPlayer());
 

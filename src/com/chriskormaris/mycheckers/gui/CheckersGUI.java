@@ -245,7 +245,7 @@ public class CheckersGUI {
             if (position != null) {
                 // gameParameters.numOfRows = Constants.DEFAULT_NUM_OF_ROWS;
                 startNewGame();
-                placePiecesToStartingPositions(position);
+                placeCheckersToCheckerBoard(position);
             }
 
         });
@@ -287,7 +287,7 @@ public class CheckersGUI {
         loadCheckpointItem.addActionListener(e -> {
             if (savedStartingPosition != null) {
                 startNewGame();
-                placePiecesToStartingPositions(savedStartingPosition);
+                placeCheckersToCheckerBoard(savedStartingPosition);
             }
         });
 
@@ -1571,8 +1571,8 @@ public class CheckersGUI {
         }
     }
 
-    public static void placePiecesToStartingPositions() {
-        checkerBoard.placePiecesToStartingPositions(gameParameters.getNumOfCheckers());
+    public static void placeCheckersToStartingPositions() {
+        checkerBoard.placeCheckersToStartingPositions(gameParameters.getNumOfCheckers());
         redrawCheckerBoard();
 
         Checker[][] halfMoveGameBoard = Utilities.copyGameBoard(checkerBoard.getGameBoard());
@@ -1581,7 +1581,7 @@ public class CheckersGUI {
         setTurnMessage();
     }
 
-    public static void placePiecesToStartingPositions(CheckerBoard checkerBoard) {
+    public static void placeCheckersToCheckerBoard(CheckerBoard checkerBoard) {
         for (int i = 0; i < NUM_OF_ROWS; i++) {
             for (int j = 0; j < NUM_OF_COLUMNS; j++) {
                 String checkerPosition = Utilities.getPositionByRowCol(i, j);
@@ -1595,7 +1595,7 @@ public class CheckersGUI {
         setTurnMessage();
     }
 
-    public static void placePiecesToStartingPositions(String position) {
+    public static void placeCheckersToCheckerBoard(String position) {
         try {
             checkerBoard = PositionUtilities.getCheckerBoardFromPosition(position);
         } catch (InvalidPositionFormatException ex) {
@@ -1691,7 +1691,7 @@ public class CheckersGUI {
     public static void main(String[] args) {
         @SuppressWarnings("unused")
         CheckersGUI cbg = new CheckersGUI(TITLE);
-        placePiecesToStartingPositions();
+        placeCheckersToStartingPositions();
 
         System.out.println(checkerBoard);
     }

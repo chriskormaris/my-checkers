@@ -88,7 +88,7 @@ public class CheckerBoard {
                 this.gameBoard[i][j] = new EmptyTile();
             }
         }
-        placePiecesToStartingPositions(numOfCheckers);
+        placeCheckersToStartingPositions(numOfCheckers);
 
         // this.gameBoard = PositionUtilities.createGameBoard(this, Constants.DEFAULT_STARTING_PIECES);
 
@@ -140,7 +140,7 @@ public class CheckerBoard {
         this.checkersToPlace = new HashMap<>(otherBoard.getCheckersToPlace());
     }
 
-    public void placePiecesToStartingPositions(int numOfCheckers) {
+    public void placeCheckersToStartingPositions(int numOfCheckers) {
         this.gameBoard[0][0] = new Piece(Allegiance.WHITE);  // A1
         this.gameBoard[0][2] = new Piece(Allegiance.WHITE);  // C1
         this.gameBoard[0][4] = new Piece(Allegiance.WHITE);  // E1

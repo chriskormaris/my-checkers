@@ -245,7 +245,7 @@ public class CheckersGUI {
             if (position != null) {
                 // gameParameters.numOfRows = Constants.DEFAULT_NUM_OF_ROWS;
                 startNewGame();
-                placeCheckersToCheckerBoard(position);
+                placePiecesToStartingPositions(position);
             }
 
         });
@@ -287,7 +287,7 @@ public class CheckersGUI {
         loadCheckpointItem.addActionListener(e -> {
             if (savedStartingPosition != null) {
                 startNewGame();
-                placeCheckersToCheckerBoard(savedStartingPosition);
+                placePiecesToStartingPositions(savedStartingPosition);
             }
         });
 
@@ -479,7 +479,7 @@ public class CheckersGUI {
             // This is true if any terminal state has occurred.
             // The terminal states are: "draw", & "win"
             if (!buttonsEnabled && gameParameters.getGameMode() != GameMode.AI_VS_AI) {
-                enableCheckerBoardButtons();
+                enableCheckerBoardSquares();
             }
 
             // Display the "undo" checkers board.
@@ -793,11 +793,10 @@ public class CheckersGUI {
 
         restoreDefaultValues();
 
-        // The call of the following method is important.
-        // Consider the case where the number of rows has been changed.
-        makeCheckerBoardSquaresEmpty();
+        redrawCheckerBoard();
 
-        placeCheckersToCheckerBoard();
+        Checker[][] halfMoveGameBoard = Utilities.copyGameBoard(checkerBoard.getGameBoard());
+        halfMoveGameBoards.push(halfMoveGameBoard);
 
         System.out.println();
         System.out.println(checkerBoard);
@@ -817,10 +816,9 @@ public class CheckersGUI {
 
     // Restores all the default values.
     public static void restoreDefaultValues() {
-        checkerBoard = new CheckerBoard(gameParameters.getNumOfRowsAndColumns());
+        checkerBoard = new CheckerBoard(gameParameters.getNumOfRowsAndColumns(), gameParameters.getNumOfCheckers());
 		/*
 		halfMoveGameBoard = new Checker[gameParameters.numOfRows][NUM_OF_ROWS_AND_COLUMNS];
-
 		for (int i=0; i<gameParameters.numOfRows; i++) {
 			for (int j=0; j<NUM_OF_COLUMNS; j++) {
 				halfMoveGameBoard[i][j] = new EmptyTile();
@@ -1134,12 +1132,10 @@ public class CheckersGUI {
             if (startingChecker.getAllegiance() == Allegiance.WHITE) {
                 for (int i = 0; i < capturePositions.size(); i++) {
                     addCapturedCheckerImage(Allegiance.BLACK);
-                    checkerBoard.incrementBlackCapturedCheckersCounter();
                 }
             } else if (startingChecker.getAllegiance() == Allegiance.BLACK) {
                 for (int i = 0; i < capturePositions.size(); i++) {
                     addCapturedCheckerImage(Allegiance.WHITE);
-                    checkerBoard.incrementWhiteCapturedCheckersCounter();
                 }
             }
         }
@@ -1163,6 +1159,8 @@ public class CheckersGUI {
             ImageIcon checkerImage = prepareCheckerIcon(GuiConstants.BLACK_PIECE_IMG_PATH, GuiConstants.CAPTURED_PIECE_PIXEL_SIZE);
             capturedCheckersImages[31 - checkerBoard.getBlackCapturedCheckersCounter() - 1].setIcon(checkerImage);
         }
+
+        checkerBoard.incrementCapturedCheckersCounter(allegiance);
 
         setScoreMessage();
     }
@@ -1563,47 +1561,27 @@ public class CheckersGUI {
         checkerBoard.getGameBoard()[row][column] = new EmptyTile();
     }
 
-    public static void placeCheckersToCheckerBoard() {
-
-        placeCheckerToPosition("A1", new Piece(Allegiance.WHITE));
-        placeCheckerToPosition("C1", new Piece(Allegiance.WHITE));
-        placeCheckerToPosition("E1", new Piece(Allegiance.WHITE));
-        placeCheckerToPosition("G1", new Piece(Allegiance.WHITE));
-        placeCheckerToPosition("B2", new Piece(Allegiance.WHITE));
-        placeCheckerToPosition("D2", new Piece(Allegiance.WHITE));
-        placeCheckerToPosition("F2", new Piece(Allegiance.WHITE));
-        placeCheckerToPosition("H2", new Piece(Allegiance.WHITE));
-
-        if (gameParameters.getNumOfCheckers() == 12) {
-            placeCheckerToPosition("A3", new Piece(Allegiance.WHITE));
-            placeCheckerToPosition("C3", new Piece(Allegiance.WHITE));
-            placeCheckerToPosition("E3", new Piece(Allegiance.WHITE));
-            placeCheckerToPosition("G3", new Piece(Allegiance.WHITE));
+    public static void redrawCheckerBoard() {
+        for (int i = 0; i < NUM_OF_ROWS; i++) {
+            for (int j = 0; j < NUM_OF_COLUMNS; j++) {
+                Checker checker = checkerBoard.getGameBoard()[i][j];
+                String position = Utilities.getPositionByRowCol(i, j);
+                placeCheckerToPosition(position, checker);
+            }
         }
+    }
 
-        if (gameParameters.getNumOfCheckers() == 12) {
-            placeCheckerToPosition("B6", new Piece(Allegiance.BLACK));
-            placeCheckerToPosition("D6", new Piece(Allegiance.BLACK));
-            placeCheckerToPosition("F6", new Piece(Allegiance.BLACK));
-            placeCheckerToPosition("H6", new Piece(Allegiance.BLACK));
-        }
-        placeCheckerToPosition("A7", new Piece(Allegiance.BLACK));
-        placeCheckerToPosition("C7", new Piece(Allegiance.BLACK));
-        placeCheckerToPosition("E7", new Piece(Allegiance.BLACK));
-        placeCheckerToPosition("G7", new Piece(Allegiance.BLACK));
-        placeCheckerToPosition("B8", new Piece(Allegiance.BLACK));
-        placeCheckerToPosition("D8", new Piece(Allegiance.BLACK));
-        placeCheckerToPosition("F8", new Piece(Allegiance.BLACK));
-        placeCheckerToPosition("H8", new Piece(Allegiance.BLACK));
-
-        setTurnMessage();
+    public static void placePiecesToStartingPositions() {
+        checkerBoard.placePiecesToStartingPositions(gameParameters.getNumOfCheckers());
+        redrawCheckerBoard();
 
         Checker[][] halfMoveGameBoard = Utilities.copyGameBoard(checkerBoard.getGameBoard());
         halfMoveGameBoards.push(halfMoveGameBoard);
+
+        setTurnMessage();
     }
 
-    public static void placeCheckersToCheckerBoard(CheckerBoard checkerBoard) {
-
+    public static void placePiecesToStartingPositions(CheckerBoard checkerBoard) {
         for (int i = 0; i < NUM_OF_ROWS; i++) {
             for (int j = 0; j < NUM_OF_COLUMNS; j++) {
                 String checkerPosition = Utilities.getPositionByRowCol(i, j);
@@ -1611,14 +1589,13 @@ public class CheckersGUI {
             }
         }
 
-        setTurnMessage();
-
         Checker[][] halfMoveGameBoard = Utilities.copyGameBoard(checkerBoard.getGameBoard());
         halfMoveGameBoards.push(halfMoveGameBoard);
+
+        setTurnMessage();
     }
 
-    public static void placeCheckersToCheckerBoard(String position) {
-
+    public static void placePiecesToStartingPositions(String position) {
         try {
             checkerBoard = PositionUtilities.getCheckerBoardFromPosition(position);
         } catch (InvalidPositionFormatException ex) {
@@ -1633,10 +1610,10 @@ public class CheckersGUI {
             }
         }
 
-        setTurnMessage();
-
         Checker[][] halfMoveGameBoard = Utilities.copyGameBoard(checkerBoard.getGameBoard());
         halfMoveGameBoards.push(halfMoveGameBoard);
+
+        setTurnMessage();
     }
 
     public static void makeCheckerBoardSquaresEmpty() {
@@ -1660,7 +1637,7 @@ public class CheckersGUI {
         }
     }
 
-    public static void enableCheckerBoardButtons() {
+    public static void enableCheckerBoardSquares() {
         for (int i = 0; i < NUM_OF_ROWS; i++) {
             for (int j = 0; j < NUM_OF_COLUMNS; j++) {
                 JButton button = checkerBoardSquares[i][j];
@@ -1693,16 +1670,7 @@ public class CheckersGUI {
         buttonsEnabled = false;
     }
 
-    public static void main(String[] args) {
-        @SuppressWarnings("unused")
-        CheckersGUI cbg = new CheckersGUI(TITLE);
-        placeCheckersToCheckerBoard();
-
-        System.out.println(checkerBoard);
-    }
-
     public final void initializeGui() {
-
         // Set up the main GUI.
         // gui.setBorder(new EmptyBorder(0,0,0,0));
         gui.setLayout(new BoxLayout(gui, BoxLayout.Y_AXIS));
@@ -1718,6 +1686,14 @@ public class CheckersGUI {
 
     public final JComponent getGui() {
         return gui;
+    }
+
+    public static void main(String[] args) {
+        @SuppressWarnings("unused")
+        CheckersGUI cbg = new CheckersGUI(TITLE);
+        placePiecesToStartingPositions();
+
+        System.out.println(checkerBoard);
     }
 
 }

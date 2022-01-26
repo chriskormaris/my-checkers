@@ -21,6 +21,8 @@ public class CheckerBoard {
     private int numOfRows;
     private int numOfColumns;
 
+    private int numOfCheckers;
+
     /* Immediate move that led to this board. */
     private Move lastMove;
 
@@ -69,15 +71,14 @@ public class CheckerBoard {
     private Set<String> positionsToRemove;
     private Map<String, Checker> checkersToPlace;
 
-    private Set<Checker> capturedCheckers;
-
     public CheckerBoard() {
-        this(Constants.DEFAULT_NUM_OF_ROWS_AND_COLUMNS);
+        this(Constants.DEFAULT_NUM_OF_ROWS_AND_COLUMNS, Constants.DEFAULT_NUM_OF_CHECKERS);
     }
 
-    public CheckerBoard(int numOfRowsAndColumns) {
+    public CheckerBoard(int numOfRowsAndColumns, int numOfCheckers) {
         this.numOfRows = numOfRowsAndColumns;
         this.numOfColumns = numOfRowsAndColumns;
+        this.numOfCheckers = numOfCheckers;
 
         this.lastMove = new Move();
 
@@ -87,6 +88,7 @@ public class CheckerBoard {
                 this.gameBoard[i][j] = new EmptyTile();
             }
         }
+        placePiecesToStartingPositions(numOfCheckers);
 
         // this.gameBoard = PositionUtilities.createGameBoard(this, Constants.DEFAULT_STARTING_PIECES);
 
@@ -103,7 +105,6 @@ public class CheckerBoard {
 
         this.positionsToRemove = new HashSet<>();
         this.checkersToPlace = new HashMap<>();
-        this.capturedCheckers = new HashSet<>();
     }
 
 
@@ -137,7 +138,39 @@ public class CheckerBoard {
 
         this.positionsToRemove = new HashSet<>(otherBoard.getPositionsToRemove());
         this.checkersToPlace = new HashMap<>(otherBoard.getCheckersToPlace());
-        this.capturedCheckers = new HashSet<>(otherBoard.getCapturedCheckers());
+    }
+
+    public void placePiecesToStartingPositions(int numOfCheckers) {
+        this.gameBoard[0][0] = new Piece(Allegiance.WHITE);  // A1
+        this.gameBoard[0][2] = new Piece(Allegiance.WHITE);  // C1
+        this.gameBoard[0][4] = new Piece(Allegiance.WHITE);  // E1
+        this.gameBoard[0][6] = new Piece(Allegiance.WHITE);  // G1
+        this.gameBoard[1][1] = new Piece(Allegiance.WHITE);  // B2
+        this.gameBoard[1][3] = new Piece(Allegiance.WHITE);  // D2
+        this.gameBoard[1][5] = new Piece(Allegiance.WHITE);  // F2
+        this.gameBoard[1][7] = new Piece(Allegiance.WHITE);  // H2
+
+        if (numOfCheckers == 12) {
+            this.gameBoard[2][0] = new Piece(Allegiance.WHITE);  // A3
+            this.gameBoard[2][2] = new Piece(Allegiance.WHITE);  // C3
+            this.gameBoard[2][4] = new Piece(Allegiance.WHITE);  // E3
+            this.gameBoard[2][6] = new Piece(Allegiance.WHITE);  // G3
+        }
+
+        if (numOfCheckers == 12) {
+            this.gameBoard[5][1] = new Piece(Allegiance.BLACK);  // B6
+            this.gameBoard[5][3] = new Piece(Allegiance.BLACK);  // D6
+            this.gameBoard[5][5] = new Piece(Allegiance.BLACK);  // F6
+            this.gameBoard[5][7] = new Piece(Allegiance.BLACK);  // H6
+        }
+        this.gameBoard[6][0] = new Piece(Allegiance.BLACK);  // A7
+        this.gameBoard[6][2] = new Piece(Allegiance.BLACK);  // C7
+        this.gameBoard[6][4] = new Piece(Allegiance.BLACK);  // E7
+        this.gameBoard[6][6] = new Piece(Allegiance.BLACK);  // G7
+        this.gameBoard[7][1] = new Piece(Allegiance.BLACK);  // B8
+        this.gameBoard[7][3] = new Piece(Allegiance.BLACK);  // D8
+        this.gameBoard[7][5] = new Piece(Allegiance.BLACK);  // F8
+        this.gameBoard[7][7] = new Piece(Allegiance.BLACK);  // H8
     }
 
     // It prints the checkers board on the console.
@@ -266,6 +299,14 @@ public class CheckerBoard {
             this.score += capturePositions.size();
         } else if (checker.getAllegiance() == Allegiance.BLACK) {
             this.score -= capturePositions.size();
+        }
+    }
+
+    public void incrementCapturedCheckersCounter(Allegiance allegiance) {
+        if (allegiance == Allegiance.WHITE) {
+            this.whiteCapturedCheckersCounter++;
+        } else if (allegiance == Allegiance.BLACK) {
+            this.blackCapturedCheckersCounter++;
         }
     }
 
@@ -673,6 +714,14 @@ public class CheckerBoard {
         this.numOfColumns = numOfColumns;
     }
 
+    public int getNumOfCheckers() {
+        return numOfCheckers;
+    }
+
+    public void setNumOfCheckers(int numOfCheckers) {
+        this.numOfCheckers = numOfCheckers;
+    }
+
     public Move getLastMove() {
         return lastMove;
     }
@@ -796,14 +845,6 @@ public class CheckerBoard {
 
     public void setCheckersToPlace(Map<String, Checker> checkersToPlace) {
         this.checkersToPlace = new HashMap<>(checkersToPlace);
-    }
-
-    public Set<Checker> getCapturedCheckers() {
-        return capturedCheckers;
-    }
-
-    public void setCapturedCheckers(Set<Checker> capturedCheckers) {
-        this.capturedCheckers = new HashSet<Checker>(capturedCheckers);
     }
 
     @Override

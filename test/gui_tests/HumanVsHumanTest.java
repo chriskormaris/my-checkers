@@ -19,7 +19,7 @@ class HumanVsHumanTest {
 
         CheckersGUI.restoreDefaultValues();
 
-        CheckersGUI.placeCheckersToCheckerBoard();
+        CheckersGUI.placePiecesToStartingPositions();
 
         // System.out.println("player: " + CheckersGUI.CheckerBoard.getPlayer());
 

@@ -1,7 +1,5 @@
 package com.chriskormaris.mycheckers.api.utility;
 
-// import java.io.File;
-
 import com.chriskormaris.mycheckers.api.checker.Checker;
 import com.chriskormaris.mycheckers.api.checker.King;
 import com.chriskormaris.mycheckers.api.checker.Piece;

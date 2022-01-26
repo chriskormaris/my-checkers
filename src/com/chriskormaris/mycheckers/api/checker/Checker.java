@@ -10,8 +10,6 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
-import java.util.stream.Collectors;
-import java.util.stream.IntStream;
 
 public abstract class Checker {
 
@@ -111,9 +109,9 @@ public abstract class Checker {
         counter = 1;
         List<Integer> is = null;
         if (forwardOrBackwards == Constants.FORWARD) {
-            is = IntStream.range(currentRow + 1, checkerBoard.getNumOfRows()).boxed().collect(Collectors.toList());
+            is = Utilities.intRange(currentRow + 1, checkerBoard.getNumOfRows());
         } else if (forwardOrBackwards == Constants.BACKWARDS) {
-            is = IntStream.range(0, currentRow).boxed().collect(Collectors.toList());
+            is = Utilities.intRange(0, currentRow);
             Collections.reverse(is);
         }
 

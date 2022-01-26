@@ -6,6 +6,9 @@ import com.chriskormaris.mycheckers.api.checker.Checker;
 import com.chriskormaris.mycheckers.api.checker.King;
 import com.chriskormaris.mycheckers.api.checker.Piece;
 
+import java.util.ArrayList;
+import java.util.List;
+
 
 public class Utilities {
 
@@ -90,5 +93,12 @@ public class Utilities {
         return value;
     }
 
+    public static List<Integer> intRange(int startInclusive, int endExclusive) {
+        List<Integer> integerRangeList = new ArrayList<>();
+        for (int i=startInclusive; i<endExclusive; i++) {
+            integerRangeList.add(i);
+        }
+        return integerRangeList;
+    }
 
 }

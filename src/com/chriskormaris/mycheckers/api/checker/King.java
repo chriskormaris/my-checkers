@@ -11,8 +11,6 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
-import java.util.stream.Collectors;
-import java.util.stream.IntStream;
 
 
 public class King extends Checker {
@@ -86,11 +84,11 @@ public class King extends Checker {
 
         int counter = 1;
 
-        List<Integer> is = null;
+        List<Integer> is;
         if (forwardOrBackwards == Constants.FORWARD) {
-            is = IntStream.range(row + 1, checkerBoard.getNumOfRows()).boxed().collect(Collectors.toList());
-        } else if (forwardOrBackwards == Constants.BACKWARDS) {
-            is = IntStream.range(0, row).boxed().collect(Collectors.toList());
+            is = Utilities.intRange(row + 1, checkerBoard.getNumOfRows());
+        } else {
+            is = Utilities.intRange(0, row);
             Collections.reverse(is);
         }
 

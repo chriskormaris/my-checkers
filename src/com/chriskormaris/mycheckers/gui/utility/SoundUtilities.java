@@ -9,6 +9,9 @@ import java.net.URL;
 
 public class SoundUtilities {
 
+    public static final String CHECKER_MOVE_SOUND = "checker_move.wav";
+    public static final String WIN_SOUND = "win.wav";
+
     public static synchronized void playSound(final String path) {
         try {
             URL defaultSound = Utilities.class.getResource("/sounds/" + path);

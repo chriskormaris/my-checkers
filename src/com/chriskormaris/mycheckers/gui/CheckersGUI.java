@@ -44,6 +44,8 @@ import java.util.Map;
 import java.util.Set;
 import java.util.Stack;
 
+import static com.chriskormaris.mycheckers.gui.utility.SoundUtilities.CHECKER_MOVE_SOUND;
+import static com.chriskormaris.mycheckers.gui.utility.SoundUtilities.WIN_SOUND;
 import static javax.swing.JOptionPane.PLAIN_MESSAGE;
 import static javax.swing.JOptionPane.QUESTION_MESSAGE;
 
@@ -1046,7 +1048,7 @@ public class CheckersGUI {
             if (checkForGameOver()) return;
 
             if (gameParameters.isEnableSounds()) {
-                SoundUtilities.playSound("checker_move.wav");
+                SoundUtilities.playSound(CHECKER_MOVE_SOUND);
             }
 
             if (hintPositions.contains(endingPosition)) {
@@ -1177,7 +1179,7 @@ public class CheckersGUI {
                 turnTextPane.setText(turnMessage);
 
                 if (gameParameters.isEnableSounds()) {
-                    SoundUtilities.playSound("win.wav");
+                    SoundUtilities.playSound(WIN_SOUND);
                 }
 
                 int dialogResult = JOptionPane.showConfirmDialog(gui,
@@ -1202,7 +1204,7 @@ public class CheckersGUI {
                 turnTextPane.setText(turnMessage);
 
                 if (gameParameters.isEnableSounds()) {
-                    SoundUtilities.playSound("win.wav");
+                    SoundUtilities.playSound(WIN_SOUND);
                 }
 
                 int dialogResult = JOptionPane.showConfirmDialog(gui,

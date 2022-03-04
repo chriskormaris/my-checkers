@@ -44,7 +44,7 @@ public class MiniMaxAI extends AI {
     }
 
     // The max and min functions are called interchangeably, one after another until a max depth is reached
-    public Move max(CheckerBoard checkerBoard, int depth) {
+    private Move max(CheckerBoard checkerBoard, int depth) {
         Random r = new Random();
 
         /* If MAX is called on a state that is terminal or after a maximum depth is reached,
@@ -86,7 +86,7 @@ public class MiniMaxAI extends AI {
     }
 
     // Min works similarly to max
-    public Move min(CheckerBoard checkerBoard, int depth) {
+    private Move min(CheckerBoard checkerBoard, int depth) {
         Random r = new Random();
 
         if ((checkerBoard.checkForTerminalState()) || (depth == maxDepth)) {

@@ -50,7 +50,7 @@ public class MiniMaxAlphaBetaPruningAI extends AI {
     }
 
     // The max and min functions are called interchangeably, one after another until a max depth is reached.
-    public Move maxAlphaBeta(CheckerBoard checkerBoard, int depth, double a, double b) {
+    private Move maxAlphaBeta(CheckerBoard checkerBoard, int depth, double a, double b) {
         Random r = new Random();
 
         /* If MAX is called on a state that is terminal or after a maximum depth is reached,
@@ -102,7 +102,7 @@ public class MiniMaxAlphaBetaPruningAI extends AI {
     }
 
     // Min works similarly to max
-    public Move minAlphaBeta(CheckerBoard checkerBoard, int depth, double a, double b) {
+    private Move minAlphaBeta(CheckerBoard checkerBoard, int depth, double a, double b) {
         Random r = new Random();
 
         if ((checkerBoard.checkForTerminalState()) || (depth == maxDepth)) {

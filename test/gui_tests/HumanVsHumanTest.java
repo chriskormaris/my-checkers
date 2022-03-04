@@ -3,10 +3,10 @@ package gui_tests;
 import com.chriskormaris.mycheckers.api.checker_board.CheckerBoard;
 import com.chriskormaris.mycheckers.api.enumeration.GameMode;
 import com.chriskormaris.mycheckers.gui.CheckersGUI;
-import org.junit.jupiter.api.Test;
+import org.junit.Test;
 
 
-class HumanVsHumanTest {
+public class HumanVsHumanTest {
 
     @Test
     public void testHumanVsHuman() {

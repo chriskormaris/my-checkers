@@ -4,10 +4,10 @@ import com.chriskormaris.mycheckers.api.checker_board.CheckerBoard;
 import com.chriskormaris.mycheckers.api.enumeration.AiType;
 import com.chriskormaris.mycheckers.api.enumeration.GameMode;
 import com.chriskormaris.mycheckers.gui.CheckersGUI;
-import org.junit.jupiter.api.Test;
+import org.junit.Test;
 
 
-class HumanVsRandomAiTest {
+public class HumanVsRandomAiTest {
 
     @Test
     public void testHumanVsRandomAi() {

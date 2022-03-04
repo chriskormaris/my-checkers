@@ -33,11 +33,6 @@ public class MiniMaxAlphaBetaPruningAI extends AI {
 
     @Override
     public Move getNextMove(CheckerBoard checkerBoard) {
-        return miniMaxAlphaBeta(checkerBoard);
-    }
-
-    // Initiates the minimax Alpha-Beta Pruning algorithm
-    public Move miniMaxAlphaBeta(CheckerBoard checkerBoard) {
         // If White plays, then it wants to maximize the heuristics value.
         if (getAiPlayer() == Constants.WHITE) {
             Move maxMove = maxAlphaBeta(new CheckerBoard(checkerBoard), 0, Integer.MAX_VALUE, Integer.MIN_VALUE);

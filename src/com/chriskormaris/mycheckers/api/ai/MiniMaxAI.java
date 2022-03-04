@@ -33,11 +33,6 @@ public class MiniMaxAI extends AI {
 
     @Override
     public Move getNextMove(CheckerBoard checkerBoard) {
-        return miniMax(checkerBoard);
-    }
-
-    // Initiates the minimax algorithm
-    public Move miniMax(CheckerBoard checkerBoard) {
         // If White plays, then it wants to maximize the heuristics value.
         if (getAiPlayer() == Constants.WHITE) {
             return max(new CheckerBoard(checkerBoard), 0);

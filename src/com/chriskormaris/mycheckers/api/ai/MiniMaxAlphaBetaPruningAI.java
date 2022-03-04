@@ -35,17 +35,13 @@ public class MiniMaxAlphaBetaPruningAI extends AI {
     public Move getNextMove(CheckerBoard checkerBoard) {
         // If White plays, then it wants to maximize the heuristics value.
         if (getAiPlayer() == Constants.WHITE) {
-            Move maxMove = maxAlphaBeta(new CheckerBoard(checkerBoard), 0, Integer.MAX_VALUE, Integer.MIN_VALUE);
             // System.out.println("miniMax maxMove -> " + maxMove);
-
-            return maxMove;
+            return maxAlphaBeta(new CheckerBoard(checkerBoard), 0, Integer.MAX_VALUE, Integer.MIN_VALUE);
         }
         // If Black plays, then it wants to minimize the heuristics value.
         else {
-            Move minMove = minAlphaBeta(new CheckerBoard(checkerBoard), 0, Integer.MIN_VALUE, Integer.MAX_VALUE);
             // System.out.println("miniMax minMove -> " + minMove);
-
-            return minMove;
+            return minAlphaBeta(new CheckerBoard(checkerBoard), 0, Integer.MIN_VALUE, Integer.MAX_VALUE);
         }
     }
 
@@ -57,9 +53,8 @@ public class MiniMaxAlphaBetaPruningAI extends AI {
          * then a heuristic is calculated on the state and the move returned.
          */
         if ((checkerBoard.checkForTerminalState()) || (depth == maxDepth)) {
-            Move lastMove = new Move(checkerBoard.getLastMove());
-            // System.out.println("max, depth: " + depth + ", lastMove -> " + lastMove);
-            return lastMove;
+            // System.out.println("max, depth: " + depth + ", lastMove -> " + checkerBoard.getLastMove());
+            return new Move(checkerBoard.getLastMove());
         }
         // The children-moves of the state are calculated
         List<CheckerBoard> children = new ArrayList<>(checkerBoard.getChildren(Constants.WHITE));
@@ -106,9 +101,8 @@ public class MiniMaxAlphaBetaPruningAI extends AI {
         Random r = new Random();
 
         if ((checkerBoard.checkForTerminalState()) || (depth == maxDepth)) {
-            Move lastMove = new Move(checkerBoard.getLastMove());
-            // System.out.println("min, depth: " + depth + ", lastMove -> " + lastMove);
-            return lastMove;
+            // System.out.println("min, depth: " + depth + ", lastMove -> " + checkerBoard.getLastMove());
+            return new Move(checkerBoard.getLastMove());
         }
         List<CheckerBoard> children = new ArrayList<>(checkerBoard.getChildren(Constants.BLACK));
         if (children.size() == 1) {

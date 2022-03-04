@@ -73,13 +73,10 @@ public class RandomChoiceAI extends AI {
             }
 
         }
-
         // System.out.println("random starting position: " + randomAiStartingPosition);
-
 
         /* STEP 2. Random ending position. */
         Set<String> possibleEndingPositions = randomStartingEndingPositions.get(randomAiStartingPosition);
-
 
         // Get a random element from the set.
         Random r = new Random();

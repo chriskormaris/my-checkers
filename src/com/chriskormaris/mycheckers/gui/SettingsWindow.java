@@ -4,10 +4,10 @@ package com.chriskormaris.mycheckers.gui;
 import com.chriskormaris.mycheckers.api.enumeration.AiType;
 import com.chriskormaris.mycheckers.api.enumeration.Allegiance;
 import com.chriskormaris.mycheckers.api.enumeration.GameMode;
-import com.chriskormaris.mycheckers.api.utility.Constants;
+import com.chriskormaris.mycheckers.api.util.Constants;
 import com.chriskormaris.mycheckers.gui.enumeration.GuiStyle;
-import com.chriskormaris.mycheckers.gui.utility.GameParameters;
-import com.chriskormaris.mycheckers.gui.utility.GuiConstants;
+import com.chriskormaris.mycheckers.gui.util.GameParameters;
+import com.chriskormaris.mycheckers.gui.util.GuiConstants;
 
 import javax.swing.*;
 import java.awt.*;

@@ -2,8 +2,8 @@ package com.chriskormaris.mycheckers.api.checker;
 
 import com.chriskormaris.mycheckers.api.checker_board.CheckerBoard;
 import com.chriskormaris.mycheckers.api.enumeration.Allegiance;
-import com.chriskormaris.mycheckers.api.utility.Constants;
-import com.chriskormaris.mycheckers.api.utility.Utilities;
+import com.chriskormaris.mycheckers.api.util.Constants;
+import com.chriskormaris.mycheckers.api.util.Utilities;
 
 import java.util.Collections;
 import java.util.HashMap;

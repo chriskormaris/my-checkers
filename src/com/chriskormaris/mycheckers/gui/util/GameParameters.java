@@ -1,9 +1,9 @@
-package com.chriskormaris.mycheckers.gui.utility;
+package com.chriskormaris.mycheckers.gui.util;
 
 import com.chriskormaris.mycheckers.api.enumeration.AiType;
 import com.chriskormaris.mycheckers.api.enumeration.Allegiance;
 import com.chriskormaris.mycheckers.api.enumeration.GameMode;
-import com.chriskormaris.mycheckers.api.utility.Constants;
+import com.chriskormaris.mycheckers.api.util.Constants;
 import com.chriskormaris.mycheckers.gui.enumeration.GuiStyle;
 
 import java.awt.*;

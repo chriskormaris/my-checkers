@@ -1,4 +1,4 @@
-package com.chriskormaris.mycheckers.api.utility;
+package com.chriskormaris.mycheckers.api.util;
 
 import com.chriskormaris.mycheckers.api.checker.Checker;
 import com.chriskormaris.mycheckers.api.checker.EmptyTile;
@@ -8,7 +8,7 @@ import com.chriskormaris.mycheckers.api.checker_board.CheckerBoard;
 import com.chriskormaris.mycheckers.api.enumeration.Allegiance;
 import com.chriskormaris.mycheckers.api.exception.InvalidPositionFormatException;
 
-public class PositionUtilities {
+public class PositionUtils {
 
 
     public static CheckerBoard getCheckerBoardFromPosition(String position) throws InvalidPositionFormatException {

@@ -1,4 +1,4 @@
-package com.chriskormaris.mycheckers.api.utility;
+package com.chriskormaris.mycheckers.api.util;
 
 public class Constants {
 

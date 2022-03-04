@@ -1,13 +1,13 @@
-package com.chriskormaris.mycheckers.gui.utility;
+package com.chriskormaris.mycheckers.gui.util;
 
-import com.chriskormaris.mycheckers.api.utility.Utilities;
+import com.chriskormaris.mycheckers.api.util.Utilities;
 
 import javax.sound.sampled.AudioInputStream;
 import javax.sound.sampled.AudioSystem;
 import javax.sound.sampled.Clip;
 import java.net.URL;
 
-public class SoundUtilities {
+public class SoundUtils {
 
     public static final String CHECKER_MOVE_SOUND = "checker_move.wav";
     public static final String WIN_SOUND = "win.wav";

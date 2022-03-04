@@ -3,6 +3,7 @@ package com.chriskormaris.mycheckers.gui;
 
 import com.chriskormaris.mycheckers.api.ai.AI;
 import com.chriskormaris.mycheckers.api.ai.MiniMaxAI;
+import com.chriskormaris.mycheckers.api.ai.MiniMaxAlphaBetaPruningAI;
 import com.chriskormaris.mycheckers.api.ai.RandomChoiceAI;
 import com.chriskormaris.mycheckers.api.checker.Checker;
 import com.chriskormaris.mycheckers.api.checker.EmptyTile;
@@ -15,14 +16,14 @@ import com.chriskormaris.mycheckers.api.enumeration.Allegiance;
 import com.chriskormaris.mycheckers.api.enumeration.GameMode;
 import com.chriskormaris.mycheckers.api.enumeration.GameResult;
 import com.chriskormaris.mycheckers.api.exception.InvalidPositionFormatException;
-import com.chriskormaris.mycheckers.api.utility.Constants;
-import com.chriskormaris.mycheckers.api.utility.PositionUtilities;
-import com.chriskormaris.mycheckers.api.utility.Utilities;
+import com.chriskormaris.mycheckers.api.util.Constants;
+import com.chriskormaris.mycheckers.api.util.PositionUtils;
+import com.chriskormaris.mycheckers.api.util.Utilities;
 import com.chriskormaris.mycheckers.gui.enumeration.GuiStyle;
-import com.chriskormaris.mycheckers.gui.utility.GameParameters;
-import com.chriskormaris.mycheckers.gui.utility.GuiConstants;
-import com.chriskormaris.mycheckers.gui.utility.ResourceLoader;
-import com.chriskormaris.mycheckers.gui.utility.SoundUtilities;
+import com.chriskormaris.mycheckers.gui.util.GameParameters;
+import com.chriskormaris.mycheckers.gui.util.GuiConstants;
+import com.chriskormaris.mycheckers.gui.util.ResourceLoader;
+import com.chriskormaris.mycheckers.gui.util.SoundUtils;
 
 import javax.imageio.ImageIO;
 import javax.swing.*;
@@ -44,8 +45,8 @@ import java.util.Map;
 import java.util.Set;
 import java.util.Stack;
 
-import static com.chriskormaris.mycheckers.gui.utility.SoundUtilities.CHECKER_MOVE_SOUND;
-import static com.chriskormaris.mycheckers.gui.utility.SoundUtilities.WIN_SOUND;
+import static com.chriskormaris.mycheckers.gui.util.SoundUtils.CHECKER_MOVE_SOUND;
+import static com.chriskormaris.mycheckers.gui.util.SoundUtils.WIN_SOUND;
 import static javax.swing.JOptionPane.PLAIN_MESSAGE;
 import static javax.swing.JOptionPane.QUESTION_MESSAGE;
 
@@ -104,13 +105,10 @@ public class CheckersGUI {
     public static Set<String> hintPositions = new HashSet<>();
     public static boolean buttonsEnabled = true;
 
-    // This variable is used for the implementation of "Human Vs MiniMax AI".
-    public static AI miniMaxAI;
+    // This variable is used for the implementation of "Human Vs AI".
+    public static AI ai;
 
-    // This variable is used for the implementation of "Human Vs Random AI".
-    public static AI randomChoiceAI;
-
-    // This variable is used for the implementation of MiniMax AI Vs MiniMax AI.
+    // This variable is used for the implementation of "AI Vs AI".
     public static boolean isGameOver;
 
     public static JLabel[] aiVsAiNewCapturedCheckersImages;
@@ -158,15 +156,15 @@ public class CheckersGUI {
         if (gameParameters.getGameMode() == GameMode.HUMAN_VS_AI) {
             if (gameParameters.getAiType() == AiType.MINIMAX_AI) {
                 if (gameParameters.getHumanPlayerAllegiance() == Allegiance.WHITE) {
-                    miniMaxAI = new MiniMaxAI(gameParameters.getAi1MaxDepth(), Constants.BLACK, true);
+                    ai = new MiniMaxAlphaBetaPruningAI(gameParameters.getAi1MaxDepth(), Constants.BLACK);
                 } else if (gameParameters.getHumanPlayerAllegiance() == Allegiance.BLACK) {
-                    miniMaxAI = new MiniMaxAI(gameParameters.getAi1MaxDepth(), Constants.WHITE, true);
+                    ai = new MiniMaxAI(gameParameters.getAi1MaxDepth(), Constants.WHITE);
                 }
             } else if (gameParameters.getAiType() == AiType.RANDOM_AI) {
                 if (gameParameters.getHumanPlayerAllegiance() == Allegiance.WHITE) {
-                    randomChoiceAI = new RandomChoiceAI(Constants.BLACK);
+	                ai = new RandomChoiceAI(Constants.BLACK);
                 } else if (gameParameters.getHumanPlayerAllegiance() == Allegiance.BLACK) {
-                    randomChoiceAI = new RandomChoiceAI(Constants.WHITE);
+	                ai = new RandomChoiceAI(Constants.WHITE);
                 }
             }
         }
@@ -258,7 +256,7 @@ public class CheckersGUI {
                     "Export Position", QUESTION_MESSAGE, null, null,
                     "exported_position.txt");
 
-            String position = PositionUtilities.getPositionFromCheckerBoard(checkerBoard);
+            String position = PositionUtils.getPositionFromCheckerBoard(checkerBoard);
 
             BufferedWriter bw = null;
             try {
@@ -281,7 +279,7 @@ public class CheckersGUI {
 
         saveCheckpointItem.addActionListener(e -> {
             if (!checkerBoard.isTerminalState()) {
-                savedStartingPosition = PositionUtilities.getPositionFromCheckerBoard(checkerBoard);
+                savedStartingPosition = PositionUtils.getPositionFromCheckerBoard(checkerBoard);
                 loadCheckpointItem.setEnabled(true);
             }
         });
@@ -805,11 +803,7 @@ public class CheckersGUI {
 
         if (gameParameters.getGameMode() == GameMode.HUMAN_VS_AI
                 && gameParameters.getHumanPlayerAllegiance() == Allegiance.BLACK) {
-            if (gameParameters.getAiType() == AiType.MINIMAX_AI) {
-                aiMove(miniMaxAI);
-            } else if (gameParameters.getAiType() == AiType.RANDOM_AI) {
-                aiMove(randomChoiceAI);
-            }
+	        aiMove(ai);
         } else if (gameParameters.getGameMode() == GameMode.AI_VS_AI) {
             playAiVsAi();
         }
@@ -853,15 +847,15 @@ public class CheckersGUI {
         if (gameParameters.getGameMode() == GameMode.HUMAN_VS_AI) {
             if (gameParameters.getAiType() == AiType.MINIMAX_AI) {
                 if (gameParameters.getHumanPlayerAllegiance() == Allegiance.WHITE) {
-                    miniMaxAI = new MiniMaxAI(gameParameters.getAi1MaxDepth(), Constants.BLACK, true);
+                    ai = new MiniMaxAlphaBetaPruningAI(gameParameters.getAi1MaxDepth(), Constants.BLACK);
                 } else if (gameParameters.getHumanPlayerAllegiance() == Allegiance.BLACK) {
-                    miniMaxAI = new MiniMaxAI(gameParameters.getAi1MaxDepth(), Constants.WHITE, true);
+                    ai = new MiniMaxAI(gameParameters.getAi1MaxDepth(), Constants.WHITE);
                 }
             } else if (gameParameters.getAiType() == AiType.RANDOM_AI) {
                 if (gameParameters.getHumanPlayerAllegiance() == Allegiance.WHITE) {
-                    randomChoiceAI = new RandomChoiceAI(Constants.BLACK);
+                    ai = new RandomChoiceAI(Constants.BLACK);
                 } else if (gameParameters.getHumanPlayerAllegiance() == Allegiance.BLACK) {
-                    randomChoiceAI = new RandomChoiceAI(Constants.WHITE);
+	                ai = new RandomChoiceAI(Constants.WHITE);
                 }
             }
         }
@@ -1048,7 +1042,7 @@ public class CheckersGUI {
             if (checkForGameOver()) return;
 
             if (gameParameters.isEnableSounds()) {
-                SoundUtilities.playSound(CHECKER_MOVE_SOUND);
+                SoundUtils.playSound(CHECKER_MOVE_SOUND);
             }
 
             if (hintPositions.contains(endingPosition)) {
@@ -1068,24 +1062,9 @@ public class CheckersGUI {
                 if (gameParameters.getGameMode() == GameMode.HUMAN_VS_HUMAN) {
                     setTurnMessage();
                 }
-
-                if (gameParameters.getGameMode() == GameMode.HUMAN_VS_AI) {
-
-                    /* MiniMax AI implementation here. */
-                    if (gameParameters.getAiType() == AiType.MINIMAX_AI) {
-                        // System.out.println("INSIDE MINIMAX AI");
-                        aiMove(miniMaxAI);
-                    }
-
-                    /* Random AI implementation here. */
-                    else if (gameParameters.getAiType() == AiType.RANDOM_AI) {
-                        // System.out.println("INSIDE RANDOM AI");
-                        aiMove(randomChoiceAI);
-                    }
-
+                else if (gameParameters.getGameMode() == GameMode.HUMAN_VS_AI) {
+	                aiMove(ai);
                 }
-
-                setScoreMessage();
             }
         }
     }
@@ -1179,7 +1158,7 @@ public class CheckersGUI {
                 turnTextPane.setText(turnMessage);
 
                 if (gameParameters.isEnableSounds()) {
-                    SoundUtilities.playSound(WIN_SOUND);
+                    SoundUtils.playSound(WIN_SOUND);
                 }
 
                 int dialogResult = JOptionPane.showConfirmDialog(gui,
@@ -1204,7 +1183,7 @@ public class CheckersGUI {
                 turnTextPane.setText(turnMessage);
 
                 if (gameParameters.isEnableSounds()) {
-                    SoundUtilities.playSound(WIN_SOUND);
+                    SoundUtils.playSound(WIN_SOUND);
                 }
 
                 int dialogResult = JOptionPane.showConfirmDialog(gui,
@@ -1385,18 +1364,19 @@ public class CheckersGUI {
         checkerBoard.setPlayer(!checkerBoard.getPlayer());
 
         setTurnMessage();
+	    setScoreMessage();
 
         System.out.println();
         System.out.println(checkerBoard);
     }
 
     public static void playAiVsAi() {
-        AI ai1 = null;
-        AI ai2 = null;
+        AI ai1;
+        AI ai2;
         if (gameParameters.getAiType() == AiType.MINIMAX_AI) {
-            ai1 = new MiniMaxAI(gameParameters.getAi1MaxDepth(), Constants.WHITE, false);
-            ai2 = new MiniMaxAI(gameParameters.getAi2MaxDepth(), Constants.BLACK, true);
-        } else if (gameParameters.getAiType() == AiType.RANDOM_AI) {
+            ai1 = new MiniMaxAI(gameParameters.getAi1MaxDepth(), Constants.WHITE);
+            ai2 = new MiniMaxAlphaBetaPruningAI(gameParameters.getAi2MaxDepth(), Constants.BLACK);
+        } else {
             ai1 = new RandomChoiceAI(Constants.WHITE);
             ai2 = new RandomChoiceAI(Constants.BLACK);
         }
@@ -1599,7 +1579,7 @@ public class CheckersGUI {
 
     public static void placeCheckersToCheckerBoard(String position) {
         try {
-            checkerBoard = PositionUtilities.getCheckerBoardFromPosition(position);
+            checkerBoard = PositionUtils.getCheckerBoardFromPosition(position);
         } catch (InvalidPositionFormatException ex) {
             System.err.println(ex.getMessage());
             System.exit(1);

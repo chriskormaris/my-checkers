@@ -1,4 +1,4 @@
-package com.chriskormaris.mycheckers.api.utility;
+package com.chriskormaris.mycheckers.api.util;
 
 import com.chriskormaris.mycheckers.api.checker.Checker;
 import com.chriskormaris.mycheckers.api.checker.King;

@@ -1,4 +1,4 @@
-package com.chriskormaris.mycheckers.gui.utility;
+package com.chriskormaris.mycheckers.gui.util;
 
 import java.net.URL;
 

@@ -5,8 +5,8 @@ import com.chriskormaris.mycheckers.api.checker.EmptyTile;
 import com.chriskormaris.mycheckers.api.checker.King;
 import com.chriskormaris.mycheckers.api.checker.Piece;
 import com.chriskormaris.mycheckers.api.enumeration.Allegiance;
-import com.chriskormaris.mycheckers.api.utility.Constants;
-import com.chriskormaris.mycheckers.api.utility.Utilities;
+import com.chriskormaris.mycheckers.api.util.Constants;
+import com.chriskormaris.mycheckers.api.util.Utilities;
 
 import java.util.ArrayList;
 import java.util.HashMap;

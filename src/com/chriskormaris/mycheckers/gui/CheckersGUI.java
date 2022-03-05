@@ -154,13 +154,13 @@ public class CheckersGUI {
         initializeGui();
 
         if (gameParameters.getGameMode() == GameMode.HUMAN_VS_AI) {
-            if (gameParameters.getAiType() == AiType.MINIMAX_AI) {
+            if (gameParameters.getAi1Type() == AiType.MINIMAX_AI) {
                 if (gameParameters.getHumanPlayerAllegiance() == Allegiance.WHITE) {
                     ai = new MiniMaxAlphaBetaPruningAI(gameParameters.getAi1MaxDepth(), Constants.BLACK);
                 } else if (gameParameters.getHumanPlayerAllegiance() == Allegiance.BLACK) {
                     ai = new MiniMaxAI(gameParameters.getAi1MaxDepth(), Constants.WHITE);
                 }
-            } else if (gameParameters.getAiType() == AiType.RANDOM_AI) {
+            } else if (gameParameters.getAi1Type() == AiType.RANDOM_AI) {
                 if (gameParameters.getHumanPlayerAllegiance() == Allegiance.WHITE) {
 	                ai = new RandomChoiceAI(Constants.BLACK);
                 } else if (gameParameters.getHumanPlayerAllegiance() == Allegiance.BLACK) {
@@ -845,13 +845,13 @@ public class CheckersGUI {
         }
 
         if (gameParameters.getGameMode() == GameMode.HUMAN_VS_AI) {
-            if (gameParameters.getAiType() == AiType.MINIMAX_AI) {
+            if (gameParameters.getAi1Type() == AiType.MINIMAX_AI) {
                 if (gameParameters.getHumanPlayerAllegiance() == Allegiance.WHITE) {
                     ai = new MiniMaxAlphaBetaPruningAI(gameParameters.getAi1MaxDepth(), Constants.BLACK);
                 } else if (gameParameters.getHumanPlayerAllegiance() == Allegiance.BLACK) {
                     ai = new MiniMaxAI(gameParameters.getAi1MaxDepth(), Constants.WHITE);
                 }
-            } else if (gameParameters.getAiType() == AiType.RANDOM_AI) {
+            } else if (gameParameters.getAi1Type() == AiType.RANDOM_AI) {
                 if (gameParameters.getHumanPlayerAllegiance() == Allegiance.WHITE) {
                     ai = new RandomChoiceAI(Constants.BLACK);
                 } else if (gameParameters.getHumanPlayerAllegiance() == Allegiance.BLACK) {
@@ -1373,13 +1373,16 @@ public class CheckersGUI {
     public static void playAiVsAi() {
         AI ai1;
         AI ai2;
-        if (gameParameters.getAiType() == AiType.MINIMAX_AI) {
+        if (gameParameters.getAi1Type() == AiType.MINIMAX_AI) {
             ai1 = new MiniMaxAI(gameParameters.getAi1MaxDepth(), Constants.WHITE);
-            ai2 = new MiniMaxAlphaBetaPruningAI(gameParameters.getAi2MaxDepth(), Constants.BLACK);
         } else {
             ai1 = new RandomChoiceAI(Constants.WHITE);
-            ai2 = new RandomChoiceAI(Constants.BLACK);
         }
+	    if (gameParameters.getAi2Type() == AiType.MINIMAX_AI) {
+		    ai2 = new MiniMaxAlphaBetaPruningAI(gameParameters.getAi2MaxDepth(), Constants.BLACK);
+	    } else {
+		    ai2 = new RandomChoiceAI(Constants.BLACK);
+	    }
 
         while (!isGameOver) {
             System.out.println(turnTextPane.getText());

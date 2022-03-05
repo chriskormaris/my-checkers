@@ -17,7 +17,7 @@ public class HumanVsRandomAiTest {
         CheckersGUI cbg = new CheckersGUI(title);
 
         CheckersGUI.gameParameters.setGameMode(GameMode.HUMAN_VS_AI);
-        CheckersGUI.gameParameters.setAiType(AiType.RANDOM_AI);
+        CheckersGUI.gameParameters.setAi1Type(AiType.RANDOM_AI);
 
         CheckersGUI.restoreDefaultValues();
 

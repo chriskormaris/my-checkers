@@ -48,7 +48,7 @@ public class RandomChoiceAI extends AI {
 
                         Allegiance playerAllegiance = checkerBoard.whitePlays() ? Allegiance.WHITE : Allegiance.BLACK;
                         boolean captureMoveExists = checkerBoard.checkIfCapturePositionExists(playerAllegiance);
-                        Map<String, Set<String>> nextAndCapturePositions = checkerBoard.getNextAndCapturePositions(randomAiStartingPosition);
+                        Map<String, Set<String>> nextAndCapturePositions = checkerBoard.getNextAndCapturePositions(randomStartingPosition);
                         if (captureMoveExists) {
                             checkerBoard.removeNoCapturePositions(nextAndCapturePositions);
                         }

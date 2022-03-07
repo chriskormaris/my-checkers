@@ -8,17 +8,17 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
 
-public class MiniMaxAI extends AI {
+public class MinimaxAI extends AI {
 
-    // Variable that holds the maximum depth the MiniMaxAi algorithm will reach for this player.
+    // Variable that holds the maximum depth the MinimaxAi algorithm will reach for this player.
     private int maxDepth;
 
-    public MiniMaxAI() {
+    public MinimaxAI() {
         super(Constants.BLACK);
         maxDepth = 2;
     }
 
-    public MiniMaxAI(int maxDepth, boolean aiPlayer) {
+    public MinimaxAI(int maxDepth, boolean aiPlayer) {
         super(aiPlayer);
         this.maxDepth = maxDepth;
     }

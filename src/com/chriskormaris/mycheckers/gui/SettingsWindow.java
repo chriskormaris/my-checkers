@@ -67,8 +67,8 @@ public class SettingsWindow extends JFrame {
         JLabel gameModeLabel = new JLabel("Game mode");
         JLabel ai1TypeLabel = new JLabel("AI 1 type");
         JLabel ai2TypeLabel = new JLabel("AI 2 type (AIvsAI)");
-        JLabel maxDepth1Label = new JLabel("MiniMax AI 1 depth");
-        JLabel maxDepth2Label = new JLabel("MiniMax AI 2 depth (AIvsAI)");
+        JLabel maxDepth1Label = new JLabel("Minimax AI 1 depth");
+        JLabel maxDepth2Label = new JLabel("Minimax AI 2 depth (AIvsAI)");
         JLabel whiteTileColorLabel = new JLabel("White tile color");
         JLabel blackTileColorLabel = new JLabel("Black tile color");
         JLabel numOfCheckersLabel = new JLabel("Number of checkers");

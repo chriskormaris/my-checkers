@@ -32,7 +32,7 @@ public class King extends Checker {
 
         // First, find the row && the column
         // that corresponds to the given initialPosition String.
-        int row = Utilities.getRowFromPosition(initialPosition);
+        int row = Utilities.getRowFromPosition(initialPosition, checkerBoard.getNumOfRows());
         int column = Utilities.getColumnFromPosition(initialPosition);
         Checker checker = checkerBoard.getGameBoard()[row][column];
 
@@ -75,7 +75,7 @@ public class King extends Checker {
 
     void updateMergedNextPositions(Map<String, Set<String>> mergedNextPositions, String initialPosition, CheckerBoard checkerBoard,
                                    boolean forwardOrBackwards, boolean leftOrRight) {
-        int row = Utilities.getRowFromPosition(initialPosition);
+        int row = Utilities.getRowFromPosition(initialPosition, checkerBoard.getNumOfRows());
         int column = Utilities.getColumnFromPosition(initialPosition);
 
         int newColumn = 0;
@@ -86,24 +86,24 @@ public class King extends Checker {
 
         List<Integer> is;
         if (forwardOrBackwards == Constants.FORWARD) {
-            is = Utilities.intRange(row + 1, checkerBoard.getNumOfRows());
-        } else {
             is = Utilities.intRange(0, row);
             Collections.reverse(is);
+        } else {
+            is = Utilities.intRange(row + 1, checkerBoard.getNumOfRows());
         }
 
         Set<String> capturePositions = new HashSet<>();
         for (Integer newRow : is) {
 
             if (forwardOrBackwards == Constants.FORWARD) {
-                previousNewRow = newRow - 1;
-                if (previousNewRow < 0) {
-                    previousNewRow = 0;
-                }
-            } else if (forwardOrBackwards == Constants.BACKWARDS) {
                 previousNewRow = newRow + 1;
                 if (previousNewRow > checkerBoard.getNumOfRows() - 1) {
                     previousNewRow = checkerBoard.getNumOfRows() - 1;
+                }
+            } else if (forwardOrBackwards == Constants.BACKWARDS) {
+                previousNewRow = newRow - 1;
+                if (previousNewRow < 0) {
+                    previousNewRow = 0;
                 }
             }
 
@@ -129,7 +129,7 @@ public class King extends Checker {
                 }
             }
 
-            String newPosition = Utilities.getPositionByRowCol(newRow, newColumn);
+            String newPosition = Utilities.getPositionByRowCol(newRow, newColumn, checkerBoard.getNumOfRows());
 
             Checker previousNewChecker = checkerBoard.getGameBoard()[previousNewRow][previousNewColumn];
             Checker currentChecker = checkerBoard.getGameBoard()[newRow][newColumn];

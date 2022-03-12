@@ -26,10 +26,9 @@ public class Piece extends Checker {
 
         Map<String, Set<String>> nextAndCapturePositions = new HashMap<>();
 
-
         // First, find the row && the column
         // that corresponds to the given initialPosition String.
-        int row = Utilities.getRowFromPosition(initialPosition);
+        int row = Utilities.getRowFromPosition(initialPosition, checkerBoard.getNumOfRows());
         int column = Utilities.getColumnFromPosition(initialPosition);
         Checker checker = checkerBoard.getGameBoard()[row][column];
 

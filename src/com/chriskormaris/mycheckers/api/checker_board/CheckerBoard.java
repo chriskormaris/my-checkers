@@ -83,11 +83,6 @@ public class CheckerBoard {
         this.lastMove = new Move();
 
         this.gameBoard = new Checker[numOfRows][numOfColumns];
-        for (int i = 0; i < numOfRows; i++) {
-            for (int j = 0; j < numOfColumns; j++) {
-                this.gameBoard[i][j] = new EmptyTile();
-            }
-        }
         placeCheckersToStartingPositions(numOfCheckers);
 
         // this.gameBoard = PositionUtilities.createGameBoard(this, Constants.DEFAULT_STARTING_PIECES);
@@ -141,37 +136,71 @@ public class CheckerBoard {
     }
 
     public void placeCheckersToStartingPositions(int numOfCheckers) {
-        this.gameBoard[0][0] = new Piece(Allegiance.WHITE);  // A1
-        this.gameBoard[0][2] = new Piece(Allegiance.WHITE);  // C1
-        this.gameBoard[0][4] = new Piece(Allegiance.WHITE);  // E1
-        this.gameBoard[0][6] = new Piece(Allegiance.WHITE);  // G1
-        this.gameBoard[1][1] = new Piece(Allegiance.WHITE);  // B2
-        this.gameBoard[1][3] = new Piece(Allegiance.WHITE);  // D2
-        this.gameBoard[1][5] = new Piece(Allegiance.WHITE);  // F2
-        this.gameBoard[1][7] = new Piece(Allegiance.WHITE);  // H2
-
         if (numOfCheckers == 12) {
-            this.gameBoard[2][0] = new Piece(Allegiance.WHITE);  // A3
-            this.gameBoard[2][2] = new Piece(Allegiance.WHITE);  // C3
-            this.gameBoard[2][4] = new Piece(Allegiance.WHITE);  // E3
-            this.gameBoard[2][6] = new Piece(Allegiance.WHITE);  // G3
+            this.gameBoard = new Checker[][]{
+                {new Piece(Allegiance.BLACK), new EmptyTile(), new Piece(Allegiance.BLACK), new EmptyTile(), new Piece(Allegiance.BLACK), new EmptyTile(), new Piece(Allegiance.BLACK), new EmptyTile()},
+                {new EmptyTile(), new Piece(Allegiance.BLACK), new EmptyTile(), new Piece(Allegiance.BLACK), new EmptyTile(),new Piece(Allegiance.BLACK), new EmptyTile(), new Piece(Allegiance.BLACK)},
+                {new Piece(Allegiance.BLACK), new EmptyTile(), new Piece(Allegiance.BLACK), new EmptyTile(), new Piece(Allegiance.BLACK), new EmptyTile(), new Piece(Allegiance.BLACK), new EmptyTile()},
+                {new EmptyTile(), new EmptyTile(), new EmptyTile(), new EmptyTile(), new EmptyTile(), new EmptyTile(), new EmptyTile(), new EmptyTile()},
+                {new EmptyTile(), new EmptyTile(), new EmptyTile(), new EmptyTile(), new EmptyTile(), new EmptyTile(), new EmptyTile(), new EmptyTile()},
+                {new EmptyTile(), new Piece(Allegiance.WHITE), new EmptyTile(), new Piece(Allegiance.WHITE), new EmptyTile(), new Piece(Allegiance.WHITE), new EmptyTile(), new Piece(Allegiance.WHITE)},
+                {new Piece(Allegiance.WHITE), new EmptyTile(), new Piece(Allegiance.WHITE), new EmptyTile(), new Piece(Allegiance.WHITE), new EmptyTile(), new Piece(Allegiance.WHITE), new EmptyTile()},
+                {new EmptyTile(), new Piece(Allegiance.WHITE), new EmptyTile(), new Piece(Allegiance.WHITE), new EmptyTile(), new Piece(Allegiance.WHITE), new EmptyTile(), new Piece(Allegiance.WHITE)}
+            };
+        } else {
+            this.gameBoard = new Checker[][]{
+                {new Piece(Allegiance.BLACK), new EmptyTile(), new Piece(Allegiance.BLACK), new EmptyTile(), new Piece(Allegiance.BLACK), new EmptyTile(), new Piece(Allegiance.BLACK), new EmptyTile()},
+                {new EmptyTile(), new Piece(Allegiance.BLACK), new EmptyTile(), new Piece(Allegiance.BLACK), new EmptyTile(),new Piece(Allegiance.BLACK), new EmptyTile(), new Piece(Allegiance.BLACK)},
+                {new EmptyTile(), new EmptyTile(), new EmptyTile(), new EmptyTile(), new EmptyTile(), new EmptyTile(), new EmptyTile(), new EmptyTile()},
+                {new EmptyTile(), new EmptyTile(), new EmptyTile(), new EmptyTile(), new EmptyTile(), new EmptyTile(), new EmptyTile(), new EmptyTile()},
+                {new EmptyTile(), new EmptyTile(), new EmptyTile(), new EmptyTile(), new EmptyTile(), new EmptyTile(), new EmptyTile(), new EmptyTile()},
+                {new EmptyTile(), new EmptyTile(), new EmptyTile(), new EmptyTile(), new EmptyTile(), new EmptyTile(), new EmptyTile(), new EmptyTile()},
+                {new Piece(Allegiance.WHITE), new EmptyTile(), new Piece(Allegiance.WHITE), new EmptyTile(), new Piece(Allegiance.WHITE), new EmptyTile(), new Piece(Allegiance.WHITE), new EmptyTile()},
+                {new EmptyTile(), new Piece(Allegiance.WHITE), new EmptyTile(), new Piece(Allegiance.WHITE), new EmptyTile(), new Piece(Allegiance.WHITE), new EmptyTile(), new Piece(Allegiance.WHITE)}
+            };
         }
-
-        if (numOfCheckers == 12) {
-            this.gameBoard[5][1] = new Piece(Allegiance.BLACK);  // B6
-            this.gameBoard[5][3] = new Piece(Allegiance.BLACK);  // D6
-            this.gameBoard[5][5] = new Piece(Allegiance.BLACK);  // F6
-            this.gameBoard[5][7] = new Piece(Allegiance.BLACK);  // H6
-        }
-        this.gameBoard[6][0] = new Piece(Allegiance.BLACK);  // A7
-        this.gameBoard[6][2] = new Piece(Allegiance.BLACK);  // C7
-        this.gameBoard[6][4] = new Piece(Allegiance.BLACK);  // E7
-        this.gameBoard[6][6] = new Piece(Allegiance.BLACK);  // G7
-        this.gameBoard[7][1] = new Piece(Allegiance.BLACK);  // B8
-        this.gameBoard[7][3] = new Piece(Allegiance.BLACK);  // D8
-        this.gameBoard[7][5] = new Piece(Allegiance.BLACK);  // F8
-        this.gameBoard[7][7] = new Piece(Allegiance.BLACK);  // H8
     }
+
+    // ALTERNATIVE
+    /*
+    public void placeCheckersToStartingPositions(int numOfCheckers) {
+        for (int i = 0; i < numOfRows; i++) {
+            for (int j = 0; j < numOfColumns; j++) {
+                this.gameBoard[i][j] = new EmptyTile();
+            }
+        }
+
+        this.gameBoard[0][0] = new Piece(Allegiance.BLACK);  // A8
+        this.gameBoard[0][2] = new Piece(Allegiance.BLACK);  // C8
+        this.gameBoard[0][4] = new Piece(Allegiance.BLACK);  // E8
+        this.gameBoard[0][6] = new Piece(Allegiance.BLACK);  // G8
+        this.gameBoard[1][1] = new Piece(Allegiance.BLACK);  // B7
+        this.gameBoard[1][3] = new Piece(Allegiance.BLACK);  // D7
+        this.gameBoard[1][5] = new Piece(Allegiance.BLACK);  // F7
+        this.gameBoard[1][7] = new Piece(Allegiance.BLACK);  // H7
+        if (numOfCheckers == 12) {
+            this.gameBoard[2][0] = new Piece(Allegiance.BLACK);  // A6
+            this.gameBoard[2][2] = new Piece(Allegiance.BLACK);  // C6
+            this.gameBoard[2][4] = new Piece(Allegiance.BLACK);  // E6
+            this.gameBoard[2][6] = new Piece(Allegiance.BLACK);  // G6
+        }
+
+        if (numOfCheckers == 12) {
+            this.gameBoard[5][1] = new Piece(Allegiance.WHITE);  // B3
+            this.gameBoard[5][3] = new Piece(Allegiance.WHITE);  // D3
+            this.gameBoard[5][5] = new Piece(Allegiance.WHITE);  // F3
+            this.gameBoard[5][7] = new Piece(Allegiance.WHITE);  // H3
+        }
+        this.gameBoard[6][0] = new Piece(Allegiance.WHITE);  // A2
+        this.gameBoard[6][2] = new Piece(Allegiance.WHITE);  // C2
+        this.gameBoard[6][4] = new Piece(Allegiance.WHITE);  // E2
+        this.gameBoard[6][6] = new Piece(Allegiance.WHITE);  // G2
+        this.gameBoard[7][1] = new Piece(Allegiance.WHITE);  // B1
+        this.gameBoard[7][3] = new Piece(Allegiance.WHITE);  // D1
+        this.gameBoard[7][5] = new Piece(Allegiance.WHITE);  // F1
+        this.gameBoard[7][7] = new Piece(Allegiance.WHITE);  // H1
+    }
+    */
 
     // It prints the checkers board on the console.
     public static void printCheckerBoard(Checker[][] checkerBoard) {
@@ -187,7 +216,7 @@ public class CheckerBoard {
         for (int i = 0; i < n1; i++) {
             output.append(n1 - i).append(" |");
             for (int j = 0; j < n2; j++) {
-                output.append(" ").append(checkerBoard[n1 - 1 - i][j].getCheckerChar()).append(" |");
+                output.append(" ").append(checkerBoard[i][j].getCheckerChar()).append(" |");
             }
             output.append(" ").append(n1 - i).append("\n");
         }
@@ -218,14 +247,14 @@ public class CheckerBoard {
         if (capturePositions.size() > 0) {
             for (String capturePosition : capturePositions) {
                 if (!capturePosition.equals(positionEnd)) {
-                    int row = Utilities.getRowFromPosition(capturePosition);
+                    int row = Utilities.getRowFromPosition(capturePosition, numOfRows);
                     int column = Utilities.getColumnFromPosition(capturePosition);
                     this.gameBoard[row][column] = new EmptyTile();
                 }
             }
         }
 
-        int rowStart = Utilities.getRowFromPosition(positionStart);
+        int rowStart = Utilities.getRowFromPosition(positionStart, numOfRows);
         int columnStart = Utilities.getColumnFromPosition(positionStart);
         Checker checker = this.gameBoard[rowStart][columnStart];
         // if (displayMove) {
@@ -233,7 +262,7 @@ public class CheckerBoard {
         // 	System.out.println("checker:" + checker);
         // }
 
-        int rowEnd = Utilities.getRowFromPosition(positionEnd);
+        int rowEnd = Utilities.getRowFromPosition(positionEnd, numOfRows);
         int columnEnd = Utilities.getColumnFromPosition(positionEnd);
         Checker endTile = this.gameBoard[rowEnd][columnEnd];
         // if (displayMove) {
@@ -249,7 +278,7 @@ public class CheckerBoard {
                 checker.getAllegiance() != endTile.getAllegiance()) {
 
             for (String capturePosition : getLastMove().getCapturePositions()) {
-                int captureRow = Utilities.getRowFromPosition(capturePosition);
+                int captureRow = Utilities.getRowFromPosition(capturePosition, numOfRows);
                 int captureColumn = Utilities.getColumnFromPosition(capturePosition);
                 Checker captureChecker = this.gameBoard[captureRow][captureColumn];
 
@@ -336,7 +365,7 @@ public class CheckerBoard {
             for (int column = 0; column < numOfColumns; column++) {
                 Checker currentChecker = this.gameBoard[row][column];
                 if (currentChecker.getAllegiance() == playerAllegiance) {
-                    String initialPosition = Utilities.getPositionByRowCol(row, column);
+                    String initialPosition = Utilities.getPositionByRowCol(row, column, numOfRows);
 
                     Map<String, Set<String>> nextAndCapturePositions = getNextAndCapturePositions(initialPosition);
                     if (captureMoveExists) {
@@ -398,7 +427,7 @@ public class CheckerBoard {
             for (int column = 0; column < numOfColumns; column++) {
                 Checker currentChecker = this.gameBoard[row][column];
                 if (currentChecker.getAllegiance() == playerAllegiance) {
-                    String initialPosition = Utilities.getPositionByRowCol(row, column);
+                    String initialPosition = Utilities.getPositionByRowCol(row, column, numOfRows);
 
                     Map<String, Set<String>> nextAndCapturePositions = getNextAndCapturePositions(initialPosition);
                     if (captureMoveExists) {
@@ -422,7 +451,7 @@ public class CheckerBoard {
 
         int counter = 0;
         if (rowColContainsPlayerChecker(row, column, player)) {
-            String initialPosition = Utilities.getPositionByRowCol(row, column);
+            String initialPosition = Utilities.getPositionByRowCol(row, column, numOfRows);
 
             Map<String, Set<String>> nextAndCapturePositions = getNextAndCapturePositions(initialPosition);
             if (captureMoveExists) {
@@ -598,7 +627,7 @@ public class CheckerBoard {
     public Map<String, Set<String>> getNextAndCapturePositions(String position) {
         // First, find the row && the column
         // that corresponds to the given position String.
-        int row = Utilities.getRowFromPosition(position);
+        int row = Utilities.getRowFromPosition(position, numOfRows);
         int column = Utilities.getColumnFromPosition(position);
         Checker checker = this.getGameBoard()[row][column];
 
@@ -610,7 +639,7 @@ public class CheckerBoard {
             for (int j = 0; j < numOfColumns; j++) {
                 Checker currentChecker = this.getGameBoard()[i][j];
                 if (allegiance == currentChecker.getAllegiance()) {
-                    String currentPosition = Utilities.getPositionByRowCol(i, j);
+                    String currentPosition = Utilities.getPositionByRowCol(i, j, numOfRows);
                     Map<String, Set<String>> currentNextAndCapturePositions = currentChecker.getNextAndCapturePositions(currentPosition, this);
 
                     Set<String> currentNextPositions = currentNextAndCapturePositions.keySet();
@@ -649,7 +678,7 @@ public class CheckerBoard {
             for (int j = 0; j < numOfColumns; j++) {
                 Checker currentChecker = this.gameBoard[i][j];
                 if (currentChecker.getAllegiance() == Allegiance.BLACK) {
-                    String position = Utilities.getPositionByRowCol(i, j);
+                    String position = Utilities.getPositionByRowCol(i, j, numOfRows);
 
                     Map<String, Set<String>> nextAndCapturePositions = getNextAndCapturePositions(position);
                     if (captureMoveExists) {
@@ -678,7 +707,7 @@ public class CheckerBoard {
             for (int j = 0; j < numOfColumns; j++) {
                 Checker currentChecker = this.gameBoard[i][j];
                 if (currentChecker.getAllegiance() == Allegiance.WHITE) {
-                    String position = Utilities.getPositionByRowCol(i, j);
+                    String position = Utilities.getPositionByRowCol(i, j, numOfRows);
 
                     Map<String, Set<String>> nextAndCapturePositions = getNextAndCapturePositions(position);
                     if (captureMoveExists) {

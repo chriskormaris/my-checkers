@@ -98,7 +98,7 @@ public abstract class Checker {
 
         String newPosition;
 
-        int currentRow = Utilities.getRowFromPosition(currentPosition);
+        int currentRow = Utilities.getRowFromPosition(currentPosition, checkerBoard.getNumOfRows());
         int currentColumn = Utilities.getColumnFromPosition(currentPosition);
 
         int newColumn = 0;
@@ -109,23 +109,24 @@ public abstract class Checker {
         counter = 1;
         List<Integer> is = null;
         if (forwardOrBackwards == Constants.FORWARD) {
-            is = Utilities.intRange(currentRow + 1, checkerBoard.getNumOfRows());
-        } else if (forwardOrBackwards == Constants.BACKWARDS) {
             is = Utilities.intRange(0, currentRow);
             Collections.reverse(is);
+        } else if (forwardOrBackwards == Constants.BACKWARDS) {
+            is = Utilities.intRange(currentRow + 1, checkerBoard.getNumOfRows());
+
         }
 
         for (Integer newRow : is) {
 
             if (forwardOrBackwards == Constants.FORWARD) {
-                previousNewRow = newRow - 1;
-                if (previousNewRow < 0) {
-                    previousNewRow = 0;
-                }
-            } else if (forwardOrBackwards == Constants.BACKWARDS) {
                 previousNewRow = newRow + 1;
                 if (previousNewRow > checkerBoard.getNumOfRows() - 1) {
                     previousNewRow = checkerBoard.getNumOfRows() - 1;
+                }
+            } else if (forwardOrBackwards == Constants.BACKWARDS) {
+                previousNewRow = newRow - 1;
+                if (previousNewRow < 0) {
+                    previousNewRow = 0;
                 }
             }
 
@@ -152,7 +153,7 @@ public abstract class Checker {
             }
 
             // System.out.println("newRow: " + newRow + ", newColumn: " + newColumn);
-            newPosition = Utilities.getPositionByRowCol(newRow, newColumn);
+            newPosition = Utilities.getPositionByRowCol(newRow, newColumn, checkerBoard.getNumOfRows());
             // System.out.println("newPosition: " + newPosition);
             Checker endTile = checkerBoard.getGameBoard()[newRow][newColumn];
             // System.out.println("endTile: " + endTile);
@@ -201,7 +202,7 @@ public abstract class Checker {
     void getDiagonalCapturePositionsGivenDirection(Map<String, Set<String>> nextAndCapturePositions, String currentPosition,
                                                    CheckerBoard checkerBoard, boolean forwardOrBackwards, boolean leftOrRight) {
 
-        int currentRow = Utilities.getRowFromPosition(currentPosition);
+        int currentRow = Utilities.getRowFromPosition(currentPosition, checkerBoard.getNumOfRows());
         int currentColumn = Utilities.getColumnFromPosition(currentPosition);
 
         int newRow = 0;
@@ -210,15 +211,15 @@ public abstract class Checker {
         int opponentColumn = 0;
 
         if (forwardOrBackwards == Constants.FORWARD) {
-            newRow = currentRow + 2;
-            opponentRow = currentRow + 1;
-            if (newRow > checkerBoard.getNumOfRows() - 1) {
-                return;
-            }
-        } else if (forwardOrBackwards == Constants.BACKWARDS) {
             newRow = currentRow - 2;
             opponentRow = currentRow - 1;
             if (newRow < 0) {
+                return;
+            }
+        } else if (forwardOrBackwards == Constants.BACKWARDS) {
+            newRow = currentRow + 2;
+            opponentRow = currentRow + 1;
+            if (newRow > checkerBoard.getNumOfRows() - 1) {
                 return;
             }
         }
@@ -237,11 +238,11 @@ public abstract class Checker {
             }
         }
 
-        String newPosition = Utilities.getPositionByRowCol(newRow, newColumn);
+        String newPosition = Utilities.getPositionByRowCol(newRow, newColumn, checkerBoard.getNumOfRows());
         Checker endTile = checkerBoard.getGameBoard()[newRow][newColumn];
         // System.out.println("endTile: " + endTile + ", newPosition: " + newPosition);
 
-        String opponentPosition = Utilities.getPositionByRowCol(opponentRow, opponentColumn);
+        String opponentPosition = Utilities.getPositionByRowCol(opponentRow, opponentColumn, checkerBoard.getNumOfRows());
         Checker opponentTile = checkerBoard.getGameBoard()[opponentRow][opponentColumn];
         // System.out.println("opponentTile: " + opponentTile + ", opponentPosition: " + opponentPosition);
 

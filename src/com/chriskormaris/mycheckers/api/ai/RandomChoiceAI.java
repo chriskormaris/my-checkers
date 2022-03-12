@@ -44,7 +44,7 @@ public class RandomChoiceAI extends AI {
                     if (getAiPlayer() == Constants.WHITE && currentChecker.getAllegiance() == Allegiance.WHITE
                             || getAiPlayer() == Constants.BLACK && currentChecker.getAllegiance() == Allegiance.BLACK) {
 
-                        String randomStartingPosition = Utilities.getPositionByRowCol(i, j);
+                        String randomStartingPosition = Utilities.getPositionByRowCol(i, j, checkerBoard.getNumOfRows());
 
                         Allegiance playerAllegiance = checkerBoard.whitePlays() ? Allegiance.WHITE : Allegiance.BLACK;
                         boolean captureMoveExists = checkerBoard.checkIfCapturePositionExists(playerAllegiance);

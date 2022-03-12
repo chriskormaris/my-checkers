@@ -18,12 +18,14 @@ public class Utilities {
         return columnString + rowString;
     }
 
+
     // ALTERNATIVE
 	/*
 	public static String getPositionByRowCol(int row, int column) {
 		return Constants.checkersPositions[row][column];
 	}
 	*/
+
 
     public static int getRowFromPosition(String position, int numOfRows) {
         // examples:

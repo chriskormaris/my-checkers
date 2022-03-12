@@ -35,7 +35,9 @@ public class Utilities {
 
 
     public static int getColumnFromPosition(String position) {
-        // example: B1, column = 1, row = 0
+        // examples:
+        // A1, column = 0, row = 7
+        // B1, column = 1, row = 7
         return (int) position.charAt(0) - 65;
     }
 

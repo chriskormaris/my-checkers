@@ -86,7 +86,7 @@ public class PositionUtils {
 
             // System.out.println("i: " + i + ", j: " + j);
             // System.out.println("checker: " + getCheckerByChar(checkerChar));
-            gameBoard[checkerBoard.getNumOfRows() - 1 - i][j] = getCheckerByChar(checkerChar);
+            gameBoard[i][j] = getCheckerByChar(checkerChar);
 
             j++;
             counter++;
@@ -154,8 +154,8 @@ public class PositionUtils {
         for (int i = 0; i < checkerBoard.getNumOfRows(); i++) {
             int emptyTilesCounter = 0;
             for (int j = 0; j < checkerBoard.getNumOfColumns(); j++) {
-                // Get the checker in the indices [numOfRows-i-1][j], from the gameBoard.
-                Checker checker = checkerBoard.getGameBoard()[checkerBoard.getNumOfRows() - i - 1][j];
+                // Get the checker in the indices [i][j], from the gameBoard.
+                Checker checker = checkerBoard.getGameBoard()[i][j];
                 // Convert checker value to checker character.
                 char checkerChar = getCheckerChar(checker);
                 if (checkerChar != '-') {

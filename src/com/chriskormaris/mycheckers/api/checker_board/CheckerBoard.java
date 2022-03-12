@@ -42,9 +42,7 @@ public class CheckerBoard {
      * 1 |(7,0)|(7,1)|(7,2)|(7,3)|(7,4)|(7,5)|(7,6)|(7,7)| 1
      *   -------------------------------------------------
      *      A     B     C     D     E     F     G     H
-     *
-     * E.g: A1 = (0,0), H8 = (7,7), B3 = (2,1), C2 = (1,2) etc.
-     */
+     * E.g: A1 = (7,0), H8 = (0,7), B3 = (5,1), C2 = (6,2) etc. */
     private Checker[][] gameBoard;
 
     /* The player who plays next. True is for White. False is for Black.

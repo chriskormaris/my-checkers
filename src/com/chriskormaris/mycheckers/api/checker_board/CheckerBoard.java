@@ -138,25 +138,25 @@ public class CheckerBoard {
     public void placeCheckersToStartingPositions(int numOfCheckers) {
         if (numOfCheckers == 12) {
             this.gameBoard = new Checker[][]{
-                {new Piece(Allegiance.BLACK), new EmptyTile(), new Piece(Allegiance.BLACK), new EmptyTile(), new Piece(Allegiance.BLACK), new EmptyTile(), new Piece(Allegiance.BLACK), new EmptyTile()},
                 {new EmptyTile(), new Piece(Allegiance.BLACK), new EmptyTile(), new Piece(Allegiance.BLACK), new EmptyTile(),new Piece(Allegiance.BLACK), new EmptyTile(), new Piece(Allegiance.BLACK)},
                 {new Piece(Allegiance.BLACK), new EmptyTile(), new Piece(Allegiance.BLACK), new EmptyTile(), new Piece(Allegiance.BLACK), new EmptyTile(), new Piece(Allegiance.BLACK), new EmptyTile()},
+                {new EmptyTile(), new Piece(Allegiance.BLACK), new EmptyTile(), new Piece(Allegiance.BLACK), new EmptyTile(),new Piece(Allegiance.BLACK), new EmptyTile(), new Piece(Allegiance.BLACK)},
                 {new EmptyTile(), new EmptyTile(), new EmptyTile(), new EmptyTile(), new EmptyTile(), new EmptyTile(), new EmptyTile(), new EmptyTile()},
                 {new EmptyTile(), new EmptyTile(), new EmptyTile(), new EmptyTile(), new EmptyTile(), new EmptyTile(), new EmptyTile(), new EmptyTile()},
+                {new Piece(Allegiance.WHITE), new EmptyTile(), new Piece(Allegiance.WHITE), new EmptyTile(), new Piece(Allegiance.WHITE), new EmptyTile(), new Piece(Allegiance.WHITE), new EmptyTile()},
                 {new EmptyTile(), new Piece(Allegiance.WHITE), new EmptyTile(), new Piece(Allegiance.WHITE), new EmptyTile(), new Piece(Allegiance.WHITE), new EmptyTile(), new Piece(Allegiance.WHITE)},
                 {new Piece(Allegiance.WHITE), new EmptyTile(), new Piece(Allegiance.WHITE), new EmptyTile(), new Piece(Allegiance.WHITE), new EmptyTile(), new Piece(Allegiance.WHITE), new EmptyTile()},
-                {new EmptyTile(), new Piece(Allegiance.WHITE), new EmptyTile(), new Piece(Allegiance.WHITE), new EmptyTile(), new Piece(Allegiance.WHITE), new EmptyTile(), new Piece(Allegiance.WHITE)}
             };
         } else {
             this.gameBoard = new Checker[][]{
-                {new Piece(Allegiance.BLACK), new EmptyTile(), new Piece(Allegiance.BLACK), new EmptyTile(), new Piece(Allegiance.BLACK), new EmptyTile(), new Piece(Allegiance.BLACK), new EmptyTile()},
                 {new EmptyTile(), new Piece(Allegiance.BLACK), new EmptyTile(), new Piece(Allegiance.BLACK), new EmptyTile(),new Piece(Allegiance.BLACK), new EmptyTile(), new Piece(Allegiance.BLACK)},
+                {new Piece(Allegiance.BLACK), new EmptyTile(), new Piece(Allegiance.BLACK), new EmptyTile(), new Piece(Allegiance.BLACK), new EmptyTile(), new Piece(Allegiance.BLACK), new EmptyTile()},
                 {new EmptyTile(), new EmptyTile(), new EmptyTile(), new EmptyTile(), new EmptyTile(), new EmptyTile(), new EmptyTile(), new EmptyTile()},
                 {new EmptyTile(), new EmptyTile(), new EmptyTile(), new EmptyTile(), new EmptyTile(), new EmptyTile(), new EmptyTile(), new EmptyTile()},
                 {new EmptyTile(), new EmptyTile(), new EmptyTile(), new EmptyTile(), new EmptyTile(), new EmptyTile(), new EmptyTile(), new EmptyTile()},
                 {new EmptyTile(), new EmptyTile(), new EmptyTile(), new EmptyTile(), new EmptyTile(), new EmptyTile(), new EmptyTile(), new EmptyTile()},
-                {new Piece(Allegiance.WHITE), new EmptyTile(), new Piece(Allegiance.WHITE), new EmptyTile(), new Piece(Allegiance.WHITE), new EmptyTile(), new Piece(Allegiance.WHITE), new EmptyTile()},
-                {new EmptyTile(), new Piece(Allegiance.WHITE), new EmptyTile(), new Piece(Allegiance.WHITE), new EmptyTile(), new Piece(Allegiance.WHITE), new EmptyTile(), new Piece(Allegiance.WHITE)}
+                {new EmptyTile(), new Piece(Allegiance.WHITE), new EmptyTile(), new Piece(Allegiance.WHITE), new EmptyTile(), new Piece(Allegiance.WHITE), new EmptyTile(), new Piece(Allegiance.WHITE)},
+                {new Piece(Allegiance.WHITE), new EmptyTile(), new Piece(Allegiance.WHITE), new EmptyTile(), new Piece(Allegiance.WHITE), new EmptyTile(), new Piece(Allegiance.WHITE), new EmptyTile()}
             };
         }
     }
@@ -170,35 +170,35 @@ public class CheckerBoard {
             }
         }
 
-        this.gameBoard[0][0] = new Piece(Allegiance.BLACK);  // A8
-        this.gameBoard[0][2] = new Piece(Allegiance.BLACK);  // C8
-        this.gameBoard[0][4] = new Piece(Allegiance.BLACK);  // E8
-        this.gameBoard[0][6] = new Piece(Allegiance.BLACK);  // G8
-        this.gameBoard[1][1] = new Piece(Allegiance.BLACK);  // B7
-        this.gameBoard[1][3] = new Piece(Allegiance.BLACK);  // D7
-        this.gameBoard[1][5] = new Piece(Allegiance.BLACK);  // F7
-        this.gameBoard[1][7] = new Piece(Allegiance.BLACK);  // H7
+        this.gameBoard[0][1] = new Piece(Allegiance.BLACK);  // B8
+        this.gameBoard[0][3] = new Piece(Allegiance.BLACK);  // D8
+        this.gameBoard[0][5] = new Piece(Allegiance.BLACK);  // F8
+        this.gameBoard[0][7] = new Piece(Allegiance.BLACK);  // H8
+        this.gameBoard[1][0] = new Piece(Allegiance.BLACK);  // A7
+        this.gameBoard[1][2] = new Piece(Allegiance.BLACK);  // C7
+        this.gameBoard[1][4] = new Piece(Allegiance.BLACK);  // E7
+        this.gameBoard[1][6] = new Piece(Allegiance.BLACK);  // G7
         if (numOfCheckers == 12) {
-            this.gameBoard[2][0] = new Piece(Allegiance.BLACK);  // A6
-            this.gameBoard[2][2] = new Piece(Allegiance.BLACK);  // C6
-            this.gameBoard[2][4] = new Piece(Allegiance.BLACK);  // E6
-            this.gameBoard[2][6] = new Piece(Allegiance.BLACK);  // G6
+            this.gameBoard[2][1] = new Piece(Allegiance.BLACK);  // B6
+            this.gameBoard[2][3] = new Piece(Allegiance.BLACK);  // D6
+            this.gameBoard[2][5] = new Piece(Allegiance.BLACK);  // F6
+            this.gameBoard[2][7] = new Piece(Allegiance.BLACK);  // H6
         }
 
         if (numOfCheckers == 12) {
-            this.gameBoard[5][1] = new Piece(Allegiance.WHITE);  // B3
-            this.gameBoard[5][3] = new Piece(Allegiance.WHITE);  // D3
-            this.gameBoard[5][5] = new Piece(Allegiance.WHITE);  // F3
-            this.gameBoard[5][7] = new Piece(Allegiance.WHITE);  // H3
+            this.gameBoard[5][0] = new Piece(Allegiance.WHITE);  // A3
+            this.gameBoard[5][2] = new Piece(Allegiance.WHITE);  // C3
+            this.gameBoard[5][4] = new Piece(Allegiance.WHITE);  // E3
+            this.gameBoard[5][6] = new Piece(Allegiance.WHITE);  // G3
         }
-        this.gameBoard[6][0] = new Piece(Allegiance.WHITE);  // A2
-        this.gameBoard[6][2] = new Piece(Allegiance.WHITE);  // C2
-        this.gameBoard[6][4] = new Piece(Allegiance.WHITE);  // E2
-        this.gameBoard[6][6] = new Piece(Allegiance.WHITE);  // G2
-        this.gameBoard[7][1] = new Piece(Allegiance.WHITE);  // B1
-        this.gameBoard[7][3] = new Piece(Allegiance.WHITE);  // D1
-        this.gameBoard[7][5] = new Piece(Allegiance.WHITE);  // F1
-        this.gameBoard[7][7] = new Piece(Allegiance.WHITE);  // H1
+        this.gameBoard[6][1] = new Piece(Allegiance.WHITE);  // B2
+        this.gameBoard[6][3] = new Piece(Allegiance.WHITE);  // D2
+        this.gameBoard[6][5] = new Piece(Allegiance.WHITE);  // F2
+        this.gameBoard[6][7] = new Piece(Allegiance.WHITE);  // H2
+        this.gameBoard[7][0] = new Piece(Allegiance.WHITE);  // A1
+        this.gameBoard[7][2] = new Piece(Allegiance.WHITE);  // C1
+        this.gameBoard[7][4] = new Piece(Allegiance.WHITE);  // E1
+        this.gameBoard[7][6] = new Piece(Allegiance.WHITE);  // G1
     }
     */
 

@@ -1,10 +1,4 @@
 package com.chriskormaris.mycheckers.api.ai;
-/*
- * Athens 2021
- *
- * Created on : 2021-09-16
- * Author     : Christos Kormaris
- */
 
 import com.chriskormaris.mycheckers.api.checker_board.CheckerBoard;
 import com.chriskormaris.mycheckers.api.checker_board.Move;

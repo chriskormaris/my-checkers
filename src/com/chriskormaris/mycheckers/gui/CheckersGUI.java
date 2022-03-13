@@ -145,7 +145,6 @@ public class CheckersGUI {
 
 
     public CheckersGUI(String title) {
-
         // Change JDialog style.
         // JDialog.setDefaultLookAndFeelDecorated(true);
 
@@ -247,7 +246,6 @@ public class CheckersGUI {
                 startNewGame();
                 placeCheckersToCheckerBoard(position);
             }
-
         });
 
         exportPositionItem.addActionListener(e -> {
@@ -274,7 +272,6 @@ public class CheckersGUI {
                     ex.printStackTrace();
                 }
             }
-
         });
 
         saveCheckpointItem.addActionListener(e -> {
@@ -380,18 +377,18 @@ public class CheckersGUI {
 
 		String turnMessage = turnTextPane.getText();
 
-		if (checkerBoard.whitePlays() &&
-				(gameParameters.getGameMode() == GameMode.HUMAN_VS_AI && gameParameters.getHumanPlayerAllegiance() == Allegiance.BLACK
-				|| gameParameters.getGameMode() == GameMode.AI_VS_AI && gameParameters.getAiType() == AiType.MINIMAX_AI)) {
-	    	whiteMinimaxAiMoveElapsedSecs++;
-			turnMessage += " Minimax AI has been thinking for: " + whiteMinimaxAiMoveElapsedSecs + " secs";
-	    	// System.out.println("whiteMinimaxAiMoveElapsedSecs: " + whiteMinimaxAiMoveElapsedSecs);
-		} else if (checkerBoard.blackPlays() &&
+		if (checkerBoard.blackPlays() &&
 				(gameParameters.getGameMode() == GameMode.HUMAN_VS_AI && gameParameters.getHumanPlayerAllegiance() == Allegiance.WHITE
 				|| gameParameters.getGameMode() == GameMode.AI_VS_AI && gameParameters.getAiType() == AiType.MINIMAX_AI)) {
 			blackMinimaxAiMoveElapsedSecs++;
 			turnMessage += " Minimax AI has been thinking for: " + blackMinimaxAiMoveElapsedSecs + " secs";
 	    	// System.out.println("blackMinimaxAiMoveElapsedSecs: " + blackMinimaxAiMoveElapsedSecs);
+		} else if (checkerBoard.whitePlays() &&
+				(gameParameters.getGameMode() == GameMode.HUMAN_VS_AI && gameParameters.getHumanPlayerAllegiance() == Allegiance.BLACK
+				|| gameParameters.getGameMode() == GameMode.AI_VS_AI && gameParameters.getAiType() == AiType.MINIMAX_AI)) {
+	    	whiteMinimaxAiMoveElapsedSecs++;
+			turnMessage += " Minimax AI has been thinking for: " + whiteMinimaxAiMoveElapsedSecs + " secs";
+	    	// System.out.println("whiteMinimaxAiMoveElapsedSecs: " + whiteMinimaxAiMoveElapsedSecs);
 		}
 		
 		turnTextPane.setText(turnMessage);
@@ -1311,14 +1308,17 @@ public class CheckersGUI {
 			
 			whiteMinimaxAiMoveAverageSecs = whiteMinimaxAiMoveAverageSecs / Math.ceil((double) checkerBoard.getHalfMoveNumber() / 2.0);
 			blackMinimaxAiMoveAverageSecs = blackMinimaxAiMoveAverageSecs / Math.floor((double) checkerBoard.getHalfMoveNumber() / 2.0);
-			
-			if ((gameParameters.getGameMode() == GameMode.HUMAN_VS_AI && gameParameters.getHumanPlayerAllegiance() == Allegiance.BLACK 
-					|| gameParameters.getGameMode() == GameMode.AI_VS_AI))
-				System.out.println("White Minimax AI move Average seconds: " + whiteMinimaxAiMoveAverageSecs);
-			
-			if ((gameParameters.getGameMode() == GameMode.HUMAN_VS_AI && gameParameters.getHumanPlayerAllegiance() == Allegiance.WHITE 
-					|| gameParameters.getGameMode() == GameMode.AI_VS_AI))
+
+
+			if ((gameParameters.getGameMode() == GameMode.HUMAN_VS_AI && gameParameters.getHumanPlayerAllegiance() == Allegiance.WHITE
+					|| gameParameters.getGameMode() == GameMode.AI_VS_AI)) {
 				System.out.println("Black Minimax AI move Average seconds: " + blackMinimaxAiMoveAverageSecs);
+            }
+			else if ((gameParameters.getGameMode() == GameMode.HUMAN_VS_AI && gameParameters.getHumanPlayerAllegiance() == Allegiance.BLACK
+					|| gameParameters.getGameMode() == GameMode.AI_VS_AI)) {
+				System.out.println("White Minimax AI move Average seconds: " + whiteMinimaxAiMoveAverageSecs);
+            }
+
 		}
 	}
 	*/

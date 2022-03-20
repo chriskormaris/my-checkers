@@ -45,6 +45,9 @@ import java.util.Map;
 import java.util.Set;
 import java.util.Stack;
 
+import static com.chriskormaris.mycheckers.gui.util.GuiConstants.FIRST_TURN_TEXT;
+import static com.chriskormaris.mycheckers.gui.util.GuiConstants.TITLE;
+import static com.chriskormaris.mycheckers.gui.util.GuiConstants.ZERO_SCORE_TEXT;
 import static com.chriskormaris.mycheckers.gui.util.SoundUtils.CHECKER_MOVE_SOUND;
 import static com.chriskormaris.mycheckers.gui.util.SoundUtils.WIN_SOUND;
 import static javax.swing.JOptionPane.PLAIN_MESSAGE;
@@ -53,7 +56,6 @@ import static javax.swing.JOptionPane.QUESTION_MESSAGE;
 
 public class CheckersGUI {
 
-    private static final String TITLE = "My Checkers Game";
     private static final int HEIGHT = GuiConstants.DEFAULT_HEIGHT;
     private static final int WIDTH = GuiConstants.DEFAULT_WIDTH;
 
@@ -71,10 +73,7 @@ public class CheckersGUI {
     public static JPanel checkerBoardPanel;
     public static JPanel capturedCheckersPanel;
 
-    public static String firstTurnText = "Turn: 1. White plays first.";
     public static JTextPane turnTextPane = new JTextPane();
-
-    public static String zeroScoreText = "Score: 0";
 
     // The position (0, 0) of the checkerBoardSquares,
     // corresponds to the position (0, 0) of the CheckerBoard's gameBoard.
@@ -361,7 +360,7 @@ public class CheckersGUI {
 
     public static void setTurnMessage() {
         if (checkerBoard.getHalfMoveNumber() == 1) {
-            turnTextPane.setText(firstTurnText);
+            turnTextPane.setText(FIRST_TURN_TEXT);
         } else {
             String turnMessage = "Turn: " + (int) Math.ceil((float) checkerBoard.getHalfMoveNumber() / 2) + ". ";
             turnMessage += (checkerBoard.whitePlays()) ? "White plays." : "Black plays.";
@@ -398,7 +397,7 @@ public class CheckersGUI {
 
     public static void setScoreMessage() {
         if (checkerBoard.getScore() == 0) {
-            capturedCheckersImages[15].setText(zeroScoreText);
+            capturedCheckersImages[15].setText(ZERO_SCORE_TEXT);
         } else if (checkerBoard.getScore() > 0) {
             capturedCheckersImages[15].setText("White: +" + checkerBoard.getScore());
         } else if (checkerBoard.getScore() < 0) {
@@ -738,7 +737,7 @@ public class CheckersGUI {
             capturedCheckersImages[i] = new JLabel();
 
             if (i == 15) {
-                capturedCheckersImages[i].setText(zeroScoreText);
+                capturedCheckersImages[i].setText(ZERO_SCORE_TEXT);
             } else {
                 // We'll "fill this in" using a transparent icon...
                 ImageIcon icon = new ImageIcon(new BufferedImage(GuiConstants.CAPTURED_PIECE_PIXEL_SIZE,

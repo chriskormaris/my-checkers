@@ -200,7 +200,7 @@ public class CheckersGUI {
         undoItem = new JMenuItem("Undo");
         redoItem = new JMenuItem("Redo");
         exportToGifItem = new JMenuItem("Export to .gif");
-        settingsItem = new JMenuItem("Preferences");
+        settingsItem = new JMenuItem("Settings");
         importPositionItem = new JMenuItem("Import Position");
         exportPositionItem = new JMenuItem("Export Position to file");
         saveCheckpointItem = new JMenuItem("Save Checkpoint");
@@ -228,7 +228,7 @@ public class CheckersGUI {
         exportToGifItem.addActionListener(e -> exportToGif());
 
         settingsItem.addActionListener(e -> {
-            SettingsWindow settings = new SettingsWindow();
+            SettingsWindow settings = new SettingsWindow(frame);
             settings.setVisible(true);
         });
 
@@ -248,27 +248,34 @@ public class CheckersGUI {
         });
 
         exportPositionItem.addActionListener(e -> {
-            String exportedPositionFilename = (String) JOptionPane.showInputDialog(frame,
+            String exportedPositionFilename = (String) JOptionPane.showInputDialog(
+                    frame,
                     "Please type the name of the export file:",
-                    "Export Position", QUESTION_MESSAGE, null, null,
-                    "exported_position.txt");
+                    "Export Position",
+                    QUESTION_MESSAGE,
+                    null,
+                    null,
+                    "exported_position.txt"
+            );
 
-            String position = PositionUtils.getPositionFromCheckerBoard(checkerBoard);
+            if (exportedPositionFilename != null) {
+                String position = PositionUtils.getPositionFromCheckerBoard(checkerBoard);
 
-            BufferedWriter bw = null;
-            try {
-                bw = new BufferedWriter(new FileWriter(exportedPositionFilename));
-                bw.write(position + "\n");
-            } catch (IOException ex) {
-                ex.printStackTrace();
-            } finally {
+                BufferedWriter bw = null;
                 try {
-                    if (bw != null) {
-                        bw.flush();
-                        bw.close();
-                    }
+                    bw = new BufferedWriter(new FileWriter(exportedPositionFilename));
+                    bw.write(position + "\n");
                 } catch (IOException ex) {
                     ex.printStackTrace();
+                } finally {
+                    try {
+                        if (bw != null) {
+                            bw.flush();
+                            bw.close();
+                        }
+                    } catch (IOException ex) {
+                        ex.printStackTrace();
+                    }
                 }
             }
         });
@@ -576,18 +583,24 @@ public class CheckersGUI {
 
 
     public static void exportToGif() {
-        String gifName = JOptionPane.showInputDialog("Please type the exported \".gif\" file name:", "checkers_board.gif");
+        String gifName = JOptionPane.showInputDialog(
+                frame,
+                "Please type the exported \".gif\" file name:",
+                "checkers_board.gif"
+        );
 
-        BufferedImage bi = new BufferedImage(gui.getSize().width, gui.getSize().height, BufferedImage.TYPE_INT_ARGB);
-        Graphics g = bi.createGraphics();
-        gui.paint(g);
-        g.dispose();
-        try {
-            ImageIO.write(bi, "gif", new File(gifName));
-            System.out.println("Exported .gif file!");
-        } catch (Exception e) {
-            System.err.println("Error exporting .gif file!");
-            System.err.flush();
+        if (gifName != null) {
+            BufferedImage bi = new BufferedImage(gui.getSize().width, gui.getSize().height, BufferedImage.TYPE_INT_ARGB);
+            Graphics g = bi.createGraphics();
+            gui.paint(g);
+            g.dispose();
+            try {
+                ImageIO.write(bi, "gif", new File(gifName));
+                System.out.println("Exported .gif file!");
+            } catch (Exception e) {
+                System.err.println("Error exporting .gif file!");
+                System.err.flush();
+            }
         }
     }
 

@@ -1256,26 +1256,27 @@ public class CheckersGUI {
 
         if (!halfMoveGameBoards.isEmpty()) {
             int N = halfMoveGameBoards.size();
-            for (int i = 0; i < N - 1; i++) {
-                int numOfRepeats = 0;
-                for (int j = i; j < N; j++) {
-                    // Skip the iteration where i=j,
-                    // and the last iteration, if the number of repeats found is less than 2.
-                    // The number of comparisons will be: (N 2) = N * (N-1) / 2
-                    if (i != j && !(numOfRepeats < 2 && j == N - 1)) {
-                        // System.out.println("i: " + i + ", j: " + j);
-                        Checker[][] halfMoveGameBoard1 = halfMoveGameBoards.get(i);
-                        Checker[][] halfMoveGameBoard2 = halfMoveGameBoards.get(j);
-                        if (Utilities.checkEqualGameBoards(halfMoveGameBoard1, halfMoveGameBoard2)) {
-                            // System.out.println("i: " + i + ", j: " + j);
-                            // CheckerBoard.printCheckerBoard(halfMoveGameBoard1);
-                            numOfRepeats++;
+            Checker[][] lastHalfMoveGameBoard = halfMoveGameBoards.get(N-1);
+            int numOfRepeats = 0;
+            for (int i = 0; i < N-1; i++) {
+                // Skip the last iteration, if the number of repeats found is less ore equal to 1.
+                // Also, skip the second to last iteration, if the number of repeats found is 0.
+                if (!(numOfRepeats <= 1 && i == N - 2 || numOfRepeats == 0 && i == N - 3)) {
+                    // System.out.println("i: " + i);
+                    Checker[][] otherHalfMoveGameBoard = halfMoveGameBoards.get(i);
+                    if (Utilities.checkEqualGameBoards(lastHalfMoveGameBoard, otherHalfMoveGameBoard)) {
+                        // System.out.println("i: " + i + ");
+                        // ChessBoard.printChessBoard(lastHalfMoveGameBoard);
+                        // ChessBoard.printChessBoard(otherHalfMoveGameBoard);
+                        numOfRepeats++;
+                        if (numOfRepeats == 3) {
+                            break;
                         }
                     }
                 }
-                // System.out.println("numOfRepeats: " + numOfRepeats);
-                if (numOfRepeats >= 3) return true;
             }
+            // System.out.println("numOfRepeats: " + numOfRepeats);
+            return numOfRepeats == 3;
         }
 
         return false;

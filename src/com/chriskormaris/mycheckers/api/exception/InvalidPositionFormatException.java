@@ -1,6 +1,6 @@
 package com.chriskormaris.mycheckers.api.exception;
 
-public class InvalidPositionFormatException extends Exception {
+public class InvalidPositionFormatException extends RuntimeException {
 
     /**
      *

@@ -79,8 +79,7 @@ public class CheckersGUI {
     // corresponds to the position (0, 0) of the CheckerBoard's gameBoard.
     public static JButton[][] checkerBoardSquares;
 
-    // 30 captured checkers at maximum,
-    // plus 1 label for displaying the score = 31 labels size.
+    // 30 captured checkers at maximum, plus 1 label for displaying the score = 31 labels size.
     public static JLabel[] capturedCheckersImages;
 
     // The position (0, 0) of the "checkerBoard.getGameBoard()" is the lower left button
@@ -689,8 +688,13 @@ public class CheckersGUI {
 
                 // Our checkers are 64x64 px in size, so we'll
                 // "fill this in" using a transparent icon...
-                ImageIcon icon = new ImageIcon(new BufferedImage(GuiConstants.CHECKER_SQUARE_PIXEL_SIZE,
-                        GuiConstants.CHECKER_SQUARE_PIXEL_SIZE, BufferedImage.TYPE_INT_ARGB));
+                ImageIcon icon = new ImageIcon(
+                        new BufferedImage(
+                                GuiConstants.CHECKER_SQUARE_PIXEL_SIZE,
+                                GuiConstants.CHECKER_SQUARE_PIXEL_SIZE,
+                                BufferedImage.TYPE_INT_ARGB
+                        )
+                );
                 button.setIcon(icon);
 
                 Color color = getColorByRowCol(i, j);
@@ -727,11 +731,11 @@ public class CheckersGUI {
         if (gameParameters.getGameMode() == GameMode.HUMAN_VS_AI
                 && gameParameters.getHumanPlayerAllegiance() == Allegiance.BLACK) {
             for (int j = NUM_OF_COLUMNS - 1; j >= 0; j--) {
-                checkerBoardPanel.add(new JLabel(String.valueOf((char) (65 + j)), SwingConstants.CENTER));
+                checkerBoardPanel.add(new JLabel(String.valueOf((char) ((int) 'A' + j)), SwingConstants.CENTER));
             }
         } else {
             for (int j = 0; j < NUM_OF_COLUMNS; j++) {
-                checkerBoardPanel.add(new JLabel(String.valueOf((char) (65 + j)), SwingConstants.CENTER));
+                checkerBoardPanel.add(new JLabel(String.valueOf((char) ((int) 'A' + j)), SwingConstants.CENTER));
             }
         }
 
@@ -743,9 +747,9 @@ public class CheckersGUI {
                 if (j == 0 || j == NUM_OF_COLUMNS) {
                     if (gameParameters.getGameMode() == GameMode.HUMAN_VS_AI
                             && gameParameters.getHumanPlayerAllegiance() == Allegiance.BLACK) {
-                        checkerBoardPanel.add(new JLabel("" + (i + 1), SwingConstants.CENTER));
+                        checkerBoardPanel.add(new JLabel(String.valueOf(i + 1), SwingConstants.CENTER));
                     } else {
-                        checkerBoardPanel.add(new JLabel("" + (NUM_OF_ROWS - i), SwingConstants.CENTER));
+                        checkerBoardPanel.add(new JLabel(String.valueOf(NUM_OF_ROWS - i), SwingConstants.CENTER));
                     }
                 } else {
                     checkerBoardPanel.add(checkerBoardSquares[i][j]);
@@ -761,11 +765,11 @@ public class CheckersGUI {
         if (gameParameters.getGameMode() == GameMode.HUMAN_VS_AI
                 && gameParameters.getHumanPlayerAllegiance() == Allegiance.BLACK) {
             for (int j = NUM_OF_COLUMNS - 1; j >= 0; j--) {
-                checkerBoardPanel.add(new JLabel(String.valueOf((char) (65 + j)), SwingConstants.CENTER));
+                checkerBoardPanel.add(new JLabel(String.valueOf((char) ((int) 'A' + j)), SwingConstants.CENTER));
             }
         } else {
             for (int j = 0; j < NUM_OF_COLUMNS; j++) {
-                checkerBoardPanel.add(new JLabel(String.valueOf((char) (65 + j)), SwingConstants.CENTER));
+                checkerBoardPanel.add(new JLabel(String.valueOf((char) ((int) 'A' + j)), SwingConstants.CENTER));
             }
         }
     }
@@ -782,16 +786,22 @@ public class CheckersGUI {
                 capturedCheckersImages[i].setText(ZERO_SCORE_TEXT);
             } else {
                 // We'll "fill this in" using a transparent icon...
-                ImageIcon icon = new ImageIcon(new BufferedImage(GuiConstants.CAPTURED_PIECE_PIXEL_SIZE,
-                        GuiConstants.CAPTURED_PIECE_PIXEL_SIZE, BufferedImage.TYPE_INT_ARGB));
+                ImageIcon icon = new ImageIcon(
+                        new BufferedImage(
+                                GuiConstants.CAPTURED_PIECE_PIXEL_SIZE,
+                                GuiConstants.CAPTURED_PIECE_PIXEL_SIZE,
+                                BufferedImage.TYPE_INT_ARGB
+                        )
+                );
                 capturedCheckersImages[i].setIcon(icon);
 
-                // This is for TESTING.
-                // ImageIcon checkerImage = prepareCheckerIcon(
-                //        GuiConstants.WHITE_PIECE_IMG_PATH,
-                //        GuiConstants.CAPTURED_PIECE_PIXEL_SIZE
-                // );
-                // capturedCheckersImages[i].setIcon(checkerImage);
+                /* This is for TESTING.
+                ImageIcon checkerImage = prepareCheckerIcon(
+                        GuiConstants.WHITE_PIECE_IMG_PATH,
+                        GuiConstants.CAPTURED_PIECE_PIXEL_SIZE
+                );
+                capturedCheckersImages[i].setIcon(checkerImage);
+                */
             }
 
             capturedCheckersPanel.add(capturedCheckersImages[i]);
@@ -849,14 +859,6 @@ public class CheckersGUI {
     // Restores all the default values.
     public static void restoreDefaultValues() {
         checkerBoard = new CheckerBoard(gameParameters.getNumOfRowsAndColumns(), gameParameters.getNumOfCheckers());
-		/*
-		halfMoveGameBoard = new Checker[gameParameters.numOfRows][NUM_OF_ROWS_AND_COLUMNS];
-		for (int i=0; i<gameParameters.numOfRows; i++) {
-			for (int j=0; j<NUM_OF_COLUMNS; j++) {
-				halfMoveGameBoard[i][j] = new EmptyTile();
-			}
-		}
- 		*/
 
         startingPosition = "";
         endingPosition = "";
@@ -1584,7 +1586,7 @@ public class CheckersGUI {
 
         ImageIcon checkerImage = prepareCheckerIcon(imagePath, GuiConstants.CHECKER_SQUARE_PIXEL_SIZE);
 
-        // int column = (int) Character.toUpperCase(position.charAt(0)) - 65;
+        // int column = (int) Character.toUpperCase(position.charAt(0)) - (int) 'A';
         // int row = N - Character.getNumericValue(position.charAt(1));
 
         int column = Utilities.getColumnFromPosition(position);
@@ -1606,7 +1608,7 @@ public class CheckersGUI {
     // It removes the given checker from the board (both the data structure and the GUI).
     public static void removeCheckerFromPosition(String position) {
 
-        // int column = (int) Character.toUpperCase(position.charAt(0)) - 65;
+        // int column = (int) Character.toUpperCase(position.charAt(0)) - (int) 'A';
         // int row = N - Character.getNumericValue(position.charAt(1));
 
         int column = Utilities.getColumnFromPosition(position);

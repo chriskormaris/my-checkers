@@ -136,25 +136,41 @@ public class CheckerBoard {
     public void placeCheckersToStartingPositions(int numOfCheckers) {
         if (numOfCheckers == 12) {
             this.gameBoard = new Checker[][]{
-                {new EmptyTile(), new Piece(Allegiance.BLACK), new EmptyTile(), new Piece(Allegiance.BLACK), new EmptyTile(),new Piece(Allegiance.BLACK), new EmptyTile(), new Piece(Allegiance.BLACK)},
-                {new Piece(Allegiance.BLACK), new EmptyTile(), new Piece(Allegiance.BLACK), new EmptyTile(), new Piece(Allegiance.BLACK), new EmptyTile(), new Piece(Allegiance.BLACK), new EmptyTile()},
-                {new EmptyTile(), new Piece(Allegiance.BLACK), new EmptyTile(), new Piece(Allegiance.BLACK), new EmptyTile(),new Piece(Allegiance.BLACK), new EmptyTile(), new Piece(Allegiance.BLACK)},
-                {new EmptyTile(), new EmptyTile(), new EmptyTile(), new EmptyTile(), new EmptyTile(), new EmptyTile(), new EmptyTile(), new EmptyTile()},
-                {new EmptyTile(), new EmptyTile(), new EmptyTile(), new EmptyTile(), new EmptyTile(), new EmptyTile(), new EmptyTile(), new EmptyTile()},
-                {new Piece(Allegiance.WHITE), new EmptyTile(), new Piece(Allegiance.WHITE), new EmptyTile(), new Piece(Allegiance.WHITE), new EmptyTile(), new Piece(Allegiance.WHITE), new EmptyTile()},
-                {new EmptyTile(), new Piece(Allegiance.WHITE), new EmptyTile(), new Piece(Allegiance.WHITE), new EmptyTile(), new Piece(Allegiance.WHITE), new EmptyTile(), new Piece(Allegiance.WHITE)},
-                {new Piece(Allegiance.WHITE), new EmptyTile(), new Piece(Allegiance.WHITE), new EmptyTile(), new Piece(Allegiance.WHITE), new EmptyTile(), new Piece(Allegiance.WHITE), new EmptyTile()},
+                {new EmptyTile(), new Piece(Allegiance.BLACK), new EmptyTile(), new Piece(Allegiance.BLACK),
+                        new EmptyTile(), new Piece(Allegiance.BLACK), new EmptyTile(), new Piece(Allegiance.BLACK)},
+                {new Piece(Allegiance.BLACK), new EmptyTile(), new Piece(Allegiance.BLACK), new EmptyTile(),
+                        new Piece(Allegiance.BLACK), new EmptyTile(), new Piece(Allegiance.BLACK), new EmptyTile()},
+                {new EmptyTile(), new Piece(Allegiance.BLACK), new EmptyTile(), new Piece(Allegiance.BLACK),
+                        new EmptyTile(), new Piece(Allegiance.BLACK), new EmptyTile(), new Piece(Allegiance.BLACK)},
+                {new EmptyTile(), new EmptyTile(), new EmptyTile(), new EmptyTile(),
+                        new EmptyTile(), new EmptyTile(), new EmptyTile(), new EmptyTile()},
+                {new EmptyTile(), new EmptyTile(), new EmptyTile(), new EmptyTile(),
+                        new EmptyTile(), new EmptyTile(), new EmptyTile(), new EmptyTile()},
+                {new Piece(Allegiance.WHITE), new EmptyTile(), new Piece(Allegiance.WHITE), new EmptyTile(),
+                        new Piece(Allegiance.WHITE), new EmptyTile(), new Piece(Allegiance.WHITE), new EmptyTile()},
+                {new EmptyTile(), new Piece(Allegiance.WHITE), new EmptyTile(), new Piece(Allegiance.WHITE),
+                        new EmptyTile(), new Piece(Allegiance.WHITE), new EmptyTile(), new Piece(Allegiance.WHITE)},
+                {new Piece(Allegiance.WHITE), new EmptyTile(), new Piece(Allegiance.WHITE), new EmptyTile(),
+                        new Piece(Allegiance.WHITE), new EmptyTile(), new Piece(Allegiance.WHITE), new EmptyTile()},
             };
         } else {
             this.gameBoard = new Checker[][]{
-                {new EmptyTile(), new Piece(Allegiance.BLACK), new EmptyTile(), new Piece(Allegiance.BLACK), new EmptyTile(),new Piece(Allegiance.BLACK), new EmptyTile(), new Piece(Allegiance.BLACK)},
-                {new Piece(Allegiance.BLACK), new EmptyTile(), new Piece(Allegiance.BLACK), new EmptyTile(), new Piece(Allegiance.BLACK), new EmptyTile(), new Piece(Allegiance.BLACK), new EmptyTile()},
-                {new EmptyTile(), new EmptyTile(), new EmptyTile(), new EmptyTile(), new EmptyTile(), new EmptyTile(), new EmptyTile(), new EmptyTile()},
-                {new EmptyTile(), new EmptyTile(), new EmptyTile(), new EmptyTile(), new EmptyTile(), new EmptyTile(), new EmptyTile(), new EmptyTile()},
-                {new EmptyTile(), new EmptyTile(), new EmptyTile(), new EmptyTile(), new EmptyTile(), new EmptyTile(), new EmptyTile(), new EmptyTile()},
-                {new EmptyTile(), new EmptyTile(), new EmptyTile(), new EmptyTile(), new EmptyTile(), new EmptyTile(), new EmptyTile(), new EmptyTile()},
-                {new EmptyTile(), new Piece(Allegiance.WHITE), new EmptyTile(), new Piece(Allegiance.WHITE), new EmptyTile(), new Piece(Allegiance.WHITE), new EmptyTile(), new Piece(Allegiance.WHITE)},
-                {new Piece(Allegiance.WHITE), new EmptyTile(), new Piece(Allegiance.WHITE), new EmptyTile(), new Piece(Allegiance.WHITE), new EmptyTile(), new Piece(Allegiance.WHITE), new EmptyTile()}
+                {new EmptyTile(), new Piece(Allegiance.BLACK), new EmptyTile(), new Piece(Allegiance.BLACK),
+                        new EmptyTile(),new Piece(Allegiance.BLACK), new EmptyTile(), new Piece(Allegiance.BLACK)},
+                {new Piece(Allegiance.BLACK), new EmptyTile(), new Piece(Allegiance.BLACK), new EmptyTile(),
+                        new Piece(Allegiance.BLACK), new EmptyTile(), new Piece(Allegiance.BLACK), new EmptyTile()},
+                {new EmptyTile(), new EmptyTile(), new EmptyTile(), new EmptyTile(),
+                        new EmptyTile(), new EmptyTile(), new EmptyTile(), new EmptyTile()},
+                {new EmptyTile(), new EmptyTile(), new EmptyTile(), new EmptyTile(),
+                        new EmptyTile(), new EmptyTile(), new EmptyTile(), new EmptyTile()},
+                {new EmptyTile(), new EmptyTile(), new EmptyTile(), new EmptyTile(),
+                        new EmptyTile(), new EmptyTile(), new EmptyTile(), new EmptyTile()},
+                {new EmptyTile(), new EmptyTile(), new EmptyTile(), new EmptyTile(),
+                        new EmptyTile(), new EmptyTile(), new EmptyTile(), new EmptyTile()},
+                {new EmptyTile(), new Piece(Allegiance.WHITE), new EmptyTile(), new Piece(Allegiance.WHITE),
+                        new EmptyTile(), new Piece(Allegiance.WHITE), new EmptyTile(), new Piece(Allegiance.WHITE)},
+                {new Piece(Allegiance.WHITE), new EmptyTile(), new Piece(Allegiance.WHITE), new EmptyTile(),
+                        new Piece(Allegiance.WHITE), new EmptyTile(), new Piece(Allegiance.WHITE), new EmptyTile()}
             };
         }
     }
@@ -271,7 +287,6 @@ public class CheckerBoard {
         // Allow only valid moves, for all the checkers.
         // Move only if the tile is empty or the tile contains an opponent checker.
         // Also allow promotion moves.
-        // System.out.println("hintPositions: " + hintPositions);
         if (endTile instanceof EmptyTile ||
                 checker.getAllegiance() != endTile.getAllegiance()) {
 
@@ -399,7 +414,8 @@ public class CheckerBoard {
                             // System.out.println("**********************************************\n");
 
                             // System.out.println("**********************************************");
-                            // System.out.println("player " + player + ", child " + i + ", last move -> " + child.getLastMove());
+                            // System.out.print("player " + player + ", child " + i);
+                            // System.out.println(", last move -> " + child.getLastMove());
                             // System.out.println("**********************************************\n");
 
                             children.add(child);
@@ -638,7 +654,8 @@ public class CheckerBoard {
                 Checker currentChecker = this.getGameBoard()[i][j];
                 if (allegiance == currentChecker.getAllegiance()) {
                     String currentPosition = Utilities.getPositionByRowCol(i, j, numOfRows);
-                    Map<String, Set<String>> currentNextAndCapturePositions = currentChecker.getNextAndCapturePositions(currentPosition, this);
+                    Map<String, Set<String>> currentNextAndCapturePositions = currentChecker.getNextAndCapturePositions(
+                            currentPosition, this);
 
                     Set<String> currentNextPositions = currentNextAndCapturePositions.keySet();
                     for (String currentNextPosition : currentNextPositions) {

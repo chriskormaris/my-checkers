@@ -322,13 +322,28 @@ public class SettingsWindow extends JFrame {
                     }
 
                     // Change game parameters based on the settings.
-                    CheckersGUI.newGameParameters = new GameParameters(guiStyle, enableSounds, humanPlayerAllegiance,
-                            gameMode, ai1Type, ai2Type, maxDepth1, maxDepth2, whiteTileColor, blackTileColor,
-                            numOfCheckers, Constants.DEFAULT_NUM_OF_ROWS_AND_COLUMNS);
+                    CheckersGUI.newGameParameters = new GameParameters(
+                            guiStyle,
+                            enableSounds,
+                            humanPlayerAllegiance,
+                            gameMode,
+                            ai1Type,
+                            ai2Type,
+                            maxDepth1,
+                            maxDepth2,
+                            whiteTileColor,
+                            blackTileColor,
+                            numOfCheckers,
+                            Constants.DEFAULT_NUM_OF_ROWS_AND_COLUMNS
+                    );
 
-                    JOptionPane.showMessageDialog(CheckersGUI.frame,
-                            "Game settings have been changed.\nThe changes will be applied in the next new game.",
-                            "", JOptionPane.INFORMATION_MESSAGE);
+                    JOptionPane.showMessageDialog(
+                            CheckersGUI.frame,
+                            "Game settings have been changed.\n" +
+                                    "The changes will be applied in the next new game.",
+                            "",
+                            JOptionPane.INFORMATION_MESSAGE
+                    );
                     dispose();
                 } catch (Exception e) {
                     System.err.println("ERROR: " + e.getMessage());

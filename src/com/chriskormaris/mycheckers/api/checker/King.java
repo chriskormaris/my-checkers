@@ -50,31 +50,61 @@ public class King extends Checker {
         // Merge two HashMaps into one, keeping the values of the HashMap "nextAndCapturePositions",
         // where the keys are the same.
         Map<String, Set<String>> mergedNextPositions = new HashMap<>(nextNoCapturePositions);
-        nextAndCapturePositions.forEach((key, value) -> mergedNextPositions.merge(key, value, (v1, v2) -> new HashSet<>(v2)));
+        nextAndCapturePositions.forEach(
+                (key, value) -> mergedNextPositions.merge(key, value, (v1, v2) -> new HashSet<>(v2)));
         // System.out.println("mergedNextPositions: " + mergedNextPositions);
 
         // If the next position is after an opponent's checker position,
         // we should set all the opponent checkers to there as capture checkers.
 
         // Forward left positions.
-        updateMergedNextPositions(mergedNextPositions, initialPosition, checkerBoard, Constants.FORWARD, Constants.LEFT);
+        updateMergedNextPositions(
+                mergedNextPositions,
+                initialPosition,
+                checkerBoard,
+                Constants.FORWARD,
+                Constants.LEFT
+        );
 
         // Forward right positions.
-        updateMergedNextPositions(mergedNextPositions, initialPosition, checkerBoard, Constants.FORWARD, Constants.RIGHT);
+        updateMergedNextPositions(
+                mergedNextPositions,
+                initialPosition,
+                checkerBoard,
+                Constants.FORWARD,
+                Constants.RIGHT
+        );
 
         // Backwards right positions.
-        updateMergedNextPositions(mergedNextPositions, initialPosition, checkerBoard, Constants.BACKWARDS, Constants.RIGHT);
+        updateMergedNextPositions(
+                mergedNextPositions,
+                initialPosition,
+                checkerBoard,
+                Constants.BACKWARDS,
+                Constants.RIGHT
+        );
 
         // Backwards left positions.
-        updateMergedNextPositions(mergedNextPositions, initialPosition, checkerBoard, Constants.BACKWARDS, Constants.LEFT);
+        updateMergedNextPositions(
+                mergedNextPositions,
+                initialPosition,
+                checkerBoard,
+                Constants.BACKWARDS,
+                Constants.LEFT
+        );
 
         // System.out.println("mergedNextPositions: " + mergedNextPositions);
         return mergedNextPositions;
     }
 
 
-    void updateMergedNextPositions(Map<String, Set<String>> mergedNextPositions, String initialPosition, CheckerBoard checkerBoard,
-                                   boolean forwardOrBackwards, boolean leftOrRight) {
+    void updateMergedNextPositions(
+            Map<String, Set<String>> mergedNextPositions,
+            String initialPosition,
+            CheckerBoard checkerBoard,
+            boolean forwardOrBackwards,
+            boolean leftOrRight
+    ) {
         int row = Utilities.getRowFromPosition(initialPosition, checkerBoard.getNumOfRows());
         int column = Utilities.getColumnFromPosition(initialPosition);
 
@@ -136,7 +166,8 @@ public class King extends Checker {
             // If there are two checkers next to each other, in the same diagonal,
 			// or if the current tile contains a checker with the same allegiance as the initial checker, then stop.
             if (previousNewChecker != this
-                    && checkerBoard.getGameBoard()[previousNewRow][previousNewColumn].getAllegiance() != Allegiance.EMPTY
+                    && checkerBoard.getGameBoard()
+                    [previousNewRow][previousNewColumn].getAllegiance() != Allegiance.EMPTY
                     && currentChecker.getAllegiance() != Allegiance.EMPTY
                 || currentChecker.getAllegiance() == this.getAllegiance()) {
                 return;

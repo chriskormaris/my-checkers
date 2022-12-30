@@ -86,9 +86,20 @@ public class GameParameters {
     }
 
 
-    public GameParameters(GuiStyle guiStyle, boolean enableSounds, Allegiance humanPlayerAllegiance, GameMode gameMode,
-                          AiType ai1Type, AiType ai2Type, int maxDepth1, int maxDepth2,
-                          Color whiteTileColor, Color blackTileColor, int numOfCheckers, int numOfRows) {
+    public GameParameters(
+            GuiStyle guiStyle,
+            boolean enableSounds,
+            Allegiance humanPlayerAllegiance,
+            GameMode gameMode,
+            AiType ai1Type,
+            AiType ai2Type,
+            int maxDepth1,
+            int maxDepth2,
+            Color whiteTileColor,
+            Color blackTileColor,
+            int numOfCheckers,
+            int numOfRows
+    ) {
         this.guiStyle = guiStyle;
         this.enableSounds = enableSounds;
         this.humanPlayerAllegiance = humanPlayerAllegiance;

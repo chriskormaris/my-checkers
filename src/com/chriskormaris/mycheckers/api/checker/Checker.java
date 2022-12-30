@@ -61,8 +61,11 @@ public abstract class Checker {
     public abstract Map<String, Set<String>> getNextAndCapturePositions(String position, CheckerBoard checkerBoard);
 
 
-    void getDiagonalNoCapturePositions(Map<String, Set<String>> nextNoCapturePositions, String currentPosition,
-                                       CheckerBoard checkerBoard) {
+    void getDiagonalNoCapturePositions(
+            Map<String, Set<String>> nextNoCapturePositions,
+            String currentPosition,
+            CheckerBoard checkerBoard
+    ) {
         // System.out.println("currentPosition: " + currentPosition);
 
         if (this.getAllegiance() == Allegiance.WHITE || this instanceof King) {
@@ -92,9 +95,15 @@ public abstract class Checker {
     }
 
 
-    void getDiagonalNoCapturePositionsGivenDirection(Map<String, Set<String>> nextNoCapturePositions, String currentPosition,
-                                                     CheckerBoard checkerBoard, boolean forwardOrBackwards, boolean leftOrRight) {
-        // System.out.println("currentPosition: " + currentPosition + ", nextAndCapturePositions: " + nextAndCapturePositions);
+    void getDiagonalNoCapturePositionsGivenDirection(
+            Map<String, Set<String>> nextNoCapturePositions,
+            String currentPosition,
+            CheckerBoard checkerBoard,
+            boolean forwardOrBackwards,
+            boolean leftOrRight
+    ) {
+        // System.out.print("currentPosition: " + currentPosition);
+        // System.out.println(", nextAndCapturePositions: " + nextAndCapturePositions);
 
         String newPosition;
 
@@ -170,8 +179,10 @@ public abstract class Checker {
 
             // Stop searching for other positions, if another chessChecker of the same Allegiance is reached.
             if (this.getAllegiance() == endTile.getAllegiance()
-                    // If there are two checkers of the same Allegiance next to each other, in the same diagonal, then stop.
-                    || checkerBoard.getGameBoard()[previousNewRow][previousNewColumn].getAllegiance() == endTile.getAllegiance()
+                    // If there are two checkers of the same Allegiance next to each other,
+		            // in the same diagonal, then stop.
+                    || checkerBoard.getGameBoard()
+		                [previousNewRow][previousNewColumn].getAllegiance() == endTile.getAllegiance()
                     && endTile.getAllegiance() != Allegiance.EMPTY
                     || this instanceof Piece) {
                 break;
@@ -181,27 +192,60 @@ public abstract class Checker {
 
     }
 
-    void getDiagonalCapturePositions(Map<String, Set<String>> nextAndCapturePositions, String currentPosition, CheckerBoard checkerBoard) {
+    void getDiagonalCapturePositions(
+			Map<String, Set<String>> nextAndCapturePositions,
+			String currentPosition,
+			CheckerBoard checkerBoard
+    ) {
         // System.out.println("getDiagonalCapturePositions!");
-        // System.out.println("currentPosition: " + currentPosition + ", nextAndCapturePositions: " + nextAndCapturePositions);
+        // System.out.print("currentPosition: " + currentPosition);
+        // System.out.println(", nextAndCapturePositions: " + nextAndCapturePositions);
 
         // Two steps diagonally forward left.
-        getDiagonalCapturePositionsGivenDirection(nextAndCapturePositions, currentPosition, checkerBoard, Constants.FORWARD, Constants.LEFT);
+        getDiagonalCapturePositionsGivenDirection(
+				nextAndCapturePositions,
+		        currentPosition,
+		        checkerBoard,
+		        Constants.FORWARD,
+		        Constants.LEFT
+        );
 
         // Two steps diagonally forward right.
-        getDiagonalCapturePositionsGivenDirection(nextAndCapturePositions, currentPosition, checkerBoard, Constants.FORWARD, Constants.RIGHT);
+        getDiagonalCapturePositionsGivenDirection(
+				nextAndCapturePositions,
+		        currentPosition,
+		        checkerBoard,
+		        Constants.FORWARD,
+		        Constants.RIGHT
+        );
 
         // Two steps diagonally backwards right.
-        getDiagonalCapturePositionsGivenDirection(nextAndCapturePositions, currentPosition, checkerBoard, Constants.BACKWARDS, Constants.RIGHT);
+        getDiagonalCapturePositionsGivenDirection(
+				nextAndCapturePositions,
+		        currentPosition,
+		        checkerBoard,
+		        Constants.BACKWARDS,
+		        Constants.RIGHT
+        );
 
         // Two steps diagonally backwards left.
-        getDiagonalCapturePositionsGivenDirection(nextAndCapturePositions, currentPosition, checkerBoard, Constants.BACKWARDS, Constants.LEFT);
+        getDiagonalCapturePositionsGivenDirection(
+				nextAndCapturePositions,
+		        currentPosition,
+		        checkerBoard,
+		        Constants.BACKWARDS,
+		        Constants.LEFT
+        );
 
     }
 
-    void getDiagonalCapturePositionsGivenDirection(Map<String, Set<String>> nextAndCapturePositions, String currentPosition,
-                                                   CheckerBoard checkerBoard, boolean forwardOrBackwards, boolean leftOrRight) {
-
+    void getDiagonalCapturePositionsGivenDirection(
+			Map<String, Set<String>> nextAndCapturePositions,
+			String currentPosition,
+			CheckerBoard checkerBoard,
+			boolean forwardOrBackwards,
+			boolean leftOrRight
+    ) {
         int currentRow = Utilities.getRowFromPosition(currentPosition, checkerBoard.getNumOfRows());
         int currentColumn = Utilities.getColumnFromPosition(currentPosition);
 
@@ -242,15 +286,21 @@ public abstract class Checker {
         Checker endTile = checkerBoard.getGameBoard()[newRow][newColumn];
         // System.out.println("endTile: " + endTile + ", newPosition: " + newPosition);
 
-        String opponentPosition = Utilities.getPositionByRowCol(opponentRow, opponentColumn, checkerBoard.getNumOfRows());
+        String opponentPosition = Utilities.getPositionByRowCol(
+				opponentRow,
+		        opponentColumn,
+		        checkerBoard.getNumOfRows()
+        );
         Checker opponentTile = checkerBoard.getGameBoard()[opponentRow][opponentColumn];
         // System.out.println("opponentTile: " + opponentTile + ", opponentPosition: " + opponentPosition);
 
         if (this.getAllegiance() != opponentTile.getAllegiance() && opponentTile.getAllegiance() != Allegiance.EMPTY
                 && endTile.getAllegiance() == Allegiance.EMPTY
                 && !nextAndCapturePositions.containsKey(newPosition)) {
-            // || (nextAndCapturePositions.containsKey(newPosition) && nextAndCapturePositions.containsKey(currentPosition)
-            // 		&& (nextAndCapturePositions.get(currentPosition).size() > nextAndCapturePositions.get(newPosition).size()))) {
+            // || (nextAndCapturePositions.containsKey(newPosition)
+	        //     && nextAndCapturePositions.containsKey(currentPosition)
+            // 	   && (nextAndCapturePositions.get(currentPosition).size() >
+	        // 	           nextAndCapturePositions.get(newPosition).size()))) {
             Set<String> capturePositions;
             // if (!nextAndCapturePositions.containsKey(newPosition)) {
                 if (nextAndCapturePositions.containsKey(currentPosition)) {

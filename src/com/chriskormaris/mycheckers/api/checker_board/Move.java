@@ -72,7 +72,7 @@ public class Move {
 
     public Move(Move otherMove) {
         this.positions = new ArrayList<>(otherMove.positions);
-        if (capturePositions != null) {
+        if (otherMove.capturePositions != null) {
             this.capturePositions = new HashSet<>(otherMove.capturePositions);
         } else {
             this.capturePositions = new HashSet<>();

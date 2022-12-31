@@ -32,7 +32,7 @@ public class GuiConstants {
 
     public static final String RULES =
         "The game of checkers is strictly played by 2 players, White and Black.\n"
-        + "In this variation the checkers board is 8x8 and it consists of 8, or 12 (the default) for each player.\n"
+        + "In this variation the Checkers board is 8x8 and it consists of 8, or 12 (the default) for each player.\n"
         + "There are 2 different checker types: 1) \"Piece\", 2) \"King\". White always plays first.\n"
         + "A checker can only move to an empty diagonal tile, capturing one or more opponent's checkers or none at all.\n"
         + "It can jump diagonally over opponent's checkers, to capture them.\n"
@@ -40,10 +40,10 @@ public class GuiConstants {
         + "Make the opponent run out of moves, either by trapping its checkers, just so they can't move, or by capturing them all.\n"
         + "\nThe game ends in a draw if:\n"
         + "50 turns have passed and neither player has captured any opponent's checker, and then the player that plays next decides to declare a draw.\n"
-        + "\nThe checkers can move on the checkers board as follows:\n"
+        + "\nThe checkers can move on the Checkers board as follows:\n"
         + "  1) The \"Piece\" can move one tile forward left or right diagonally if not capturing opponent's checkers.\n"
         + "     It can move backwards only if it makes a capture move.\n"
-        + "     If a \"Piece\" reaches the final row of the opponent's side of the checkers board, the player can promote it to a \"King\".\n"
+        + "     If a \"Piece\" reaches the final row of the opponent's side of the Checkers board, the player can promote it to a \"King\".\n"
         + "  2) The \"King\" can move diagonally any number of tiles. It is the strongest checker in the game.\n"
         + "\nIf a player has at least one capture move to make, he must make it and he can't make a no capture move that turn.\n"
         + "If there are two checkers next to each other in the same diagonal, another checker can't jump over them and thus, it can't make a capture move.";

@@ -216,7 +216,7 @@ public class CheckerBoard {
     }
     */
 
-    // It prints the checkers board on the console.
+    // It prints the Checkers board on the console.
     public static void printCheckerBoard(Checker[][] checkerBoard) {
         System.out.println(getCheckerBoardString(checkerBoard));
     }

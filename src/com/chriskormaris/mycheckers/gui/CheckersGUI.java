@@ -493,7 +493,7 @@ public class CheckersGUI {
                 enableCheckerBoardSquares();
             }
 
-            // Display the "undo" checkers board.
+            // Display the "undo" Checkers board.
             for (int i = 0; i < NUM_OF_ROWS; i++) {
                 for (int j = 0; j < NUM_OF_COLUMNS; j++) {
                     placeCheckerToPosition(
@@ -577,7 +577,7 @@ public class CheckersGUI {
                 redoItem.setEnabled(false);
             }
 
-            // Display the "redo" checkers board.
+            // Display the "redo" Checkers board.
             for (int i = 0; i < NUM_OF_ROWS; i++) {
                 for (int j = 0; j < NUM_OF_COLUMNS; j++) {
                     placeCheckerToPosition(
@@ -679,7 +679,7 @@ public class CheckersGUI {
 
         checkerBoardSquares = new JButton[NUM_OF_ROWS][NUM_OF_COLUMNS];
 
-        // Create the checkers board square buttons.
+        // Create the Checkers board square buttons.
         Insets buttonMargin = new Insets(0, 0, 0, 0);
         for (int i = 0; i < NUM_OF_ROWS; i++) {
             for (int j = 0; j < NUM_OF_COLUMNS; j++) {
@@ -723,7 +723,7 @@ public class CheckersGUI {
             }
         }
 
-        // fill the checkers board panel
+        // fill the Checkers board panel
         checkerBoardPanel.add(new JLabel(""));
 
         // fill the top row
@@ -1065,7 +1065,7 @@ public class CheckersGUI {
                     Move move = new Move(startingPosition, endingPosition, capturePositions);
                     makeDisplayMove(move);
 
-                    // Store the checker board of the HalfMove that was just made.
+                    // Store the Checkers board of the HalfMove that was just made.
                     halfMoveGameBoards.push(Utilities.copyGameBoard(checkerBoard.getGameBoard()));
                     // System.out.println("size of halfMoveGameBoards: " + halfMoveGameBoards.size());
 
@@ -1290,7 +1290,7 @@ public class CheckersGUI {
 
 
         // Three-fold repetition draw rule implementation.
-        // This situation occurs when we end up with the same checker board position 3 different times
+        // This situation occurs when we end up with the same Checkers board 3 different times
         // at any time in the game, not necessarily successively.
         if (checkForThreefoldRepetitionDraw()) {
             int dialogResult = -1;
@@ -1301,7 +1301,7 @@ public class CheckersGUI {
                     || gameParameters.getGameMode() == GameMode.HUMAN_VS_HUMAN
                     || gameParameters.getGameMode() == GameMode.AI_VS_AI) {
                 dialogResult = JOptionPane.showConfirmDialog(gui,
-                        "Threefold repetition of the same checker board position has occurred! "
+                        "Threefold repetition of the same Checkers board has occurred! "
                                 + "Do you want to declare a draw?", "Draw", JOptionPane.YES_NO_OPTION);
             }
 

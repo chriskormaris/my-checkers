@@ -477,7 +477,7 @@ public class CheckersGUI {
 
             checkerBoard = undoCheckerBoards.pop();
 
-            redoHalfMoveGameBoards.push(Utilities.copyGameBoard(halfMoveGameBoards.pop()));
+            redoHalfMoveGameBoards.push(halfMoveGameBoards.pop());
             // System.out.println("size of halfMoveGameBoards: " + halfMoveGameBoards.size());
 
             // Display the "undo" captured checkers icons.
@@ -554,7 +554,7 @@ public class CheckersGUI {
 
             undoCheckerBoards.push(new CheckerBoard(checkerBoard));
 
-            halfMoveGameBoards.push(Utilities.copyGameBoard(redoHalfMoveGameBoards.pop()));
+            halfMoveGameBoards.push(redoHalfMoveGameBoards.pop());
             // System.out.println("size of halfMoveGameBoards: " + halfMoveGameBoards.size());
 
             // Push to the "undoCapturedCheckersImages" Stack.

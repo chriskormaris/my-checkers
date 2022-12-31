@@ -477,8 +477,7 @@ public class CheckersGUI {
 
             checkerBoard = undoCheckerBoards.pop();
 
-            Checker[][] halfMoveGameBoard = halfMoveGameBoards.pop();
-            redoHalfMoveGameBoards.push(Utilities.copyGameBoard(halfMoveGameBoard));
+            redoHalfMoveGameBoards.push(Utilities.copyGameBoard(halfMoveGameBoards.pop()));
             // System.out.println("size of halfMoveGameBoards: " + halfMoveGameBoards.size());
 
             // Display the "undo" captured checkers icons.
@@ -555,8 +554,7 @@ public class CheckersGUI {
 
             undoCheckerBoards.push(new CheckerBoard(checkerBoard));
 
-            Checker[][] halfMoveGameBoard = redoHalfMoveGameBoards.pop();
-            halfMoveGameBoards.push(Utilities.copyGameBoard(halfMoveGameBoard));
+            halfMoveGameBoards.push(Utilities.copyGameBoard(redoHalfMoveGameBoards.pop()));
             // System.out.println("size of halfMoveGameBoards: " + halfMoveGameBoards.size());
 
             // Push to the "undoCapturedCheckersImages" Stack.
@@ -844,8 +842,7 @@ public class CheckersGUI {
 
         redrawCheckerBoard();
 
-        Checker[][] halfMoveGameBoard = Utilities.copyGameBoard(checkerBoard.getGameBoard());
-        halfMoveGameBoards.push(halfMoveGameBoard);
+        halfMoveGameBoards.push(Utilities.copyGameBoard(checkerBoard.getGameBoard()));
 
         System.out.println();
         System.out.println(checkerBoard);
@@ -1069,8 +1066,7 @@ public class CheckersGUI {
                     makeDisplayMove(move);
 
                     // Store the checker board of the HalfMove that was just made.
-                    Checker[][] halfMoveGameBoard = Utilities.copyGameBoard(checkerBoard.getGameBoard());
-                    halfMoveGameBoards.push(halfMoveGameBoard);
+                    halfMoveGameBoards.push(Utilities.copyGameBoard(checkerBoard.getGameBoard()));
                     // System.out.println("size of halfMoveGameBoards: " + halfMoveGameBoards.size());
 
                     hideHintPositions(hintPositions);
@@ -1645,8 +1641,7 @@ public class CheckersGUI {
         checkerBoard.placeCheckersToStartingPositions(gameParameters.getNumOfCheckers());
         redrawCheckerBoard();
 
-        Checker[][] halfMoveGameBoard = Utilities.copyGameBoard(checkerBoard.getGameBoard());
-        halfMoveGameBoards.push(halfMoveGameBoard);
+        halfMoveGameBoards.push(Utilities.copyGameBoard(checkerBoard.getGameBoard()));
 
         setTurnMessage();
     }
@@ -1659,8 +1654,7 @@ public class CheckersGUI {
             }
         }
 
-        Checker[][] halfMoveGameBoard = Utilities.copyGameBoard(checkerBoard.getGameBoard());
-        halfMoveGameBoards.push(halfMoveGameBoard);
+        halfMoveGameBoards.push(Utilities.copyGameBoard(checkerBoard.getGameBoard()));
 
         setTurnMessage();
     }
@@ -1680,8 +1674,7 @@ public class CheckersGUI {
             }
         }
 
-        Checker[][] halfMoveGameBoard = Utilities.copyGameBoard(checkerBoard.getGameBoard());
-        halfMoveGameBoards.push(halfMoveGameBoard);
+        halfMoveGameBoards.push(Utilities.copyGameBoard(checkerBoard.getGameBoard()));
 
         setTurnMessage();
     }

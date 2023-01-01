@@ -133,12 +133,6 @@ public class CheckersGUI {
     private static JMenuItem aboutItem;
     private static Map<String, Set<String>> nextAndCapturePositions = new HashMap<>();
 
-    // public static int whiteMinimaxAiMoveElapsedSecs;
-    // public static int blackMinimaxAiMoveElapsedSecs;
-
-    // public static double whiteMinimaxAiMoveAverageSecs;
-    // public static double blackMinimaxAiMoveAverageSecs;
-
 
     public CheckersGUI(String title) {
         // Change JDialog style.
@@ -372,35 +366,6 @@ public class CheckersGUI {
             turnTextPane.setText(turnMessage);
         }
     }
-	
-
-	/*
-	public static void updateMinimaxAiMoveElapsedSecs() {
-		setTurnMessage();
-
-		String turnMessage = turnTextPane.getText();
-
-		if (checkerBoard.blackPlays() &&
-				(gameParameters.getGameMode() == GameMode.HUMAN_VS_AI
-                        && gameParameters.getHumanPlayerAllegiance() == Allegiance.WHITE
-				|| gameParameters.getGameMode() == GameMode.AI_VS_AI
-                        && gameParameters.getAiType() == AiType.MINIMAX_AI)) {
-			blackMinimaxAiMoveElapsedSecs++;
-			turnMessage += " Minimax AI has been thinking for: " + blackMinimaxAiMoveElapsedSecs + " secs";
-	    	// System.out.println("blackMinimaxAiMoveElapsedSecs: " + blackMinimaxAiMoveElapsedSecs);
-		} else if (checkerBoard.whitePlays() &&
-				(gameParameters.getGameMode() == GameMode.HUMAN_VS_AI
-                        && gameParameters.getHumanPlayerAllegiance() == Allegiance.BLACK
-				|| gameParameters.getGameMode() == GameMode.AI_VS_AI
-                        && gameParameters.getAiType() == AiType.MINIMAX_AI)) {
-	    	whiteMinimaxAiMoveElapsedSecs++;
-			turnMessage += " Minimax AI has been thinking for: " + whiteMinimaxAiMoveElapsedSecs + " secs";
-	    	// System.out.println("whiteMinimaxAiMoveElapsedSecs: " + whiteMinimaxAiMoveElapsedSecs);
-		}
-		
-		turnTextPane.setText(turnMessage);
-	}
-	*/
 
 
     public static void setScoreMessage() {
@@ -412,25 +377,6 @@ public class CheckersGUI {
             capturedCheckersImages[15].setText("Black: +" + (-checkerBoard.getScore()));
         }
     }
-
-
-	/*
-	private static Timer initializeMinimaxAiMoveTimer() {
-		Timer timer = new Timer(true);
-		
-		timer.schedule(new TimerTask() {  
-		    @Override  
-		    public void run() {
-		    	updateMinimaxAiMoveElapsedSecs();
-				
-				checkerBoardPanel.revalidate();
-				checkerBoardPanel.repaint();
-		    }
-		}, 0, 1000);
-		
-		return timer;
-	}
-	*/
 
 
     private static void undoLastMove() {
@@ -900,9 +846,6 @@ public class CheckersGUI {
         isGameOver = false;
 
         setTurnMessage();
-
-        // whiteMinimaxAiMoveAverageSecs = 0;
-        // blackMinimaxAiMoveAverageSecs = 0;
     }
 
     // This method is only called from inside a checkers button listener.
@@ -1355,8 +1298,6 @@ public class CheckersGUI {
     }
 
     private static void startNewGameOrNot(int dialogResult) {
-        // calculateAverageMinimaxAiMoveSecs();
-
         if (dialogResult == JOptionPane.YES_OPTION) {
             startNewGame();
         } else {
@@ -1371,60 +1312,14 @@ public class CheckersGUI {
     }
 
 
-	/*
-	private static void calculateAverageMinimaxAiMoveSecs() {
-		if ((gameParameters.getGameMode() == GameMode.HUMAN_VS_AI || gameParameters.getGameMode() == GameMode.AI_VS_AI)
-				&& gameParameters.getAiType() == AiType.MINIMAX_AI) {
-			
-			whiteMinimaxAiMoveAverageSecs = whiteMinimaxAiMoveAverageSecs
-                    / Math.ceil((double) checkerBoard.getHalfMoveNumber() / 2.0);
-			blackMinimaxAiMoveAverageSecs = blackMinimaxAiMoveAverageSecs
-                    / Math.floor((double) checkerBoard.getHalfMoveNumber() / 2.0);
-
-
-			if ((gameParameters.getGameMode() == GameMode.HUMAN_VS_AI
-                    && gameParameters.getHumanPlayerAllegiance() == Allegiance.WHITE
-					|| gameParameters.getGameMode() == GameMode.AI_VS_AI)) {
-				System.out.println("Black Minimax AI move Average seconds: " + blackMinimaxAiMoveAverageSecs);
-            }
-			if ((gameParameters.getGameMode() == GameMode.HUMAN_VS_AI
-                    && gameParameters.getHumanPlayerAllegiance() == Allegiance.BLACK
-					|| gameParameters.getGameMode() == GameMode.AI_VS_AI)) {
-				System.out.println("White Minimax AI move Average seconds: " + whiteMinimaxAiMoveAverageSecs);
-            }
-
-		}
-	}
-	*/
-
     // Gets called after the human player makes a move. It makes a Minimax AI move.
     public static void aiMove(AI ai) {
-		/*
-		if (checkerBoard.whitePlays()) {
-			whiteMinimaxAiMoveElapsedSecs = -1;
-		} else if (checkerBoard.blackPlays()) {
-			blackMinimaxAiMoveElapsedSecs = -1;
-		}
-		Timer timer = initializeMinimaxAiMoveTimer();
-		setTurnMessage();
-		checkerBoardPanel.revalidate();
-		checkerBoardPanel.repaint();
-		*/
-
         Move aiMove = ai.getNextMove(checkerBoard);
         System.out.println("aiMove: " + aiMove);
         // System.out.println("lastCapturedCheckerValue: " + checkerBoard.getLastCapturedCheckersValue());
 
         makeDisplayMove(aiMove);
         System.out.println("board value after aiMove -> " + checkerBoard.evaluate());
-
-		/*
-        timer.cancel();
-		if (checkerBoard.whitePlays())
-			whiteMinimaxAiMoveAverageSecs += whiteMinimaxAiMoveElapsedSecs;
-		else if (checkerBoard.blackPlays())
-			blackMinimaxAiMoveAverageSecs += blackMinimaxAiMoveElapsedSecs;
-		*/
 
         isGameOver = checkForGameOver();
         // System.out.println("isGameOver: " + isGameOver);

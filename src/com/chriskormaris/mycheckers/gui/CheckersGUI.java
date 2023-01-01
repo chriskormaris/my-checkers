@@ -34,6 +34,7 @@ import javax.swing.text.SimpleAttributeSet;
 import javax.swing.text.StyleConstants;
 import javax.swing.text.StyledDocument;
 import java.awt.*;
+import java.awt.event.ActionListener;
 import java.awt.image.BufferedImage;
 import java.io.BufferedWriter;
 import java.io.File;
@@ -114,9 +115,6 @@ public class CheckersGUI {
     // These stacks of 2d "Checker" arrays are used to check for a threefold repetition of a Checker gameBoard position.
     public static Stack<Checker[][]> halfMoveGameBoards = new Stack<>();
     public static Stack<Checker[][]> redoHalfMoveGameBoards = new Stack<>();
-
-    // Does not do anything at the moment.
-    public static GameResult gameResult;
 
     private static JMenuBar menuBar;
     private static JMenu fileMenu;
@@ -513,8 +511,9 @@ public class CheckersGUI {
                 undoItem.setEnabled(false);
             }
 
-            if (redoItem != null)
+            if (redoItem != null) {
                 redoItem.setEnabled(true);
+            }
         }
     }
 
@@ -900,8 +899,6 @@ public class CheckersGUI {
 
         isGameOver = false;
 
-        gameResult = GameResult.NONE;
-
         setTurnMessage();
 
         // whiteMinimaxAiMoveAverageSecs = 0;
@@ -1210,9 +1207,7 @@ public class CheckersGUI {
         /* Check for White win. */
         if (checkerBoard.whitePlays()) {
             checkerBoard.checkForWhiteWin();
-            if (checkerBoard.isWhiteWin()) {
-                gameResult = GameResult.WHITE_WIN;
-
+            if (checkerBoard.getGameResult() == GameResult.WHITE_WIN) {
                 String turnMessage = "Move number: "
                         + (int) Math.ceil((float) checkerBoard.getHalfMoveNumber() / 2) + ". White wins!";
                 turnTextPane.setText(turnMessage);
@@ -1239,9 +1234,7 @@ public class CheckersGUI {
         /* Check for Black win. */
         else {
             checkerBoard.checkForBlackWin();
-            if (checkerBoard.isBlackWin()) {
-                gameResult = GameResult.BLACK_WIN;
-
+            if (checkerBoard.getGameResult() == GameResult.BLACK_WIN) {
                 String turnMessage = "Move number: "
                         + (int) Math.ceil((float) checkerBoard.getHalfMoveNumber() / 2) + ". Black wins!";
                 turnTextPane.setText(turnMessage);
@@ -1281,7 +1274,6 @@ public class CheckersGUI {
 
             // System.out.println("dialogResult:" + dialogResult);
             if (dialogResult == JOptionPane.YES_OPTION) {
-                gameResult = GameResult.NO_CAPTURE_DRAW;
                 showDeclareDrawDialog();
                 return true;
             }
@@ -1307,7 +1299,7 @@ public class CheckersGUI {
 
             // System.out.println("dialogResult:" + dialogResult);
             if (dialogResult == JOptionPane.YES_OPTION) {
-                gameResult = GameResult.THREEFOLD_REPETITION_DRAW;
+                checkerBoard.setGameResult(GameResult.THREEFOLD_REPETITION_DRAW);
                 showDeclareDrawDialog();
                 return true;
             }
@@ -1333,15 +1325,14 @@ public class CheckersGUI {
                         // System.out.println("i: " + i + ");
                         // ChessBoard.printChessBoard(lastHalfMoveGameBoard);
                         // ChessBoard.printChessBoard(otherHalfMoveGameBoard);
+                        // System.out.println("numOfRepeats: " + numOfRepeats);
                         numOfRepeats++;
                         if (numOfRepeats == 3) {
-                            break;
+                            return true;
                         }
                     }
                 }
             }
-            // System.out.println("numOfRepeats: " + numOfRepeats);
-            return numOfRepeats == 3;
         }
 
         return false;
@@ -1449,6 +1440,8 @@ public class CheckersGUI {
     }
 
     public static void playAiVsAi() {
+        disableCheckerBoardSquares();
+
         AI ai1;
         AI ai2;
         if (gameParameters.getAi1Type() == AiType.MINIMAX_AI) {
@@ -1727,8 +1720,10 @@ public class CheckersGUI {
         for (int i = 0; i < NUM_OF_ROWS; i++) {
             for (int j = 0; j < NUM_OF_COLUMNS; j++) {
                 // checkerBoardSquares[i][j].setEnabled(false);
-
-                checkerBoardSquares[i][j].removeActionListener(checkerBoardSquares[i][j].getActionListeners()[0]);
+                ActionListener[] actionListeners = checkerBoardSquares[i][j].getActionListeners();
+                if (actionListeners.length > 0) {
+                    checkerBoardSquares[i][j].removeActionListener(actionListeners[0]);
+                }
             }
         }
         buttonsEnabled = false;

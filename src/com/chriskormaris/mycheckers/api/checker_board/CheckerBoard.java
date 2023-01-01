@@ -5,6 +5,7 @@ import com.chriskormaris.mycheckers.api.checker.EmptyTile;
 import com.chriskormaris.mycheckers.api.checker.King;
 import com.chriskormaris.mycheckers.api.checker.Piece;
 import com.chriskormaris.mycheckers.api.enumeration.Allegiance;
+import com.chriskormaris.mycheckers.api.enumeration.GameResult;
 import com.chriskormaris.mycheckers.api.util.Constants;
 import com.chriskormaris.mycheckers.api.util.Utilities;
 
@@ -56,9 +57,7 @@ public class CheckerBoard {
     /* 1 fullMove corresponds to 2 halfMoves. */
     private int halfMoveNumber;
 
-    /* These variables are also used for the "undo" functionality. */
-    private boolean isWhiteWin;
-    private boolean isBlackWin;
+    public GameResult gameResult;
 
     private int whiteCapturedCheckersCounter;
     private int blackCapturedCheckersCounter;
@@ -90,6 +89,8 @@ public class CheckerBoard {
         this.halfMoveClock = 0;
         this.halfMoveNumber = 1;
 
+        this.gameResult = GameResult.NONE;
+
         this.whiteCapturedCheckersCounter = 0;
         this.blackCapturedCheckersCounter = 0;
 
@@ -120,8 +121,7 @@ public class CheckerBoard {
         this.halfMoveClock = otherBoard.getHalfMoveClock();
         this.halfMoveNumber = otherBoard.getHalfMoveNumber();
 
-        this.isWhiteWin = otherBoard.isWhiteWin();
-        this.isBlackWin = otherBoard.isBlackWin();
+        this.gameResult = otherBoard.getGameResult();
 
         this.whiteCapturedCheckersCounter = otherBoard.getWhiteCapturedCheckersCounter();
         this.blackCapturedCheckersCounter = otherBoard.getBlackCapturedCheckersCounter();
@@ -491,12 +491,12 @@ public class CheckerBoard {
         int whiteScore = 0;
         int blackScore = 0;
 
-        this.isWhiteWin = checkForWhiteWin();
-        this.isBlackWin = checkForBlackWin();
-
-        if (this.isWhiteWin) return Constants.WIN_VALUE;
-        if (this.isBlackWin) return -Constants.WIN_VALUE;
-        // if (checkForNoCheckerCaptureDraw()) return 0;
+        checkForWhiteWin();
+        if (this.gameResult == GameResult.WHITE_WIN) return Constants.WIN_VALUE;
+        checkForBlackWin();
+        if (this.gameResult == GameResult.BLACK_WIN) return -Constants.WIN_VALUE;
+        checkForNoCheckerCaptureDraw();
+        if (this.gameResult == GameResult.NO_CAPTURE_DRAW) return 0;
 
         // String startPosition = lastMove.getPositions().get(0);
         String endPosition = lastMove.getPositions().get(1);
@@ -603,15 +603,12 @@ public class CheckerBoard {
      */
     public boolean checkForTerminalState() {
         if (checkForWhiteWin()) return true;
-
-        return checkForBlackWin();
-
-        // if (checkForNoCheckerCaptureDraw()) return true;
+        if (checkForBlackWin()) return true;
+        return checkForNoCheckerCaptureDraw();
     }
 
     public boolean isTerminalState() {
-        // || checkForNoCheckerCaptureDraw()()) {
-        return isWhiteWin() || isBlackWin();
+        return gameResult != GameResult.NONE;
     }
 
     public void emptyTheCheckerBoard() {
@@ -687,7 +684,7 @@ public class CheckerBoard {
     // Check if White wins!
     public boolean checkForWhiteWin() {
 
-        this.isWhiteWin = true;
+        boolean isWhiteWin = true;
         boolean captureMoveExists = checkIfCapturePositionExists(Allegiance.BLACK);
         for (int i = 0; i < numOfRows; i++) {
             for (int j = 0; j < numOfColumns; j++) {
@@ -703,20 +700,23 @@ public class CheckerBoard {
                     Set<String> nextPositions = nextAndCapturePositions.keySet();
 
                     if (nextPositions.size() != 0) {
-                        this.isWhiteWin = false;
+                        isWhiteWin = false;
                     }
                 }
 
             }
         }
+        if (isWhiteWin) {
+            this.gameResult = GameResult.WHITE_WIN;
+        }
 
-        return this.isWhiteWin;
+        return isWhiteWin;
     }
 
     // Check if Black wins!
     public boolean checkForBlackWin() {
 
-        this.isBlackWin = true;
+        boolean isBlackWin = true;
         boolean captureMoveExists = checkIfCapturePositionExists(Allegiance.WHITE);
         for (int i = 0; i < numOfRows; i++) {
             for (int j = 0; j < numOfColumns; j++) {
@@ -732,14 +732,17 @@ public class CheckerBoard {
                     Set<String> nextPositions = nextAndCapturePositions.keySet();
 
                     if (nextPositions.size() != 0) {
-                        this.isBlackWin = false;
+                        isBlackWin = false;
                     }
                 }
 
             }
         }
+        if (isBlackWin) {
+            this.gameResult = GameResult.BLACK_WIN;
+        }
 
-        return this.isBlackWin;
+        return isBlackWin;
     }
 
     public int getNumOfRows() {
@@ -815,20 +818,12 @@ public class CheckerBoard {
         this.halfMoveNumber = halfMoveNumber;
     }
 
-    public boolean isWhiteWin() {
-        return isWhiteWin;
+    public GameResult getGameResult() {
+        return gameResult;
     }
 
-    public void setWhiteWin(boolean isWhiteWin) {
-        this.isWhiteWin = isWhiteWin;
-    }
-
-    public boolean isBlackWin() {
-        return isBlackWin;
-    }
-
-    public void setBlackWin(boolean isBlackWin) {
-        this.isBlackWin = isBlackWin;
+    public void setGameResult(GameResult gameResult) {
+        this.gameResult = gameResult;
     }
 
     public int getHalfMoveClock() {
@@ -840,7 +835,11 @@ public class CheckerBoard {
     }
 
     public boolean checkForNoCheckerCaptureDraw() {
-        return this.halfMoveClock >= Constants.NO_CAPTURE_DRAW_HALF_MOVES_LIMIT;
+        if (this.halfMoveClock >= Constants.NO_CAPTURE_DRAW_HALF_MOVES_LIMIT) {
+            this.gameResult = GameResult.NO_CAPTURE_DRAW;
+            return true;
+        }
+        return false;
     }
 
     public int getWhiteCapturedCheckersCounter() {

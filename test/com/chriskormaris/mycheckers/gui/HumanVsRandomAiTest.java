@@ -7,9 +7,10 @@ import com.chriskormaris.mycheckers.api.enumeration.GameMode;
 import org.junit.Test;
 
 import static com.chriskormaris.mycheckers.gui.CheckersGUI.checkerBoard;
-import static com.chriskormaris.mycheckers.gui.CheckersGUI.gameParameters;
+import static com.chriskormaris.mycheckers.gui.CheckersGUI.newGameParameters;
 import static com.chriskormaris.mycheckers.gui.CheckersGUI.placeCheckersToStartingPositions;
 import static com.chriskormaris.mycheckers.gui.CheckersGUI.restoreDefaultValues;
+import static com.chriskormaris.mycheckers.gui.CheckersGUI.startNewGame;
 
 
 public class HumanVsRandomAiTest {
@@ -21,10 +22,10 @@ public class HumanVsRandomAiTest {
         @SuppressWarnings("unused")
         CheckersGUI cbg = new CheckersGUI(title);
 
-        gameParameters.setGameMode(GameMode.HUMAN_VS_AI);
-        gameParameters.setAi1Type(AiType.RANDOM_AI);
+        newGameParameters.setGameMode(GameMode.HUMAN_VS_AI);
+        newGameParameters.setAi1Type(AiType.RANDOM_AI);
 
-        restoreDefaultValues();
+        startNewGame();
 
         placeCheckersToStartingPositions();
 

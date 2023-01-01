@@ -36,7 +36,6 @@ public class HumanVsHumanTest {
         System.out.println();
 
         while (true);
-
     }
 
 }

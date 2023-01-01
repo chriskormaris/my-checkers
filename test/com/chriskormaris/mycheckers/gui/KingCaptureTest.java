@@ -66,7 +66,6 @@ public class KingCaptureTest {
         System.out.println();
 
         while (true);
-
     }
 
 }

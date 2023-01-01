@@ -32,7 +32,6 @@ public class MenCaptureTest {
         System.out.println();
 
         while (true);
-
     }
 
 }

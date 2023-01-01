@@ -40,7 +40,6 @@ public class AiVsAiTest {
         System.out.println();
 
         while (true);
-
     }
 
 }

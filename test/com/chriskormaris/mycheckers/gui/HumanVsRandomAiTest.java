@@ -38,7 +38,6 @@ public class HumanVsRandomAiTest {
         System.out.println();
 
         while (true);
-
     }
 
 }

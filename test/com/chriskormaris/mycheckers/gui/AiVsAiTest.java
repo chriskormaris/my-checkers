@@ -1,8 +1,15 @@
 package com.chriskormaris.mycheckers.gui;
 
+
 import com.chriskormaris.mycheckers.api.checker_board.CheckerBoard;
 import com.chriskormaris.mycheckers.api.enumeration.GameMode;
 import org.junit.Test;
+
+import static com.chriskormaris.mycheckers.gui.CheckersGUI.checkerBoard;
+import static com.chriskormaris.mycheckers.gui.CheckersGUI.gameParameters;
+import static com.chriskormaris.mycheckers.gui.CheckersGUI.placeCheckersToStartingPositions;
+import static com.chriskormaris.mycheckers.gui.CheckersGUI.playAiVsAi;
+import static com.chriskormaris.mycheckers.gui.CheckersGUI.restoreDefaultValues;
 
 
 public class AiVsAiTest {
@@ -14,25 +21,25 @@ public class AiVsAiTest {
         @SuppressWarnings("unused")
         CheckersGUI cbg = new CheckersGUI(title);
 
-        CheckersGUI.gameParameters.setGameMode(GameMode.AI_VS_AI);
-        // CheckersGUI.gameParameters.setAiType(AiType.RANDOM_AI);
+        gameParameters.setGameMode(GameMode.AI_VS_AI);
+        // gameParameters.setAiType(AiType.RANDOM_AI);
 
-        CheckersGUI.restoreDefaultValues();
+        restoreDefaultValues();
 
-        CheckersGUI.placeCheckersToStartingPositions();
+        placeCheckersToStartingPositions();
 
-        // System.out.println("player: " + CheckersGUI.CheckerBoard.getPlayer());
+        // System.out.println("player: " + CheckerBoard.getPlayer());
 
-        CheckerBoard.printCheckerBoard(CheckersGUI.checkerBoard.getGameBoard());
+        CheckerBoard.printCheckerBoard(checkerBoard.getGameBoard());
 
-        CheckersGUI.playAiVsAi();
+        playAiVsAi();
 
         System.out.println();
 
         System.out.println("*****************************");
         System.out.println();
 
-        while (true) ;
+        while (true);
 
     }
 

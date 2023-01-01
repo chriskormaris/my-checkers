@@ -1,8 +1,14 @@
 package com.chriskormaris.mycheckers.gui;
 
+
 import com.chriskormaris.mycheckers.api.checker_board.CheckerBoard;
 import com.chriskormaris.mycheckers.api.enumeration.GameMode;
 import org.junit.Test;
+
+import static com.chriskormaris.mycheckers.gui.CheckersGUI.checkerBoard;
+import static com.chriskormaris.mycheckers.gui.CheckersGUI.newGameParameters;
+import static com.chriskormaris.mycheckers.gui.CheckersGUI.placeCheckersToCheckerBoard;
+import static com.chriskormaris.mycheckers.gui.CheckersGUI.startNewGame;
 
 
 public class KingCaptureTest {
@@ -14,8 +20,8 @@ public class KingCaptureTest {
         @SuppressWarnings("unused")
         CheckersGUI cbg = new CheckersGUI(title);
 
-        CheckersGUI.newGameParameters.setGameMode(GameMode.HUMAN_VS_HUMAN);
-        CheckersGUI.startNewGame();
+        newGameParameters.setGameMode(GameMode.HUMAN_VS_HUMAN);
+        startNewGame();
 
         // String startingPosition = "1k1k1k1k/k1k1k1k1/1k1k1k1k/8/8/K1K1K1K1/1K1K1K1K/K1K1K1K1 w 0 1";
         // String startingPosition = "8/k1k1k1k1/8/k1k1k1k1/1K1K1K1K/K1K1K1K1/8/K1K1K1K1 w 0 1";
@@ -48,18 +54,18 @@ public class KingCaptureTest {
         // String startingPosition = "8/8/5p2/8/8/2P5/8/K7 w 0 1";
         // String startingPosition = "8/8/8/6k1/8/2P5/8/K7 w 0 1";
 
-        CheckersGUI.placeCheckersToCheckerBoard(startingPosition);
+        placeCheckersToCheckerBoard(startingPosition);
 
-        // System.out.println("player: " + CheckersGUI.CheckerBoard.getPlayer());
+        // System.out.println("player: " + CheckerBoard.getPlayer());
 
-        CheckerBoard.printCheckerBoard(CheckersGUI.checkerBoard.getGameBoard());
+        CheckerBoard.printCheckerBoard(checkerBoard.getGameBoard());
 
         System.out.println();
 
         System.out.println("*****************************");
         System.out.println();
 
-        while (true) ;
+        while (true);
 
     }
 

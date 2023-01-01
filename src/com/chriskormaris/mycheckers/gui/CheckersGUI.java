@@ -1274,6 +1274,7 @@ public class CheckersGUI {
 
             // System.out.println("dialogResult:" + dialogResult);
             if (dialogResult == JOptionPane.YES_OPTION) {
+                checkerBoard.setGameResult(GameResult.NO_CAPTURE_DRAW);
                 showDeclareDrawDialog();
                 return true;
             }

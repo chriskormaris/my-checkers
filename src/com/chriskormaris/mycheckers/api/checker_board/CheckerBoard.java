@@ -491,12 +491,9 @@ public class CheckerBoard {
         int whiteScore = 0;
         int blackScore = 0;
 
-        checkForWhiteWin();
-        if (this.gameResult == GameResult.WHITE_WIN) return Constants.WIN_VALUE;
-        checkForBlackWin();
-        if (this.gameResult == GameResult.BLACK_WIN) return -Constants.WIN_VALUE;
-        checkForNoCheckerCaptureDraw();
-        if (this.gameResult == GameResult.NO_CAPTURE_DRAW) return 0;
+        if (checkForWhiteWin()) return Constants.WIN_VALUE;
+        if (checkForBlackWin()) return -Constants.WIN_VALUE;
+        if (checkForNoCheckerCaptureDraw()) return 0;
 
         // String startPosition = lastMove.getPositions().get(0);
         String endPosition = lastMove.getPositions().get(1);
@@ -835,11 +832,7 @@ public class CheckerBoard {
     }
 
     public boolean checkForNoCheckerCaptureDraw() {
-        if (this.halfMoveClock >= Constants.NO_CAPTURE_DRAW_HALF_MOVES_LIMIT) {
-            this.gameResult = GameResult.NO_CAPTURE_DRAW;
-            return true;
-        }
-        return false;
+        return this.halfMoveClock >= Constants.NO_CAPTURE_DRAW_HALF_MOVES_LIMIT;
     }
 
     public int getWhiteCapturedCheckersCounter() {

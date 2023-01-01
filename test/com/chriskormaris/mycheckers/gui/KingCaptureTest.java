@@ -1,13 +1,13 @@
 package com.chriskormaris.mycheckers.gui;
 
 
-import com.chriskormaris.mycheckers.api.checker_board.CheckerBoard;
+import com.chriskormaris.mycheckers.api.checkers_board.CheckersBoard;
 import com.chriskormaris.mycheckers.api.enumeration.GameMode;
 import org.junit.Test;
 
-import static com.chriskormaris.mycheckers.gui.CheckersGUI.checkerBoard;
+import static com.chriskormaris.mycheckers.gui.CheckersGUI.checkersBoard;
 import static com.chriskormaris.mycheckers.gui.CheckersGUI.newGameParameters;
-import static com.chriskormaris.mycheckers.gui.CheckersGUI.placeCheckersToCheckerBoard;
+import static com.chriskormaris.mycheckers.gui.CheckersGUI.placeCheckersToCheckersBoard;
 import static com.chriskormaris.mycheckers.gui.CheckersGUI.startNewGame;
 
 
@@ -54,11 +54,11 @@ public class KingCaptureTest {
         // String startingPosition = "8/8/5p2/8/8/2P5/8/K7 w 0 1";
         // String startingPosition = "8/8/8/6k1/8/2P5/8/K7 w 0 1";
 
-        placeCheckersToCheckerBoard(startingPosition);
+        placeCheckersToCheckersBoard(startingPosition);
 
         // System.out.println("player: " + CheckerBoard.getPlayer());
 
-        CheckerBoard.printCheckerBoard(checkerBoard.getGameBoard());
+        CheckersBoard.printCheckerBoard(checkersBoard.getGameBoard());
 
         System.out.println();
 

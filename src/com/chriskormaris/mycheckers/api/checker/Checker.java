@@ -1,6 +1,6 @@
 package com.chriskormaris.mycheckers.api.checker;
 
-import com.chriskormaris.mycheckers.api.checker_board.CheckerBoard;
+import com.chriskormaris.mycheckers.api.checkers_board.CheckersBoard;
 import com.chriskormaris.mycheckers.api.enumeration.Allegiance;
 import com.chriskormaris.mycheckers.api.util.Constants;
 import com.chriskormaris.mycheckers.api.util.Utilities;
@@ -26,21 +26,7 @@ public abstract class Checker {
 
     public Checker(Allegiance allegiance) {
         this.allegiance = allegiance;
-        if (allegiance == Allegiance.WHITE) {
-            if (this instanceof Piece) {
-                this.checkerChar = Constants.WHITE_PIECE;
-            } else if (this instanceof King) {
-                this.checkerChar = Constants.WHITE_KING;
-            }
-        } else if (allegiance == Allegiance.BLACK) {
-            if (this instanceof Piece) {
-                this.checkerChar = Constants.BLACK_PIECE;
-            } else if (this instanceof King) {
-                this.checkerChar = Constants.BLACK_KING;
-            }
-        } else {
-            this.checkerChar = '-';
-        }
+        this.checkerChar = Utilities.getCheckerChar(this);
     }
 
     public Allegiance getAllegiance() {
@@ -58,24 +44,24 @@ public abstract class Checker {
 
     public abstract Checker makeCopy();
 
-    public abstract Map<String, Set<String>> getNextAndCapturePositions(String position, CheckerBoard checkerBoard);
+    public abstract Map<String, Set<String>> getNextAndCapturePositions(String position, CheckersBoard checkersBoard);
 
 
     void getDiagonalNoCapturePositions(
             Map<String, Set<String>> nextNoCapturePositions,
             String currentPosition,
-            CheckerBoard checkerBoard
+            CheckersBoard checkersBoard
     ) {
         // System.out.println("currentPosition: " + currentPosition);
 
         if (this.getAllegiance() == Allegiance.WHITE || this instanceof King) {
 
             // Find all the forward left diagonal positions.
-            getDiagonalNoCapturePositionsGivenDirection(nextNoCapturePositions, currentPosition, checkerBoard,
+            getDiagonalNoCapturePositionsGivenDirection(nextNoCapturePositions, currentPosition, checkersBoard,
                     Constants.FORWARD, Constants.LEFT);
 
             // Find all the forward right diagonal positions.
-            getDiagonalNoCapturePositionsGivenDirection(nextNoCapturePositions, currentPosition, checkerBoard,
+            getDiagonalNoCapturePositionsGivenDirection(nextNoCapturePositions, currentPosition, checkersBoard,
                     Constants.FORWARD, Constants.RIGHT);
 
         }
@@ -83,11 +69,11 @@ public abstract class Checker {
         if (this.getAllegiance() == Allegiance.BLACK || this instanceof King) {
 
             // Find all the backwards right diagonal positions.
-            getDiagonalNoCapturePositionsGivenDirection(nextNoCapturePositions, currentPosition, checkerBoard,
+            getDiagonalNoCapturePositionsGivenDirection(nextNoCapturePositions, currentPosition, checkersBoard,
                     Constants.BACKWARDS, Constants.RIGHT);
 
             // Find all the backwards left diagonal positions.
-            getDiagonalNoCapturePositionsGivenDirection(nextNoCapturePositions, currentPosition, checkerBoard,
+            getDiagonalNoCapturePositionsGivenDirection(nextNoCapturePositions, currentPosition, checkersBoard,
                     Constants.BACKWARDS, Constants.LEFT);
 
         }
@@ -98,7 +84,7 @@ public abstract class Checker {
     void getDiagonalNoCapturePositionsGivenDirection(
             Map<String, Set<String>> nextNoCapturePositions,
             String currentPosition,
-            CheckerBoard checkerBoard,
+            CheckersBoard checkersBoard,
             boolean forwardOrBackwards,
             boolean leftOrRight
     ) {
@@ -107,7 +93,7 @@ public abstract class Checker {
 
         String newPosition;
 
-        int currentRow = Utilities.getRowFromPosition(currentPosition, checkerBoard.getNumOfRows());
+        int currentRow = Utilities.getRowFromPosition(currentPosition, checkersBoard.getNumOfRows());
         int currentColumn = Utilities.getColumnFromPosition(currentPosition);
 
         int newColumn = 0;
@@ -121,7 +107,7 @@ public abstract class Checker {
             is = Utilities.intRange(0, currentRow);
             Collections.reverse(is);
         } else if (forwardOrBackwards == Constants.BACKWARDS) {
-            is = Utilities.intRange(currentRow + 1, checkerBoard.getNumOfRows());
+            is = Utilities.intRange(currentRow + 1, checkersBoard.getNumOfRows());
 
         }
 
@@ -129,8 +115,8 @@ public abstract class Checker {
 
             if (forwardOrBackwards == Constants.FORWARD) {
                 previousNewRow = newRow + 1;
-                if (previousNewRow > checkerBoard.getNumOfRows() - 1) {
-                    previousNewRow = checkerBoard.getNumOfRows() - 1;
+                if (previousNewRow > checkersBoard.getNumOfRows() - 1) {
+                    previousNewRow = checkersBoard.getNumOfRows() - 1;
                 }
             } else if (forwardOrBackwards == Constants.BACKWARDS) {
                 previousNewRow = newRow - 1;
@@ -151,20 +137,20 @@ public abstract class Checker {
                 }
             } else if (leftOrRight == Constants.RIGHT) {
                 newColumn = currentColumn + counter;
-                if (newColumn > checkerBoard.getNumOfColumns() - 1) {
+                if (newColumn > checkersBoard.getNumOfColumns() - 1) {
                     return;
                 }
 
                 previousNewColumn = currentColumn + counter - 1;
-                if (previousNewColumn > checkerBoard.getNumOfColumns() - 1) {
-                    previousNewColumn = checkerBoard.getNumOfColumns() - 1;
+                if (previousNewColumn > checkersBoard.getNumOfColumns() - 1) {
+                    previousNewColumn = checkersBoard.getNumOfColumns() - 1;
                 }
             }
 
             // System.out.println("newRow: " + newRow + ", newColumn: " + newColumn);
-            newPosition = Utilities.getPositionByRowCol(newRow, newColumn, checkerBoard.getNumOfRows());
+            newPosition = Utilities.getPositionByRowCol(newRow, newColumn, checkersBoard.getNumOfRows());
             // System.out.println("newPosition: " + newPosition);
-            Checker endTile = checkerBoard.getGameBoard()[newRow][newColumn];
+            Checker endTile = checkersBoard.getGameBoard()[newRow][newColumn];
             // System.out.println("endTile: " + endTile);
 
             if (endTile instanceof EmptyTile && !nextNoCapturePositions.containsKey(newPosition)) {
@@ -181,7 +167,7 @@ public abstract class Checker {
             if (this.getAllegiance() == endTile.getAllegiance()
                     // If there are two checkers of the same Allegiance next to each other,
 		            // in the same diagonal, then stop.
-                    || checkerBoard.getGameBoard()
+                    || checkersBoard.getGameBoard()
 		                [previousNewRow][previousNewColumn].getAllegiance() == endTile.getAllegiance()
                     && endTile.getAllegiance() != Allegiance.EMPTY
                     || this instanceof Piece) {
@@ -195,7 +181,7 @@ public abstract class Checker {
     void getDiagonalCapturePositions(
 			Map<String, Set<String>> nextAndCapturePositions,
 			String currentPosition,
-			CheckerBoard checkerBoard
+			CheckersBoard checkersBoard
     ) {
         // System.out.println("getDiagonalCapturePositions!");
         // System.out.print("currentPosition: " + currentPosition);
@@ -205,7 +191,7 @@ public abstract class Checker {
         getDiagonalCapturePositionsGivenDirection(
 				nextAndCapturePositions,
 		        currentPosition,
-		        checkerBoard,
+                checkersBoard,
 		        Constants.FORWARD,
 		        Constants.LEFT
         );
@@ -214,7 +200,7 @@ public abstract class Checker {
         getDiagonalCapturePositionsGivenDirection(
 				nextAndCapturePositions,
 		        currentPosition,
-		        checkerBoard,
+                checkersBoard,
 		        Constants.FORWARD,
 		        Constants.RIGHT
         );
@@ -223,7 +209,7 @@ public abstract class Checker {
         getDiagonalCapturePositionsGivenDirection(
 				nextAndCapturePositions,
 		        currentPosition,
-		        checkerBoard,
+                checkersBoard,
 		        Constants.BACKWARDS,
 		        Constants.RIGHT
         );
@@ -232,7 +218,7 @@ public abstract class Checker {
         getDiagonalCapturePositionsGivenDirection(
 				nextAndCapturePositions,
 		        currentPosition,
-		        checkerBoard,
+                checkersBoard,
 		        Constants.BACKWARDS,
 		        Constants.LEFT
         );
@@ -242,11 +228,11 @@ public abstract class Checker {
     void getDiagonalCapturePositionsGivenDirection(
 			Map<String, Set<String>> nextAndCapturePositions,
 			String currentPosition,
-			CheckerBoard checkerBoard,
+			CheckersBoard checkersBoard,
 			boolean forwardOrBackwards,
 			boolean leftOrRight
     ) {
-        int currentRow = Utilities.getRowFromPosition(currentPosition, checkerBoard.getNumOfRows());
+        int currentRow = Utilities.getRowFromPosition(currentPosition, checkersBoard.getNumOfRows());
         int currentColumn = Utilities.getColumnFromPosition(currentPosition);
 
         int newRow = 0;
@@ -263,7 +249,7 @@ public abstract class Checker {
         } else if (forwardOrBackwards == Constants.BACKWARDS) {
             newRow = currentRow + 2;
             opponentRow = currentRow + 1;
-            if (newRow > checkerBoard.getNumOfRows() - 1) {
+            if (newRow > checkersBoard.getNumOfRows() - 1) {
                 return;
             }
         }
@@ -277,21 +263,21 @@ public abstract class Checker {
         } else if (leftOrRight == Constants.RIGHT) {
             newColumn = currentColumn + 2;
             opponentColumn = currentColumn + 1;
-            if (newColumn > checkerBoard.getNumOfRows() - 1) {
+            if (newColumn > checkersBoard.getNumOfRows() - 1) {
                 return;
             }
         }
 
-        String newPosition = Utilities.getPositionByRowCol(newRow, newColumn, checkerBoard.getNumOfRows());
-        Checker endTile = checkerBoard.getGameBoard()[newRow][newColumn];
+        String newPosition = Utilities.getPositionByRowCol(newRow, newColumn, checkersBoard.getNumOfRows());
+        Checker endTile = checkersBoard.getGameBoard()[newRow][newColumn];
         // System.out.println("endTile: " + endTile + ", newPosition: " + newPosition);
 
         String opponentPosition = Utilities.getPositionByRowCol(
 				opponentRow,
 		        opponentColumn,
-		        checkerBoard.getNumOfRows()
+		        checkersBoard.getNumOfRows()
         );
-        Checker opponentTile = checkerBoard.getGameBoard()[opponentRow][opponentColumn];
+        Checker opponentTile = checkersBoard.getGameBoard()[opponentRow][opponentColumn];
         // System.out.println("opponentTile: " + opponentTile + ", opponentPosition: " + opponentPosition);
 
         if (this.getAllegiance() != opponentTile.getAllegiance() && opponentTile.getAllegiance() != Allegiance.EMPTY
@@ -320,11 +306,11 @@ public abstract class Checker {
             }
             */
 
-            if (newRow == 0 || newRow == checkerBoard.getNumOfRows() - 1) {
+            if (newRow == 0 || newRow == checkersBoard.getNumOfRows() - 1) {
                 return;
             }
 
-            getDiagonalCapturePositions(nextAndCapturePositions, newPosition, checkerBoard);
+            getDiagonalCapturePositions(nextAndCapturePositions, newPosition, checkersBoard);
         }
 
     }

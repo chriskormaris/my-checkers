@@ -1,4 +1,4 @@
-package com.chriskormaris.mycheckers.api.checker_board;
+package com.chriskormaris.mycheckers.api.checkers_board;
 
 import java.util.ArrayList;
 import java.util.HashSet;

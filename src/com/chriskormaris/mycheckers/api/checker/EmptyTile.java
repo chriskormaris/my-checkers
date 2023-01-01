@@ -1,6 +1,6 @@
 package com.chriskormaris.mycheckers.api.checker;
 
-import com.chriskormaris.mycheckers.api.checker_board.CheckerBoard;
+import com.chriskormaris.mycheckers.api.checkers_board.CheckersBoard;
 import com.chriskormaris.mycheckers.api.enumeration.Allegiance;
 
 import java.util.HashMap;
@@ -20,7 +20,7 @@ public class EmptyTile extends Checker {
     }
 
     @Override
-    public Map<String, Set<String>> getNextAndCapturePositions(String position, CheckerBoard checkerBoard) {
+    public Map<String, Set<String>> getNextAndCapturePositions(String position, CheckersBoard checkersBoard) {
         return new HashMap<>();
     }
 

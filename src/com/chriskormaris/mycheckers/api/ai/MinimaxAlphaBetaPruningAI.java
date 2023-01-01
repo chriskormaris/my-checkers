@@ -1,7 +1,7 @@
 package com.chriskormaris.mycheckers.api.ai;
 
-import com.chriskormaris.mycheckers.api.checker_board.CheckerBoard;
-import com.chriskormaris.mycheckers.api.checker_board.Move;
+import com.chriskormaris.mycheckers.api.checkers_board.CheckersBoard;
+import com.chriskormaris.mycheckers.api.checkers_board.Move;
 import com.chriskormaris.mycheckers.api.util.Constants;
 
 import java.util.ArrayList;
@@ -32,38 +32,38 @@ public class MinimaxAlphaBetaPruningAI extends AI {
     }
 
     @Override
-    public Move getNextMove(CheckerBoard checkerBoard) {
+    public Move getNextMove(CheckersBoard checkersBoard) {
         // If White plays, then it wants to maximize the heuristics value.
         if (getAiPlayer() == Constants.WHITE) {
             // System.out.println("miniMax maxMove -> " + maxMove);
-            return maxAlphaBeta(new CheckerBoard(checkerBoard), 0, Integer.MAX_VALUE, Integer.MIN_VALUE);
+            return maxAlphaBeta(new CheckersBoard(checkersBoard), 0, Integer.MAX_VALUE, Integer.MIN_VALUE);
         }
         // If Black plays, then it wants to minimize the heuristics value.
         else {
             // System.out.println("miniMax minMove -> " + minMove);
-            return minAlphaBeta(new CheckerBoard(checkerBoard), 0, Integer.MIN_VALUE, Integer.MAX_VALUE);
+            return minAlphaBeta(new CheckersBoard(checkersBoard), 0, Integer.MIN_VALUE, Integer.MAX_VALUE);
         }
     }
 
     // The max and min functions are called interchangeably, one after another until a max depth is reached.
-    private Move maxAlphaBeta(CheckerBoard checkerBoard, int depth, double a, double b) {
+    private Move maxAlphaBeta(CheckersBoard checkersBoard, int depth, double a, double b) {
         Random r = new Random();
 
         /* If MAX is called on a state that is terminal or after a maximum depth is reached,
          * then a heuristic is calculated on the state and the move returned.
          */
-        if ((checkerBoard.checkForTerminalState()) || (depth == maxDepth)) {
+        if ((checkersBoard.checkForTerminalState()) || (depth == maxDepth)) {
             // System.out.println("max, depth: " + depth + ", lastMove -> " + checkerBoard.getLastMove());
-            return new Move(checkerBoard.getLastMove());
+            return new Move(checkersBoard.getLastMove());
         }
         // The children-moves of the state are calculated
-        List<CheckerBoard> children = new ArrayList<>(checkerBoard.getChildren(Constants.WHITE));
+        List<CheckersBoard> children = new ArrayList<>(checkersBoard.getChildren(Constants.WHITE));
         if (children.size() == 1) {
             return children.get(0).getLastMove();
         }
 
         Move maxMove = new Move(Integer.MIN_VALUE);
-        for (CheckerBoard child : children) {
+        for (CheckersBoard child : children) {
 
             // And for each child min is called, on a lower depth
             Move move = minAlphaBeta(child, depth + 1, a, b);
@@ -97,20 +97,20 @@ public class MinimaxAlphaBetaPruningAI extends AI {
     }
 
     // Min works similarly to max
-    private Move minAlphaBeta(CheckerBoard checkerBoard, int depth, double a, double b) {
+    private Move minAlphaBeta(CheckersBoard checkersBoard, int depth, double a, double b) {
         Random r = new Random();
 
-        if ((checkerBoard.checkForTerminalState()) || (depth == maxDepth)) {
+        if ((checkersBoard.checkForTerminalState()) || (depth == maxDepth)) {
             // System.out.println("min, depth: " + depth + ", lastMove -> " + checkerBoard.getLastMove());
-            return new Move(checkerBoard.getLastMove());
+            return new Move(checkersBoard.getLastMove());
         }
-        List<CheckerBoard> children = new ArrayList<>(checkerBoard.getChildren(Constants.BLACK));
+        List<CheckersBoard> children = new ArrayList<>(checkersBoard.getChildren(Constants.BLACK));
         if (children.size() == 1) {
             return children.get(0).getLastMove();
         }
 
         Move minMove = new Move(Integer.MAX_VALUE);
-        for (CheckerBoard child : children) {
+        for (CheckersBoard child : children) {
             Move move = maxAlphaBeta(child, depth + 1, a, b);
             if (move.getValue() <= minMove.getValue()) {
                 if ((move.getValue() == minMove.getValue())) {

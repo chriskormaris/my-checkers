@@ -1,7 +1,7 @@
 package com.chriskormaris.mycheckers.api.ai;
 
-import com.chriskormaris.mycheckers.api.checker_board.CheckerBoard;
-import com.chriskormaris.mycheckers.api.checker_board.Move;
+import com.chriskormaris.mycheckers.api.checkers_board.CheckersBoard;
+import com.chriskormaris.mycheckers.api.checkers_board.Move;
 
 public abstract class AI {
 
@@ -20,6 +20,6 @@ public abstract class AI {
         this.aiPlayer = aiPlayer;
     }
 
-    public abstract Move getNextMove(CheckerBoard checkerBoard);
+    public abstract Move getNextMove(CheckersBoard checkersBoard);
 
 }

@@ -9,8 +9,8 @@ import com.chriskormaris.mycheckers.api.checker.Checker;
 import com.chriskormaris.mycheckers.api.checker.EmptyTile;
 import com.chriskormaris.mycheckers.api.checker.King;
 import com.chriskormaris.mycheckers.api.checker.Piece;
-import com.chriskormaris.mycheckers.api.checker_board.CheckerBoard;
-import com.chriskormaris.mycheckers.api.checker_board.Move;
+import com.chriskormaris.mycheckers.api.checkers_board.CheckersBoard;
+import com.chriskormaris.mycheckers.api.checkers_board.Move;
 import com.chriskormaris.mycheckers.api.enumeration.AiType;
 import com.chriskormaris.mycheckers.api.enumeration.Allegiance;
 import com.chriskormaris.mycheckers.api.enumeration.GameMode;
@@ -71,31 +71,31 @@ public class CheckersGUI {
 
     public static JToolBar tools = new JToolBar();
 
-    public static JPanel checkerBoardPanel;
+    public static JPanel checkersBoardPanel;
     public static JPanel capturedCheckersPanel;
 
     public static JTextPane turnTextPane = new JTextPane();
 
-    // The position (0, 0) of the checkerBoardSquares,
-    // corresponds to the position (0, 0) of the CheckerBoard's gameBoard.
-    public static JButton[][] checkerBoardSquares;
+    // The position (0, 0) of the checkersBoardSquares,
+    // corresponds to the position (0, 0) of the CheckersBoard's gameBoard.
+    public static JButton[][] checkersBoardSquares;
 
     // 30 captured checkers at maximum, plus 1 label for displaying the score = 31 labels size.
     public static JLabel[] capturedCheckersImages;
 
-    // The position (0, 0) of the "checkerBoard.getGameBoard()" is the lower left button
-    // of the JButton array "checkerBoardSquares".
-    // The position (NUM_OF_ROWS-1, 0) of the "checkerBoard.getGameBoard()" is the upper left button
-    // of the JButton array "checkerBoardSquares".
-    public static CheckerBoard checkerBoard = new CheckerBoard();
+    // The position (0, 0) of the "checkersBoard.getGameBoard()" is the lower left button
+    // of the JButton array "checkersBoardSquares".
+    // The position (NUM_OF_ROWS-1, 0) of the "checkersBoard.getGameBoard()" is the upper left button
+    // of the JButton array "checkersBoardSquares".
+    public static CheckersBoard checkersBoard = new CheckersBoard();
 
     public static String savedStartingPosition;
     public static String startingPosition = "";
     public static String endingPosition = "";
 
-    // These stacks of "CheckerBoard" objects are used to handle the "undo" and "redo" functionality.
-    public static Stack<CheckerBoard> undoCheckerBoards = new Stack<>();
-    public static Stack<CheckerBoard> redoCheckerBoards = new Stack<>();
+    // These stacks of "CheckersBoard" objects are used to handle the "undo" and "redo" functionality.
+    public static Stack<CheckersBoard> undoCheckersBoards = new Stack<>();
+    public static Stack<CheckersBoard> redoCheckersBoards = new Stack<>();
 
     // These stacks of "JLabel" arrays are used to handle the "undo" and "redo" functionality.
     public static Stack<JLabel[]> undoCapturedCheckersImages = new Stack<>();
@@ -234,7 +234,7 @@ public class CheckersGUI {
             if (position != null) {
                 // gameParameters.numOfRows = Constants.DEFAULT_NUM_OF_ROWS;
                 startNewGame();
-                placeCheckersToCheckerBoard(position);
+                placeCheckersToCheckersBoard(position);
             }
         });
 
@@ -250,7 +250,7 @@ public class CheckersGUI {
             );
 
             if (exportedPositionFilename != null) {
-                String position = PositionUtils.getPositionFromCheckerBoard(checkerBoard);
+                String position = PositionUtils.getPositionFromCheckersBoard(checkersBoard);
 
                 BufferedWriter bw = null;
                 try {
@@ -272,8 +272,8 @@ public class CheckersGUI {
         });
 
         saveCheckpointItem.addActionListener(e -> {
-            if (!checkerBoard.isTerminalState()) {
-                savedStartingPosition = PositionUtils.getPositionFromCheckerBoard(checkerBoard);
+            if (!checkersBoard.isTerminalState()) {
+                savedStartingPosition = PositionUtils.getPositionFromCheckersBoard(checkersBoard);
                 loadCheckpointItem.setEnabled(true);
             }
         });
@@ -281,7 +281,7 @@ public class CheckersGUI {
         loadCheckpointItem.addActionListener(e -> {
             if (savedStartingPosition != null) {
                 startNewGame();
-                placeCheckersToCheckerBoard(savedStartingPosition);
+                placeCheckersToCheckersBoard(savedStartingPosition);
             }
         });
 
@@ -357,11 +357,11 @@ public class CheckersGUI {
 
 
     public static void setTurnMessage() {
-        if (checkerBoard.getHalfMoveNumber() == 1) {
+        if (checkersBoard.getHalfMoveNumber() == 1) {
             turnTextPane.setText(FIRST_TURN_TEXT);
         } else {
-            String turnMessage = "Turn: " + (int) Math.ceil((float) checkerBoard.getHalfMoveNumber() / 2) + ". ";
-            turnMessage += (checkerBoard.whitePlays()) ? "White plays." : "Black plays.";
+            String turnMessage = "Turn: " + (int) Math.ceil((float) checkersBoard.getHalfMoveNumber() / 2) + ". ";
+            turnMessage += (checkersBoard.whitePlays()) ? "White plays." : "Black plays.";
 
             turnTextPane.setText(turnMessage);
         }
@@ -369,18 +369,18 @@ public class CheckersGUI {
 
 
     public static void setScoreMessage() {
-        if (checkerBoard.getScore() == 0) {
+        if (checkersBoard.getScore() == 0) {
             capturedCheckersImages[15].setText(ZERO_SCORE_TEXT);
-        } else if (checkerBoard.getScore() > 0) {
-            capturedCheckersImages[15].setText("White: +" + checkerBoard.getScore());
-        } else if (checkerBoard.getScore() < 0) {
-            capturedCheckersImages[15].setText("Black: +" + (-checkerBoard.getScore()));
+        } else if (checkersBoard.getScore() > 0) {
+            capturedCheckersImages[15].setText("White: +" + checkersBoard.getScore());
+        } else if (checkersBoard.getScore() < 0) {
+            capturedCheckersImages[15].setText("Black: +" + (-checkersBoard.getScore()));
         }
     }
 
 
     private static void undoLastMove() {
-        if (!undoCheckerBoards.isEmpty()) {
+        if (!undoCheckersBoards.isEmpty()) {
             System.out.println("Undo is pressed!");
 
             if (gameParameters.getGameMode() == GameMode.HUMAN_VS_AI
@@ -395,7 +395,7 @@ public class CheckersGUI {
                 Color startingButtonColor;
                 if (gameParameters.getGameMode() == GameMode.HUMAN_VS_AI
                         && gameParameters.getHumanPlayerAllegiance() == Allegiance.BLACK) {
-                    startingButton = checkerBoardSquares
+                    startingButton = checkersBoardSquares
                             [NUM_OF_ROWS - 1 - startingPositionRow]
                             [NUM_OF_COLUMNS - 1 - startingPositionColumn];
                     startingButtonColor = getColorByRowCol(
@@ -403,14 +403,14 @@ public class CheckersGUI {
                             NUM_OF_COLUMNS - 1 - startingPositionColumn
                     );
                 } else {
-                    startingButton = checkerBoardSquares[startingPositionRow][startingPositionColumn];
+                    startingButton = checkersBoardSquares[startingPositionRow][startingPositionColumn];
                     startingButtonColor = getColorByRowCol(startingPositionRow, startingPositionColumn);
                 }
 
                 changeTileColor(startingButton, startingButtonColor);
             }
 
-            redoCheckerBoards.push(new CheckerBoard(checkerBoard));
+            redoCheckersBoards.push(new CheckersBoard(checkersBoard));
 
             // Push to the redoCapturedCheckersImages Stack.
             JLabel[] newCapturedCheckersImages = new JLabel[31];
@@ -419,7 +419,7 @@ public class CheckersGUI {
             }
             redoCapturedCheckersImages.push(newCapturedCheckersImages);
 
-            checkerBoard = undoCheckerBoards.pop();
+            checkersBoard = undoCheckersBoards.pop();
 
             redoHalfMoveGameBoards.push(halfMoveGameBoards.pop());
             // System.out.println("size of halfMoveGameBoards: " + halfMoveGameBoards.size());
@@ -434,7 +434,7 @@ public class CheckersGUI {
             // This is true if any terminal state has occurred.
             // The terminal states are: "draw", & "win"
             if (!buttonsEnabled && gameParameters.getGameMode() != GameMode.AI_VS_AI) {
-                enableCheckerBoardSquares();
+                enableCheckersBoardSquares();
             }
 
             // Display the "undo" Checkers board.
@@ -442,18 +442,18 @@ public class CheckersGUI {
                 for (int j = 0; j < NUM_OF_COLUMNS; j++) {
                     placeCheckerToPosition(
                             Utilities.getPositionByRowCol(i, j, NUM_OF_ROWS),
-                            checkerBoard.getGameBoard()[i][j]
+                            checkersBoard.getGameBoard()[i][j]
                     );
                 }
             }
 
             System.out.println();
-            System.out.println(checkerBoard);
+            System.out.println(checkersBoard);
 
             setTurnMessage();
             setScoreMessage();
 
-            if (undoCheckerBoards.isEmpty()) {
+            if (undoCheckersBoards.isEmpty()) {
                 undoItem.setEnabled(false);
             }
 
@@ -467,7 +467,7 @@ public class CheckersGUI {
     // NOTE: We are not able to perform a redo,
     // if we are in a terminal state, because the game has ended.
     private static void redoNextMove() {
-        if (!redoCheckerBoards.isEmpty()) {
+        if (!redoCheckersBoards.isEmpty()) {
             System.out.println("Redo is pressed!");
 
             if (gameParameters.getGameMode() == GameMode.HUMAN_VS_AI
@@ -482,7 +482,7 @@ public class CheckersGUI {
                 Color startingButtonColor;
                 if (gameParameters.getGameMode() == GameMode.HUMAN_VS_AI
                         && gameParameters.getHumanPlayerAllegiance() == Allegiance.BLACK) {
-                    startingButton = checkerBoardSquares
+                    startingButton = checkersBoardSquares
                             [NUM_OF_ROWS - 1 - startingPositionRow]
                             [NUM_OF_COLUMNS - 1 - startingPositionColumn];
                     startingButtonColor = getColorByRowCol(
@@ -490,14 +490,14 @@ public class CheckersGUI {
                             NUM_OF_COLUMNS - 1 - startingPositionColumn
                     );
                 } else {
-                    startingButton = checkerBoardSquares[startingPositionRow][startingPositionColumn];
+                    startingButton = checkersBoardSquares[startingPositionRow][startingPositionColumn];
                     startingButtonColor = getColorByRowCol(startingPositionRow, startingPositionColumn);
                 }
 
                 changeTileColor(startingButton, startingButtonColor);
             }
 
-            undoCheckerBoards.push(new CheckerBoard(checkerBoard));
+            undoCheckersBoards.push(new CheckersBoard(checkersBoard));
 
             halfMoveGameBoards.push(redoHalfMoveGameBoards.pop());
             // System.out.println("size of halfMoveGameBoards: " + halfMoveGameBoards.size());
@@ -516,9 +516,9 @@ public class CheckersGUI {
                 capturedCheckersPanel.add(capturedCheckersImages[i]);
             }
 
-            CheckerBoard redoCheckerBoard = redoCheckerBoards.pop();
+            CheckersBoard redoCheckersBoard = redoCheckersBoards.pop();
 
-            if (redoCheckerBoards.isEmpty()) {
+            if (redoCheckersBoards.isEmpty()) {
                 redoItem.setEnabled(false);
             }
 
@@ -527,13 +527,13 @@ public class CheckersGUI {
                 for (int j = 0; j < NUM_OF_COLUMNS; j++) {
                     placeCheckerToPosition(
                             Utilities.getPositionByRowCol(i, j, NUM_OF_ROWS),
-                            redoCheckerBoard.getGameBoard()[i][j]
+                            redoCheckersBoard.getGameBoard()[i][j]
                     );
                 }
             }
 
             System.out.println();
-            System.out.println(checkerBoard);
+            System.out.println(checkersBoard);
 
             setTurnMessage();
             setScoreMessage();
@@ -602,14 +602,14 @@ public class CheckersGUI {
         textPane.getStyledDocument().setCharacterAttributes(0, style.getLength(), attrs, false);
     }
 
-    public static void initializeCheckerBoardPanel() {
-        if (checkerBoardPanel != null) {
-            gui.remove(checkerBoardPanel);
+    public static void initializeCheckersBoardPanel() {
+        if (checkersBoardPanel != null) {
+            gui.remove(checkersBoardPanel);
         }
-        checkerBoardPanel = new JPanel(new GridLayout(NUM_OF_ROWS + 2, NUM_OF_COLUMNS + 2));
-        checkerBoardPanel.setBorder(new LineBorder(Color.BLACK));
-        checkerBoardPanel.setPreferredSize(new Dimension(WIDTH, HEIGHT - 100));
-        gui.add(checkerBoardPanel, BorderLayout.CENTER);
+        checkersBoardPanel = new JPanel(new GridLayout(NUM_OF_ROWS + 2, NUM_OF_COLUMNS + 2));
+        checkersBoardPanel.setBorder(new LineBorder(Color.BLACK));
+        checkersBoardPanel.setPreferredSize(new Dimension(WIDTH, HEIGHT - 100));
+        gui.add(checkersBoardPanel, BorderLayout.CENTER);
     }
 
     public static void initializeCapturedCheckersPanel() {
@@ -620,9 +620,9 @@ public class CheckersGUI {
         gui.add(capturedCheckersPanel, BorderLayout.SOUTH);
     }
 
-    public static void initializeCheckerBoardSquareButtons() {
+    public static void initializeCheckersBoardSquareButtons() {
 
-        checkerBoardSquares = new JButton[NUM_OF_ROWS][NUM_OF_COLUMNS];
+        checkersBoardSquares = new JButton[NUM_OF_ROWS][NUM_OF_COLUMNS];
 
         // Create the Checkers board square buttons.
         Insets buttonMargin = new Insets(0, 0, 0, 0);
@@ -664,27 +664,27 @@ public class CheckersGUI {
 
                 button.addActionListener(e -> checkersButtonClick(row, column, button));
 
-                checkerBoardSquares[i][j] = button;
+                checkersBoardSquares[i][j] = button;
             }
         }
 
         // fill the Checkers board panel
-        checkerBoardPanel.add(new JLabel(""));
+        checkersBoardPanel.add(new JLabel(""));
 
         // fill the top row
         // Remember: ASCII decimal character code for the character 'A' is 65
         if (gameParameters.getGameMode() == GameMode.HUMAN_VS_AI
                 && gameParameters.getHumanPlayerAllegiance() == Allegiance.BLACK) {
             for (int j = NUM_OF_COLUMNS - 1; j >= 0; j--) {
-                checkerBoardPanel.add(new JLabel(String.valueOf((char) ((int) 'A' + j)), SwingConstants.CENTER));
+                checkersBoardPanel.add(new JLabel(String.valueOf((char) ((int) 'A' + j)), SwingConstants.CENTER));
             }
         } else {
             for (int j = 0; j < NUM_OF_COLUMNS; j++) {
-                checkerBoardPanel.add(new JLabel(String.valueOf((char) ((int) 'A' + j)), SwingConstants.CENTER));
+                checkersBoardPanel.add(new JLabel(String.valueOf((char) ((int) 'A' + j)), SwingConstants.CENTER));
             }
         }
 
-        checkerBoardPanel.add(new JLabel(""));
+        checkersBoardPanel.add(new JLabel(""));
 
         // fill the black non-pawn checker row
         for (int i = 0; i < NUM_OF_ROWS; i++) {
@@ -692,29 +692,29 @@ public class CheckersGUI {
                 if (j == 0 || j == NUM_OF_COLUMNS) {
                     if (gameParameters.getGameMode() == GameMode.HUMAN_VS_AI
                             && gameParameters.getHumanPlayerAllegiance() == Allegiance.BLACK) {
-                        checkerBoardPanel.add(new JLabel(String.valueOf(i + 1), SwingConstants.CENTER));
+                        checkersBoardPanel.add(new JLabel(String.valueOf(i + 1), SwingConstants.CENTER));
                     } else {
-                        checkerBoardPanel.add(new JLabel(String.valueOf(NUM_OF_ROWS - i), SwingConstants.CENTER));
+                        checkersBoardPanel.add(new JLabel(String.valueOf(NUM_OF_ROWS - i), SwingConstants.CENTER));
                     }
                 } else {
-                    checkerBoardPanel.add(checkerBoardSquares[i][j]);
+                    checkersBoardPanel.add(checkersBoardSquares[i][j]);
                 }
                 if (j == 0) {
-                    checkerBoardPanel.add(checkerBoardSquares[i][j]);
+                    checkersBoardPanel.add(checkersBoardSquares[i][j]);
                 }
             }
         }
 
         // fill the bottom row
-        checkerBoardPanel.add(new JLabel(""));
+        checkersBoardPanel.add(new JLabel(""));
         if (gameParameters.getGameMode() == GameMode.HUMAN_VS_AI
                 && gameParameters.getHumanPlayerAllegiance() == Allegiance.BLACK) {
             for (int j = NUM_OF_COLUMNS - 1; j >= 0; j--) {
-                checkerBoardPanel.add(new JLabel(String.valueOf((char) ((int) 'A' + j)), SwingConstants.CENTER));
+                checkersBoardPanel.add(new JLabel(String.valueOf((char) ((int) 'A' + j)), SwingConstants.CENTER));
             }
         } else {
             for (int j = 0; j < NUM_OF_COLUMNS; j++) {
-                checkerBoardPanel.add(new JLabel(String.valueOf((char) ((int) 'A' + j)), SwingConstants.CENTER));
+                checkersBoardPanel.add(new JLabel(String.valueOf((char) ((int) 'A' + j)), SwingConstants.CENTER));
             }
         }
     }
@@ -771,26 +771,26 @@ public class CheckersGUI {
         configureGuiStyle();
 
         /* If running "CheckersGUI.java", you must use this! */
-        checkerBoardPanel.removeAll();
+        checkersBoardPanel.removeAll();
 
-        initializeCheckerBoardPanel();
+        initializeCheckersBoardPanel();
         initializeCapturedCheckersPanel();
 
-        initializeCheckerBoardSquareButtons();
+        initializeCheckersBoardSquareButtons();
         initializeCapturedCheckersImages();
 
         // if (!buttonsEnabled) {
-        //     enableCheckerBoardButtons();
+        //     enableCheckersBoardButtons();
         // }
 
         restoreDefaultValues();
 
-        redrawCheckerBoard();
+        redrawCheckersBoard();
 
-        halfMoveGameBoards.push(Utilities.copyGameBoard(checkerBoard.getGameBoard()));
+        halfMoveGameBoards.push(Utilities.copyGameBoard(checkersBoard.getGameBoard()));
 
         System.out.println();
-        System.out.println(checkerBoard);
+        System.out.println(checkersBoard);
 
         if (gameParameters.getGameMode() == GameMode.HUMAN_VS_AI
                 && gameParameters.getHumanPlayerAllegiance() == Allegiance.BLACK) {
@@ -803,14 +803,14 @@ public class CheckersGUI {
 
     // Restores all the default values.
     public static void restoreDefaultValues() {
-        checkerBoard = new CheckerBoard(gameParameters.getNumOfRowsAndColumns(), gameParameters.getNumOfCheckers());
+        checkersBoard = new CheckersBoard(gameParameters.getNumOfRowsAndColumns(), gameParameters.getNumOfCheckers());
 
         startingPosition = "";
         endingPosition = "";
 
-        undoCheckerBoards.clear();
+        undoCheckersBoards.clear();
         undoCapturedCheckersImages.clear();
-        redoCheckerBoards.clear();
+        redoCheckersBoards.clear();
         redoCapturedCheckersImages.clear();
 
         halfMoveGameBoards.clear();
@@ -856,7 +856,7 @@ public class CheckersGUI {
 
         String position = Utilities.getPositionByRowCol(row, column, NUM_OF_ROWS);
         // System.out.println("position: " + position);
-        Checker checker = checkerBoard.getGameBoard()[row][column];
+        Checker checker = checkersBoard.getGameBoard()[row][column];
         // System.out.println("checker: " + checker);
 
         int startingPositionRow = 0;
@@ -865,26 +865,26 @@ public class CheckersGUI {
         if (!startingPosition.equals("")) {
             startingPositionRow = Utilities.getRowFromPosition(startingPosition, NUM_OF_ROWS);
             startingPositionColumn = Utilities.getColumnFromPosition(startingPosition);
-            startingChecker = checkerBoard.getGameBoard()[startingPositionRow][startingPositionColumn];
+            startingChecker = checkersBoard.getGameBoard()[startingPositionRow][startingPositionColumn];
         }
 
         if (!startingButtonIsClicked &&
-                (checker.getAllegiance() == Allegiance.WHITE && checkerBoard.whitePlays()
-                        || checker.getAllegiance() == Allegiance.BLACK && checkerBoard.blackPlays())) {
+                (checker.getAllegiance() == Allegiance.WHITE && checkersBoard.whitePlays()
+                        || checker.getAllegiance() == Allegiance.BLACK && checkersBoard.blackPlays())) {
 
             startingPosition = position;
             // System.out.println("startingPosition: " + startingPosition);
 
-            // System.out.println("checkerBoard: ");
-            // System.out.println(checkerBoard);
+            // System.out.println("checkersBoard: ");
+            // System.out.println(checkersBoard);
 
             if (!(checker instanceof EmptyTile)) {
 
-                Allegiance playerAllegiance = checkerBoard.whitePlays() ? Allegiance.WHITE : Allegiance.BLACK;
-                boolean captureMoveExists = checkerBoard.checkIfCapturePositionExists(playerAllegiance);
-                nextAndCapturePositions = checkerBoard.getNextAndCapturePositions(position);
+                Allegiance playerAllegiance = checkersBoard.whitePlays() ? Allegiance.WHITE : Allegiance.BLACK;
+                boolean captureMoveExists = checkersBoard.checkIfCapturePositionExists(playerAllegiance);
+                nextAndCapturePositions = checkersBoard.getNextAndCapturePositions(position);
                 if (captureMoveExists) {
-                    checkerBoard.removeNoCapturePositions(nextAndCapturePositions);
+                    checkersBoard.removeNoCapturePositions(nextAndCapturePositions);
                 }
                 // System.out.println("nextAndCapturePositions: " + nextAndCapturePositions);
 
@@ -894,8 +894,8 @@ public class CheckersGUI {
                 // System.out.print("checker: " + checker + ", position: " + position);
                 // System.out.println(", hintPositions: " + hintPositions);
 
-                // System.out.println("checkerBoard: ");
-                // System.out.println(checkerBoard);
+                // System.out.println("checkersBoard: ");
+                // System.out.println(checkersBoard);
 
                 changeTileColor(button, Color.CYAN);
 
@@ -912,17 +912,17 @@ public class CheckersGUI {
 
                         if (gameParameters.getGameMode() == GameMode.HUMAN_VS_AI
                                 && gameParameters.getHumanPlayerAllegiance() == Allegiance.BLACK) {
-                            hintPositionButton = checkerBoardSquares
+                            hintPositionButton = checkersBoardSquares
                                     [NUM_OF_ROWS - 1 - hintPositionRow]
                                     [NUM_OF_COLUMNS - 1 - hintPositionColumn];
                         } else {
-                            hintPositionButton = checkerBoardSquares[hintPositionRow][hintPositionColumn];
+                            hintPositionButton = checkersBoardSquares[hintPositionRow][hintPositionColumn];
                         }
 
                         // System.out.println("startingChecker: " + startingChecker);
                         // System.out.println("hint position: " + hintPosition);
 
-                        Checker hintPositionChecker = checkerBoard.getGameBoard()[hintPositionRow][hintPositionColumn];
+                        Checker hintPositionChecker = checkersBoard.getGameBoard()[hintPositionRow][hintPositionColumn];
 
                         Set<String> capturePositions = nextAndCapturePositions.get(hintPosition);
                         if (capturePositions.size() > 0) {
@@ -941,15 +941,15 @@ public class CheckersGUI {
                     }
                 }
 
-                // System.out.println("checkerBoard: ");
-                // System.out.println(checkerBoard);
+                // System.out.println("checkersBoard: ");
+                // System.out.println(checkersBoard);
 
                 startingButtonIsClicked = true;
             }
 
         } else if (startingButtonIsClicked && startingChecker != null &&
-                (startingChecker.getAllegiance() == Allegiance.WHITE && checkerBoard.whitePlays()
-                        || startingChecker.getAllegiance() == Allegiance.BLACK && checkerBoard.blackPlays())) {
+                (startingChecker.getAllegiance() == Allegiance.WHITE && checkersBoard.whitePlays()
+                        || startingChecker.getAllegiance() == Allegiance.BLACK && checkersBoard.blackPlays())) {
 
             startingButtonIsClicked = false;
 
@@ -962,7 +962,7 @@ public class CheckersGUI {
                 Color startingButtonColor;
                 if (gameParameters.getGameMode() == GameMode.HUMAN_VS_AI
                         && gameParameters.getHumanPlayerAllegiance() == Allegiance.BLACK) {
-                    startingButton = checkerBoardSquares
+                    startingButton = checkersBoardSquares
                             [NUM_OF_ROWS - 1 - startingPositionRow]
                             [NUM_OF_COLUMNS - 1 - startingPositionColumn];
                     startingButtonColor = getColorByRowCol(
@@ -970,7 +970,7 @@ public class CheckersGUI {
                             NUM_OF_COLUMNS - 1 - startingPositionColumn
                     );
                 } else {
-                    startingButton = checkerBoardSquares[startingPositionRow][startingPositionColumn];
+                    startingButton = checkersBoardSquares[startingPositionRow][startingPositionColumn];
                     startingButtonColor = getColorByRowCol(startingPositionRow, startingPositionColumn);
                 }
 
@@ -982,7 +982,7 @@ public class CheckersGUI {
             } else {
                 if (hintPositions.contains(endingPosition)) {
 
-                    undoCheckerBoards.push(new CheckerBoard(checkerBoard));
+                    undoCheckersBoards.push(new CheckersBoard(checkersBoard));
 
                     // Push to the "undoCapturedCheckersImages" Stack.
                     JLabel[] newCapturedCheckersImages = new JLabel[31];
@@ -991,13 +991,13 @@ public class CheckersGUI {
                     }
                     undoCapturedCheckersImages.push(newCapturedCheckersImages);
 
-                    redoCheckerBoards.clear();
+                    redoCheckersBoards.clear();
                     redoCapturedCheckersImages.clear();
 
                     // System.out.println("startingPositionGameBoard: ");
-                    // CheckerBoard.printCheckerBoard(startingPositionCheckerBoard.getGameBoard());
+                    // CheckersBoard.printCheckersBoard(startingPositionCheckersBoard.getGameBoard());
 
-                    // checkerBoard.moveCheckerFromAPositionToAnother(startingPosition, endingPosition, true);
+                    // checkersBoard.moveCheckerFromAPositionToAnother(startingPosition, endingPosition, true);
 
                     Set<String> capturePositions = nextAndCapturePositions.get(endingPosition);
                     // System.out.println("capturePositions: " + capturePositions);
@@ -1006,7 +1006,7 @@ public class CheckersGUI {
                     makeDisplayMove(move);
 
                     // Store the Checkers board of the HalfMove that was just made.
-                    halfMoveGameBoards.push(Utilities.copyGameBoard(checkerBoard.getGameBoard()));
+                    halfMoveGameBoards.push(Utilities.copyGameBoard(checkersBoard.getGameBoard()));
                     // System.out.println("size of halfMoveGameBoards: " + halfMoveGameBoards.size());
 
                     hideHintPositions(hintPositions);
@@ -1016,7 +1016,7 @@ public class CheckersGUI {
                 Color startingButtonColor;
                 if (gameParameters.getGameMode() == GameMode.HUMAN_VS_AI
                         && gameParameters.getHumanPlayerAllegiance() == Allegiance.BLACK) {
-                    startingButton = checkerBoardSquares
+                    startingButton = checkersBoardSquares
                             [NUM_OF_ROWS - 1 - startingPositionRow]
                             [NUM_OF_COLUMNS - 1 - startingPositionColumn];
                     startingButtonColor = getColorByRowCol(
@@ -1024,7 +1024,7 @@ public class CheckersGUI {
                             NUM_OF_COLUMNS - 1 - startingPositionColumn
                     );
                 } else {
-                    startingButton = checkerBoardSquares[startingPositionRow][startingPositionColumn];
+                    startingButton = checkersBoardSquares[startingPositionRow][startingPositionColumn];
                     startingButtonColor = getColorByRowCol(startingPositionRow, startingPositionColumn);
                 }
 
@@ -1041,7 +1041,7 @@ public class CheckersGUI {
 
             if (hintPositions.contains(endingPosition)) {
                 System.out.println();
-                System.out.println(checkerBoard);
+                System.out.println(checkersBoard);
 
                 if (undoItem != null) {
                     undoItem.setEnabled(true);
@@ -1050,9 +1050,9 @@ public class CheckersGUI {
                     redoItem.setEnabled(false);
                 }
 
-                // Change checkerBoard turn.
-                checkerBoard.setHalfMoveNumber(checkerBoard.getHalfMoveNumber() + 1);
-                checkerBoard.setPlayer(!checkerBoard.getPlayer());
+                // Change checkersBoard turn.
+                checkersBoard.setHalfMoveNumber(checkersBoard.getHalfMoveNumber() + 1);
+                checkersBoard.setPlayer(!checkersBoard.getPlayer());
                 if (gameParameters.getGameMode() == GameMode.HUMAN_VS_HUMAN) {
                     setTurnMessage();
                 }
@@ -1067,20 +1067,20 @@ public class CheckersGUI {
         String positionStart = move.getPositions().get(0);
         int rowStart = Utilities.getRowFromPosition(positionStart, NUM_OF_ROWS);
         int columnStart = Utilities.getColumnFromPosition(positionStart);
-        Checker startingChecker = checkerBoard.getGameBoard()[rowStart][columnStart];
+        Checker startingChecker = checkersBoard.getGameBoard()[rowStart][columnStart];
 
         String positionEnd = move.getPositions().get(1);
         int rowEnd = Utilities.getRowFromPosition(positionEnd, NUM_OF_ROWS);
 
         Set<String> capturePositions = move.getCapturePositions();
 
-        checkerBoard.makeMove(move, true);
+        checkersBoard.makeMove(move, true);
 
         // Remove captured checkers implementation here.
         if (capturePositions.size() > 0) {
             for (String capturePosition : capturePositions) {
                 if (!capturePosition.equals(positionEnd)) {
-                    checkerBoard.getCheckersToPlace().put(capturePosition, new EmptyTile());
+                    checkersBoard.getCheckersToPlace().put(capturePosition, new EmptyTile());
                 }
             }
         }
@@ -1099,7 +1099,7 @@ public class CheckersGUI {
             }
 
             Checker king = new King(startingChecker.getAllegiance());
-            checkerBoard.getCheckersToPlace().put(positionEnd, king);
+            checkersBoard.getCheckersToPlace().put(positionEnd, king);
         }
 
         // Add captured pieces to "capturedCheckersPanel".
@@ -1115,15 +1115,15 @@ public class CheckersGUI {
             }
         }
 
-        for (String position : checkerBoard.getPositionsToRemove()) {
+        for (String position : checkersBoard.getPositionsToRemove()) {
             removeCheckerFromPosition(position);
         }
-        for (String position : checkerBoard.getCheckersToPlace().keySet()) {
-            Checker checkerToPlace = checkerBoard.getCheckersToPlace().get(position);
+        for (String position : checkersBoard.getCheckersToPlace().keySet()) {
+            Checker checkerToPlace = checkersBoard.getCheckersToPlace().get(position);
             placeCheckerToPosition(position, checkerToPlace);
         }
-        checkerBoard.getPositionsToRemove().clear();
-        checkerBoard.getCheckersToPlace().clear();
+        checkersBoard.getPositionsToRemove().clear();
+        checkersBoard.getCheckersToPlace().clear();
     }
 
     public static void addCapturedCheckerImage(Allegiance allegiance) {
@@ -1132,27 +1132,27 @@ public class CheckersGUI {
                     GuiConstants.WHITE_PIECE_IMG_PATH,
                     GuiConstants.CAPTURED_PIECE_PIXEL_SIZE
             );
-            capturedCheckersImages[checkerBoard.getWhiteCapturedCheckersCounter()].setIcon(checkerImage);
+            capturedCheckersImages[checkersBoard.getWhiteCapturedCheckersCounter()].setIcon(checkerImage);
         } else if (allegiance == Allegiance.BLACK) {
             ImageIcon checkerImage = prepareCheckerIcon(
                     GuiConstants.BLACK_PIECE_IMG_PATH,
                     GuiConstants.CAPTURED_PIECE_PIXEL_SIZE
             );
-            capturedCheckersImages[31 - checkerBoard.getBlackCapturedCheckersCounter() - 1].setIcon(checkerImage);
+            capturedCheckersImages[31 - checkersBoard.getBlackCapturedCheckersCounter() - 1].setIcon(checkerImage);
         }
 
-        checkerBoard.incrementCapturedCheckersCounter(allegiance);
+        checkersBoard.incrementCapturedCheckersCounter(allegiance);
 
         setScoreMessage();
     }
 
     public static boolean checkForGameOver() {
         /* Check for White win. */
-        if (checkerBoard.whitePlays()) {
-            checkerBoard.checkForWhiteWin();
-            if (checkerBoard.getGameResult() == GameResult.WHITE_WIN) {
+        if (checkersBoard.whitePlays()) {
+            checkersBoard.checkForWhiteWin();
+            if (checkersBoard.getGameResult() == GameResult.WHITE_WIN) {
                 String turnMessage = "Move number: "
-                        + (int) Math.ceil((float) checkerBoard.getHalfMoveNumber() / 2) + ". White wins!";
+                        + (int) Math.ceil((float) checkersBoard.getHalfMoveNumber() / 2) + ". White wins!";
                 turnTextPane.setText(turnMessage);
 
                 if (gameParameters.isEnableSounds()) {
@@ -1176,10 +1176,10 @@ public class CheckersGUI {
 
         /* Check for Black win. */
         else {
-            checkerBoard.checkForBlackWin();
-            if (checkerBoard.getGameResult() == GameResult.BLACK_WIN) {
+            checkersBoard.checkForBlackWin();
+            if (checkersBoard.getGameResult() == GameResult.BLACK_WIN) {
                 String turnMessage = "Move number: "
-                        + (int) Math.ceil((float) checkerBoard.getHalfMoveNumber() / 2) + ". Black wins!";
+                        + (int) Math.ceil((float) checkersBoard.getHalfMoveNumber() / 2) + ". Black wins!";
                 turnTextPane.setText(turnMessage);
 
                 if (gameParameters.isEnableSounds()) {
@@ -1203,11 +1203,11 @@ public class CheckersGUI {
 
 
         // 50 full moves without a checker capture Draw implementation.
-        if (checkerBoard.checkForNoCheckerCaptureDraw()) {
+        if (checkersBoard.checkForNoCheckerCaptureDraw()) {
             int dialogResult = -1;
 
-            if (!checkerBoard.whitePlays() && gameParameters.getHumanPlayerAllegiance() == Allegiance.WHITE
-                    || !checkerBoard.blackPlays() && gameParameters.getHumanPlayerAllegiance() == Allegiance.BLACK
+            if (!checkersBoard.whitePlays() && gameParameters.getHumanPlayerAllegiance() == Allegiance.WHITE
+                    || !checkersBoard.blackPlays() && gameParameters.getHumanPlayerAllegiance() == Allegiance.BLACK
                     || gameParameters.getGameMode() == GameMode.AI_VS_AI) {
                 dialogResult = JOptionPane.showConfirmDialog(gui,
                         Constants.NO_CAPTURE_DRAW_MOVES_LIMIT +
@@ -1217,7 +1217,7 @@ public class CheckersGUI {
 
             // System.out.println("dialogResult:" + dialogResult);
             if (dialogResult == JOptionPane.YES_OPTION) {
-                checkerBoard.setGameResult(GameResult.NO_CAPTURE_DRAW);
+                checkersBoard.setGameResult(GameResult.NO_CAPTURE_DRAW);
                 showDeclareDrawDialog();
                 return true;
             }
@@ -1232,8 +1232,8 @@ public class CheckersGUI {
             int dialogResult = -1;
 
             if (gameParameters.getGameMode() == GameMode.HUMAN_VS_AI &&
-                    (!checkerBoard.whitePlays() && gameParameters.getHumanPlayerAllegiance() == Allegiance.WHITE
-                    || !checkerBoard.blackPlays() && gameParameters.getHumanPlayerAllegiance() == Allegiance.BLACK)
+                    (!checkersBoard.whitePlays() && gameParameters.getHumanPlayerAllegiance() == Allegiance.WHITE
+                    || !checkersBoard.blackPlays() && gameParameters.getHumanPlayerAllegiance() == Allegiance.BLACK)
                     || gameParameters.getGameMode() == GameMode.HUMAN_VS_HUMAN
                     || gameParameters.getGameMode() == GameMode.AI_VS_AI) {
                 dialogResult = JOptionPane.showConfirmDialog(gui,
@@ -1243,7 +1243,7 @@ public class CheckersGUI {
 
             // System.out.println("dialogResult:" + dialogResult);
             if (dialogResult == JOptionPane.YES_OPTION) {
-                checkerBoard.setGameResult(GameResult.THREEFOLD_REPETITION_DRAW);
+                checkersBoard.setGameResult(GameResult.THREEFOLD_REPETITION_DRAW);
                 showDeclareDrawDialog();
                 return true;
             }
@@ -1285,7 +1285,7 @@ public class CheckersGUI {
     private static void showDeclareDrawDialog() {
 
         String turnMessage = "Move number: "
-                + (int) Math.ceil((float) checkerBoard.getHalfMoveNumber() / 2)
+                + (int) Math.ceil((float) checkersBoard.getHalfMoveNumber() / 2)
                 + ". It is a draw.";
         turnTextPane.setText(turnMessage);
 
@@ -1307,36 +1307,36 @@ public class CheckersGUI {
             if (redoItem != null) {
                 redoItem.setEnabled(false);
             }
-            disableCheckerBoardSquares();
+            disableCheckersBoardSquares();
         }
     }
 
 
     // Gets called after the human player makes a move. It makes a Minimax AI move.
     public static void aiMove(AI ai) {
-        Move aiMove = ai.getNextMove(checkerBoard);
+        Move aiMove = ai.getNextMove(checkersBoard);
         System.out.println("aiMove: " + aiMove);
-        // System.out.println("lastCapturedCheckerValue: " + checkerBoard.getLastCapturedCheckersValue());
+        // System.out.println("lastCapturedCheckerValue: " + checkersBoard.getLastCapturedCheckersValue());
 
         makeDisplayMove(aiMove);
-        System.out.println("board value after aiMove -> " + checkerBoard.evaluate());
+        System.out.println("board value after aiMove -> " + checkersBoard.evaluate());
 
         isGameOver = checkForGameOver();
         // System.out.println("isGameOver: " + isGameOver);
         if (isGameOver) return;
 
-        checkerBoard.setHalfMoveNumber(checkerBoard.getHalfMoveNumber() + 1);
-        checkerBoard.setPlayer(!checkerBoard.getPlayer());
+        checkersBoard.setHalfMoveNumber(checkersBoard.getHalfMoveNumber() + 1);
+        checkersBoard.setPlayer(!checkersBoard.getPlayer());
 
         setTurnMessage();
 	    setScoreMessage();
 
         System.out.println();
-        System.out.println(checkerBoard);
+        System.out.println(checkersBoard);
     }
 
     public static void playAiVsAi() {
-        disableCheckerBoardSquares();
+        disableCheckersBoardSquares();
 
         AI ai1;
         AI ai2;
@@ -1382,7 +1382,7 @@ public class CheckersGUI {
     }
 
     private static void aiVsAiMove(AI ai) {
-        undoCheckerBoards.push(new CheckerBoard(checkerBoard));
+        undoCheckersBoards.push(new CheckersBoard(checkersBoard));
 
         // Push to the "undoCapturedCheckersImages" Stack.
         aiVsAiNewCapturedCheckersImages = new JLabel[31];
@@ -1391,9 +1391,9 @@ public class CheckersGUI {
         }
         undoCapturedCheckersImages.push(aiVsAiNewCapturedCheckersImages);
 
-        // System.out.println("white plays: " + checkerBoard.whitePlays());
+        // System.out.println("white plays: " + checkersBoard.whitePlays());
         aiMove(ai);
-        halfMoveGameBoards.push(Utilities.copyGameBoard(checkerBoard.getGameBoard()));
+        halfMoveGameBoards.push(Utilities.copyGameBoard(checkersBoard.getGameBoard()));
 
         setTurnMessage();
         setScoreMessage();
@@ -1415,10 +1415,10 @@ public class CheckersGUI {
                 Color buttonColor;
                 if (gameParameters.getGameMode() == GameMode.HUMAN_VS_AI
                         && gameParameters.getHumanPlayerAllegiance() == Allegiance.BLACK) {
-                    button = checkerBoardSquares[NUM_OF_ROWS - 1 - row][NUM_OF_COLUMNS - 1 - column];
+                    button = checkersBoardSquares[NUM_OF_ROWS - 1 - row][NUM_OF_COLUMNS - 1 - column];
                     buttonColor = getColorByRowCol(NUM_OF_ROWS - 1 - row, NUM_OF_COLUMNS - 1 - column);
                 } else {
-                    button = checkerBoardSquares[row][column];
+                    button = checkersBoardSquares[row][column];
                     buttonColor = getColorByRowCol(row, column);
                 }
 
@@ -1479,17 +1479,17 @@ public class CheckersGUI {
         int column = Utilities.getColumnFromPosition(position);
         int row = Utilities.getRowFromPosition(position, NUM_OF_ROWS);
 
-        // System.out.println("checkerBoardSquares.length: " + checkerBoardSquares.length);
-        // System.out.println("checkerBoardSquares[0].length: " + checkerBoardSquares[0].length);
+        // System.out.println("checkersBoardSquares.length: " + checkersBoardSquares.length);
+        // System.out.println("checkersBoardSquares[0].length: " + checkersBoardSquares[0].length);
 
         if (gameParameters.getGameMode() == GameMode.HUMAN_VS_AI
                 && gameParameters.getHumanPlayerAllegiance() == Allegiance.BLACK) {
-            checkerBoardSquares[NUM_OF_ROWS - 1 - row][NUM_OF_COLUMNS - 1 - column].setIcon(checkerImage);
+            checkersBoardSquares[NUM_OF_ROWS - 1 - row][NUM_OF_COLUMNS - 1 - column].setIcon(checkerImage);
         } else {
-            checkerBoardSquares[row][column].setIcon(checkerImage);
+            checkersBoardSquares[row][column].setIcon(checkerImage);
         }
 
-        checkerBoard.getGameBoard()[row][column] = checker;
+        checkersBoard.getGameBoard()[row][column] = checker;
     }
 
     // It removes the given checker from the board (both the data structure and the GUI).
@@ -1508,18 +1508,18 @@ public class CheckersGUI {
 
         if (gameParameters.getGameMode() == GameMode.HUMAN_VS_AI
                 && gameParameters.getHumanPlayerAllegiance() == Allegiance.BLACK) {
-            checkerBoardSquares[NUM_OF_ROWS - 1 - row][NUM_OF_COLUMNS - 1 - column].setIcon(icon);
+            checkersBoardSquares[NUM_OF_ROWS - 1 - row][NUM_OF_COLUMNS - 1 - column].setIcon(icon);
         } else {
-            checkerBoardSquares[row][column].setIcon(icon);
+            checkersBoardSquares[row][column].setIcon(icon);
         }
 
-        checkerBoard.getGameBoard()[row][column] = new EmptyTile();
+        checkersBoard.getGameBoard()[row][column] = new EmptyTile();
     }
 
-    public static void redrawCheckerBoard() {
+    public static void redrawCheckersBoard() {
         for (int i = 0; i < NUM_OF_ROWS; i++) {
             for (int j = 0; j < NUM_OF_COLUMNS; j++) {
-                Checker checker = checkerBoard.getGameBoard()[i][j];
+                Checker checker = checkersBoard.getGameBoard()[i][j];
                 String position = Utilities.getPositionByRowCol(i, j, NUM_OF_ROWS);
                 placeCheckerToPosition(position, checker);
             }
@@ -1527,30 +1527,30 @@ public class CheckersGUI {
     }
 
     public static void placeCheckersToStartingPositions() {
-        checkerBoard.placeCheckersToStartingPositions(gameParameters.getNumOfCheckers());
-        redrawCheckerBoard();
+        checkersBoard.placeCheckersToStartingPositions(gameParameters.getNumOfCheckers());
+        redrawCheckersBoard();
 
-        halfMoveGameBoards.push(Utilities.copyGameBoard(checkerBoard.getGameBoard()));
+        halfMoveGameBoards.push(Utilities.copyGameBoard(checkersBoard.getGameBoard()));
 
         setTurnMessage();
     }
 
-    public static void placeCheckersToCheckerBoard(CheckerBoard checkerBoard) {
+    public static void placeCheckersToCheckersBoard(CheckersBoard checkersBoard) {
         for (int i = 0; i < NUM_OF_ROWS; i++) {
             for (int j = 0; j < NUM_OF_COLUMNS; j++) {
                 String checkerPosition = Utilities.getPositionByRowCol(i, j, NUM_OF_ROWS);
-                placeCheckerToPosition(checkerPosition, checkerBoard.getGameBoard()[i][j]);
+                placeCheckerToPosition(checkerPosition, checkersBoard.getGameBoard()[i][j]);
             }
         }
 
-        halfMoveGameBoards.push(Utilities.copyGameBoard(checkerBoard.getGameBoard()));
+        halfMoveGameBoards.push(Utilities.copyGameBoard(checkersBoard.getGameBoard()));
 
         setTurnMessage();
     }
 
-    public static void placeCheckersToCheckerBoard(String position) {
+    public static void placeCheckersToCheckersBoard(String position) {
         try {
-            checkerBoard = PositionUtils.getCheckerBoardFromPosition(position);
+            checkersBoard = PositionUtils.getCheckersBoardFromPosition(position);
         } catch (InvalidPositionFormatException ex) {
             System.err.println(ex.getMessage());
             System.exit(1);
@@ -1559,40 +1559,40 @@ public class CheckersGUI {
         for (int i = 0; i < NUM_OF_ROWS; i++) {
             for (int j = 0; j < NUM_OF_COLUMNS; j++) {
                 String checkerPosition = Utilities.getPositionByRowCol(i, j, NUM_OF_ROWS);
-                placeCheckerToPosition(checkerPosition, checkerBoard.getGameBoard()[i][j]);
+                placeCheckerToPosition(checkerPosition, checkersBoard.getGameBoard()[i][j]);
             }
         }
 
-        halfMoveGameBoards.push(Utilities.copyGameBoard(checkerBoard.getGameBoard()));
+        halfMoveGameBoards.push(Utilities.copyGameBoard(checkersBoard.getGameBoard()));
 
         setTurnMessage();
     }
 
-    public static void makeCheckerBoardSquaresEmpty() {
+    public static void makeCheckersBoardSquaresEmpty() {
         for (int i = 0; i < NUM_OF_ROWS; i++) {
             for (int j = 0; j < NUM_OF_COLUMNS; j++) {
-                // checkerBoardSquares[i][j].setEnabled(true);
+                // checkersBoardSquares[i][j].setEnabled(true);
 
                 // Our checkers are 64x64 px in size, so we'll
                 // 'fill this in' using a transparent icon.
                 ImageIcon icon = new ImageIcon(new BufferedImage(GuiConstants.CHECKER_SQUARE_PIXEL_SIZE,
                         GuiConstants.CHECKER_SQUARE_PIXEL_SIZE, BufferedImage.TYPE_INT_ARGB));
-                checkerBoardSquares[i][j].setIcon(icon);
+                checkersBoardSquares[i][j].setIcon(icon);
 
                 Color color = getColorByRowCol(i, j);
-                checkerBoardSquares[i][j].setBackground(color);
-                checkerBoardSquares[i][j].setOpaque(true);
-                // checkerBoardSquares[i][j].setBorderPainted(false);
+                checkersBoardSquares[i][j].setBackground(color);
+                checkersBoardSquares[i][j].setOpaque(true);
+                // checkersBoardSquares[i][j].setBorderPainted(false);
 
-                checkerBoard.getGameBoard()[NUM_OF_ROWS - 1 - i][j] = new EmptyTile();
+                checkersBoard.getGameBoard()[NUM_OF_ROWS - 1 - i][j] = new EmptyTile();
             }
         }
     }
 
-    public static void enableCheckerBoardSquares() {
+    public static void enableCheckersBoardSquares() {
         for (int i = 0; i < NUM_OF_ROWS; i++) {
             for (int j = 0; j < NUM_OF_COLUMNS; j++) {
-                JButton button = checkerBoardSquares[i][j];
+                JButton button = checkersBoardSquares[i][j];
                 button.setEnabled(true);
 
                 int row;
@@ -1612,13 +1612,13 @@ public class CheckersGUI {
         buttonsEnabled = true;
     }
 
-    public static void disableCheckerBoardSquares() {
+    public static void disableCheckersBoardSquares() {
         for (int i = 0; i < NUM_OF_ROWS; i++) {
             for (int j = 0; j < NUM_OF_COLUMNS; j++) {
-                // checkerBoardSquares[i][j].setEnabled(false);
-                ActionListener[] actionListeners = checkerBoardSquares[i][j].getActionListeners();
+                // checkersBoardSquares[i][j].setEnabled(false);
+                ActionListener[] actionListeners = checkersBoardSquares[i][j].getActionListeners();
                 if (actionListeners.length > 0) {
-                    checkerBoardSquares[i][j].removeActionListener(actionListeners[0]);
+                    checkersBoardSquares[i][j].removeActionListener(actionListeners[0]);
                 }
             }
         }
@@ -1632,8 +1632,8 @@ public class CheckersGUI {
 
         initializeTurnTextPaneBar();
 
-        initializeCheckerBoardPanel();
-        initializeCheckerBoardSquareButtons();
+        initializeCheckersBoardPanel();
+        initializeCheckersBoardSquareButtons();
 
         initializeCapturedCheckersPanel();
         initializeCapturedCheckersImages();
@@ -1644,7 +1644,7 @@ public class CheckersGUI {
         CheckersGUI cbg = new CheckersGUI(TITLE);
         placeCheckersToStartingPositions();
 
-        System.out.println(checkerBoard);
+        System.out.println(checkersBoard);
     }
 
 }

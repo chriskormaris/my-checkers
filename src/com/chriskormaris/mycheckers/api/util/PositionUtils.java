@@ -4,15 +4,15 @@ import com.chriskormaris.mycheckers.api.checker.Checker;
 import com.chriskormaris.mycheckers.api.checker.EmptyTile;
 import com.chriskormaris.mycheckers.api.checker.King;
 import com.chriskormaris.mycheckers.api.checker.Piece;
-import com.chriskormaris.mycheckers.api.checker_board.CheckerBoard;
+import com.chriskormaris.mycheckers.api.checkers_board.CheckersBoard;
 import com.chriskormaris.mycheckers.api.enumeration.Allegiance;
 import com.chriskormaris.mycheckers.api.exception.InvalidPositionFormatException;
 
 public class PositionUtils {
 
 
-    public static CheckerBoard getCheckerBoardFromPosition(String position) throws InvalidPositionFormatException {
-        CheckerBoard checkerBoard = new CheckerBoard();
+    public static CheckersBoard getCheckersBoardFromPosition(String position) throws InvalidPositionFormatException {
+        CheckersBoard checkersBoard = new CheckersBoard();
 
         position = position.trim();
         String[] positionTokens = position.split(" ");
@@ -23,7 +23,7 @@ public class PositionUtils {
         }
 
         String startingCheckers = positionTokens[0];
-        Checker[][] gameBoard = createGameBoard(checkerBoard, startingCheckers);
+        Checker[][] gameBoard = createGameBoard(checkersBoard, startingCheckers);
 
         String nextPlayerChar = positionTokens[1];
         boolean playerFlag;
@@ -45,22 +45,22 @@ public class PositionUtils {
         }
 
         // set the CheckerBoard parameters, according to the given position
-        checkerBoard.setGameBoard(gameBoard);
+        checkersBoard.setGameBoard(gameBoard);
 
-        checkerBoard.setPlayer(playerFlag);
+        checkersBoard.setPlayer(playerFlag);
 
-        checkerBoard.setHalfMoveClock(halfMoveClock);
+        checkersBoard.setHalfMoveClock(halfMoveClock);
 
-        checkerBoard.setHalfMoveNumber(halfMoveNumber);
+        checkersBoard.setHalfMoveNumber(halfMoveNumber);
 
-        return checkerBoard;
+        return checkersBoard;
     }
 
 
-    public static Checker[][] createGameBoard(CheckerBoard checkerBoard, String startingCheckers) {
-        Checker[][] gameBoard = new Checker[checkerBoard.getNumOfRows()][checkerBoard.getNumOfColumns()];
-        for (int i = 0; i < checkerBoard.getNumOfRows(); i++) {
-            for (int j = 0; j < checkerBoard.getNumOfColumns(); j++) {
+    public static Checker[][] createGameBoard(CheckersBoard checkersBoard, String startingCheckers) {
+        Checker[][] gameBoard = new Checker[checkersBoard.getNumOfRows()][checkersBoard.getNumOfColumns()];
+        for (int i = 0; i < checkersBoard.getNumOfRows(); i++) {
+            for (int j = 0; j < checkersBoard.getNumOfColumns(); j++) {
                 gameBoard[i][j] = new EmptyTile();
             }
         }
@@ -71,7 +71,7 @@ public class PositionUtils {
             char checkerChar = startingCheckers.charAt(counter);
             // System.out.println("counter: " + counter + ", checkerChar: " + checkerChar);
 
-            j = j % checkerBoard.getNumOfColumns();
+            j = j % checkersBoard.getNumOfColumns();
 
             if (Character.isDigit(checkerChar)) {
                 j = j + Character.getNumericValue(checkerChar);
@@ -86,78 +86,27 @@ public class PositionUtils {
 
             // System.out.println("i: " + i + ", j: " + j);
             // System.out.println("checker: " + getCheckerByChar(checkerChar));
-            gameBoard[i][j] = getCheckerByChar(checkerChar);
+            gameBoard[i][j] = Utilities.getChecker(checkerChar);
 
             j++;
             counter++;
         }
 
-
         return gameBoard;
     }
 
 
-    public static Checker getCheckerByChar(char checkerChar) {
-        try {
-            if (checkerChar == Constants.WHITE_PIECE) {
-                return new Piece(Allegiance.WHITE);
-            } else if (checkerChar == Constants.WHITE_KING) {
-                return new King(Allegiance.WHITE);
-            }
-
-            if (checkerChar == Constants.BLACK_PIECE) {
-                return new Piece(Allegiance.BLACK);
-            } else if (checkerChar == Constants.BLACK_KING) {
-                return new King(Allegiance.BLACK);
-            } else {
-                throw new InvalidPositionFormatException("Invalid checker character \"" + checkerChar + "\"!");
-            }
-        } catch (InvalidPositionFormatException ex) {
-            System.err.println(ex.getMessage());
-            return new EmptyTile();
-        }
-    }
-
-
-    public static char getCheckerChar(Checker checker) {
-        try {
-
-            if (checker.getAllegiance() == Allegiance.WHITE) {
-                if (checker instanceof Piece) {
-                    return Constants.WHITE_PIECE;
-                } else if (checker instanceof King) {
-                    return Constants.WHITE_KING;
-                }
-            } else if (checker.getAllegiance() == Allegiance.BLACK) {
-                if (checker instanceof Piece) {
-                    return Constants.BLACK_PIECE;
-                } else if (checker instanceof King) {
-                    return Constants.BLACK_KING;
-                }
-            } else if (checker instanceof EmptyTile) {
-                return '-';
-            } else {
-                throw new InvalidPositionFormatException("Invalid checker value \"" + checker + "\"!");
-            }
-
-        } catch (InvalidPositionFormatException ex) {
-            System.err.println(ex.getMessage());
-        }
-        return '-';
-    }
-
-
-    public static String getPositionFromCheckerBoard(CheckerBoard checkerBoard) {
+    public static String getPositionFromCheckersBoard(CheckersBoard checkersBoard) {
         StringBuilder position = new StringBuilder();
 
         /* Step 1: Append the checkers gameBoard checkers positions */
-        for (int i = 0; i < checkerBoard.getNumOfRows(); i++) {
+        for (int i = 0; i < checkersBoard.getNumOfRows(); i++) {
             int emptyTilesCounter = 0;
-            for (int j = 0; j < checkerBoard.getNumOfColumns(); j++) {
+            for (int j = 0; j < checkersBoard.getNumOfColumns(); j++) {
                 // Get the checker in the indices [i][j], from the gameBoard.
-                Checker checker = checkerBoard.getGameBoard()[i][j];
+                Checker checker = checkersBoard.getGameBoard()[i][j];
                 // Convert checker value to checker character.
-                char checkerChar = getCheckerChar(checker);
+                char checkerChar = Utilities.getCheckerChar(checker);
                 if (checkerChar != '-') {
                     if (emptyTilesCounter != 0) {
                         // Append the number of empty consecutive empty tiles in a row
@@ -176,20 +125,20 @@ public class PositionUtils {
                 // Append the checker character.
                 position.append(emptyTilesCounter);
             }
-            if (i < checkerBoard.getNumOfRows() - 1) {
+            if (i < checkersBoard.getNumOfRows() - 1) {
                 // Append the row terminator character.
                 position.append('/');
             }
         }
 
         /* Step 2: Append the player who plays next. */
-        position.append(" ").append(checkerBoard.whitePlays() ? 'w' : 'b');
+        position.append(" ").append(checkersBoard.whitePlays() ? 'w' : 'b');
 
         /* Step 3: Append the half move clock. */
-        position.append(" ").append(checkerBoard.getHalfMoveClock());
+        position.append(" ").append(checkersBoard.getHalfMoveClock());
 
         /* Step 4: Append the half move number. */
-        position.append(" ").append(checkerBoard.getHalfMoveNumber());
+        position.append(" ").append(checkersBoard.getHalfMoveNumber());
 
         return position.toString();
     }

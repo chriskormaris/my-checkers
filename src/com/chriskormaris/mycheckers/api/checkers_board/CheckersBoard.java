@@ -1,4 +1,4 @@
-package com.chriskormaris.mycheckers.api.checker_board;
+package com.chriskormaris.mycheckers.api.checkers_board;
 
 import com.chriskormaris.mycheckers.api.checker.Checker;
 import com.chriskormaris.mycheckers.api.checker.EmptyTile;
@@ -17,7 +17,7 @@ import java.util.Map;
 import java.util.Set;
 
 
-public class CheckerBoard {
+public class CheckersBoard {
 
     private int numOfRows;
     private int numOfColumns;
@@ -68,11 +68,11 @@ public class CheckerBoard {
     private Set<String> positionsToRemove;
     private Map<String, Checker> checkersToPlace;
 
-    public CheckerBoard() {
+    public CheckersBoard() {
         this(Constants.DEFAULT_NUM_OF_ROWS_AND_COLUMNS, Constants.DEFAULT_NUM_OF_CHECKERS);
     }
 
-    public CheckerBoard(int numOfRowsAndColumns, int numOfCheckers) {
+    public CheckersBoard(int numOfRowsAndColumns, int numOfCheckers) {
         this.numOfRows = numOfRowsAndColumns;
         this.numOfColumns = numOfRowsAndColumns;
         this.numOfCheckers = numOfCheckers;
@@ -103,7 +103,7 @@ public class CheckerBoard {
 
 
     // Copy constructor
-    public CheckerBoard(CheckerBoard otherBoard) {
+    public CheckersBoard(CheckersBoard otherBoard) {
         this.numOfRows = otherBoard.getNumOfRows();
         this.numOfColumns = otherBoard.getNumOfColumns();
 
@@ -364,8 +364,8 @@ public class CheckerBoard {
      * or is an opponent checker, results to a child.
      * Some special cases include "en passant" and castling.
      */
-    public List<CheckerBoard> getChildren(boolean player) {
-        List<CheckerBoard> children = new ArrayList<>();
+    public List<CheckersBoard> getChildren(boolean player) {
+        List<CheckersBoard> children = new ArrayList<>();
 
         // int childPlayer = (getLastPlayer() == Constants.WHITE) ? Constants.BLACK : Constants.BLACK;
 
@@ -391,7 +391,7 @@ public class CheckerBoard {
                     if (nextPositions.size() != 0) {
                         for (String nextPosition : nextPositions) {
                             // System.out.println(initialPosition + ": " + nextPositions);
-                            CheckerBoard child = new CheckerBoard(this);
+                            CheckersBoard child = new CheckersBoard(this);
 
                             List<String> moves = new ArrayList<>();
                             moves.add(initialPosition);

@@ -1,8 +1,8 @@
 package com.chriskormaris.mycheckers.api.ai;
 
 import com.chriskormaris.mycheckers.api.checker.Checker;
-import com.chriskormaris.mycheckers.api.checker_board.CheckerBoard;
-import com.chriskormaris.mycheckers.api.checker_board.Move;
+import com.chriskormaris.mycheckers.api.checkers_board.CheckersBoard;
+import com.chriskormaris.mycheckers.api.checkers_board.Move;
 import com.chriskormaris.mycheckers.api.enumeration.Allegiance;
 import com.chriskormaris.mycheckers.api.util.Constants;
 import com.chriskormaris.mycheckers.api.util.Utilities;
@@ -26,7 +26,7 @@ public class RandomChoiceAI extends AI {
 
     // Initiates the random move.
     @Override
-    public Move getNextMove(CheckerBoard checkerBoard) {
+    public Move getNextMove(CheckersBoard checkersBoard) {
 
         String randomAiStartingPosition = "";
         String randomAiEndingPosition = "";
@@ -35,22 +35,22 @@ public class RandomChoiceAI extends AI {
         Map<String, Set<String>> randomStartingEndingPositions = new HashMap<>();
 
         /* STEP 1. Random starting position. */
-        if (checkerBoard.whitePlays() && getAiPlayer() == Constants.WHITE
+        if (checkersBoard.whitePlays() && getAiPlayer() == Constants.WHITE
                 ||
-                checkerBoard.blackPlays() && getAiPlayer() == Constants.BLACK) {
-            for (int i = 0; i < checkerBoard.getNumOfRows(); i++) {
-                for (int j = 0; j < checkerBoard.getNumOfColumns(); j++) {
-                    Checker currentChecker = checkerBoard.getGameBoard()[i][j];
+                checkersBoard.blackPlays() && getAiPlayer() == Constants.BLACK) {
+            for (int i = 0; i < checkersBoard.getNumOfRows(); i++) {
+                for (int j = 0; j < checkersBoard.getNumOfColumns(); j++) {
+                    Checker currentChecker = checkersBoard.getGameBoard()[i][j];
                     if (getAiPlayer() == Constants.WHITE && currentChecker.getAllegiance() == Allegiance.WHITE
                             || getAiPlayer() == Constants.BLACK && currentChecker.getAllegiance() == Allegiance.BLACK) {
 
-                        String randomStartingPosition = Utilities.getPositionByRowCol(i, j, checkerBoard.getNumOfRows());
+                        String randomStartingPosition = Utilities.getPositionByRowCol(i, j, checkersBoard.getNumOfRows());
 
-                        Allegiance playerAllegiance = checkerBoard.whitePlays() ? Allegiance.WHITE : Allegiance.BLACK;
-                        boolean captureMoveExists = checkerBoard.checkIfCapturePositionExists(playerAllegiance);
-                        Map<String, Set<String>> nextAndCapturePositions = checkerBoard.getNextAndCapturePositions(randomStartingPosition);
+                        Allegiance playerAllegiance = checkersBoard.whitePlays() ? Allegiance.WHITE : Allegiance.BLACK;
+                        boolean captureMoveExists = checkersBoard.checkIfCapturePositionExists(playerAllegiance);
+                        Map<String, Set<String>> nextAndCapturePositions = checkersBoard.getNextAndCapturePositions(randomStartingPosition);
                         if (captureMoveExists) {
-                            checkerBoard.removeNoCapturePositions(nextAndCapturePositions);
+                            checkersBoard.removeNoCapturePositions(nextAndCapturePositions);
                         }
 
                         Set<String> randomEndingPositions = nextAndCapturePositions.keySet();
@@ -95,19 +95,19 @@ public class RandomChoiceAI extends AI {
         // checkerBoard.moveCheckerFromAPositionToAnother(randomAiStartingPosition, randomAiEndingPosition, true);
         // hideHintPositions(possibleEndingPositions);
 
-        Allegiance playerAllegiance = checkerBoard.whitePlays() ? Allegiance.WHITE : Allegiance.BLACK;
-        boolean captureMoveExists = checkerBoard.checkIfCapturePositionExists(playerAllegiance);
+        Allegiance playerAllegiance = checkersBoard.whitePlays() ? Allegiance.WHITE : Allegiance.BLACK;
+        boolean captureMoveExists = checkersBoard.checkIfCapturePositionExists(playerAllegiance);
         // int currentRow = Utilities.getRowFromPosition(randomAiStartingPosition);
         // int currentColumn = Utilities.getColumnFromPosition(randomAiStartingPosition);
         // Checker checker = checkerBoard.getGameBoard()[currentRow][currentColumn];
-        Map<String, Set<String>> nextAndCapturePositions = checkerBoard.getNextAndCapturePositions(randomAiStartingPosition);
+        Map<String, Set<String>> nextAndCapturePositions = checkersBoard.getNextAndCapturePositions(randomAiStartingPosition);
         if (captureMoveExists) {
-            checkerBoard.removeNoCapturePositions(nextAndCapturePositions);
+            checkersBoard.removeNoCapturePositions(nextAndCapturePositions);
         }
 
         Set<String> capturePositions = nextAndCapturePositions.get(randomAiEndingPosition);
 
-        return new Move(randomAiStartingPosition, randomAiEndingPosition, capturePositions, checkerBoard.evaluate());
+        return new Move(randomAiStartingPosition, randomAiEndingPosition, capturePositions, checkersBoard.evaluate());
     }
 
 }

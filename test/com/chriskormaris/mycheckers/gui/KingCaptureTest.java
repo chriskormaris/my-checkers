@@ -1,8 +1,7 @@
-package gui_tests;
+package com.chriskormaris.mycheckers.gui;
 
 import com.chriskormaris.mycheckers.api.checker_board.CheckerBoard;
 import com.chriskormaris.mycheckers.api.enumeration.GameMode;
-import com.chriskormaris.mycheckers.gui.CheckersGUI;
 import org.junit.Test;
 
 

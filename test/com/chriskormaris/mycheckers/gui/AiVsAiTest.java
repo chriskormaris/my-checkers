@@ -1,27 +1,31 @@
-package gui_tests;
+package com.chriskormaris.mycheckers.gui;
 
 import com.chriskormaris.mycheckers.api.checker_board.CheckerBoard;
-import com.chriskormaris.mycheckers.gui.CheckersGUI;
+import com.chriskormaris.mycheckers.api.enumeration.GameMode;
 import org.junit.Test;
 
 
-public class MenCaptureTest {
+public class AiVsAiTest {
 
     @Test
-    public void testManCapture() {
-        String title = "Men Capture Test";
+    public void testAiVsAi() {
+        String title = "AI Vs AI Test";
 
         @SuppressWarnings("unused")
         CheckersGUI cbg = new CheckersGUI(title);
 
-        String startingPosition = "8/p1p1p1p1/8/p1p1p1p1/1P1P1P1P/P1P1P1P1/8/P1P1P1P1 w 0 1";
-        // String startingPosition = "8/p1p1p1p1/8/p1p1k1p1/3P4/p1p1p1p1/8/8 w 0 1";
+        CheckersGUI.gameParameters.setGameMode(GameMode.AI_VS_AI);
+        // CheckersGUI.gameParameters.setAiType(AiType.RANDOM_AI);
 
-        CheckersGUI.placeCheckersToCheckerBoard(startingPosition);
+        CheckersGUI.restoreDefaultValues();
+
+        CheckersGUI.placeCheckersToStartingPositions();
 
         // System.out.println("player: " + CheckersGUI.CheckerBoard.getPlayer());
 
         CheckerBoard.printCheckerBoard(CheckersGUI.checkerBoard.getGameBoard());
+
+        CheckersGUI.playAiVsAi();
 
         System.out.println();
 

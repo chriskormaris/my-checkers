@@ -1,21 +1,22 @@
-package gui_tests;
+package com.chriskormaris.mycheckers.gui;
 
 import com.chriskormaris.mycheckers.api.checker_board.CheckerBoard;
+import com.chriskormaris.mycheckers.api.enumeration.AiType;
 import com.chriskormaris.mycheckers.api.enumeration.GameMode;
-import com.chriskormaris.mycheckers.gui.CheckersGUI;
 import org.junit.Test;
 
 
-public class HumanVsHumanTest {
+public class HumanVsRandomAiTest {
 
     @Test
-    public void testHumanVsHuman() {
-        String title = "Human Vs Human Test";
+    public void testHumanVsRandomAi() {
+        String title = "Human Vs Random AI Test";
 
         @SuppressWarnings("unused")
         CheckersGUI cbg = new CheckersGUI(title);
 
-        CheckersGUI.gameParameters.setGameMode(GameMode.HUMAN_VS_HUMAN);
+        CheckersGUI.gameParameters.setGameMode(GameMode.HUMAN_VS_AI);
+        CheckersGUI.gameParameters.setAi1Type(AiType.RANDOM_AI);
 
         CheckersGUI.restoreDefaultValues();
 

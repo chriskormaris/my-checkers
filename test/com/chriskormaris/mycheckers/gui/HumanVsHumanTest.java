@@ -13,29 +13,29 @@ import static com.chriskormaris.mycheckers.gui.CheckersGUI.startNewGame;
 
 public class HumanVsHumanTest {
 
-    @Test
-    public void testHumanVsHuman() {
-        String title = "Human Vs Human Test";
+	@Test
+	public void testHumanVsHuman() {
+		String title = "Human Vs Human Test";
 
-        @SuppressWarnings("unused")
-        CheckersGUI cbg = new CheckersGUI(title);
+		@SuppressWarnings("unused")
+		CheckersGUI cbg = new CheckersGUI(title);
 
-        newGameParameters.setGameMode(GameMode.HUMAN_VS_HUMAN);
+		newGameParameters.setGameMode(GameMode.HUMAN_VS_HUMAN);
 
-        startNewGame();
+		startNewGame();
 
-        placeCheckersToStartingPositions();
+		placeCheckersToStartingPositions();
 
-        // System.out.println("player: " + CheckerBoard.getPlayer());
+		// System.out.println("player: " + CheckerBoard.getPlayer());
 
-        CheckersBoard.printCheckerBoard(checkersBoard.getGameBoard());
+		CheckersBoard.printCheckerBoard(checkersBoard.getGameBoard());
 
-        System.out.println();
+		System.out.println();
 
-        System.out.println("*****************************");
-        System.out.println();
+		System.out.println("*****************************");
+		System.out.println();
 
-        while (true);
-    }
+		while (true) ;
+	}
 
 }

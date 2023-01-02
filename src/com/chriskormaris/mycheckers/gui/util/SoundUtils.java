@@ -9,24 +9,24 @@ import java.net.URL;
 
 public class SoundUtils {
 
-    public static final String CHECKER_MOVE_SOUND = "checker_move.wav";
-    public static final String WIN_SOUND = "win.wav";
+	public static final String CHECKER_MOVE_SOUND = "checker_move.wav";
+	public static final String WIN_SOUND = "win.wav";
 
-    public static synchronized void playSound(final String path) {
-        try {
-            URL defaultSound = Utilities.class.getResource("/sounds/" + path);
-     
-            // File soundFile = new File(defaultSound.toURI());
-            // System.out.println("soundFile: " + soundFile);    // check the URL!
-     
-            AudioInputStream audioInputStream = AudioSystem.getAudioInputStream(defaultSound);
-            Clip clip = AudioSystem.getClip();
-            clip.open(audioInputStream);
-            clip.start();
-        } catch (Exception ex) {
-            // ex.printStackTrace();
-            System.err.println(ex.getMessage());
-        }
-    }
+	public static synchronized void playSound(final String path) {
+		try {
+			URL defaultSound = Utilities.class.getResource("/sounds/" + path);
+
+			// File soundFile = new File(defaultSound.toURI());
+			// System.out.println("soundFile: " + soundFile);    // check the URL!
+
+			AudioInputStream audioInputStream = AudioSystem.getAudioInputStream(defaultSound);
+			Clip clip = AudioSystem.getClip();
+			clip.open(audioInputStream);
+			clip.start();
+		} catch (Exception ex) {
+			// ex.printStackTrace();
+			System.err.println(ex.getMessage());
+		}
+	}
 
 }

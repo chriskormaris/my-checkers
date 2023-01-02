@@ -14,32 +14,32 @@ import static com.chriskormaris.mycheckers.gui.CheckersGUI.startNewGame;
 
 public class AiVsAiTest {
 
-    @Test
-    public void testAiVsAi() {
-        String title = "AI Vs AI Test";
+	@Test
+	public void testAiVsAi() {
+		String title = "AI Vs AI Test";
 
-        @SuppressWarnings("unused")
-        CheckersGUI cbg = new CheckersGUI(title);
+		@SuppressWarnings("unused")
+		CheckersGUI cbg = new CheckersGUI(title);
 
-        newGameParameters.setGameMode(GameMode.AI_VS_AI);
-        // newGameParameters.setAiType(AiType.RANDOM_AI);
+		newGameParameters.setGameMode(GameMode.AI_VS_AI);
+		// newGameParameters.setAiType(AiType.RANDOM_AI);
 
-        startNewGame();
+		startNewGame();
 
-        placeCheckersToStartingPositions();
+		placeCheckersToStartingPositions();
 
-        // System.out.println("player: " + CheckerBoard.getPlayer());
+		// System.out.println("player: " + CheckerBoard.getPlayer());
 
-        CheckersBoard.printCheckerBoard(checkersBoard.getGameBoard());
+		CheckersBoard.printCheckerBoard(checkersBoard.getGameBoard());
 
-        playAiVsAi();
+		playAiVsAi();
 
-        System.out.println();
+		System.out.println();
 
-        System.out.println("*****************************");
-        System.out.println();
+		System.out.println("*****************************");
+		System.out.println();
 
-        while (!checkersBoard.isTerminalState());
-    }
+		while (!checkersBoard.isTerminalState()) ;
+	}
 
 }

@@ -5,21 +5,21 @@ import com.chriskormaris.mycheckers.api.checkers_board.Move;
 
 public abstract class AI {
 
-    // Variable that holds which player plays.
-    private boolean aiPlayer;
+	// Variable that holds which player plays.
+	private boolean aiPlayer;
 
-    public AI(boolean aiPlayer) {
-        this.aiPlayer = aiPlayer;
-    }
+	public AI(boolean aiPlayer) {
+		this.aiPlayer = aiPlayer;
+	}
 
-    public boolean getAiPlayer() {
-        return aiPlayer;
-    }
+	public boolean getAiPlayer() {
+		return aiPlayer;
+	}
 
-    public void setAiPlayer(boolean aiPlayer) {
-        this.aiPlayer = aiPlayer;
-    }
+	public void setAiPlayer(boolean aiPlayer) {
+		this.aiPlayer = aiPlayer;
+	}
 
-    public abstract Move getNextMove(CheckersBoard checkersBoard);
+	public abstract Move getNextMove(CheckersBoard checkersBoard);
 
 }

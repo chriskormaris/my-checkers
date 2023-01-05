@@ -180,7 +180,7 @@ public class CheckersBoard {
     public void placeCheckersToStartingPositions(int numOfCheckers) {
         for (int i = 0; i < numOfRows; i++) {
             for (int j = 0; j < numOfColumns; j++) {
-                this.gameBoard[i][j] = new EmptyTile();
+                this.gameBoard[i][j] = new EmptySquare();
             }
         }
 
@@ -278,17 +278,17 @@ public class CheckersBoard {
 
 		int rowEnd = Utilities.getRowFromPosition(positionEnd, numOfRows);
 		int columnEnd = Utilities.getColumnFromPosition(positionEnd);
-		Checker endTile = this.gameBoard[rowEnd][columnEnd];
+		Checker endSquare = this.gameBoard[rowEnd][columnEnd];
 		// if (displayMove) {
 		// 	System.out.println("rowEnd: " + rowEnd + ", columnEnd: " + columnEnd);
-		// 	System.out.println("endTile:" + endTile);
+		// 	System.out.println("endSquare:" + endSquare);
 		// }
 
 		// Allow only valid moves, for all the checkers.
 		// Move only if the square is empty or the square contains an opponent checker.
 		// Also allow promotion moves.
-		if (endTile instanceof EmptySquare ||
-				checker.getAllegiance() != endTile.getAllegiance()) {
+		if (endSquare instanceof EmptySquare ||
+				checker.getAllegiance() != endSquare.getAllegiance()) {
 
 			for (String capturePosition : getLastMove().getCapturePositions()) {
 				int captureRow = Utilities.getRowFromPosition(capturePosition, numOfRows);
@@ -620,16 +620,16 @@ public class CheckersBoard {
 	// If the number of empty squares before the HalfMove,
 	// is the same as the number of empty squares after the HalfMove,
 	// the halfMoveClock increments by 1.
-	public int countNumberOfEmptyTiles() {
-		int numEmptyTiles = 0;
+	public int countNumberOfEmptySquares() {
+		int numEmptySquares = 0;
 		for (int i = 0; i < numOfRows; i++) {
 			for (int j = 0; j < numOfColumns; j++) {
 				if (gameBoard[i][j] instanceof EmptySquare) {
-					numEmptyTiles++;
+					numEmptySquares++;
 				}
 			}
 		}
-		return numEmptyTiles;
+		return numEmptySquares;
 	}
 
 	public Map<String, Set<String>> getNextAndCapturePositions(String position) {

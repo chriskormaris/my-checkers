@@ -24,9 +24,9 @@ public class GameParameters {
 	private int ai1MaxDepth;
 	private int ai2MaxDepth;
 
-	private Color whiteTileColor;
+	private Color whiteSquareColor;
 
-	private Color blackTileColor;
+	private Color blackSquareColor;
 
 	private int numOfCheckers;
 
@@ -55,14 +55,14 @@ public class GameParameters {
 		this.ai1MaxDepth = Constants.DEFAULT_MAX_DEPTH;
 		this.ai2MaxDepth = Constants.DEFAULT_MAX_DEPTH;
 
-		this.whiteTileColor = Color.WHITE;
-		// this.whiteTileColor = Color.PINK;
+		this.whiteSquareColor = Color.WHITE;
+		// this.whiteSquareColor = Color.PINK;
 
-		this.blackTileColor = GuiConstants.BROWN;
-		// this.blackTileColor = GuiConstants.DARK_GREEN;
-		// this.blackTileColor = Color.BLACK;
-		// this.blackTileColor = Color.DARK_GRAY;
-		// this.blackTileColor = Color.GRAY;
+		this.blackSquareColor = GuiConstants.BROWN;
+		// this.blackSquareColor = GuiConstants.DARK_GREEN;
+		// this.blackSquareColor = Color.BLACK;
+		// this.blackSquareColor = Color.DARK_GRAY;
+		// this.blackSquareColor = Color.GRAY;
 
 		this.numOfCheckers = Constants.DEFAULT_NUM_OF_CHECKERS;
 
@@ -79,8 +79,8 @@ public class GameParameters {
 		this.ai2Type = otherGameParameters.getAi2Type();
 		this.ai1MaxDepth = otherGameParameters.getAi1MaxDepth();
 		this.ai2MaxDepth = otherGameParameters.getAi2MaxDepth();
-		this.whiteTileColor = otherGameParameters.getWhiteTileColor();
-		this.blackTileColor = otherGameParameters.getBlackTileColor();
+		this.whiteSquareColor = otherGameParameters.getWhiteSquareColor();
+		this.blackSquareColor = otherGameParameters.getBlackSquareColor();
 		this.numOfCheckers = otherGameParameters.getNumOfCheckers();
 		this.numOfRowsAndColumns = otherGameParameters.getNumOfRowsAndColumns();
 	}
@@ -95,8 +95,8 @@ public class GameParameters {
 			AiType ai2Type,
 			int maxDepth1,
 			int maxDepth2,
-			Color whiteTileColor,
-			Color blackTileColor,
+			Color whiteSquareColor,
+			Color blackSquareColor,
 			int numOfCheckers,
 			int numOfRows
 	) {
@@ -108,8 +108,8 @@ public class GameParameters {
 		this.ai2Type = ai2Type;
 		this.ai1MaxDepth = maxDepth1;
 		this.ai2MaxDepth = maxDepth2;
-		this.whiteTileColor = whiteTileColor;
-		this.blackTileColor = blackTileColor;
+		this.whiteSquareColor = whiteSquareColor;
+		this.blackSquareColor = blackSquareColor;
 		this.numOfCheckers = numOfCheckers;
 		this.numOfRowsAndColumns = numOfRows;
 	}
@@ -178,20 +178,20 @@ public class GameParameters {
 		this.ai2MaxDepth = ai2MaxDepth;
 	}
 
-	public Color getWhiteTileColor() {
-		return whiteTileColor;
+	public Color getWhiteSquareColor() {
+		return whiteSquareColor;
 	}
 
-	public void setWhiteTileColor(Color whiteTileColor) {
-		this.whiteTileColor = whiteTileColor;
+	public void setWhiteSquareColor(Color whiteSquareColor) {
+		this.whiteSquareColor = whiteSquareColor;
 	}
 
-	public Color getBlackTileColor() {
-		return blackTileColor;
+	public Color getBlackSquareColor() {
+		return blackSquareColor;
 	}
 
-	public void setBlackTileColor(Color blackTileColor) {
-		this.blackTileColor = blackTileColor;
+	public void setBlackSquareColor(Color blackSquareColor) {
+		this.blackSquareColor = blackSquareColor;
 	}
 
 	public int getNumOfCheckers() {

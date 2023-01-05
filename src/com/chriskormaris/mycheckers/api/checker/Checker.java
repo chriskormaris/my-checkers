@@ -150,10 +150,10 @@ public abstract class Checker {
 			// System.out.println("newRow: " + newRow + ", newColumn: " + newColumn);
 			newPosition = Utilities.getPositionByRowCol(newRow, newColumn, checkersBoard.getNumOfRows());
 			// System.out.println("newPosition: " + newPosition);
-			Checker endTile = checkersBoard.getGameBoard()[newRow][newColumn];
-			// System.out.println("endTile: " + endTile);
+			Checker endSquare = checkersBoard.getGameBoard()[newRow][newColumn];
+			// System.out.println("endSquare: " + endSquare);
 
-			if (endTile instanceof EmptySquare && !nextNoCapturePositions.containsKey(newPosition)) {
+			if (endSquare instanceof EmptySquare && !nextNoCapturePositions.containsKey(newPosition)) {
 				Set<String> capturePositions;
 				if (nextNoCapturePositions.containsKey(currentPosition)) {
 					capturePositions = new HashSet<>(nextNoCapturePositions.get(currentPosition));
@@ -164,12 +164,12 @@ public abstract class Checker {
 			}
 
 			// Stop searching for other positions, if another chessChecker of the same Allegiance is reached.
-			if (this.getAllegiance() == endTile.getAllegiance()
+			if (this.getAllegiance() == endSquare.getAllegiance()
 					// If there are two checkers of the same Allegiance next to each other,
 					// in the same diagonal, then stop.
 					|| checkersBoard.getGameBoard()
-					[previousNewRow][previousNewColumn].getAllegiance() == endTile.getAllegiance()
-					&& endTile.getAllegiance() != Allegiance.EMPTY
+					[previousNewRow][previousNewColumn].getAllegiance() == endSquare.getAllegiance()
+					&& endSquare.getAllegiance() != Allegiance.EMPTY
 					|| this instanceof Piece) {
 				break;
 			}
@@ -269,19 +269,19 @@ public abstract class Checker {
 		}
 
 		String newPosition = Utilities.getPositionByRowCol(newRow, newColumn, checkersBoard.getNumOfRows());
-		Checker endTile = checkersBoard.getGameBoard()[newRow][newColumn];
-		// System.out.println("endTile: " + endTile + ", newPosition: " + newPosition);
+		Checker endSquare = checkersBoard.getGameBoard()[newRow][newColumn];
+		// System.out.println("endSquare: " + endSquare + ", newPosition: " + newPosition);
 
 		String opponentPosition = Utilities.getPositionByRowCol(
 				opponentRow,
 				opponentColumn,
 				checkersBoard.getNumOfRows()
 		);
-		Checker opponentTile = checkersBoard.getGameBoard()[opponentRow][opponentColumn];
-		// System.out.println("opponentTile: " + opponentTile + ", opponentPosition: " + opponentPosition);
+		Checker opponentSquare = checkersBoard.getGameBoard()[opponentRow][opponentColumn];
+		// System.out.println("opponentSquare: " + opponentSquare + ", opponentPosition: " + opponentPosition);
 
-		if (this.getAllegiance() != opponentTile.getAllegiance() && opponentTile.getAllegiance() != Allegiance.EMPTY
-				&& endTile.getAllegiance() == Allegiance.EMPTY
+		if (this.getAllegiance() != opponentSquare.getAllegiance() && opponentSquare.getAllegiance() != Allegiance.EMPTY
+				&& endSquare.getAllegiance() == Allegiance.EMPTY
 				&& !nextAndCapturePositions.containsKey(newPosition)) {
 			// || (nextAndCapturePositions.containsKey(newPosition)
 			//     && nextAndCapturePositions.containsKey(currentPosition)

@@ -98,29 +98,29 @@ public class PositionUtils {
 
 		/* Step 1: Append the checkers gameBoard checkers positions */
 		for (int i = 0; i < checkersBoard.getNumOfRows(); i++) {
-			int emptyTilesCounter = 0;
+			int emptySquaresCounter = 0;
 			for (int j = 0; j < checkersBoard.getNumOfColumns(); j++) {
 				// Get the checker in the indices [i][j], from the gameBoard.
 				Checker checker = checkersBoard.getGameBoard()[i][j];
 				// Convert checker value to checker character.
 				char checkerChar = Utilities.getCheckerChar(checker);
 				if (checkerChar != '-') {
-					if (emptyTilesCounter != 0) {
+					if (emptySquaresCounter != 0) {
 						// Append the number of empty consecutive empty squares in a row
 						// and then, the checker character.
-						position.append(emptyTilesCounter).append(checkerChar);
+						position.append(emptySquaresCounter).append(checkerChar);
 					} else {
 						// Append the checker character.
 						position.append(checkerChar);
 					}
-					emptyTilesCounter = 0;
+					emptySquaresCounter = 0;
 				} else {
-					emptyTilesCounter++;
+					emptySquaresCounter++;
 				}
 			}
-			if (emptyTilesCounter != 0) {
+			if (emptySquaresCounter != 0) {
 				// Append the checker character.
-				position.append(emptyTilesCounter);
+				position.append(emptySquaresCounter);
 			}
 			if (i < checkersBoard.getNumOfRows() - 1) {
 				// Append the row terminator character.

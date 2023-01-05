@@ -56,8 +56,8 @@ public class SettingsWindow extends JFrame {
 		AiType selectedAi2Mode = CheckersGUI.gameParameters.getAi2Type();
 		int maxDepth1 = CheckersGUI.gameParameters.getAi1MaxDepth() - 1;
 		int maxDepth2 = CheckersGUI.gameParameters.getAi2MaxDepth() - 1;
-		Color selectedWhiteTileColor = CheckersGUI.gameParameters.getWhiteTileColor();
-		Color selectedBlackTileColor = CheckersGUI.gameParameters.getBlackTileColor();
+		Color selectedWhiteSquareColor = CheckersGUI.gameParameters.getWhiteSquareColor();
+		Color selectedBlackSquareColor = CheckersGUI.gameParameters.getBlackSquareColor();
 		int numOfCheckers = CheckersGUI.gameParameters.getNumOfCheckers();
 		// int numOfRowsAndColumns = CheckersGUI.gameParameters.getNumOfRowsAndColumns();
 
@@ -69,8 +69,8 @@ public class SettingsWindow extends JFrame {
 		JLabel ai2TypeLabel = new JLabel("AI 2 type (AIvsAI)");
 		JLabel maxDepth1Label = new JLabel("Minimax AI 1 depth");
 		JLabel maxDepth2Label = new JLabel("Minimax AI 2 depth (AIvsAI)");
-		JLabel whiteTileColorLabel = new JLabel("White square color");
-		JLabel blackTileColorLabel = new JLabel("Black square color");
+		JLabel whiteSquareColorLabel = new JLabel("White square color");
+		JLabel blackSquareColorLabel = new JLabel("Black square color");
 		JLabel numOfCheckersLabel = new JLabel("Number of checkers");
 		// JLabel numOfRowsAndColumnsLabel = new JLabel("Number of rows & columns");
 
@@ -82,8 +82,8 @@ public class SettingsWindow extends JFrame {
 		add(ai2TypeLabel);
 		add(maxDepth1Label);
 		add(maxDepth2Label);
-		add(whiteTileColorLabel);
-		add(blackTileColorLabel);
+		add(whiteSquareColorLabel);
+		add(blackSquareColorLabel);
 		add(numOfCheckersLabel);
 		// add(numOfRowsAndColumnsLabel);
 
@@ -165,9 +165,9 @@ public class SettingsWindow extends JFrame {
 		white_square_color_drop_down.addItem("White");
 		white_square_color_drop_down.addItem("Pink");
 
-		if (selectedWhiteTileColor == Color.WHITE) {
+		if (selectedWhiteSquareColor == Color.WHITE) {
 			white_square_color_drop_down.setSelectedIndex(0);
-		} else if (selectedWhiteTileColor == GuiConstants.BRIGHT_PINK) {
+		} else if (selectedWhiteSquareColor == GuiConstants.BRIGHT_PINK) {
 			white_square_color_drop_down.setSelectedIndex(1);
 		}
 
@@ -178,15 +178,15 @@ public class SettingsWindow extends JFrame {
 		black_square_color_drop_down.addItem("Dark Gray");
 		black_square_color_drop_down.addItem("Gray");
 
-		if (selectedBlackTileColor == GuiConstants.BROWN) {
+		if (selectedBlackSquareColor == GuiConstants.BROWN) {
 			black_square_color_drop_down.setSelectedIndex(0);
-		} else if (selectedBlackTileColor == GuiConstants.DARK_GREEN) {
+		} else if (selectedBlackSquareColor == GuiConstants.DARK_GREEN) {
 			black_square_color_drop_down.setSelectedIndex(1);
-		} else if (selectedBlackTileColor == Color.BLACK) {
+		} else if (selectedBlackSquareColor == Color.BLACK) {
 			black_square_color_drop_down.setSelectedIndex(2);
-		} else if (selectedBlackTileColor == Color.DARK_GRAY) {
+		} else if (selectedBlackSquareColor == Color.DARK_GRAY) {
 			black_square_color_drop_down.setSelectedIndex(3);
-		} else if (selectedBlackTileColor == Color.GRAY) {
+		} else if (selectedBlackSquareColor == Color.GRAY) {
 			black_square_color_drop_down.setSelectedIndex(4);
 		}
 
@@ -241,8 +241,8 @@ public class SettingsWindow extends JFrame {
 		ai2TypeLabel.setBounds(25, 200, 205, 25);
 		maxDepth1Label.setBounds(25, 235, 205, 25);
 		maxDepth2Label.setBounds(25, 270, 205, 25);
-		whiteTileColorLabel.setBounds(25, 305, 205, 25);
-		blackTileColorLabel.setBounds(25, 340, 205, 25);
+		whiteSquareColorLabel.setBounds(25, 305, 205, 25);
+		blackSquareColorLabel.setBounds(25, 340, 205, 25);
 		numOfCheckersLabel.setBounds(25, 375, 205, 25);
 		// numOfRowsAndColumnsLabel.setBounds(25, 405, 205, 25);
 
@@ -295,30 +295,30 @@ public class SettingsWindow extends JFrame {
 							.replace(" ", "_"));
 					int maxDepth1 = (int) max_depth1_drop_down.getSelectedItem();
 					int maxDepth2 = (int) max_depth2_drop_down.getSelectedItem();
-					int whiteTileColorDropdownIndex = white_square_color_drop_down.getSelectedIndex();
-					int blackTileColorDropdownIndex = black_square_color_drop_down.getSelectedIndex();
+					int whiteSquareColorDropdownIndex = white_square_color_drop_down.getSelectedIndex();
+					int blackSquareColorDropdownIndex = black_square_color_drop_down.getSelectedIndex();
 					int numOfCheckers = Integer.parseInt(num_of_checkers_drop_down.getSelectedItem().toString());
 					// int numOfRowsAndColumns = (int) num_of_rows_and_columns_drop_down.getValue();
 					// numOfRowsAndColumns = Math.max(numOfRowsAncColumns, 8);
 
-					Color whiteTileColor = null;
-					if (whiteTileColorDropdownIndex == 0) {
-						whiteTileColor = Color.WHITE;
-					} else if (whiteTileColorDropdownIndex == 1) {
-						whiteTileColor = GuiConstants.BRIGHT_PINK;
+					Color whiteSquareColor = null;
+					if (whiteSquareColorDropdownIndex == 0) {
+						whiteSquareColor = Color.WHITE;
+					} else if (whiteSquareColorDropdownIndex == 1) {
+						whiteSquareColor = GuiConstants.BRIGHT_PINK;
 					}
 
-					Color blackTileColor = null;
-					if (blackTileColorDropdownIndex == 0) {
-						blackTileColor = GuiConstants.BROWN;
-					} else if (blackTileColorDropdownIndex == 1) {
-						blackTileColor = GuiConstants.DARK_GREEN;
-					} else if (blackTileColorDropdownIndex == 2) {
-						blackTileColor = Color.BLACK;
-					} else if (blackTileColorDropdownIndex == 3) {
-						blackTileColor = Color.DARK_GRAY;
-					} else if (blackTileColorDropdownIndex == 4) {
-						blackTileColor = Color.GRAY;
+					Color blackSquareColor = null;
+					if (blackSquareColorDropdownIndex == 0) {
+						blackSquareColor = GuiConstants.BROWN;
+					} else if (blackSquareColorDropdownIndex == 1) {
+						blackSquareColor = GuiConstants.DARK_GREEN;
+					} else if (blackSquareColorDropdownIndex == 2) {
+						blackSquareColor = Color.BLACK;
+					} else if (blackSquareColorDropdownIndex == 3) {
+						blackSquareColor = Color.DARK_GRAY;
+					} else if (blackSquareColorDropdownIndex == 4) {
+						blackSquareColor = Color.GRAY;
 					}
 
 					// Change game parameters based on the settings.
@@ -331,8 +331,8 @@ public class SettingsWindow extends JFrame {
 							ai2Type,
 							maxDepth1,
 							maxDepth2,
-							whiteTileColor,
-							blackTileColor,
+							whiteSquareColor,
+							blackSquareColor,
 							numOfCheckers,
 							Constants.DEFAULT_NUM_OF_ROWS_AND_COLUMNS
 					);

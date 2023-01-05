@@ -434,7 +434,7 @@ public class CheckersGUI {
 			// This is true if any terminal state has occurred.
 			// The terminal states are: "draw", & "win"
 			if (!buttonsEnabled && gameParameters.getGameMode() != GameMode.AI_VS_AI) {
-				enablecheckersBoardButtons();
+				enableCheckersBoardButtons();
 			}
 
 			// Display the "undo" Checkers board.
@@ -1593,7 +1593,7 @@ public class CheckersGUI {
 		}
 	}
 
-	public static void enablecheckersBoardButtons() {
+	public static void enableCheckersBoardButtons() {
 		for (int i = 0; i < NUM_OF_ROWS; i++) {
 			for (int j = 0; j < NUM_OF_COLUMNS; j++) {
 				JButton button = checkersBoardButtons[i][j];

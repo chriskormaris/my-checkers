@@ -1567,15 +1567,20 @@ public class CheckersGUI {
 		setTurnMessage();
 	}
 
-	public static void makecheckersBoardButtonsEmpty() {
+	public static void makeCheckersBoardButtonsEmpty() {
 		for (int i = 0; i < NUM_OF_ROWS; i++) {
 			for (int j = 0; j < NUM_OF_COLUMNS; j++) {
 				// checkersBoardButtons[i][j].setEnabled(true);
 
 				// Our checkers are 64x64 px in size, so we'll
 				// 'fill this in' using a transparent icon.
-				ImageIcon icon = new ImageIcon(new BufferedImage(GuiConstants.CHECKER_SQUARE_PIXEL_SIZE,
-						GuiConstants.CHECKER_SQUARE_PIXEL_SIZE, BufferedImage.TYPE_INT_ARGB));
+				ImageIcon icon = new ImageIcon(
+						new BufferedImage(
+								GuiConstants.CHECKER_SQUARE_PIXEL_SIZE,
+								GuiConstants.CHECKER_SQUARE_PIXEL_SIZE,
+								BufferedImage.TYPE_INT_ARGB
+						)
+				);
 				checkersBoardButtons[i][j].setIcon(icon);
 
 				Color color = getColorByRowCol(i, j);

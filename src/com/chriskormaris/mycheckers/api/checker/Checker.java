@@ -153,7 +153,7 @@ public abstract class Checker {
 			Checker endTile = checkersBoard.getGameBoard()[newRow][newColumn];
 			// System.out.println("endTile: " + endTile);
 
-			if (endTile instanceof EmptyTile && !nextNoCapturePositions.containsKey(newPosition)) {
+			if (endTile instanceof EmptySquare && !nextNoCapturePositions.containsKey(newPosition)) {
 				Set<String> capturePositions;
 				if (nextNoCapturePositions.containsKey(currentPosition)) {
 					capturePositions = new HashSet<>(nextNoCapturePositions.get(currentPosition));
@@ -317,8 +317,8 @@ public abstract class Checker {
 
 	@Override
 	public String toString() {
-		if (this instanceof EmptyTile) {
-			return "Empty Tile";
+		if (this instanceof EmptySquare) {
+			return "Empty Square";
 		} else {
 			String returnString = "";
 			if (this.allegiance == Allegiance.WHITE) {

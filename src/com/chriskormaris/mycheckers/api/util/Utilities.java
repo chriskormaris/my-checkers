@@ -1,7 +1,7 @@
 package com.chriskormaris.mycheckers.api.util;
 
 import com.chriskormaris.mycheckers.api.checker.Checker;
-import com.chriskormaris.mycheckers.api.checker.EmptyTile;
+import com.chriskormaris.mycheckers.api.checker.EmptySquare;
 import com.chriskormaris.mycheckers.api.checker.King;
 import com.chriskormaris.mycheckers.api.checker.Piece;
 import com.chriskormaris.mycheckers.api.enumeration.Allegiance;
@@ -26,7 +26,7 @@ public class Utilities {
 			return new King(Allegiance.BLACK);
 		}
 		System.err.println("Invalid checker character \"" + checkerChar + "\"!");
-		return new EmptyTile();
+		return new EmptySquare();
 	}
 
 
@@ -44,7 +44,7 @@ public class Utilities {
 				return Constants.BLACK_KING;
 			}
 		}
-		if (!(checker instanceof EmptyTile)) {
+		if (!(checker instanceof EmptySquare)) {
 			System.err.println("Invalid checker value \"" + checker + "\"!");
 		}
 		return '-';

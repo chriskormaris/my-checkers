@@ -28,9 +28,9 @@ public class SettingsWindow extends JFrame {
 	private final JComboBox<String> ai2_type_drop_down;
 	private final JComboBox<Integer> max_depth1_drop_down;
 	private final JComboBox<Integer> max_depth2_drop_down;
-	private final JComboBox<String> white_tile_color_drop_down;
+	private final JComboBox<String> white_square_color_drop_down;
 	// private final JComboBox<Integer> num_of_rows_and_columns_drop_down;
-	private final JComboBox<String> black_tile_color_drop_down;
+	private final JComboBox<String> black_square_color_drop_down;
 	private final JComboBox<Integer> num_of_checkers_drop_down;
 
 	private final JButton apply;
@@ -69,8 +69,8 @@ public class SettingsWindow extends JFrame {
 		JLabel ai2TypeLabel = new JLabel("AI 2 type (AIvsAI)");
 		JLabel maxDepth1Label = new JLabel("Minimax AI 1 depth");
 		JLabel maxDepth2Label = new JLabel("Minimax AI 2 depth (AIvsAI)");
-		JLabel whiteTileColorLabel = new JLabel("White tile color");
-		JLabel blackTileColorLabel = new JLabel("Black tile color");
+		JLabel whiteTileColorLabel = new JLabel("White square color");
+		JLabel blackTileColorLabel = new JLabel("Black square color");
 		JLabel numOfCheckersLabel = new JLabel("Number of checkers");
 		// JLabel numOfRowsAndColumnsLabel = new JLabel("Number of rows & columns");
 
@@ -161,33 +161,33 @@ public class SettingsWindow extends JFrame {
 
 		max_depth2_drop_down.setSelectedIndex(maxDepth2);
 
-		white_tile_color_drop_down = new JComboBox<>();
-		white_tile_color_drop_down.addItem("White");
-		white_tile_color_drop_down.addItem("Pink");
+		white_square_color_drop_down = new JComboBox<>();
+		white_square_color_drop_down.addItem("White");
+		white_square_color_drop_down.addItem("Pink");
 
 		if (selectedWhiteTileColor == Color.WHITE) {
-			white_tile_color_drop_down.setSelectedIndex(0);
+			white_square_color_drop_down.setSelectedIndex(0);
 		} else if (selectedWhiteTileColor == GuiConstants.BRIGHT_PINK) {
-			white_tile_color_drop_down.setSelectedIndex(1);
+			white_square_color_drop_down.setSelectedIndex(1);
 		}
 
-		black_tile_color_drop_down = new JComboBox<>();
-		black_tile_color_drop_down.addItem("Brown");
-		black_tile_color_drop_down.addItem("Dark Green");
-		black_tile_color_drop_down.addItem("Black");
-		black_tile_color_drop_down.addItem("Dark Gray");
-		black_tile_color_drop_down.addItem("Gray");
+		black_square_color_drop_down = new JComboBox<>();
+		black_square_color_drop_down.addItem("Brown");
+		black_square_color_drop_down.addItem("Dark Green");
+		black_square_color_drop_down.addItem("Black");
+		black_square_color_drop_down.addItem("Dark Gray");
+		black_square_color_drop_down.addItem("Gray");
 
 		if (selectedBlackTileColor == GuiConstants.BROWN) {
-			black_tile_color_drop_down.setSelectedIndex(0);
+			black_square_color_drop_down.setSelectedIndex(0);
 		} else if (selectedBlackTileColor == GuiConstants.DARK_GREEN) {
-			black_tile_color_drop_down.setSelectedIndex(1);
+			black_square_color_drop_down.setSelectedIndex(1);
 		} else if (selectedBlackTileColor == Color.BLACK) {
-			black_tile_color_drop_down.setSelectedIndex(2);
+			black_square_color_drop_down.setSelectedIndex(2);
 		} else if (selectedBlackTileColor == Color.DARK_GRAY) {
-			black_tile_color_drop_down.setSelectedIndex(3);
+			black_square_color_drop_down.setSelectedIndex(3);
 		} else if (selectedBlackTileColor == Color.GRAY) {
-			black_tile_color_drop_down.setSelectedIndex(4);
+			black_square_color_drop_down.setSelectedIndex(4);
 		}
 
 		num_of_checkers_drop_down = new JComboBox<>();
@@ -228,8 +228,8 @@ public class SettingsWindow extends JFrame {
 		add(ai2_type_drop_down);
 		add(max_depth1_drop_down);
 		add(max_depth2_drop_down);
-		add(white_tile_color_drop_down);
-		add(black_tile_color_drop_down);
+		add(white_square_color_drop_down);
+		add(black_square_color_drop_down);
 		add(num_of_checkers_drop_down);
 		// add(num_of_rows_and_columns_drop_down);
 
@@ -254,8 +254,8 @@ public class SettingsWindow extends JFrame {
 		ai2_type_drop_down.setBounds(225, 200, 180, 25);
 		max_depth1_drop_down.setBounds(225, 235, 180, 25);
 		max_depth2_drop_down.setBounds(225, 270, 180, 25);
-		white_tile_color_drop_down.setBounds(225, 305, 180, 25);
-		black_tile_color_drop_down.setBounds(225, 340, 180, 25);
+		white_square_color_drop_down.setBounds(225, 305, 180, 25);
+		black_square_color_drop_down.setBounds(225, 340, 180, 25);
 		num_of_checkers_drop_down.setBounds(225, 375, 180, 25);
 		// num_of_rows_and_columns_drop_down.setBounds(225, 405, 180, 25);
 
@@ -295,8 +295,8 @@ public class SettingsWindow extends JFrame {
 							.replace(" ", "_"));
 					int maxDepth1 = (int) max_depth1_drop_down.getSelectedItem();
 					int maxDepth2 = (int) max_depth2_drop_down.getSelectedItem();
-					int whiteTileColorDropdownIndex = white_tile_color_drop_down.getSelectedIndex();
-					int blackTileColorDropdownIndex = black_tile_color_drop_down.getSelectedIndex();
+					int whiteTileColorDropdownIndex = white_square_color_drop_down.getSelectedIndex();
+					int blackTileColorDropdownIndex = black_square_color_drop_down.getSelectedIndex();
 					int numOfCheckers = Integer.parseInt(num_of_checkers_drop_down.getSelectedItem().toString());
 					// int numOfRowsAndColumns = (int) num_of_rows_and_columns_drop_down.getValue();
 					// numOfRowsAndColumns = Math.max(numOfRowsAncColumns, 8);

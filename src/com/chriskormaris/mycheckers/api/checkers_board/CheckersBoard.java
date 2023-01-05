@@ -1,7 +1,7 @@
 package com.chriskormaris.mycheckers.api.checkers_board;
 
 import com.chriskormaris.mycheckers.api.checker.Checker;
-import com.chriskormaris.mycheckers.api.checker.EmptyTile;
+import com.chriskormaris.mycheckers.api.checker.EmptySquare;
 import com.chriskormaris.mycheckers.api.checker.King;
 import com.chriskormaris.mycheckers.api.checker.Piece;
 import com.chriskormaris.mycheckers.api.enumeration.Allegiance;
@@ -136,41 +136,41 @@ public class CheckersBoard {
 	public void placeCheckersToStartingPositions(int numOfCheckers) {
 		if (numOfCheckers == 12) {
 			this.gameBoard = new Checker[][]{
-					{new EmptyTile(), new Piece(Allegiance.BLACK), new EmptyTile(), new Piece(Allegiance.BLACK),
-							new EmptyTile(), new Piece(Allegiance.BLACK), new EmptyTile(), new Piece(Allegiance.BLACK)},
-					{new Piece(Allegiance.BLACK), new EmptyTile(), new Piece(Allegiance.BLACK), new EmptyTile(),
-							new Piece(Allegiance.BLACK), new EmptyTile(), new Piece(Allegiance.BLACK), new EmptyTile()},
-					{new EmptyTile(), new Piece(Allegiance.BLACK), new EmptyTile(), new Piece(Allegiance.BLACK),
-							new EmptyTile(), new Piece(Allegiance.BLACK), new EmptyTile(), new Piece(Allegiance.BLACK)},
-					{new EmptyTile(), new EmptyTile(), new EmptyTile(), new EmptyTile(),
-							new EmptyTile(), new EmptyTile(), new EmptyTile(), new EmptyTile()},
-					{new EmptyTile(), new EmptyTile(), new EmptyTile(), new EmptyTile(),
-							new EmptyTile(), new EmptyTile(), new EmptyTile(), new EmptyTile()},
-					{new Piece(Allegiance.WHITE), new EmptyTile(), new Piece(Allegiance.WHITE), new EmptyTile(),
-							new Piece(Allegiance.WHITE), new EmptyTile(), new Piece(Allegiance.WHITE), new EmptyTile()},
-					{new EmptyTile(), new Piece(Allegiance.WHITE), new EmptyTile(), new Piece(Allegiance.WHITE),
-							new EmptyTile(), new Piece(Allegiance.WHITE), new EmptyTile(), new Piece(Allegiance.WHITE)},
-					{new Piece(Allegiance.WHITE), new EmptyTile(), new Piece(Allegiance.WHITE), new EmptyTile(),
-							new Piece(Allegiance.WHITE), new EmptyTile(), new Piece(Allegiance.WHITE), new EmptyTile()},
+					{new EmptySquare(), new Piece(Allegiance.BLACK), new EmptySquare(), new Piece(Allegiance.BLACK),
+							new EmptySquare(), new Piece(Allegiance.BLACK), new EmptySquare(), new Piece(Allegiance.BLACK)},
+					{new Piece(Allegiance.BLACK), new EmptySquare(), new Piece(Allegiance.BLACK), new EmptySquare(),
+							new Piece(Allegiance.BLACK), new EmptySquare(), new Piece(Allegiance.BLACK), new EmptySquare()},
+					{new EmptySquare(), new Piece(Allegiance.BLACK), new EmptySquare(), new Piece(Allegiance.BLACK),
+							new EmptySquare(), new Piece(Allegiance.BLACK), new EmptySquare(), new Piece(Allegiance.BLACK)},
+					{new EmptySquare(), new EmptySquare(), new EmptySquare(), new EmptySquare(),
+							new EmptySquare(), new EmptySquare(), new EmptySquare(), new EmptySquare()},
+					{new EmptySquare(), new EmptySquare(), new EmptySquare(), new EmptySquare(),
+							new EmptySquare(), new EmptySquare(), new EmptySquare(), new EmptySquare()},
+					{new Piece(Allegiance.WHITE), new EmptySquare(), new Piece(Allegiance.WHITE), new EmptySquare(),
+							new Piece(Allegiance.WHITE), new EmptySquare(), new Piece(Allegiance.WHITE), new EmptySquare()},
+					{new EmptySquare(), new Piece(Allegiance.WHITE), new EmptySquare(), new Piece(Allegiance.WHITE),
+							new EmptySquare(), new Piece(Allegiance.WHITE), new EmptySquare(), new Piece(Allegiance.WHITE)},
+					{new Piece(Allegiance.WHITE), new EmptySquare(), new Piece(Allegiance.WHITE), new EmptySquare(),
+							new Piece(Allegiance.WHITE), new EmptySquare(), new Piece(Allegiance.WHITE), new EmptySquare()},
 			};
 		} else {
 			this.gameBoard = new Checker[][]{
-					{new EmptyTile(), new Piece(Allegiance.BLACK), new EmptyTile(), new Piece(Allegiance.BLACK),
-							new EmptyTile(), new Piece(Allegiance.BLACK), new EmptyTile(), new Piece(Allegiance.BLACK)},
-					{new Piece(Allegiance.BLACK), new EmptyTile(), new Piece(Allegiance.BLACK), new EmptyTile(),
-							new Piece(Allegiance.BLACK), new EmptyTile(), new Piece(Allegiance.BLACK), new EmptyTile()},
-					{new EmptyTile(), new EmptyTile(), new EmptyTile(), new EmptyTile(),
-							new EmptyTile(), new EmptyTile(), new EmptyTile(), new EmptyTile()},
-					{new EmptyTile(), new EmptyTile(), new EmptyTile(), new EmptyTile(),
-							new EmptyTile(), new EmptyTile(), new EmptyTile(), new EmptyTile()},
-					{new EmptyTile(), new EmptyTile(), new EmptyTile(), new EmptyTile(),
-							new EmptyTile(), new EmptyTile(), new EmptyTile(), new EmptyTile()},
-					{new EmptyTile(), new EmptyTile(), new EmptyTile(), new EmptyTile(),
-							new EmptyTile(), new EmptyTile(), new EmptyTile(), new EmptyTile()},
-					{new EmptyTile(), new Piece(Allegiance.WHITE), new EmptyTile(), new Piece(Allegiance.WHITE),
-							new EmptyTile(), new Piece(Allegiance.WHITE), new EmptyTile(), new Piece(Allegiance.WHITE)},
-					{new Piece(Allegiance.WHITE), new EmptyTile(), new Piece(Allegiance.WHITE), new EmptyTile(),
-							new Piece(Allegiance.WHITE), new EmptyTile(), new Piece(Allegiance.WHITE), new EmptyTile()}
+					{new EmptySquare(), new Piece(Allegiance.BLACK), new EmptySquare(), new Piece(Allegiance.BLACK),
+							new EmptySquare(), new Piece(Allegiance.BLACK), new EmptySquare(), new Piece(Allegiance.BLACK)},
+					{new Piece(Allegiance.BLACK), new EmptySquare(), new Piece(Allegiance.BLACK), new EmptySquare(),
+							new Piece(Allegiance.BLACK), new EmptySquare(), new Piece(Allegiance.BLACK), new EmptySquare()},
+					{new EmptySquare(), new EmptySquare(), new EmptySquare(), new EmptySquare(),
+							new EmptySquare(), new EmptySquare(), new EmptySquare(), new EmptySquare()},
+					{new EmptySquare(), new EmptySquare(), new EmptySquare(), new EmptySquare(),
+							new EmptySquare(), new EmptySquare(), new EmptySquare(), new EmptySquare()},
+					{new EmptySquare(), new EmptySquare(), new EmptySquare(), new EmptySquare(),
+							new EmptySquare(), new EmptySquare(), new EmptySquare(), new EmptySquare()},
+					{new EmptySquare(), new EmptySquare(), new EmptySquare(), new EmptySquare(),
+							new EmptySquare(), new EmptySquare(), new EmptySquare(), new EmptySquare()},
+					{new EmptySquare(), new Piece(Allegiance.WHITE), new EmptySquare(), new Piece(Allegiance.WHITE),
+							new EmptySquare(), new Piece(Allegiance.WHITE), new EmptySquare(), new Piece(Allegiance.WHITE)},
+					{new Piece(Allegiance.WHITE), new EmptySquare(), new Piece(Allegiance.WHITE), new EmptySquare(),
+							new Piece(Allegiance.WHITE), new EmptySquare(), new Piece(Allegiance.WHITE), new EmptySquare()}
 			};
 		}
 	}
@@ -263,7 +263,7 @@ public class CheckersBoard {
 				if (!capturePosition.equals(positionEnd)) {
 					int row = Utilities.getRowFromPosition(capturePosition, numOfRows);
 					int column = Utilities.getColumnFromPosition(capturePosition);
-					this.gameBoard[row][column] = new EmptyTile();
+					this.gameBoard[row][column] = new EmptySquare();
 				}
 			}
 		}
@@ -285,9 +285,9 @@ public class CheckersBoard {
 		// }
 
 		// Allow only valid moves, for all the checkers.
-		// Move only if the tile is empty or the tile contains an opponent checker.
+		// Move only if the square is empty or the square contains an opponent checker.
 		// Also allow promotion moves.
-		if (endTile instanceof EmptyTile ||
+		if (endTile instanceof EmptySquare ||
 				checker.getAllegiance() != endTile.getAllegiance()) {
 
 			for (String capturePosition : getLastMove().getCapturePositions()) {
@@ -303,7 +303,7 @@ public class CheckersBoard {
 
 			}
 
-			this.gameBoard[rowStart][columnStart] = new EmptyTile();
+			this.gameBoard[rowStart][columnStart] = new EmptySquare();
 			this.gameBoard[rowEnd][columnEnd] = checker;
 			if (displayMove) {
 				positionsToRemove.add(positionStart);
@@ -352,7 +352,7 @@ public class CheckersBoard {
 		}
 	}
 
-	// Checks whether a given tile (with given row and column) contains a checker of the given player.
+	// Checks whether a given square (with given row and column) contains a checker of the given player.
 	// White checkers have positive values. Black checkers have negative values.
 	private boolean rowColContainsPlayerChecker(int row, int column, boolean player) {
 		return player == Constants.WHITE && gameBoard[row][column].getAllegiance() == Allegiance.WHITE
@@ -611,20 +611,20 @@ public class CheckersBoard {
 	public void emptyTheCheckerBoard() {
 		for (int i = 0; i < numOfRows; i++) {
 			for (int j = 0; j < numOfColumns; j++) {
-				gameBoard[i][j] = new EmptyTile();
+				gameBoard[i][j] = new EmptySquare();
 			}
 		}
 	}
 
 	// This function is used for the Draw implementation.
-	// If the number of empty tiles before the HalfMove,
-	// is the same as the number of empty tiles after the HalfMove,
+	// If the number of empty squares before the HalfMove,
+	// is the same as the number of empty squares after the HalfMove,
 	// the halfMoveClock increments by 1.
 	public int countNumberOfEmptyTiles() {
 		int numEmptyTiles = 0;
 		for (int i = 0; i < numOfRows; i++) {
 			for (int j = 0; j < numOfColumns; j++) {
-				if (gameBoard[i][j] instanceof EmptyTile) {
+				if (gameBoard[i][j] instanceof EmptySquare) {
 					numEmptyTiles++;
 				}
 			}

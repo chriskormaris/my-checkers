@@ -1,20 +1,20 @@
 package com.chriskormaris.mycheckers.api.util;
 
 import com.chriskormaris.mycheckers.api.checker.Checker;
-import com.chriskormaris.mycheckers.api.checker.EmptyTile;
+import com.chriskormaris.mycheckers.api.checker.EmptySquare;
 import com.chriskormaris.mycheckers.api.checkers_board.CheckersBoard;
-import com.chriskormaris.mycheckers.api.exception.InvalidPositionFormatException;
+import com.chriskormaris.mycheckers.api.exception.InvalidPositionException;
 
 public class PositionUtils {
 
 
-	public static CheckersBoard getCheckersBoardFromPosition(String position) throws InvalidPositionFormatException {
+	public static CheckersBoard getCheckersBoardFromPosition(String position) throws InvalidPositionException {
 		CheckersBoard checkersBoard = new CheckersBoard();
 
 		position = position.trim();
 		String[] positionTokens = position.split(" ");
 		if (positionTokens.length != 4) {
-			throw new InvalidPositionFormatException(
+			throw new InvalidPositionException(
 					"position must contain 3 white spaces in between. White spaces in between: "
 							+ (positionTokens.length - 1));
 		}
@@ -29,7 +29,7 @@ public class PositionUtils {
 		} else if (nextPlayerChar.equals("b")) {
 			playerFlag = false;
 		} else {
-			throw new InvalidPositionFormatException(
+			throw new InvalidPositionException(
 					"Invalid player character. It should be \"w\" or \"b\", NOT: \"" + nextPlayerChar + "\"!");
 		}
 
@@ -58,7 +58,7 @@ public class PositionUtils {
 		Checker[][] gameBoard = new Checker[checkersBoard.getNumOfRows()][checkersBoard.getNumOfColumns()];
 		for (int i = 0; i < checkersBoard.getNumOfRows(); i++) {
 			for (int j = 0; j < checkersBoard.getNumOfColumns(); j++) {
-				gameBoard[i][j] = new EmptyTile();
+				gameBoard[i][j] = new EmptySquare();
 			}
 		}
 
@@ -106,7 +106,7 @@ public class PositionUtils {
 				char checkerChar = Utilities.getCheckerChar(checker);
 				if (checkerChar != '-') {
 					if (emptyTilesCounter != 0) {
-						// Append the number of empty consecutive empty tiles in a row
+						// Append the number of empty consecutive empty squares in a row
 						// and then, the checker character.
 						position.append(emptyTilesCounter).append(checkerChar);
 					} else {

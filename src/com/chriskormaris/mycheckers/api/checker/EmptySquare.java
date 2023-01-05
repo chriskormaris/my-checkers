@@ -8,15 +8,15 @@ import java.util.Map;
 import java.util.Set;
 
 
-public class EmptyTile extends Checker {
+public class EmptySquare extends Checker {
 
-	public EmptyTile() {
+	public EmptySquare() {
 		super(Allegiance.EMPTY);
 	}
 
 	@Override
 	public Checker makeCopy() {
-		return new EmptyTile();
+		return new EmptySquare();
 	}
 
 	@Override

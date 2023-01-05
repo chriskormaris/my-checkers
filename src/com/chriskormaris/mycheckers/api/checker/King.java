@@ -164,7 +164,7 @@ public class King extends Checker {
 			Checker previousNewChecker = checkersBoard.getGameBoard()[previousNewRow][previousNewColumn];
 			Checker currentChecker = checkersBoard.getGameBoard()[newRow][newColumn];
 			// If there are two checkers next to each other, in the same diagonal,
-			// or if the current tile contains a checker with the same allegiance as the initial checker, then stop.
+			// or if the current square contains a checker with the same allegiance as the initial checker, then stop.
 			if (previousNewChecker != this
 					&& checkersBoard.getGameBoard()
 					[previousNewRow][previousNewColumn].getAllegiance() != Allegiance.EMPTY

@@ -6,7 +6,7 @@ import com.chriskormaris.mycheckers.api.ai.MinimaxAI;
 import com.chriskormaris.mycheckers.api.ai.MinimaxAlphaBetaPruningAI;
 import com.chriskormaris.mycheckers.api.ai.RandomChoiceAI;
 import com.chriskormaris.mycheckers.api.checker.Checker;
-import com.chriskormaris.mycheckers.api.checker.EmptyTile;
+import com.chriskormaris.mycheckers.api.checker.EmptySquare;
 import com.chriskormaris.mycheckers.api.checker.King;
 import com.chriskormaris.mycheckers.api.checker.Piece;
 import com.chriskormaris.mycheckers.api.checkers_board.CheckersBoard;
@@ -15,7 +15,7 @@ import com.chriskormaris.mycheckers.api.enumeration.AiType;
 import com.chriskormaris.mycheckers.api.enumeration.Allegiance;
 import com.chriskormaris.mycheckers.api.enumeration.GameMode;
 import com.chriskormaris.mycheckers.api.enumeration.GameResult;
-import com.chriskormaris.mycheckers.api.exception.InvalidPositionFormatException;
+import com.chriskormaris.mycheckers.api.exception.InvalidPositionException;
 import com.chriskormaris.mycheckers.api.util.Constants;
 import com.chriskormaris.mycheckers.api.util.PositionUtils;
 import com.chriskormaris.mycheckers.api.util.Utilities;
@@ -878,7 +878,7 @@ public class CheckersGUI {
 			// System.out.println("checkersBoard: ");
 			// System.out.println(checkersBoard);
 
-			if (!(checker instanceof EmptyTile)) {
+			if (!(checker instanceof EmptySquare)) {
 
 				Allegiance playerAllegiance = checkersBoard.whitePlays() ? Allegiance.WHITE : Allegiance.BLACK;
 				boolean captureMoveExists = checkersBoard.checkIfCapturePositionExists(playerAllegiance);
@@ -927,7 +927,7 @@ public class CheckersGUI {
 						Set<String> capturePositions = nextAndCapturePositions.get(hintPosition);
 						if (capturePositions.size() > 0) {
 							changeTileColor(hintPositionButton, Color.RED);
-						} else if (hintPositionChecker instanceof EmptyTile) {
+						} else if (hintPositionChecker instanceof EmptySquare) {
 							changeTileColor(hintPositionButton, Color.BLUE);
 						}
 
@@ -1079,7 +1079,7 @@ public class CheckersGUI {
 		if (capturePositions.size() > 0) {
 			for (String capturePosition : capturePositions) {
 				if (!capturePosition.equals(positionEnd)) {
-					checkersBoard.getCheckersToPlace().put(capturePosition, new EmptyTile());
+					checkersBoard.getCheckersToPlace().put(capturePosition, new EmptySquare());
 				}
 			}
 		}
@@ -1512,7 +1512,7 @@ public class CheckersGUI {
 			checkersBoardSquares[row][column].setIcon(icon);
 		}
 
-		checkersBoard.getGameBoard()[row][column] = new EmptyTile();
+		checkersBoard.getGameBoard()[row][column] = new EmptySquare();
 	}
 
 	public static void redrawCheckersBoard() {
@@ -1550,7 +1550,7 @@ public class CheckersGUI {
 	public static void placeCheckersToCheckersBoard(String position) {
 		try {
 			checkersBoard = PositionUtils.getCheckersBoardFromPosition(position);
-		} catch (InvalidPositionFormatException ex) {
+		} catch (InvalidPositionException ex) {
 			System.err.println(ex.getMessage());
 			System.exit(1);
 		}
@@ -1583,7 +1583,7 @@ public class CheckersGUI {
 				checkersBoardSquares[i][j].setOpaque(true);
 				// checkersBoardSquares[i][j].setBorderPainted(false);
 
-				checkersBoard.getGameBoard()[NUM_OF_ROWS - 1 - i][j] = new EmptyTile();
+				checkersBoard.getGameBoard()[NUM_OF_ROWS - 1 - i][j] = new EmptySquare();
 			}
 		}
 	}

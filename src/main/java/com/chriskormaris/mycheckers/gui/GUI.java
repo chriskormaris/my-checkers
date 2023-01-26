@@ -1645,7 +1645,7 @@ public class GUI {
 
 	public static void main(String[] args) {
 		@SuppressWarnings("unused")
-		GUI cbg = new GUI(TITLE);
+		GUI gui = new GUI(TITLE);
 		placeCheckersToStartingPositions();
 
 		System.out.println(checkersBoard);

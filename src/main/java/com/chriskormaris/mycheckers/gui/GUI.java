@@ -55,7 +55,7 @@ import static javax.swing.JOptionPane.PLAIN_MESSAGE;
 import static javax.swing.JOptionPane.QUESTION_MESSAGE;
 
 
-public class CheckersGUI {
+public class GUI {
 
 	private static final int HEIGHT = GuiConstants.DEFAULT_HEIGHT;
 	private static final int WIDTH = GuiConstants.DEFAULT_WIDTH;
@@ -134,7 +134,7 @@ public class CheckersGUI {
 	private static Map<String, Set<String>> nextAndCapturePositions = new HashMap<>();
 
 
-	public CheckersGUI(String title) {
+	public GUI(String title) {
 		// Change JDialog style.
 		// JDialog.setDefaultLookAndFeelDecorated(true);
 
@@ -1645,7 +1645,7 @@ public class CheckersGUI {
 
 	public static void main(String[] args) {
 		@SuppressWarnings("unused")
-		CheckersGUI cbg = new CheckersGUI(TITLE);
+		GUI cbg = new GUI(TITLE);
 		placeCheckersToStartingPositions();
 
 		System.out.println(checkersBoard);

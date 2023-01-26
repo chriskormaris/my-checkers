@@ -6,10 +6,10 @@ import com.chriskormaris.mycheckers.api.enumeration.AiType;
 import com.chriskormaris.mycheckers.api.enumeration.GameMode;
 import org.junit.jupiter.api.Test;
 
-import static com.chriskormaris.mycheckers.gui.CheckersGUI.checkersBoard;
-import static com.chriskormaris.mycheckers.gui.CheckersGUI.newGameParameters;
-import static com.chriskormaris.mycheckers.gui.CheckersGUI.placeCheckersToStartingPositions;
-import static com.chriskormaris.mycheckers.gui.CheckersGUI.startNewGame;
+import static com.chriskormaris.mycheckers.gui.GUI.checkersBoard;
+import static com.chriskormaris.mycheckers.gui.GUI.newGameParameters;
+import static com.chriskormaris.mycheckers.gui.GUI.placeCheckersToStartingPositions;
+import static com.chriskormaris.mycheckers.gui.GUI.startNewGame;
 
 
 public class HumanVsRandomAiTest {
@@ -19,7 +19,7 @@ public class HumanVsRandomAiTest {
 		String title = "Human Vs Random AI Test";
 
 		@SuppressWarnings("unused")
-		CheckersGUI cbg = new CheckersGUI(title);
+		GUI cbg = new GUI(title);
 
 		newGameParameters.setGameMode(GameMode.HUMAN_VS_AI);
 		newGameParameters.setAi1Type(AiType.RANDOM_AI);

@@ -48,17 +48,17 @@ public class SettingsWindow extends JFrame {
 
 		EventHandler handler = new EventHandler();
 
-		GuiStyle selectedGuiStyle = CheckersGUI.gameParameters.getGuiStyle();
-		boolean enableSounds = CheckersGUI.gameParameters.isEnableSounds();
-		Allegiance humanPlayerAllegiance = CheckersGUI.gameParameters.getHumanPlayerAllegiance();
-		GameMode selectedGameMode = CheckersGUI.gameParameters.getGameMode();
-		AiType selectedAi1Mode = CheckersGUI.gameParameters.getAi1Type();
-		AiType selectedAi2Mode = CheckersGUI.gameParameters.getAi2Type();
-		int maxDepth1 = CheckersGUI.gameParameters.getAi1MaxDepth() - 1;
-		int maxDepth2 = CheckersGUI.gameParameters.getAi2MaxDepth() - 1;
-		Color selectedWhiteSquareColor = CheckersGUI.gameParameters.getWhiteSquareColor();
-		Color selectedBlackSquareColor = CheckersGUI.gameParameters.getBlackSquareColor();
-		int numOfCheckers = CheckersGUI.gameParameters.getNumOfCheckers();
+		GuiStyle selectedGuiStyle = GUI.gameParameters.getGuiStyle();
+		boolean enableSounds = GUI.gameParameters.isEnableSounds();
+		Allegiance humanPlayerAllegiance = GUI.gameParameters.getHumanPlayerAllegiance();
+		GameMode selectedGameMode = GUI.gameParameters.getGameMode();
+		AiType selectedAi1Mode = GUI.gameParameters.getAi1Type();
+		AiType selectedAi2Mode = GUI.gameParameters.getAi2Type();
+		int maxDepth1 = GUI.gameParameters.getAi1MaxDepth() - 1;
+		int maxDepth2 = GUI.gameParameters.getAi2MaxDepth() - 1;
+		Color selectedWhiteSquareColor = GUI.gameParameters.getWhiteSquareColor();
+		Color selectedBlackSquareColor = GUI.gameParameters.getBlackSquareColor();
+		int numOfCheckers = GUI.gameParameters.getNumOfCheckers();
 		// int numOfRowsAndColumns = CheckersGUI.gameParameters.getNumOfRowsAndColumns();
 
 		JLabel guiStyleLabel = new JLabel("GUI style");
@@ -322,7 +322,7 @@ public class SettingsWindow extends JFrame {
 					}
 
 					// Change game parameters based on the settings.
-					CheckersGUI.newGameParameters = new GameParameters(
+					GUI.newGameParameters = new GameParameters(
 							guiStyle,
 							enableSounds,
 							humanPlayerAllegiance,
@@ -338,7 +338,7 @@ public class SettingsWindow extends JFrame {
 					);
 
 					JOptionPane.showMessageDialog(
-							CheckersGUI.frame,
+							GUI.frame,
 							"Game settings have been changed.\n" +
 									"The changes will be applied in the next new game.",
 							"",

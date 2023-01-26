@@ -3,7 +3,7 @@ package com.chriskormaris.mycheckers.gui;
 
 import com.chriskormaris.mycheckers.api.checkers_board.CheckersBoard;
 import com.chriskormaris.mycheckers.api.enumeration.GameMode;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
 import static com.chriskormaris.mycheckers.gui.CheckersGUI.checkersBoard;
 import static com.chriskormaris.mycheckers.gui.CheckersGUI.newGameParameters;

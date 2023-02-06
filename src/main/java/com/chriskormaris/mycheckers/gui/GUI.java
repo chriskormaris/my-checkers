@@ -137,24 +137,8 @@ public class GUI {
 		// JDialog.setDefaultLookAndFeelDecorated(true);
 
 		configureGuiStyle();
-
 		initializeGui();
-
-		if (gameParameters.getGameMode() == GameMode.HUMAN_VS_AI) {
-			if (gameParameters.getAi1Type() == AiType.MINIMAX_AI) {
-				if (gameParameters.getHumanPlayerAllegiance() == Allegiance.WHITE) {
-					ai = new MinimaxAlphaBetaPruningAI(gameParameters.getAi1MaxDepth(), Constants.BLACK);
-				} else if (gameParameters.getHumanPlayerAllegiance() == Allegiance.BLACK) {
-					ai = new MinimaxAI(gameParameters.getAi1MaxDepth(), Constants.WHITE);
-				}
-			} else if (gameParameters.getAi1Type() == AiType.RANDOM_AI) {
-				if (gameParameters.getHumanPlayerAllegiance() == Allegiance.WHITE) {
-					ai = new RandomChoiceAI(Constants.BLACK);
-				} else if (gameParameters.getHumanPlayerAllegiance() == Allegiance.BLACK) {
-					ai = new RandomChoiceAI(Constants.WHITE);
-				}
-			}
-		}
+		initializeAi();
 
 		frame = new JFrame(title);
 		frame.add(gui);
@@ -825,6 +809,14 @@ public class GUI {
 			redoItem.setEnabled(false);
 		}
 
+		initializeAi();
+
+		isGameOver = false;
+
+		setTurnMessage();
+	}
+
+	private static void initializeAi() {
 		if (gameParameters.getGameMode() == GameMode.HUMAN_VS_AI) {
 			if (gameParameters.getAi1Type() == AiType.MINIMAX_AI) {
 				if (gameParameters.getHumanPlayerAllegiance() == Allegiance.WHITE) {
@@ -840,10 +832,6 @@ public class GUI {
 				}
 			}
 		}
-
-		isGameOver = false;
-
-		setTurnMessage();
 	}
 
 	// This method is only called from inside a checkers button listener.

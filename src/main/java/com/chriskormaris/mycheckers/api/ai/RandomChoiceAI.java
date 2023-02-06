@@ -35,14 +35,12 @@ public class RandomChoiceAI extends AI {
 		Map<String, Set<String>> randomStartingEndingPositions = new HashMap<>();
 
 		/* STEP 1. Random starting position. */
-		if (checkersBoard.whitePlays() && getAiPlayer() == Constants.WHITE
-				||
-				checkersBoard.blackPlays() && getAiPlayer() == Constants.BLACK) {
+		if (checkersBoard.whitePlays() && whitePlays() || checkersBoard.blackPlays() && blackPlays()) {
 			for (int i = 0; i < checkersBoard.getNumOfRows(); i++) {
 				for (int j = 0; j < checkersBoard.getNumOfColumns(); j++) {
 					Checker currentChecker = checkersBoard.getGameBoard()[i][j];
-					if (getAiPlayer() == Constants.WHITE && currentChecker.getAllegiance() == Allegiance.WHITE
-							|| getAiPlayer() == Constants.BLACK && currentChecker.getAllegiance() == Allegiance.BLACK) {
+					if (whitePlays() && currentChecker.getAllegiance() == Allegiance.WHITE
+							|| blackPlays() && currentChecker.getAllegiance() == Allegiance.BLACK) {
 
 						String randomStartingPosition = Utilities.getPositionByRowCol(i, j, checkersBoard.getNumOfRows());
 

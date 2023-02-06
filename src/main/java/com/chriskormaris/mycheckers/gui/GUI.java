@@ -1052,7 +1052,7 @@ public class GUI {
 
 				// Change checkersBoard turn.
 				checkersBoard.setHalfMoveNumber(checkersBoard.getHalfMoveNumber() + 1);
-				checkersBoard.setPlayer(!checkersBoard.getPlayer());
+				checkersBoard.setPlayer(checkersBoard.getNextPlayer());
 				if (gameParameters.getGameMode() == GameMode.HUMAN_VS_HUMAN) {
 					setTurnMessage();
 				} else if (gameParameters.getGameMode() == GameMode.HUMAN_VS_AI) {
@@ -1325,7 +1325,7 @@ public class GUI {
 		if (isGameOver) return;
 
 		checkersBoard.setHalfMoveNumber(checkersBoard.getHalfMoveNumber() + 1);
-		checkersBoard.setPlayer(!checkersBoard.getPlayer());
+		checkersBoard.setPlayer(checkersBoard.getNextPlayer());
 
 		setTurnMessage();
 		setScoreMessage();

@@ -34,7 +34,7 @@ public class MinimaxAlphaBetaPruningAI extends AI {
 	@Override
 	public Move getNextMove(CheckersBoard checkersBoard) {
 		// If White plays, then it wants to maximize the heuristics value.
-		if (getAiPlayer() == Constants.WHITE) {
+		if (whitePlays()) {
 			// System.out.println("miniMax maxMove -> " + maxMove);
 			return maxAlphaBeta(new CheckersBoard(checkersBoard), 0, Integer.MAX_VALUE, Integer.MIN_VALUE);
 		}

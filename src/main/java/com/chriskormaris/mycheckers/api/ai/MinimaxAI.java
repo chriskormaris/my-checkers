@@ -34,7 +34,7 @@ public class MinimaxAI extends AI {
 	@Override
 	public Move getNextMove(CheckersBoard checkersBoard) {
 		// If White plays, then it wants to maximize the heuristics value.
-		if (getAiPlayer() == Constants.WHITE) {
+		if (whitePlays()) {
 			return max(new CheckersBoard(checkersBoard), 0);
 		}
 		// If Black plays, then it wants to minimize the heuristics value.

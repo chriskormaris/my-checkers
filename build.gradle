@@ -11,6 +11,7 @@ java {
 repositories {
     mavenCentral()
 }
+
 ext {
     junit_version = '5.8.1'
 }

@@ -15,6 +15,7 @@ public class GuiConstants {
 
 	public static final int DEFAULT_HEIGHT = (int) SCREEN_SIZE.getHeight() - 60;
 	public static final int DEFAULT_WIDTH = DEFAULT_HEIGHT + 40;
+
 	public static final int CHECKER_SQUARE_PIXEL_SIZE = 48;
 	public static final int CAPTURED_PIECE_PIXEL_SIZE = 16;
 

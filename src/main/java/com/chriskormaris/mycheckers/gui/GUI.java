@@ -767,6 +767,8 @@ public class GUI {
 
 		restoreDefaultValues();
 
+		initializeAi();
+
 		redrawCheckersBoard();
 
 		halfMoveGameBoards.push(Utilities.copyGameBoard(checkersBoard.getGameBoard()));
@@ -780,7 +782,6 @@ public class GUI {
 		} else if (gameParameters.getGameMode() == GameMode.AI_VS_AI) {
 			playAiVsAi();
 		}
-
 	}
 
 	// Restores all the default values.
@@ -808,8 +809,6 @@ public class GUI {
 		if (redoItem != null) {
 			redoItem.setEnabled(false);
 		}
-
-		initializeAi();
 
 		isGameOver = false;
 

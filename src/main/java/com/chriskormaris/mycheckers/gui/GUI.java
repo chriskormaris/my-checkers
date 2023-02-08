@@ -338,6 +338,21 @@ public class GUI {
 	}
 
 
+	private void initializeGui() {
+		// Set up the main GUI.
+		// gui.setBorder(new EmptyBorder(0,0,0,0));
+		gui.setLayout(new BoxLayout(gui, BoxLayout.Y_AXIS));
+
+		initializeTurnTextPaneBar();
+
+		initializeCheckersBoardPanel();
+		initializeCheckersBoardSquareButtons();
+
+		initializeCapturedCheckersPanel();
+		initializeCapturedCheckersImages();
+	}
+
+
 	public static void setTurnMessage() {
 		if (checkersBoard.getHalfMoveNumber() == 1) {
 			turnTextPane.setText(FIRST_TURN_TEXT);
@@ -1612,20 +1627,6 @@ public class GUI {
 			}
 		}
 		buttonsEnabled = false;
-	}
-
-	public final void initializeGui() {
-		// Set up the main GUI.
-		// gui.setBorder(new EmptyBorder(0,0,0,0));
-		gui.setLayout(new BoxLayout(gui, BoxLayout.Y_AXIS));
-
-		initializeTurnTextPaneBar();
-
-		initializeCheckersBoardPanel();
-		initializeCheckersBoardSquareButtons();
-
-		initializeCapturedCheckersPanel();
-		initializeCapturedCheckersImages();
 	}
 
 	public static void main(String[] args) {

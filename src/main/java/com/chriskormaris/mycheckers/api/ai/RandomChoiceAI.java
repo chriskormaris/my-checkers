@@ -5,7 +5,6 @@ import com.chriskormaris.mycheckers.api.checkers_board.CheckersBoard;
 import com.chriskormaris.mycheckers.api.checkers_board.Move;
 import com.chriskormaris.mycheckers.api.enumeration.Allegiance;
 import com.chriskormaris.mycheckers.api.util.Constants;
-import com.chriskormaris.mycheckers.api.util.Utilities;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -42,7 +41,7 @@ public class RandomChoiceAI extends AI {
 					if (whitePlays() && currentChecker.getAllegiance() == Allegiance.WHITE
 							|| blackPlays() && currentChecker.getAllegiance() == Allegiance.BLACK) {
 
-						String randomStartingPosition = Utilities.getPositionByRowCol(i, j, checkersBoard.getNumOfRows());
+						String randomStartingPosition = checkersBoard.getPositionByRowCol(i, j);
 
 						Allegiance playerAllegiance = checkersBoard.whitePlays() ? Allegiance.WHITE : Allegiance.BLACK;
 						boolean captureMoveExists = checkersBoard.checkIfCapturePositionExists(playerAllegiance);

@@ -32,8 +32,8 @@ public class King extends Checker {
 
 		// First, find the row && the column
 		// that corresponds to the given initialPosition String.
-		int row = Utilities.getRowFromPosition(initialPosition, checkersBoard.getNumOfRows());
-		int column = Utilities.getColumnFromPosition(initialPosition);
+		int row = checkersBoard.getRowFromPosition(initialPosition);
+		int column = checkersBoard.getColumnFromPosition(initialPosition);
 		Checker checker = checkersBoard.getGameBoard()[row][column];
 
 		if (!(checker instanceof King)) {
@@ -105,8 +105,8 @@ public class King extends Checker {
 			boolean forwardOrBackwards,
 			boolean leftOrRight
 	) {
-		int row = Utilities.getRowFromPosition(initialPosition, checkersBoard.getNumOfRows());
-		int column = Utilities.getColumnFromPosition(initialPosition);
+		int row = checkersBoard.getRowFromPosition(initialPosition);
+		int column = checkersBoard.getColumnFromPosition(initialPosition);
 
 		int newColumn = 0;
 		int previousNewRow = 0;
@@ -159,7 +159,7 @@ public class King extends Checker {
 				}
 			}
 
-			String newPosition = Utilities.getPositionByRowCol(newRow, newColumn, checkersBoard.getNumOfRows());
+			String newPosition = checkersBoard.getPositionByRowCol(newRow, newColumn);
 
 			Checker previousNewChecker = checkersBoard.getGameBoard()[previousNewRow][previousNewColumn];
 			Checker currentChecker = checkersBoard.getGameBoard()[newRow][newColumn];

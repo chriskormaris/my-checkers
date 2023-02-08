@@ -261,23 +261,23 @@ public class CheckersBoard {
 		if (capturePositions.size() > 0) {
 			for (String capturePosition : capturePositions) {
 				if (!capturePosition.equals(positionEnd)) {
-					int row = Utilities.getRowFromPosition(capturePosition, numOfRows);
-					int column = Utilities.getColumnFromPosition(capturePosition);
+					int row = getRowFromPosition(capturePosition);
+					int column = getColumnFromPosition(capturePosition);
 					this.gameBoard[row][column] = new EmptySquare();
 				}
 			}
 		}
 
-		int rowStart = Utilities.getRowFromPosition(positionStart, numOfRows);
-		int columnStart = Utilities.getColumnFromPosition(positionStart);
+		int rowStart = getRowFromPosition(positionStart);
+		int columnStart = getColumnFromPosition(positionStart);
 		Checker checker = this.gameBoard[rowStart][columnStart];
 		// if (displayMove) {
 		// 	System.out.println("rowStart: " + rowStart + ", columnStart: " + columnStart);
 		// 	System.out.println("checker:" + checker);
 		// }
 
-		int rowEnd = Utilities.getRowFromPosition(positionEnd, numOfRows);
-		int columnEnd = Utilities.getColumnFromPosition(positionEnd);
+		int rowEnd = getRowFromPosition(positionEnd);
+		int columnEnd = getColumnFromPosition(positionEnd);
 		Checker endSquare = this.gameBoard[rowEnd][columnEnd];
 		// if (displayMove) {
 		// 	System.out.println("rowEnd: " + rowEnd + ", columnEnd: " + columnEnd);
@@ -291,8 +291,8 @@ public class CheckersBoard {
 				checker.getAllegiance() != endSquare.getAllegiance()) {
 
 			for (String capturePosition : getLastMove().getCapturePositions()) {
-				int captureRow = Utilities.getRowFromPosition(capturePosition, numOfRows);
-				int captureColumn = Utilities.getColumnFromPosition(capturePosition);
+				int captureRow = getRowFromPosition(capturePosition);
+				int captureColumn = getColumnFromPosition(capturePosition);
 				Checker captureChecker = this.gameBoard[captureRow][captureColumn];
 
 				if (checker.getAllegiance() == Allegiance.WHITE) {
@@ -378,7 +378,7 @@ public class CheckersBoard {
 			for (int column = 0; column < numOfColumns; column++) {
 				Checker currentChecker = this.gameBoard[row][column];
 				if (currentChecker.getAllegiance() == playerAllegiance) {
-					String initialPosition = Utilities.getPositionByRowCol(row, column, numOfRows);
+					String initialPosition = getPositionByRowCol(row, column);
 
 					Map<String, Set<String>> nextAndCapturePositions = getNextAndCapturePositions(initialPosition);
 					if (captureMoveExists) {
@@ -441,7 +441,7 @@ public class CheckersBoard {
 			for (int column = 0; column < numOfColumns; column++) {
 				Checker currentChecker = this.gameBoard[row][column];
 				if (currentChecker.getAllegiance() == playerAllegiance) {
-					String initialPosition = Utilities.getPositionByRowCol(row, column, numOfRows);
+					String initialPosition = getPositionByRowCol(row, column);
 
 					Map<String, Set<String>> nextAndCapturePositions = getNextAndCapturePositions(initialPosition);
 					if (captureMoveExists) {
@@ -465,7 +465,7 @@ public class CheckersBoard {
 
 		int counter = 0;
 		if (rowColContainsPlayerChecker(row, column, player)) {
-			String initialPosition = Utilities.getPositionByRowCol(row, column, numOfRows);
+			String initialPosition = getPositionByRowCol(row, column);
 
 			Map<String, Set<String>> nextAndCapturePositions = getNextAndCapturePositions(initialPosition);
 			if (captureMoveExists) {
@@ -499,7 +499,7 @@ public class CheckersBoard {
 		String endPosition = lastMove.getPositions().get(1);
 		// int endRow = Utilities.getRowFromPosition(endPosition);
 		// int endColumn = Utilities.getColumnFromPosition(endPosition);
-		Checker lastMovedChecker = Utilities.getCheckerFromPosition(this.gameBoard, endPosition);
+		Checker lastMovedChecker = getCheckerFromPosition(endPosition);
 		// double lastMovedCheckerValue = Utilities.getCheckerValue(lastMovedChecker);
 		// System.out.println("lastChecker: " + Utilities.getCheckerNameByValue(lastChecker));
 
@@ -635,8 +635,8 @@ public class CheckersBoard {
 	public Map<String, Set<String>> getNextAndCapturePositions(String position) {
 		// First, find the row && the column
 		// that corresponds to the given position String.
-		int row = Utilities.getRowFromPosition(position, numOfRows);
-		int column = Utilities.getColumnFromPosition(position);
+		int row = getRowFromPosition(position);
+		int column = getColumnFromPosition(position);
 		Checker checker = this.getGameBoard()[row][column];
 
 		return checker.getNextAndCapturePositions(position, this);
@@ -647,7 +647,7 @@ public class CheckersBoard {
 			for (int j = 0; j < numOfColumns; j++) {
 				Checker currentChecker = this.getGameBoard()[i][j];
 				if (allegiance == currentChecker.getAllegiance()) {
-					String currentPosition = Utilities.getPositionByRowCol(i, j, numOfRows);
+					String currentPosition = getPositionByRowCol(i, j);
 					Map<String, Set<String>> currentNextAndCapturePositions = currentChecker.getNextAndCapturePositions(
 							currentPosition, this);
 
@@ -687,7 +687,7 @@ public class CheckersBoard {
 			for (int j = 0; j < numOfColumns; j++) {
 				Checker currentChecker = this.gameBoard[i][j];
 				if (currentChecker.getAllegiance() == Allegiance.BLACK) {
-					String position = Utilities.getPositionByRowCol(i, j, numOfRows);
+					String position = getPositionByRowCol(i, j);
 
 					Map<String, Set<String>> nextAndCapturePositions = getNextAndCapturePositions(position);
 					if (captureMoveExists) {
@@ -719,7 +719,7 @@ public class CheckersBoard {
 			for (int j = 0; j < numOfColumns; j++) {
 				Checker currentChecker = this.gameBoard[i][j];
 				if (currentChecker.getAllegiance() == Allegiance.WHITE) {
-					String position = Utilities.getPositionByRowCol(i, j, numOfRows);
+					String position = getPositionByRowCol(i, j);
 
 					Map<String, Set<String>> nextAndCapturePositions = getNextAndCapturePositions(position);
 					if (captureMoveExists) {
@@ -883,6 +883,41 @@ public class CheckersBoard {
 
 	public void setCheckersToPlace(Map<String, Checker> checkersToPlace) {
 		this.checkersToPlace = new HashMap<>(checkersToPlace);
+	}
+
+	public String getPositionByRowCol(int row, int column) {
+		String columnString = (char) (column + 65) + "";
+		String rowString = (numOfRows - row) + "";
+
+		return columnString + rowString;
+	}
+
+	// ALTERNATIVE
+	/*
+	public static String getPositionByRowCol(int row, int column) {
+		return Constants.CHECKERS_POSITIONS[row][column];
+	}
+	*/
+
+	public int getRowFromPosition(String position) {
+		// examples:
+		// A8, column = 0, row = 0
+		// A2, column = 0, row = 6
+		// A1, column = 0, row = 7
+		return numOfRows - Integer.parseInt(position.substring(1));
+	}
+
+	public int getColumnFromPosition(String position) {
+		// examples:
+		// A1, column = 0, row = 7
+		// B1, column = 1, row = 7
+		return (int) position.charAt(0) - 65;
+	}
+
+	public Checker getCheckerFromPosition(String position) {
+		int row = getRowFromPosition(position);
+		int column = getColumnFromPosition(position);
+		return gameBoard[row][column];
 	}
 
 	@Override

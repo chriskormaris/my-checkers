@@ -385,8 +385,8 @@ public class GUI {
 				startingButtonIsClicked = false;
 				hideHintPositions(hintPositions);
 
-				int startingPositionRow = Utilities.getRowFromPosition(startingPosition, NUM_OF_ROWS);
-				int startingPositionColumn = Utilities.getColumnFromPosition(startingPosition);
+				int startingPositionRow = checkersBoard.getRowFromPosition(startingPosition);
+				int startingPositionColumn = checkersBoard.getColumnFromPosition(startingPosition);
 
 				JButton startingButton;
 				Color startingButtonColor;
@@ -437,10 +437,7 @@ public class GUI {
 			// Display the "undo" Checkers board.
 			for (int i = 0; i < NUM_OF_ROWS; i++) {
 				for (int j = 0; j < NUM_OF_COLUMNS; j++) {
-					placeCheckerToPosition(
-							Utilities.getPositionByRowCol(i, j, NUM_OF_ROWS),
-							checkersBoard.getGameBoard()[i][j]
-					);
+					placeCheckerToPosition(checkersBoard.getPositionByRowCol(i, j), checkersBoard.getGameBoard()[i][j]);
 				}
 			}
 
@@ -472,8 +469,8 @@ public class GUI {
 				startingButtonIsClicked = false;
 				hideHintPositions(hintPositions);
 
-				int startingPositionRow = Utilities.getRowFromPosition(startingPosition, NUM_OF_ROWS);
-				int startingPositionColumn = Utilities.getColumnFromPosition(startingPosition);
+				int startingPositionRow = checkersBoard.getRowFromPosition(startingPosition);
+				int startingPositionColumn = checkersBoard.getColumnFromPosition(startingPosition);
 
 				JButton startingButton;
 				Color startingButtonColor;
@@ -523,7 +520,7 @@ public class GUI {
 			for (int i = 0; i < NUM_OF_ROWS; i++) {
 				for (int j = 0; j < NUM_OF_COLUMNS; j++) {
 					placeCheckerToPosition(
-							Utilities.getPositionByRowCol(i, j, NUM_OF_ROWS),
+							checkersBoard.getPositionByRowCol(i, j),
 							redoCheckersBoard.getGameBoard()[i][j]
 					);
 				}
@@ -854,7 +851,7 @@ public class GUI {
 
 		hideHintPositions(hintPositions);
 
-		String position = Utilities.getPositionByRowCol(row, column, NUM_OF_ROWS);
+		String position = checkersBoard.getPositionByRowCol(row, column);
 		// System.out.println("position: " + position);
 		Checker checker = checkersBoard.getGameBoard()[row][column];
 		// System.out.println("checker: " + checker);
@@ -863,8 +860,8 @@ public class GUI {
 		int startingPositionColumn = 0;
 		Checker startingChecker = null;
 		if (!startingPosition.equals("")) {
-			startingPositionRow = Utilities.getRowFromPosition(startingPosition, NUM_OF_ROWS);
-			startingPositionColumn = Utilities.getColumnFromPosition(startingPosition);
+			startingPositionRow = checkersBoard.getRowFromPosition(startingPosition);
+			startingPositionColumn = checkersBoard.getColumnFromPosition(startingPosition);
 			startingChecker = checkersBoard.getGameBoard()[startingPositionRow][startingPositionColumn];
 		}
 
@@ -905,8 +902,8 @@ public class GUI {
 					for (String hintPosition : hintPositions) {
 						// System.out.println("hintPosition: " + hintPosition);
 
-						int hintPositionRow = Utilities.getRowFromPosition(hintPosition, NUM_OF_ROWS);
-						int hintPositionColumn = Utilities.getColumnFromPosition(hintPosition);
+						int hintPositionRow = checkersBoard.getRowFromPosition(hintPosition);
+						int hintPositionColumn = checkersBoard.getColumnFromPosition(hintPosition);
 
 						JButton hintPositionButton;
 
@@ -1064,12 +1061,12 @@ public class GUI {
 
 	private static void makeDisplayMove(Move move) {
 		String positionStart = move.getPositions().get(0);
-		int rowStart = Utilities.getRowFromPosition(positionStart, NUM_OF_ROWS);
-		int columnStart = Utilities.getColumnFromPosition(positionStart);
+		int rowStart = checkersBoard.getRowFromPosition(positionStart);
+		int columnStart = checkersBoard.getColumnFromPosition(positionStart);
 		Checker startingChecker = checkersBoard.getGameBoard()[rowStart][columnStart];
 
 		String positionEnd = move.getPositions().get(1);
-		int rowEnd = Utilities.getRowFromPosition(positionEnd, NUM_OF_ROWS);
+		int rowEnd = checkersBoard.getRowFromPosition(positionEnd);
 
 		Set<String> capturePositions = move.getCapturePositions();
 
@@ -1090,11 +1087,19 @@ public class GUI {
 				|| startingChecker.getAllegiance() == Allegiance.BLACK && rowEnd == NUM_OF_ROWS - 1)) {
 
 			if (startingChecker.getAllegiance() == Allegiance.WHITE) {
-				JOptionPane.showMessageDialog(null, "Promoting White Piece to King!",
-						"White Piece Promotion", JOptionPane.INFORMATION_MESSAGE);
+				JOptionPane.showMessageDialog(
+						null,
+						"Promoting White Piece to King!",
+						"White Piece Promotion",
+						JOptionPane.INFORMATION_MESSAGE
+				);
 			} else if (startingChecker.getAllegiance() == Allegiance.BLACK) {
-				JOptionPane.showMessageDialog(null, "Promoting Black Piece to King!",
-						"Black Piece Promotion", JOptionPane.INFORMATION_MESSAGE);
+				JOptionPane.showMessageDialog(
+						null,
+						"Promoting Black Piece to King!",
+						"Black Piece Promotion",
+						JOptionPane.INFORMATION_MESSAGE
+				);
 			}
 
 			Checker king = new King(startingChecker.getAllegiance());
@@ -1406,8 +1411,8 @@ public class GUI {
 		if (positionsToHide != null && positionsToHide.size() != 0) {
 			for (String hintPosition : positionsToHide) {
 				// System.out.println("hide hint position: " + hintPosition);
-				int row = Utilities.getRowFromPosition(hintPosition, NUM_OF_ROWS);
-				int column = Utilities.getColumnFromPosition(hintPosition);
+				int row = checkersBoard.getRowFromPosition(hintPosition);
+				int column = checkersBoard.getColumnFromPosition(hintPosition);
 				// System.out.println("hide hint row: " + row + ", hide hint column: " + column);
 
 				JButton button;
@@ -1475,8 +1480,8 @@ public class GUI {
 		// int column = (int) Character.toUpperCase(position.charAt(0)) - (int) 'A';
 		// int row = N - Character.getNumericValue(position.charAt(1));
 
-		int column = Utilities.getColumnFromPosition(position);
-		int row = Utilities.getRowFromPosition(position, NUM_OF_ROWS);
+		int column = checkersBoard.getColumnFromPosition(position);
+		int row = checkersBoard.getRowFromPosition(position);
 
 		// System.out.println("checkersBoardButtons.length: " + checkersBoardButtons.length);
 		// System.out.println("checkersBoardButtons[0].length: " + checkersBoardButtons[0].length);
@@ -1497,8 +1502,8 @@ public class GUI {
 		// int column = (int) Character.toUpperCase(position.charAt(0)) - (int) 'A';
 		// int row = N - Character.getNumericValue(position.charAt(1));
 
-		int column = Utilities.getColumnFromPosition(position);
-		int row = Utilities.getRowFromPosition(position, NUM_OF_ROWS);
+		int column = checkersBoard.getColumnFromPosition(position);
+		int row = checkersBoard.getRowFromPosition(position);
 
 		// Our checkers are 64x64 px in size, so we'll
 		// 'fill this in' using a transparent icon.
@@ -1519,7 +1524,7 @@ public class GUI {
 		for (int i = 0; i < NUM_OF_ROWS; i++) {
 			for (int j = 0; j < NUM_OF_COLUMNS; j++) {
 				Checker checker = checkersBoard.getGameBoard()[i][j];
-				String position = Utilities.getPositionByRowCol(i, j, NUM_OF_ROWS);
+				String position = checkersBoard.getPositionByRowCol(i, j);
 				placeCheckerToPosition(position, checker);
 			}
 		}
@@ -1537,7 +1542,7 @@ public class GUI {
 	public static void placeCheckersToCheckersBoard(CheckersBoard checkersBoard) {
 		for (int i = 0; i < NUM_OF_ROWS; i++) {
 			for (int j = 0; j < NUM_OF_COLUMNS; j++) {
-				String checkerPosition = Utilities.getPositionByRowCol(i, j, NUM_OF_ROWS);
+				String checkerPosition = checkersBoard.getPositionByRowCol(i, j);
 				placeCheckerToPosition(checkerPosition, checkersBoard.getGameBoard()[i][j]);
 			}
 		}
@@ -1557,7 +1562,7 @@ public class GUI {
 
 		for (int i = 0; i < NUM_OF_ROWS; i++) {
 			for (int j = 0; j < NUM_OF_COLUMNS; j++) {
-				String checkerPosition = Utilities.getPositionByRowCol(i, j, NUM_OF_ROWS);
+				String checkerPosition = checkersBoard.getPositionByRowCol(i, j);
 				placeCheckerToPosition(checkerPosition, checkersBoard.getGameBoard()[i][j]);
 			}
 		}

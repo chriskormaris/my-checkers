@@ -2,7 +2,6 @@ package com.chriskormaris.mycheckers.api.checker;
 
 import com.chriskormaris.mycheckers.api.checkers_board.CheckersBoard;
 import com.chriskormaris.mycheckers.api.enumeration.Allegiance;
-import com.chriskormaris.mycheckers.api.util.Utilities;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -28,8 +27,8 @@ public class Piece extends Checker {
 
 		// First, find the row && the column
 		// that corresponds to the given initialPosition String.
-		int row = Utilities.getRowFromPosition(initialPosition, checkersBoard.getNumOfRows());
-		int column = Utilities.getColumnFromPosition(initialPosition);
+		int row = checkersBoard.getRowFromPosition(initialPosition);
+		int column = checkersBoard.getColumnFromPosition(initialPosition);
 		Checker checker = checkersBoard.getGameBoard()[row][column];
 
 		if (!(checker instanceof Piece)) {

@@ -51,45 +51,6 @@ public class Utilities {
 	}
 
 
-	public static String getPositionByRowCol(int row, int column, int numOfRows) {
-		String columnString = (char) (column + 65) + "";
-		String rowString = (numOfRows - row) + "";
-
-		return columnString + rowString;
-	}
-
-	// ALTERNATIVE
-	/*
-	public static String getPositionByRowCol(int row, int column) {
-		return Constants.checkersPositions[row][column];
-	}
-	*/
-
-
-	public static int getRowFromPosition(String position, int numOfRows) {
-		// examples:
-		// A8, column = 0, row = 0
-		// A2, column = 0, row = 6
-		// A1, column = 0, row = 7
-		return numOfRows - Integer.parseInt(position.substring(1));
-	}
-
-
-	public static int getColumnFromPosition(String position) {
-		// examples:
-		// A1, column = 0, row = 7
-		// B1, column = 1, row = 7
-		return (int) position.charAt(0) - 65;
-	}
-
-
-	public static Checker getCheckerFromPosition(Checker[][] gameBoard, String position) {
-		int row = getRowFromPosition(position, gameBoard.length);
-		int column = getColumnFromPosition(position);
-		return gameBoard[row][column];
-	}
-
-
 	public static Checker[][] copyGameBoard(Checker[][] otherGameBoard) {
 		int n1 = otherGameBoard.length;
 		int n2 = otherGameBoard[0].length;

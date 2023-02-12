@@ -145,7 +145,7 @@ public class PositionUtils {
 	public static String skipCounters(String fenPosition) {
 		String[] fenPositionParts = fenPosition.split(" ");
 		StringBuilder formattedFenPosition = new StringBuilder();
-		for (int i=0; i<fenPositionParts.length; i++) {
+		for (int i = 0; i < fenPositionParts.length; i++) {
 			if (i > 0) {
 				formattedFenPosition.append(" ");
 			}

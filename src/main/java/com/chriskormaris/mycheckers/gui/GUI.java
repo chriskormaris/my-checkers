@@ -208,12 +208,16 @@ public class GUI {
 		});
 
 		importPositionItem.addActionListener(e -> {
-			String position = (String) JOptionPane.showInputDialog(frame,
-					"Please input the position in the text field below:" +
-							"                                                     ",
+			String position = (String) JOptionPane.showInputDialog(
+					frame,
+					"Please input the position in the text field below:"
+							+ "                                                     ",
 					"Import Position",
-					QUESTION_MESSAGE, null, null,
-					Constants.DEFAULT_STARTING_POSITION);
+					QUESTION_MESSAGE,
+					null,
+					null,
+					Constants.DEFAULT_STARTING_POSITION
+			);
 
 			if (position != null) {
 				// gameParameters.numOfRows = Constants.DEFAULT_NUM_OF_ROWS;
@@ -271,13 +275,19 @@ public class GUI {
 
 		exitItem.addActionListener(e -> System.exit(0));
 
-		howToPlayItem.addActionListener(e -> JOptionPane.showMessageDialog(frame, GuiConstants.RULES, "How to Play",
-				JOptionPane.INFORMATION_MESSAGE));
+		howToPlayItem.addActionListener(e -> JOptionPane.showMessageDialog(
+				frame,
+				GuiConstants.RULES,
+				"How to Play",
+				JOptionPane.INFORMATION_MESSAGE
+		));
 
 		aboutItem.addActionListener(e -> {
-			JLabel label = new JLabel("<html>A traditional checkers game implementation using Minimax AI,<br>"
+			JLabel label = new JLabel(
+					"<html>A traditional checkers game implementation using Minimax AI,<br>"
 					+ "with Alpha-Beta Pruning.<br>© Created by: Christos Kormaris, Athens 2021<br>"
-					+ "Version " + GuiConstants.VERSION + "</html>");
+					+ "Version " + GuiConstants.VERSION + "</html>"
+			);
 
 			BufferedImage img = null;
 			try {
@@ -285,11 +295,14 @@ public class GUI {
 			} catch (IOException ex) {
 				ex.printStackTrace();
 			}
-			Image dImg = img.getScaledInstance(GuiConstants.CHECKER_SQUARE_PIXEL_SIZE,
-					GuiConstants.CHECKER_SQUARE_PIXEL_SIZE, Image.SCALE_SMOOTH);
-			ImageIcon icon1 = new ImageIcon(dImg);
+			Image dImg = img.getScaledInstance(
+					GuiConstants.CHECKER_SQUARE_PIXEL_SIZE,
+					GuiConstants.CHECKER_SQUARE_PIXEL_SIZE,
+					Image.SCALE_SMOOTH
+			);
+			ImageIcon imageIcon = new ImageIcon(dImg);
 
-			JOptionPane.showMessageDialog(frame, label, "About", PLAIN_MESSAGE, icon1);
+			JOptionPane.showMessageDialog(frame, label, "About", PLAIN_MESSAGE, imageIcon);
 		});
 
 		fileMenu.add(newGameItem);

@@ -18,7 +18,6 @@ import com.chriskormaris.mycheckers.api.enumeration.GameResult;
 import com.chriskormaris.mycheckers.api.exception.InvalidPositionException;
 import com.chriskormaris.mycheckers.api.util.Constants;
 import com.chriskormaris.mycheckers.api.util.PositionUtils;
-import com.chriskormaris.mycheckers.api.util.Utilities;
 import com.chriskormaris.mycheckers.gui.enumeration.GuiStyle;
 import com.chriskormaris.mycheckers.gui.util.GameParameters;
 import com.chriskormaris.mycheckers.gui.util.GuiConstants;
@@ -113,9 +112,10 @@ public class GUI {
 
 	public static JLabel[] aiVsAiNewCapturedCheckersImages;
 
-	// These stacks of 2d "Checker" arrays are used to check for a threefold repetition of a Checker gameBoard position.
-	public static Stack<Checker[][]> halfMoveGameBoards;
-	public static Stack<Checker[][]> redoHalfMoveGameBoards;
+	// These stacks of 2d "String" objects
+	// are used to check for a threefold repetition of a Checker gameBoard position.
+	public static Stack<String> halfMoveCheckersBoardPositions;
+	public static Stack<String> redoHalfMoveCheckersBoardPositions;
 
 	private static Map<String, Set<String>> nextAndCapturePositions;
 
@@ -155,8 +155,8 @@ public class GUI {
 		hintPositions = new HashSet<>();
 		buttonsEnabled = true;
 
-		halfMoveGameBoards = new Stack<>();
-		redoHalfMoveGameBoards = new Stack<>();
+		halfMoveCheckersBoardPositions = new Stack<>();
+		redoHalfMoveCheckersBoardPositions = new Stack<>();
 
 		nextAndCapturePositions = new HashMap<>();
 
@@ -480,7 +480,7 @@ public class GUI {
 
 			checkersBoard = undoCheckersBoards.pop();
 
-			redoHalfMoveGameBoards.push(halfMoveGameBoards.pop());
+			redoHalfMoveCheckersBoardPositions.push(halfMoveCheckersBoardPositions.pop());
 			// System.out.println("size of halfMoveGameBoards: " + halfMoveGameBoards.size());
 
 			// Display the "undo" captured checkers icons.
@@ -555,7 +555,7 @@ public class GUI {
 
 			undoCheckersBoards.push(new CheckersBoard(checkersBoard));
 
-			halfMoveGameBoards.push(redoHalfMoveGameBoards.pop());
+			halfMoveCheckersBoardPositions.push(redoHalfMoveCheckersBoardPositions.pop());
 			// System.out.println("size of halfMoveGameBoards: " + halfMoveGameBoards.size());
 
 			// Push to the "undoCapturedCheckersImages" Stack.
@@ -846,7 +846,8 @@ public class GUI {
 
 		redrawCheckersBoard();
 
-		halfMoveGameBoards.push(Utilities.copyGameBoard(checkersBoard.getGameBoard()));
+		String checkersBoardPosition = PositionUtils.getPositionFromCheckersBoard(checkersBoard);
+		halfMoveCheckersBoardPositions.push(checkersBoardPosition);
 
 		System.out.println();
 		System.out.println(checkersBoard);
@@ -871,8 +872,8 @@ public class GUI {
 		redoCheckersBoards.clear();
 		redoCapturedCheckersImages.clear();
 
-		halfMoveGameBoards.clear();
-		redoHalfMoveGameBoards.clear();
+		halfMoveCheckersBoardPositions.clear();
+		redoHalfMoveCheckersBoardPositions.clear();
 
 		startingButtonIsClicked = false;
 
@@ -1066,7 +1067,9 @@ public class GUI {
 					makeDisplayMove(move);
 
 					// Store the Checkers board of the HalfMove that was just made.
-					halfMoveGameBoards.push(Utilities.copyGameBoard(checkersBoard.getGameBoard()));
+					String checkersBoardPosition = PositionUtils.getPositionFromCheckersBoard(
+							new CheckersBoard(checkersBoard));
+					halfMoveCheckersBoardPositions.push(checkersBoardPosition);
 					// System.out.println("size of halfMoveGameBoards: " + halfMoveGameBoards.size());
 
 					hideHintPositions(hintPositions);
@@ -1320,22 +1323,25 @@ public class GUI {
 		return false;
 	}
 
+	// We are comparing Checkers positions, but without checking the half-move clock and the full-move number.
 	public static boolean checkForThreefoldRepetitionDraw() {
 
-		if (!halfMoveGameBoards.isEmpty()) {
-			int N = halfMoveGameBoards.size();
-			Checker[][] lastHalfMoveGameBoard = halfMoveGameBoards.get(N - 1);
+		if (!halfMoveCheckersBoardPositions.isEmpty()) {
+			int N = halfMoveCheckersBoardPositions.size();
+			String lastHalfMoveCheckersBoardPosition = halfMoveCheckersBoardPositions.get(N - 1);
+			lastHalfMoveCheckersBoardPosition = PositionUtils.skipCounters(lastHalfMoveCheckersBoardPosition);
 			int numOfRepeats = 0;
 			for (int i = N - 2; i >= 0; i--) {
 				// Skip the last iteration, if the number of repeats found is less ore equal to 1.
 				// Also, skip the second to last iteration, if the number of repeats found is 0.
 				if (!(numOfRepeats <= 1 && i == 0 || numOfRepeats == 0 && i == 1)) {
 					// System.out.println("i: " + i);
-					Checker[][] otherHalfMoveGameBoard = halfMoveGameBoards.get(i);
-					if (Utilities.checkEqualGameBoards(lastHalfMoveGameBoard, otherHalfMoveGameBoard)) {
+					String otherHalfMoveCheckersBoardPosition = halfMoveCheckersBoardPositions.get(i);
+					otherHalfMoveCheckersBoardPosition = PositionUtils.skipCounters(otherHalfMoveCheckersBoardPosition);
+					if (lastHalfMoveCheckersBoardPosition.equals(otherHalfMoveCheckersBoardPosition)) {
 						// System.out.println("i: " + i + ");
-						// ChessBoard.printChessBoard(lastHalfMoveGameBoard);
-						// ChessBoard.printChessBoard(otherHalfMoveGameBoard);
+						// System.out.println(lastHalfMoveCheckersBoardPosition);
+						// System.out.println(otherHalfMoveCheckersBoardPosition);
 						// System.out.println("numOfRepeats: " + numOfRepeats);
 						numOfRepeats++;
 						if (numOfRepeats == 3) {
@@ -1460,7 +1466,9 @@ public class GUI {
 
 		// System.out.println("white plays: " + checkersBoard.whitePlays());
 		aiMove(ai);
-		halfMoveGameBoards.push(Utilities.copyGameBoard(checkersBoard.getGameBoard()));
+
+		String checkersBoardPosition = PositionUtils.getPositionFromCheckersBoard(checkersBoard);
+		halfMoveCheckersBoardPositions.push(checkersBoardPosition);
 
 		setTurnMessage();
 		setScoreMessage();
@@ -1597,7 +1605,8 @@ public class GUI {
 		checkersBoard.placeCheckersToStartingPositions(gameParameters.getNumOfCheckers());
 		redrawCheckersBoard();
 
-		halfMoveGameBoards.push(Utilities.copyGameBoard(checkersBoard.getGameBoard()));
+		String checkersBoardPosition = PositionUtils.getPositionFromCheckersBoard(checkersBoard);
+		halfMoveCheckersBoardPositions.push(checkersBoardPosition);
 
 		setTurnMessage();
 	}
@@ -1610,7 +1619,8 @@ public class GUI {
 			}
 		}
 
-		halfMoveGameBoards.push(Utilities.copyGameBoard(checkersBoard.getGameBoard()));
+		String checkersBoardPosition = PositionUtils.getPositionFromCheckersBoard(checkersBoard);
+		halfMoveCheckersBoardPositions.push(checkersBoardPosition);
 
 		setTurnMessage();
 	}
@@ -1630,7 +1640,8 @@ public class GUI {
 			}
 		}
 
-		halfMoveGameBoards.push(Utilities.copyGameBoard(checkersBoard.getGameBoard()));
+		String checkersBoardPosition = PositionUtils.getPositionFromCheckersBoard(checkersBoard);
+		halfMoveCheckersBoardPositions.push(checkersBoardPosition);
 
 		setTurnMessage();
 	}

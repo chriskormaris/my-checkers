@@ -141,4 +141,20 @@ public class PositionUtils {
 	}
 
 
+	// Returns the position, but without the half-move clock and the full-move number.
+	public static String skipCounters(String fenPosition) {
+		String[] fenPositionParts = fenPosition.split(" ");
+		StringBuilder formattedFenPosition = new StringBuilder();
+		for (int i=0; i<fenPositionParts.length; i++) {
+			if (i > 0) {
+				formattedFenPosition.append(" ");
+			}
+			if (i < fenPositionParts.length - 2) {
+				formattedFenPosition.append(fenPositionParts[i]);
+			}
+		}
+		return formattedFenPosition.toString();
+	}
+
+
 }

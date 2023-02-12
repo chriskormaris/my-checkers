@@ -687,14 +687,14 @@ public class GUI {
 
 				// Our checkers are 64x64 px in size, so we'll
 				// "fill this in" using a transparent icon...
-				ImageIcon icon = new ImageIcon(
+				ImageIcon imageIcon = new ImageIcon(
 						new BufferedImage(
 								GuiConstants.CHECKER_SQUARE_PIXEL_SIZE,
 								GuiConstants.CHECKER_SQUARE_PIXEL_SIZE,
 								BufferedImage.TYPE_INT_ARGB
 						)
 				);
-				button.setIcon(icon);
+				button.setIcon(imageIcon);
 
 				Color color = getColorByRowCol(i, j);
 
@@ -786,27 +786,18 @@ public class GUI {
 				capturedCheckersImages[i].setText(ZERO_SCORE_TEXT);
 			} else {
 				// We'll "fill this in" using a transparent icon...
-				ImageIcon icon = new ImageIcon(
+				ImageIcon imageIcon = new ImageIcon(
 						new BufferedImage(
 								GuiConstants.CAPTURED_PIECE_PIXEL_SIZE,
 								GuiConstants.CAPTURED_PIECE_PIXEL_SIZE,
 								BufferedImage.TYPE_INT_ARGB
 						)
 				);
-				capturedCheckersImages[i].setIcon(icon);
-
-                /* This is for TESTING.
-                ImageIcon checkerImage = prepareCheckerIcon(
-                        GuiConstants.WHITE_PIECE_IMG_PATH,
-                        GuiConstants.CAPTURED_PIECE_PIXEL_SIZE
-                );
-                capturedCheckersImages[i].setIcon(checkerImage);
-                */
+				capturedCheckersImages[i].setIcon(imageIcon);
 			}
 
 			capturedCheckersPanel.add(capturedCheckersImages[i]);
 		}
-
 	}
 
 	public static void startNewGame() {
@@ -1576,14 +1567,14 @@ public class GUI {
 
 		// Our checkers are 64x64 px in size, so we'll
 		// 'fill this in' using a transparent icon.
-		ImageIcon icon = new ImageIcon(new BufferedImage(GuiConstants.CHECKER_SQUARE_PIXEL_SIZE,
+		ImageIcon imageIcon = new ImageIcon(new BufferedImage(GuiConstants.CHECKER_SQUARE_PIXEL_SIZE,
 				GuiConstants.CHECKER_SQUARE_PIXEL_SIZE, BufferedImage.TYPE_INT_ARGB));
 
 		if (gameParameters.getGameMode() == GameMode.HUMAN_VS_AI
 				&& gameParameters.getHumanPlayerAllegiance() == Allegiance.BLACK) {
-			checkersBoardButtons[numOfRows - 1 - row][numOfColumns - 1 - column].setIcon(icon);
+			checkersBoardButtons[numOfRows - 1 - row][numOfColumns - 1 - column].setIcon(imageIcon);
 		} else {
-			checkersBoardButtons[row][column].setIcon(icon);
+			checkersBoardButtons[row][column].setIcon(imageIcon);
 		}
 
 		checkersBoard.getGameBoard()[row][column] = new EmptySquare();
@@ -1651,14 +1642,14 @@ public class GUI {
 
 				// Our checkers are 64x64 px in size, so we'll
 				// 'fill this in' using a transparent icon.
-				ImageIcon icon = new ImageIcon(
+				ImageIcon imageIcon = new ImageIcon(
 						new BufferedImage(
 								GuiConstants.CHECKER_SQUARE_PIXEL_SIZE,
 								GuiConstants.CHECKER_SQUARE_PIXEL_SIZE,
 								BufferedImage.TYPE_INT_ARGB
 						)
 				);
-				checkersBoardButtons[i][j].setIcon(icon);
+				checkersBoardButtons[i][j].setIcon(imageIcon);
 
 				Color color = getColorByRowCol(i, j);
 				checkersBoardButtons[i][j].setBackground(color);

@@ -17,9 +17,6 @@ import java.awt.event.ActionListener;
 
 public class SettingsWindow extends JFrame {
 
-	public static int width = 450;
-	public static int height = 525;
-
 	private final JComboBox<String> gui_style_drop_down;
 	private final JCheckBox enable_sounds_check_box;
 	private final JComboBox<String> human_player_allegiance_drop_down;
@@ -42,6 +39,8 @@ public class SettingsWindow extends JFrame {
 
 		setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
 		setLayout(null);
+		int width = 450;
+		int height = 525;
 		setSize(width, height);
 		setLocationRelativeTo(parentComponent);
 		setResizable(false);

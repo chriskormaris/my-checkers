@@ -62,25 +62,25 @@ public class GUI {
 	public static GameParameters gameParameters;
 	public static GameParameters newGameParameters;
 
-	public static int NUM_OF_ROWS;
-	public static int NUM_OF_COLUMNS;
+	private static int NUM_OF_ROWS;
+	private static int NUM_OF_COLUMNS;
 
 	public static JFrame frame;
-	public static JPanel gui;
+	private static JPanel gui;
 
-	public static JToolBar tools;
+	private static JToolBar tools;
 
-	public static JPanel checkersBoardPanel;
-	public static JPanel capturedCheckersPanel;
+	private static JPanel checkersBoardPanel;
+	private static JPanel capturedCheckersPanel;
 
-	public static JTextPane turnTextPane;
+	private static JTextPane turnTextPane;
 
 	// The position (0, 0) of the checkersBoardButtons,
 	// corresponds to the position (0, 0) of the CheckersBoard's gameBoard.
-	public static JButton[][] checkersBoardButtons;
+	private static JButton[][] checkersBoardButtons;
 
 	// 30 captured checkers at maximum, plus 1 label for displaying the score = 31 labels size.
-	public static JLabel[] capturedCheckersImages;
+	private static JLabel[] capturedCheckersImages;
 
 	// The position (0, 0) of the "checkersBoard.getGameBoard()" is the lower left button
 	// of the JButton array "checkersBoardButtons".
@@ -88,34 +88,32 @@ public class GUI {
 	// of the JButton array "checkersBoardButtons".
 	public static CheckersBoard checkersBoard;
 
-	public static String savedStartingPosition;
-	public static String startingPosition;
-	public static String endingPosition;
+	private static String savedStartingPosition;
+	private static String startingPosition;
+	private static String endingPosition;
 
 	// These stacks of "CheckersBoard" objects are used to handle the "undo" and "redo" functionality.
-	public static Stack<CheckersBoard> undoCheckersBoards;
-	public static Stack<CheckersBoard> redoCheckersBoards;
+	private static Stack<CheckersBoard> undoCheckersBoards;
+	private static Stack<CheckersBoard> redoCheckersBoards;
 
 	// These stacks of "JLabel" arrays are used to handle the "undo" and "redo" functionality.
-	public static Stack<JLabel[]> undoCapturedCheckersImages;
-	public static Stack<JLabel[]> redoCapturedCheckersImages;
+	private static Stack<JLabel[]> undoCapturedCheckersImages;
+	private static Stack<JLabel[]> redoCapturedCheckersImages;
 
-	public static boolean startingButtonIsClicked ;
-	public static Set<String> hintPositions;
-	public static boolean buttonsEnabled;
+	private static boolean startingButtonIsClicked;
+	private static Set<String> hintPositions;
+	private static boolean buttonsEnabled;
 
 	// This variable is used for the implementation of "Human Vs AI".
-	public static AI ai;
+	private static AI ai;
 
 	// This variable is used for the implementation of "AI Vs AI".
-	public static boolean isGameOver;
-
-	public static JLabel[] aiVsAiNewCapturedCheckersImages;
+	private static boolean isGameOver;
 
 	// These stacks of 2d "String" objects
 	// are used to check for a threefold repetition of a Checker gameBoard position.
-	public static Stack<String> halfMoveCheckersBoardPositions;
-	public static Stack<String> redoHalfMoveCheckersBoardPositions;
+	private static Stack<String> halfMoveCheckersBoardPositions;
+	private static Stack<String> redoHalfMoveCheckersBoardPositions;
 
 	private static Map<String, Set<String>> nextAndCapturePositions;
 
@@ -1458,7 +1456,7 @@ public class GUI {
 		undoCheckersBoards.push(new CheckersBoard(checkersBoard));
 
 		// Push to the "undoCapturedCheckersImages" Stack.
-		aiVsAiNewCapturedCheckersImages = new JLabel[31];
+		JLabel[] aiVsAiNewCapturedCheckersImages = new JLabel[31];
 		for (int i = 0; i <= 30; i++) {
 			aiVsAiNewCapturedCheckersImages[i] = new JLabel(capturedCheckersImages[i].getIcon());
 		}

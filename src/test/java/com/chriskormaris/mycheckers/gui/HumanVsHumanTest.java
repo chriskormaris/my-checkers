@@ -17,8 +17,7 @@ public class HumanVsHumanTest {
 	public void testHumanVsHuman() {
 		String title = "Human Vs Human Test";
 
-		@SuppressWarnings("unused")
-		GUI gui = new GUI(title);
+		GUI.create(title);
 
 		newGameParameters.setGameMode(GameMode.HUMAN_VS_HUMAN);
 

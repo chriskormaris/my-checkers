@@ -18,8 +18,7 @@ public class HumanVsRandomAiTest {
 	public void testHumanVsRandomAi() {
 		String title = "Human Vs Random AI Test";
 
-		@SuppressWarnings("unused")
-		GUI gui = new GUI(title);
+		GUI.create(title);
 
 		newGameParameters.setGameMode(GameMode.HUMAN_VS_AI);
 		newGameParameters.setAi1Type(AiType.RANDOM_AI);

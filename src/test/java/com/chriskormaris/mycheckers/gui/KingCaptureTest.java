@@ -17,8 +17,7 @@ public class KingCaptureTest {
 	public void testKingCapture() {
 		String title = "King Capture Test";
 
-		@SuppressWarnings("unused")
-		GUI gui = new GUI(title);
+		GUI.create(title);
 
 		newGameParameters.setGameMode(GameMode.HUMAN_VS_HUMAN);
 		startNewGame();

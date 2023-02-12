@@ -57,24 +57,24 @@ import static javax.swing.JOptionPane.QUESTION_MESSAGE;
 
 public class GUI {
 
-	private static final int WIDTH = GuiConstants.DEFAULT_WIDTH;
-	private static final int HEIGHT = GuiConstants.DEFAULT_HEIGHT;
+	private static int WIDTH;
+	private static int HEIGHT;
 
-	public static GameParameters gameParameters = new GameParameters();
-	public static GameParameters newGameParameters = new GameParameters(gameParameters);
+	public static GameParameters gameParameters;
+	public static GameParameters newGameParameters;
 
-	public static int NUM_OF_ROWS = Constants.DEFAULT_NUM_OF_ROWS_AND_COLUMNS;
-	public static int NUM_OF_COLUMNS = Constants.DEFAULT_NUM_OF_ROWS_AND_COLUMNS;
+	public static int NUM_OF_ROWS;
+	public static int NUM_OF_COLUMNS;
 
 	public static JFrame frame;
-	public static JPanel gui = new JPanel();
+	public static JPanel gui;
 
-	public static JToolBar tools = new JToolBar();
+	public static JToolBar tools;
 
 	public static JPanel checkersBoardPanel;
 	public static JPanel capturedCheckersPanel;
 
-	public static JTextPane turnTextPane = new JTextPane();
+	public static JTextPane turnTextPane;
 
 	// The position (0, 0) of the checkersBoardButtons,
 	// corresponds to the position (0, 0) of the CheckersBoard's gameBoard.
@@ -87,22 +87,23 @@ public class GUI {
 	// of the JButton array "checkersBoardButtons".
 	// The position (NUM_OF_ROWS-1, 0) of the "checkersBoard.getGameBoard()" is the upper left button
 	// of the JButton array "checkersBoardButtons".
-	public static CheckersBoard checkersBoard = new CheckersBoard();
+	public static CheckersBoard checkersBoard;
 
 	public static String savedStartingPosition;
-	public static String startingPosition = "";
-	public static String endingPosition = "";
+	public static String startingPosition;
+	public static String endingPosition;
 
 	// These stacks of "CheckersBoard" objects are used to handle the "undo" and "redo" functionality.
-	public static Stack<CheckersBoard> undoCheckersBoards = new Stack<>();
-	public static Stack<CheckersBoard> redoCheckersBoards = new Stack<>();
+	public static Stack<CheckersBoard> undoCheckersBoards;
+	public static Stack<CheckersBoard> redoCheckersBoards;
 
 	// These stacks of "JLabel" arrays are used to handle the "undo" and "redo" functionality.
-	public static Stack<JLabel[]> undoCapturedCheckersImages = new Stack<>();
-	public static Stack<JLabel[]> redoCapturedCheckersImages = new Stack<>();
-	public static boolean startingButtonIsClicked = false;
-	public static Set<String> hintPositions = new HashSet<>();
-	public static boolean buttonsEnabled = true;
+	public static Stack<JLabel[]> undoCapturedCheckersImages;
+	public static Stack<JLabel[]> redoCapturedCheckersImages;
+
+	public static boolean startingButtonIsClicked ;
+	public static Set<String> hintPositions;
+	public static boolean buttonsEnabled;
 
 	// This variable is used for the implementation of "Human Vs AI".
 	public static AI ai;
@@ -113,28 +114,52 @@ public class GUI {
 	public static JLabel[] aiVsAiNewCapturedCheckersImages;
 
 	// These stacks of 2d "Checker" arrays are used to check for a threefold repetition of a Checker gameBoard position.
-	public static Stack<Checker[][]> halfMoveGameBoards = new Stack<>();
-	public static Stack<Checker[][]> redoHalfMoveGameBoards = new Stack<>();
+	public static Stack<Checker[][]> halfMoveGameBoards;
+	public static Stack<Checker[][]> redoHalfMoveGameBoards;
 
-	private static JMenuBar menuBar;
-	private static JMenu fileMenu;
-	private static JMenuItem newGameItem;
+	private static Map<String, Set<String>> nextAndCapturePositions;
+
 	private static JMenuItem undoItem;
 	private static JMenuItem redoItem;
-	private static JMenuItem exportToGifItem;
-	private static JMenuItem settingsItem;
-	private static JMenuItem importPositionItem;
-	private static JMenuItem exportPositionItem;
 	private static JMenuItem saveCheckpointItem;
 	private static JMenuItem loadCheckpointItem;
-	private static JMenuItem exitItem;
-	private static JMenu helpMenu;
-	private static JMenuItem howToPlayItem;
-	private static JMenuItem aboutItem;
-	private static Map<String, Set<String>> nextAndCapturePositions = new HashMap<>();
 
 
-	public GUI(String title) {
+	public static void create(String title) {
+		WIDTH = GuiConstants.DEFAULT_WIDTH;
+		HEIGHT = GuiConstants.DEFAULT_HEIGHT;
+
+		gameParameters = new GameParameters();
+		newGameParameters = new GameParameters(gameParameters);
+
+		NUM_OF_ROWS = Constants.DEFAULT_NUM_OF_ROWS_AND_COLUMNS;
+		NUM_OF_COLUMNS = Constants.DEFAULT_NUM_OF_ROWS_AND_COLUMNS;
+
+		gui = new JPanel();
+
+		tools = new JToolBar();
+
+		turnTextPane = new JTextPane();
+
+		checkersBoard = new CheckersBoard();
+
+		startingPosition = "";
+		endingPosition = "";
+
+		undoCheckersBoards = new Stack<>();
+		redoCheckersBoards = new Stack<>();
+
+		undoCapturedCheckersImages = new Stack<>();
+		redoCapturedCheckersImages = new Stack<>();
+
+		hintPositions = new HashSet<>();
+		buttonsEnabled = true;
+
+		halfMoveGameBoards = new Stack<>();
+		redoHalfMoveGameBoards = new Stack<>();
+
+		nextAndCapturePositions = new HashMap<>();
+
 		// Change JDialog style.
 		// JDialog.setDefaultLookAndFeelDecorated(true);
 
@@ -169,22 +194,22 @@ public class GUI {
 			ex.printStackTrace();
 		}
 
-		menuBar = new JMenuBar();
-		fileMenu = new JMenu("File");
-		newGameItem = new JMenuItem("New Game");
+		JMenuBar menuBar = new JMenuBar();
+		JMenu fileMenu = new JMenu("File");
+		JMenuItem newGameItem = new JMenuItem("New Game");
 		undoItem = new JMenuItem("Undo    Ctrl+Z");
 		redoItem = new JMenuItem("Redo    Ctrl+Y");
-		exportToGifItem = new JMenuItem("Export to .gif");
-		settingsItem = new JMenuItem("Settings");
-		importPositionItem = new JMenuItem("Import Position");
-		exportPositionItem = new JMenuItem("Export Position to file");
+		JMenuItem exportToGifItem = new JMenuItem("Export to .gif");
+		JMenuItem settingsItem = new JMenuItem("Settings");
+		JMenuItem importPositionItem = new JMenuItem("Import Position");
+		JMenuItem exportPositionItem = new JMenuItem("Export Position to file");
 		saveCheckpointItem = new JMenuItem("Save Checkpoint");
 		loadCheckpointItem = new JMenuItem("Load Checkpoint");
-		exitItem = new JMenuItem("Exit");
+		JMenuItem exitItem = new JMenuItem("Exit");
 
-		helpMenu = new JMenu("Help");
-		howToPlayItem = new JMenuItem("How to Play");
-		aboutItem = new JMenuItem("About");
+		JMenu helpMenu = new JMenu("Help");
+		JMenuItem howToPlayItem = new JMenuItem("How to Play");
+		JMenuItem aboutItem = new JMenuItem("About");
 
 		undoItem.setEnabled(false);
 		redoItem.setEnabled(false);
@@ -1673,8 +1698,8 @@ public class GUI {
 	}
 
 	public static void main(String[] args) {
-		@SuppressWarnings("unused")
-		GUI gui = new GUI(TITLE);
+		GUI.create(TITLE);
+
 		placeCheckersToStartingPositions();
 
 		System.out.println(checkersBoard);

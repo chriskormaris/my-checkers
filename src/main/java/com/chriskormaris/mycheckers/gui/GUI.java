@@ -35,6 +35,8 @@ import javax.swing.text.StyleConstants;
 import javax.swing.text.StyledDocument;
 import java.awt.*;
 import java.awt.event.ActionListener;
+import java.awt.event.KeyEvent;
+import java.awt.event.KeyListener;
 import java.awt.image.BufferedImage;
 import java.io.BufferedWriter;
 import java.io.File;
@@ -163,15 +165,15 @@ public class GUI {
 		try {
 			icon = ImageIO.read(ResourceLoader.load(GuiConstants.ICON_PATH));
 			frame.setIconImage(icon);
-		} catch (IOException e1) {
-			e1.printStackTrace();
+		} catch (IOException ex) {
+			ex.printStackTrace();
 		}
 
 		menuBar = new JMenuBar();
 		fileMenu = new JMenu("File");
 		newGameItem = new JMenuItem("New Game");
-		undoItem = new JMenuItem("Undo");
-		redoItem = new JMenuItem("Redo");
+		undoItem = new JMenuItem("Undo    Ctrl+Z");
+		redoItem = new JMenuItem("Redo    Ctrl+Y");
 		exportToGifItem = new JMenuItem("Export to .gif");
 		settingsItem = new JMenuItem("Settings");
 		importPositionItem = new JMenuItem("Import Position");
@@ -310,8 +312,32 @@ public class GUI {
 		frame.setJMenuBar(menuBar);
 
 		frame.setVisible(true);
+		frame.addKeyListener(undoRedoKeyListener);
 	}
 
+	private static final KeyListener undoRedoKeyListener = new KeyListener() {
+		@Override
+		public void keyTyped(KeyEvent e) {
+			// System.out.println("keyTyped = " + KeyEvent.getKeyText(e.getKeyCode()));
+		}
+
+		@Override
+		public void keyPressed(KeyEvent e) {
+			// System.out.println("keyPressed = " + KeyEvent.getKeyText(e.getKeyCode()));
+			if (((e.getModifiersEx() & KeyEvent.CTRL_DOWN_MASK) != 0) &&
+					(e.getKeyCode() == KeyEvent.VK_Z)) {
+				undoLastMove();
+			} else if (((e.getModifiersEx() & KeyEvent.CTRL_DOWN_MASK) != 0) &&
+					(e.getKeyCode() == KeyEvent.VK_Y)) {
+				redoNextMove();
+			}
+		}
+
+		@Override
+		public void keyReleased(KeyEvent e) {
+			// System.out.println("keyReleased = " + KeyEvent.getKeyText(e.getKeyCode()));
+		}
+	};
 
 	private static void configureGuiStyle() {
 		try {
@@ -560,7 +586,7 @@ public class GUI {
 			try {
 				ImageIO.write(bi, "gif", new File(gifName));
 				System.out.println("Exported .gif file!");
-			} catch (Exception e) {
+			} catch (Exception ex) {
 				System.err.println("Error exporting .gif file!");
 				System.err.flush();
 			}
@@ -576,6 +602,7 @@ public class GUI {
 		tools.setFloatable(false);
 
 		turnTextPane.setEditable(false);
+		turnTextPane.setFocusable(false);
 		centerTextPaneAndMakeBold(turnTextPane);
 
 		tools.add(turnTextPane);
@@ -615,7 +642,6 @@ public class GUI {
 	}
 
 	public static void initializeCheckersBoardSquareButtons() {
-
 		checkersBoardButtons = new JButton[NUM_OF_ROWS][NUM_OF_COLUMNS];
 
 		// Create the Checkers board square buttons.
@@ -642,6 +668,7 @@ public class GUI {
 
 				// button.setBorderPainted(false);
 				button.setFocusPainted(false);
+				button.setFocusable(false);
 				// button.setRolloverEnabled(true);
 				// button.setOpaque(false);
 
@@ -1364,8 +1391,8 @@ public class GUI {
 
 				try {
 					Thread.sleep(Constants.AI_MOVE_MILLISECONDS);
-				} catch (InterruptedException e) {
-					e.printStackTrace();
+				} catch (InterruptedException ex) {
+					ex.printStackTrace();
 				}
 
 				aiVsAiMove(ai2);
@@ -1374,8 +1401,8 @@ public class GUI {
 			if (!isGameOver) {
 				try {
 					Thread.sleep(Constants.AI_MOVE_MILLISECONDS);
-				} catch (InterruptedException e) {
-					e.printStackTrace();
+				} catch (InterruptedException ex) {
+					ex.printStackTrace();
 				}
 			}
 		}

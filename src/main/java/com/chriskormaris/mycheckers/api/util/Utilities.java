@@ -65,22 +65,6 @@ public class Utilities {
 	}
 
 
-	public static boolean checkEqualGameBoards(Checker[][] gameBoard, Checker[][] otherGameBoard) {
-		int n1 = gameBoard.length;
-		int n2 = gameBoard[0].length;
-
-		for (int i = 0; i < n1; i++) {
-			for (int j = 0; j < n2; j++) {
-				if (!(gameBoard[i][j].getAllegiance() == otherGameBoard[i][j].getAllegiance()
-						&& gameBoard[i][j].getCheckerChar() == otherGameBoard[i][j].getCheckerChar())) {
-					return false;
-				}
-			}
-		}
-		return true;
-	}
-
-
 	public static double getCheckerValue(Checker checker) {
 		double value = 0;
 		if (checker instanceof Piece) {

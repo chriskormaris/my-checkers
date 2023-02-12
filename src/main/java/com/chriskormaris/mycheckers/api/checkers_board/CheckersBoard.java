@@ -109,12 +109,7 @@ public class CheckersBoard {
 
 		this.lastMove = new Move(otherBoard.lastMove);
 
-		this.gameBoard = new Checker[numOfRows][numOfColumns];
-		for (int i = 0; i < numOfRows; i++) {
-			for (int j = 0; j < numOfColumns; j++) {
-				this.gameBoard[i][j] = otherBoard.getGameBoard()[i][j];
-			}
-		}
+		this.gameBoard = Utilities.copyGameBoard(otherBoard.getGameBoard());
 
 		this.player = otherBoard.whitePlays();
 

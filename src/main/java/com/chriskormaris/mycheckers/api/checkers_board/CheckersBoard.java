@@ -295,7 +295,6 @@ public class CheckersBoard {
 				} else if (checker.getAllegiance() == Allegiance.BLACK) {
 					this.lastCapturedCheckersValue -= Utilities.getCheckerValue(captureChecker);
 				}
-
 			}
 
 			this.gameBoard[rowStart][columnStart] = new EmptySquare();

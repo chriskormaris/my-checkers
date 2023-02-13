@@ -200,7 +200,7 @@ public class GUI {
 		JMenuItem exportToGifItem = new JMenuItem("Export to .gif");
 		JMenuItem settingsItem = new JMenuItem("Settings");
 		JMenuItem importStartingPositionItem = new JMenuItem("Import Starting Position");
-		JMenuItem exportStartingPositionItem = new JMenuItem("Export Starting Position to file");
+		JMenuItem exportCurrentPositionItem = new JMenuItem("Export Current Position to file");
 		saveCheckpointItem = new JMenuItem("Save Checkpoint");
 		loadCheckpointItem = new JMenuItem("Load Checkpoint");
 		JMenuItem exitItem = new JMenuItem("Exit");
@@ -235,7 +235,7 @@ public class GUI {
 					frame,
 					"Please input the position in the text field below:"
 							+ "                                                     ",
-					"Import Position",
+					"Import Starting Position",
 					QUESTION_MESSAGE,
 					null,
 					null,
@@ -248,24 +248,24 @@ public class GUI {
 			}
 		});
 
-		exportStartingPositionItem.addActionListener(e -> {
-			String exportedPositionFilename = (String) JOptionPane.showInputDialog(
+		exportCurrentPositionItem.addActionListener(e -> {
+			String exportedCurrentPositionFilename = (String) JOptionPane.showInputDialog(
 					frame,
 					"Please type the name of the export file:",
-					"Export Position",
+					"Export Current Position",
 					QUESTION_MESSAGE,
 					null,
 					null,
 					"exported_position.txt"
 			);
 
-			if (exportedPositionFilename != null) {
-				String startingPosition = PositionUtils.getPositionFromCheckersBoard(checkersBoard);
+			if (exportedCurrentPositionFilename != null) {
+				String currentPosition = PositionUtils.getPositionFromCheckersBoard(checkersBoard);
 
 				BufferedWriter bw = null;
 				try {
-					bw = new BufferedWriter(new FileWriter(exportedPositionFilename));
-					bw.write(startingPosition + "\n");
+					bw = new BufferedWriter(new FileWriter(exportedCurrentPositionFilename));
+					bw.write(currentPosition + "\n");
 				} catch (IOException ex) {
 					ex.printStackTrace();
 				} finally {
@@ -332,7 +332,7 @@ public class GUI {
 		fileMenu.add(exportToGifItem);
 		fileMenu.add(settingsItem);
 		fileMenu.add(importStartingPositionItem);
-		fileMenu.add(exportStartingPositionItem);
+		fileMenu.add(exportCurrentPositionItem);
 		fileMenu.add(saveCheckpointItem);
 		fileMenu.add(loadCheckpointItem);
 		fileMenu.add(exitItem);

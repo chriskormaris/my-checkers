@@ -199,8 +199,8 @@ public class GUI {
 		redoItem = new JMenuItem("Redo    Ctrl+Y");
 		JMenuItem exportToGifItem = new JMenuItem("Export to .gif");
 		JMenuItem settingsItem = new JMenuItem("Settings");
-		JMenuItem importPositionItem = new JMenuItem("Import Position");
-		JMenuItem exportPositionItem = new JMenuItem("Export Position to file");
+		JMenuItem importStartingPositionItem = new JMenuItem("Import Starting Position");
+		JMenuItem exportStartingPositionItem = new JMenuItem("Export Starting Position to file");
 		saveCheckpointItem = new JMenuItem("Save Checkpoint");
 		loadCheckpointItem = new JMenuItem("Load Checkpoint");
 		JMenuItem exitItem = new JMenuItem("Exit");
@@ -230,7 +230,7 @@ public class GUI {
 			settings.setVisible(true);
 		});
 
-		importPositionItem.addActionListener(e -> {
+		importStartingPositionItem.addActionListener(e -> {
 			String startingPosition = (String) JOptionPane.showInputDialog(
 					frame,
 					"Please input the position in the text field below:"
@@ -248,7 +248,7 @@ public class GUI {
 			}
 		});
 
-		exportPositionItem.addActionListener(e -> {
+		exportStartingPositionItem.addActionListener(e -> {
 			String exportedPositionFilename = (String) JOptionPane.showInputDialog(
 					frame,
 					"Please type the name of the export file:",
@@ -260,12 +260,12 @@ public class GUI {
 			);
 
 			if (exportedPositionFilename != null) {
-				String position = PositionUtils.getPositionFromCheckersBoard(checkersBoard);
+				String startingPosition = PositionUtils.getPositionFromCheckersBoard(checkersBoard);
 
 				BufferedWriter bw = null;
 				try {
 					bw = new BufferedWriter(new FileWriter(exportedPositionFilename));
-					bw.write(position + "\n");
+					bw.write(startingPosition + "\n");
 				} catch (IOException ex) {
 					ex.printStackTrace();
 				} finally {
@@ -331,8 +331,8 @@ public class GUI {
 		fileMenu.add(redoItem);
 		fileMenu.add(exportToGifItem);
 		fileMenu.add(settingsItem);
-		fileMenu.add(importPositionItem);
-		fileMenu.add(exportPositionItem);
+		fileMenu.add(importStartingPositionItem);
+		fileMenu.add(exportStartingPositionItem);
 		fileMenu.add(saveCheckpointItem);
 		fileMenu.add(loadCheckpointItem);
 		fileMenu.add(exitItem);
@@ -841,8 +841,7 @@ public class GUI {
 
 		initializeAI();
 
-		String checkersBoardPosition = PositionUtils.getPositionFromCheckersBoard(checkersBoard);
-		halfMoveCheckersBoardPositions.push(checkersBoardPosition);
+		halfMoveCheckersBoardPositions.push(PositionUtils.getPositionFromCheckersBoard(checkersBoard));
 
 		System.out.println();
 		System.out.println(checkersBoard);
@@ -1461,8 +1460,7 @@ public class GUI {
 		// System.out.println("white plays: " + checkersBoard.whitePlays());
 		aiMove(ai);
 
-		String checkersBoardPosition = PositionUtils.getPositionFromCheckersBoard(checkersBoard);
-		halfMoveCheckersBoardPositions.push(checkersBoardPosition);
+		halfMoveCheckersBoardPositions.push(PositionUtils.getPositionFromCheckersBoard(checkersBoard));
 
 		setTurnMessage();
 		setScoreMessage();
@@ -1599,8 +1597,7 @@ public class GUI {
 		checkersBoard.placeCheckersToStartingPositions(gameParameters.getNumOfCheckers());
 		redrawCheckersBoard();
 
-		String checkersBoardPosition = PositionUtils.getPositionFromCheckersBoard(checkersBoard);
-		halfMoveCheckersBoardPositions.push(checkersBoardPosition);
+		halfMoveCheckersBoardPositions.push(PositionUtils.getPositionFromCheckersBoard(checkersBoard));
 
 		setTurnMessage();
 	}
@@ -1613,8 +1610,7 @@ public class GUI {
 			}
 		}
 
-		String checkersBoardPosition = PositionUtils.getPositionFromCheckersBoard(checkersBoard);
-		halfMoveCheckersBoardPositions.push(checkersBoardPosition);
+		halfMoveCheckersBoardPositions.push(PositionUtils.getPositionFromCheckersBoard(checkersBoard));
 
 		setTurnMessage();
 	}
@@ -1634,8 +1630,7 @@ public class GUI {
 			}
 		}
 
-		String checkersBoardPosition = PositionUtils.getPositionFromCheckersBoard(checkersBoard);
-		halfMoveCheckersBoardPositions.push(checkersBoardPosition);
+		halfMoveCheckersBoardPositions.push(PositionUtils.getPositionFromCheckersBoard(checkersBoard));
 
 		setTurnMessage();
 	}

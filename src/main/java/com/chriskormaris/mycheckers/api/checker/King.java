@@ -173,11 +173,10 @@ public class King extends Checker {
 				return;
 			}
 
-			if (this.getAllegiance() != currentChecker.getAllegiance()
-					&& currentChecker.getAllegiance() != Allegiance.EMPTY) {
-				capturePositions.add(newPosition);
-			} else if (currentChecker.getAllegiance() == Allegiance.EMPTY) {
+			if (currentChecker.getAllegiance() == Allegiance.EMPTY) {
 				mergedNextPositions.put(newPosition, new HashSet<>(capturePositions));
+			} else {
+				capturePositions.add(newPosition);
 			}
 			counter++;
 		}

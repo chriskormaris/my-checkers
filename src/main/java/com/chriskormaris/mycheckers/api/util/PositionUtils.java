@@ -4,11 +4,13 @@ import com.chriskormaris.mycheckers.api.checker.Checker;
 import com.chriskormaris.mycheckers.api.checker.EmptySquare;
 import com.chriskormaris.mycheckers.api.checkers_board.CheckersBoard;
 import com.chriskormaris.mycheckers.api.exception.InvalidPositionException;
+import lombok.experimental.UtilityClass;
 
+@UtilityClass
 public class PositionUtils {
 
 
-	public static CheckersBoard getCheckersBoardFromPosition(String position) throws InvalidPositionException {
+	public CheckersBoard getCheckersBoardFromPosition(String position) throws InvalidPositionException {
 		CheckersBoard checkersBoard = new CheckersBoard();
 
 		position = position.trim();
@@ -54,7 +56,7 @@ public class PositionUtils {
 	}
 
 
-	public static Checker[][] createGameBoard(CheckersBoard checkersBoard, String startingCheckers) {
+	public Checker[][] createGameBoard(CheckersBoard checkersBoard, String startingCheckers) {
 		Checker[][] gameBoard = new Checker[checkersBoard.getNumOfRows()][checkersBoard.getNumOfColumns()];
 		for (int i = 0; i < checkersBoard.getNumOfRows(); i++) {
 			for (int j = 0; j < checkersBoard.getNumOfColumns(); j++) {
@@ -93,7 +95,7 @@ public class PositionUtils {
 	}
 
 
-	public static String getPositionFromCheckersBoard(CheckersBoard checkersBoard) {
+	public String getPositionFromCheckersBoard(CheckersBoard checkersBoard) {
 		StringBuilder position = new StringBuilder();
 
 		/* Step 1: Append the checkers gameBoard checkers positions */
@@ -142,7 +144,7 @@ public class PositionUtils {
 
 
 	// Returns the position, but without the half-move clock and the full-move number.
-	public static String skipCounters(String fenPosition) {
+	public String skipCounters(String fenPosition) {
 		String[] fenPositionParts = fenPosition.split(" ");
 		StringBuilder formattedFenPosition = new StringBuilder();
 		for (int i = 0; i < fenPositionParts.length; i++) {

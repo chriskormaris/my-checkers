@@ -1,5 +1,9 @@
 package com.chriskormaris.mycheckers.api.util;
 
+import lombok.AccessLevel;
+import lombok.RequiredArgsConstructor;
+
+@RequiredArgsConstructor(access = AccessLevel.PRIVATE)
 public class Constants {
 
 	/* the default number of rows, (this may not always be 8) */
@@ -59,8 +63,5 @@ public class Constants {
 	// public static final double ATTACK_MULTIPLIER = 1;
 
 	public static final double WIN_VALUE = Integer.MAX_VALUE;
-
-	private Constants() {
-	}  // Prevents instantiation.
 
 }

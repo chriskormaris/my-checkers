@@ -4,6 +4,8 @@ import com.chriskormaris.mycheckers.api.checkers_board.CheckersBoard;
 import com.chriskormaris.mycheckers.api.enumeration.Allegiance;
 import com.chriskormaris.mycheckers.api.util.Constants;
 import com.chriskormaris.mycheckers.api.util.Utilities;
+import lombok.Getter;
+import lombok.Setter;
 
 import java.util.Collections;
 import java.util.HashSet;
@@ -11,33 +13,23 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
+@Getter
+@Setter
 public abstract class Checker {
 
 	// 3 enumerations: WHITE, BLACK, EMPTY
 	private Allegiance allegiance;
 
 	// A capital letter if the allegiance is White,
-	// a small letter if the allegiance is Black.
+	// a small letter if the allegiance is Black,
+	// '-' if the allegiance is Empty.
 	private char checkerChar;
-
-	public Checker() {
-
-	}
 
 	public Checker(Allegiance allegiance) {
 		this.allegiance = allegiance;
 		this.checkerChar = Utilities.getCheckerChar(this);
 	}
 
-	public Allegiance getAllegiance() {
-		return allegiance;
-	}
-
-	public void setAllegiance(Allegiance allegiance) {
-		this.allegiance = allegiance;
-	}
-
-	// Capital for White, small for Black, '-' for Empty.
 	public char getCheckerChar() {
 		return checkerChar;
 	}

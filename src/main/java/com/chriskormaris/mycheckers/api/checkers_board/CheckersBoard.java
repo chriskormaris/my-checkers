@@ -8,6 +8,8 @@ import com.chriskormaris.mycheckers.api.enumeration.Allegiance;
 import com.chriskormaris.mycheckers.api.enumeration.GameResult;
 import com.chriskormaris.mycheckers.api.util.Constants;
 import com.chriskormaris.mycheckers.api.util.Utilities;
+import lombok.Getter;
+import lombok.Setter;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -17,6 +19,8 @@ import java.util.Map;
 import java.util.Set;
 
 
+@Getter
+@Setter
 public class CheckersBoard {
 
 	private int numOfRows;
@@ -106,6 +110,7 @@ public class CheckersBoard {
 	public CheckersBoard(CheckersBoard otherBoard) {
 		this.numOfRows = otherBoard.getNumOfRows();
 		this.numOfColumns = otherBoard.getNumOfColumns();
+		this.numOfCheckers = otherBoard.getNumOfCheckers();
 
 		this.lastMove = new Move(otherBoard.lastMove);
 
@@ -282,8 +287,7 @@ public class CheckersBoard {
 		// Allow only valid moves, for all the checkers.
 		// Move only if the square is empty or the square contains an opponent checker.
 		// Also allow promotion moves.
-		if (endSquare instanceof EmptySquare ||
-				checker.getAllegiance() != endSquare.getAllegiance()) {
+		if (endSquare instanceof EmptySquare || checker.getAllegiance() != endSquare.getAllegiance()) {
 
 			for (String capturePosition : getLastMove().getCapturePositions()) {
 				int captureRow = getRowFromPosition(capturePosition);
@@ -455,6 +459,7 @@ public class CheckersBoard {
 
 	}
 
+	@SuppressWarnings("unused")
 	private int countLegalMovesFromRowCol(int row, int column, boolean player, boolean captureMoveExists) {
 
 		int counter = 0;
@@ -561,8 +566,8 @@ public class CheckersBoard {
 		return whiteScore - blackScore;
 	}
 
-	@SuppressWarnings("unused")
 	// Might be used to determine if we are in a late game state.
+	@SuppressWarnings("unused")
 	private int getPlayerNumOfCheckersLeft(boolean player) {
 		int numOfCheckers = 0;
 		for (int i = 0; i < numOfRows; i++) {
@@ -575,6 +580,7 @@ public class CheckersBoard {
 		return numOfCheckers;
 	}
 
+	@SuppressWarnings("unused")
 	private boolean isKingLost(Allegiance playerAllegiance) {
 		int n1 = this.gameBoard.length;
 		int n2 = this.gameBoard[0].length;
@@ -602,6 +608,7 @@ public class CheckersBoard {
 		return gameResult != GameResult.NONE;
 	}
 
+	@SuppressWarnings("unused")
 	public void emptyTheCheckerBoard() {
 		for (int i = 0; i < numOfRows; i++) {
 			for (int j = 0; j < numOfColumns; j++) {
@@ -614,6 +621,7 @@ public class CheckersBoard {
 	// If the number of empty squares before the HalfMove,
 	// is the same as the number of empty squares after the HalfMove,
 	// the halfMoveClock increments by 1.
+	@SuppressWarnings("unused")
 	public int countNumberOfEmptySquares() {
 		int numEmptySquares = 0;
 		for (int i = 0; i < numOfRows; i++) {
@@ -736,53 +744,6 @@ public class CheckersBoard {
 		return isBlackWin;
 	}
 
-	public int getNumOfRows() {
-		return numOfRows;
-	}
-
-	public void setNumOfRows(int numOfRows) {
-		this.numOfRows = numOfRows;
-	}
-
-	public int getNumOfColumns() {
-		return numOfColumns;
-	}
-
-	public void setNumOfColumns(int numOfColumns) {
-		this.numOfColumns = numOfColumns;
-	}
-
-	public int getNumOfCheckers() {
-		return numOfCheckers;
-	}
-
-	public void setNumOfCheckers(int numOfCheckers) {
-		this.numOfCheckers = numOfCheckers;
-	}
-
-	public Move getLastMove() {
-		return lastMove;
-	}
-
-	public void setLastMove(Move lastMove) {
-		this.lastMove.setPositions(lastMove.getPositions());
-		this.lastMove.setCapturePositions(lastMove.getCapturePositions());
-		this.lastMove.setValue(lastMove.getValue());
-	}
-
-	public Checker[][] getGameBoard() {
-		return gameBoard;
-	}
-
-	public void setGameBoard(Checker[][] gameBoard) {
-		int n1 = gameBoard.length;
-		int n2 = gameBoard[0].length;
-		this.gameBoard = new Checker[n1][n2];
-		for (int i = 0; i < n1; i++) {
-			System.arraycopy(gameBoard[i], 0, this.gameBoard[i], 0, n2);
-		}
-	}
-
 	public boolean whitePlays() {
 		return (this.player);
 	}
@@ -791,92 +752,12 @@ public class CheckersBoard {
 		return (!this.player);
 	}
 
-	public boolean getPlayer() {
-		return player;
-	}
-
 	public boolean getNextPlayer() {
 		return !player;
 	}
 
-	public void setPlayer(boolean player) {
-		this.player = player;
-	}
-
-	public int getHalfMoveNumber() {
-		return halfMoveNumber;
-	}
-
-	public void setHalfMoveNumber(int halfMoveNumber) {
-		this.halfMoveNumber = halfMoveNumber;
-	}
-
-	public GameResult getGameResult() {
-		return gameResult;
-	}
-
-	public void setGameResult(GameResult gameResult) {
-		this.gameResult = gameResult;
-	}
-
-	public int getHalfMoveClock() {
-		return halfMoveClock;
-	}
-
-	public void setHalfMoveClock(int halfMoveClock) {
-		this.halfMoveClock = halfMoveClock;
-	}
-
 	public boolean checkForNoCheckerCaptureDraw() {
 		return this.halfMoveClock >= Constants.NO_CAPTURE_DRAW_HALF_MOVES_LIMIT;
-	}
-
-	public int getWhiteCapturedCheckersCounter() {
-		return whiteCapturedCheckersCounter;
-	}
-
-	public void incrementWhiteCapturedCheckersCounter() {
-		this.whiteCapturedCheckersCounter++;
-	}
-
-	public int getBlackCapturedCheckersCounter() {
-		return blackCapturedCheckersCounter;
-	}
-
-	public void incrementBlackCapturedCheckersCounter() {
-		this.blackCapturedCheckersCounter++;
-	}
-
-	public int getScore() {
-		return score;
-	}
-
-	public void setScore(int score) {
-		this.score = score;
-	}
-
-	public double getLastCapturedCheckersValue() {
-		return lastCapturedCheckersValue;
-	}
-
-	public void setLastCapturedCheckersValue(int lastCapturedCheckersValue) {
-		this.lastCapturedCheckersValue = lastCapturedCheckersValue;
-	}
-
-	public Set<String> getPositionsToRemove() {
-		return positionsToRemove;
-	}
-
-	public void setPositionsToRemove(Set<String> positionsToRemove) {
-		this.positionsToRemove = new HashSet<>(positionsToRemove);
-	}
-
-	public Map<String, Checker> getCheckersToPlace() {
-		return checkersToPlace;
-	}
-
-	public void setCheckersToPlace(Map<String, Checker> checkersToPlace) {
-		this.checkersToPlace = new HashMap<>(checkersToPlace);
 	}
 
 	public String getPositionByRowCol(int row, int column) {

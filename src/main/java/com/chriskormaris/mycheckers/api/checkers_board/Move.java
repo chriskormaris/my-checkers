@@ -1,5 +1,8 @@
 package com.chriskormaris.mycheckers.api.checkers_board;
 
+import lombok.Getter;
+import lombok.Setter;
+
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
@@ -9,6 +12,8 @@ import java.util.Set;
  * Every produced child corresponds to a move,
  * and we need to keep the moves as well as the states.
  */
+@Getter
+@Setter
 public class Move {
 
 	private double value;
@@ -78,26 +83,6 @@ public class Move {
 			this.capturePositions = new HashSet<>();
 		}
 		this.value = otherMove.value;
-	}
-
-	public double getValue() {
-		return value;
-	}
-
-	public void setValue(double value) {
-		this.value = value;
-	}
-
-	public List<String> getPositions() {
-		return positions;
-	}
-
-	public void setPositions(List<String> positions) {
-		this.positions = positions;
-	}
-
-	public Set<String> getCapturePositions() {
-		return capturePositions;
 	}
 
 	public void setCapturePositions(Set<String> capturePositions) {

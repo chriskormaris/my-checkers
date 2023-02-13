@@ -5,9 +5,15 @@ import com.chriskormaris.mycheckers.api.enumeration.Allegiance;
 import com.chriskormaris.mycheckers.api.enumeration.GameMode;
 import com.chriskormaris.mycheckers.api.util.Constants;
 import com.chriskormaris.mycheckers.gui.enumeration.GuiStyle;
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+import lombok.Setter;
 
 import java.awt.*;
 
+@Getter
+@Setter
+@AllArgsConstructor
 public class GameParameters {
 
 	private GuiStyle guiStyle;
@@ -85,129 +91,5 @@ public class GameParameters {
 		this.numOfRowsAndColumns = otherGameParameters.getNumOfRowsAndColumns();
 	}
 
-
-	public GameParameters(
-			GuiStyle guiStyle,
-			boolean enableSounds,
-			Allegiance humanPlayerAllegiance,
-			GameMode gameMode,
-			AiType ai1Type,
-			AiType ai2Type,
-			int maxDepth1,
-			int maxDepth2,
-			Color whiteSquareColor,
-			Color blackSquareColor,
-			int numOfCheckers,
-			int numOfRows
-	) {
-		this.guiStyle = guiStyle;
-		this.enableSounds = enableSounds;
-		this.humanPlayerAllegiance = humanPlayerAllegiance;
-		this.gameMode = gameMode;
-		this.ai1Type = ai1Type;
-		this.ai2Type = ai2Type;
-		this.ai1MaxDepth = maxDepth1;
-		this.ai2MaxDepth = maxDepth2;
-		this.whiteSquareColor = whiteSquareColor;
-		this.blackSquareColor = blackSquareColor;
-		this.numOfCheckers = numOfCheckers;
-		this.numOfRowsAndColumns = numOfRows;
-	}
-
-	public GuiStyle getGuiStyle() {
-		return guiStyle;
-	}
-
-	public void setGuiStyle(GuiStyle guiStyle) {
-		this.guiStyle = guiStyle;
-	}
-
-	public boolean isEnableSounds() {
-		return enableSounds;
-	}
-
-	public void setEnableSounds(boolean enableSounds) {
-		this.enableSounds = enableSounds;
-	}
-
-	public Allegiance getHumanPlayerAllegiance() {
-		return humanPlayerAllegiance;
-	}
-
-	public void setHumanPlayerAllegiance(Allegiance humanPlayerAllegiance) {
-		this.humanPlayerAllegiance = humanPlayerAllegiance;
-	}
-
-	public GameMode getGameMode() {
-		return gameMode;
-	}
-
-	public void setGameMode(GameMode gameMode) {
-		this.gameMode = gameMode;
-	}
-
-	public AiType getAi1Type() {
-		return ai1Type;
-	}
-
-	public void setAi1Type(AiType ai1Type) {
-		this.ai1Type = ai1Type;
-	}
-
-	public AiType getAi2Type() {
-		return ai2Type;
-	}
-
-	public void setAi2Type(AiType ai2Type) {
-		this.ai2Type = ai1Type;
-	}
-
-	public int getAi1MaxDepth() {
-		return ai1MaxDepth;
-	}
-
-	public void setAi1MaxDepth(int ai1MaxDepth) {
-		this.ai1MaxDepth = ai1MaxDepth;
-	}
-
-	public int getAi2MaxDepth() {
-		return ai2MaxDepth;
-	}
-
-	public void setAi2MaxDepth(int ai2MaxDepth) {
-		this.ai2MaxDepth = ai2MaxDepth;
-	}
-
-	public Color getWhiteSquareColor() {
-		return whiteSquareColor;
-	}
-
-	public void setWhiteSquareColor(Color whiteSquareColor) {
-		this.whiteSquareColor = whiteSquareColor;
-	}
-
-	public Color getBlackSquareColor() {
-		return blackSquareColor;
-	}
-
-	public void setBlackSquareColor(Color blackSquareColor) {
-		this.blackSquareColor = blackSquareColor;
-	}
-
-	public int getNumOfCheckers() {
-		return numOfCheckers;
-	}
-
-	public void setNumOfCheckers(int numOfCheckers) {
-		this.numOfCheckers = numOfCheckers;
-	}
-
-	public int getNumOfRowsAndColumns() {
-		return numOfRowsAndColumns;
-	}
-
-	public void setNumOfRowsAndColumns(int numOfRowsAndColumns) {
-		this.numOfRowsAndColumns = numOfRowsAndColumns;
-	}
 
 }

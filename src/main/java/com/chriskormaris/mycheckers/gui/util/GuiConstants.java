@@ -1,12 +1,16 @@
 package com.chriskormaris.mycheckers.gui.util;
 
+import lombok.AccessLevel;
+import lombok.RequiredArgsConstructor;
+
 import java.awt.*;
 
+@RequiredArgsConstructor(access = AccessLevel.PRIVATE)
 public class GuiConstants {
 
 	public static final String TITLE = "My Checkers Game";
 
-	public static final String VERSION = "3.6.2";
+	public static final String VERSION = "3.6.3";
 
 	public static final String FIRST_TURN_TEXT = "Turn: 1. White plays first.";
 	public static final String ZERO_SCORE_TEXT = "Score: 0";
@@ -49,8 +53,5 @@ public class GuiConstants {
 					+ "  2) The \"King\" can move diagonally any number of squares. It is the strongest checker in the game.\n"
 					+ "\nIf a player has at least one capture move to make, he must make it and he can't make a no capture move that turn.\n"
 					+ "If there are two checkers next to each other in the same diagonal, another checker can't jump over them and thus, it can't make a capture move.";
-
-	private GuiConstants() {
-	}  // Prevents instantiation.
 
 }

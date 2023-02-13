@@ -3,11 +3,15 @@ package com.chriskormaris.mycheckers.api.ai;
 import com.chriskormaris.mycheckers.api.checkers_board.CheckersBoard;
 import com.chriskormaris.mycheckers.api.checkers_board.Move;
 import com.chriskormaris.mycheckers.api.util.Constants;
+import lombok.Getter;
+import lombok.Setter;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
 
+@Getter
+@Setter
 public class MinimaxAlphaBetaPruningAI extends AI {
 
 	// Variable that holds the maximum depth the MinimaxAi algorithm will reach for this player.
@@ -20,14 +24,6 @@ public class MinimaxAlphaBetaPruningAI extends AI {
 
 	public MinimaxAlphaBetaPruningAI(int maxDepth, boolean aiPlayer) {
 		super(aiPlayer);
-		this.maxDepth = maxDepth;
-	}
-
-	public int getMaxDepth() {
-		return maxDepth;
-	}
-
-	public void setMaxDepth(int maxDepth) {
 		this.maxDepth = maxDepth;
 	}
 

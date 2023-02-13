@@ -231,7 +231,7 @@ public class GUI {
 		});
 
 		importPositionItem.addActionListener(e -> {
-			String position = (String) JOptionPane.showInputDialog(
+			String startingPosition = (String) JOptionPane.showInputDialog(
 					frame,
 					"Please input the position in the text field below:"
 							+ "                                                     ",
@@ -242,10 +242,9 @@ public class GUI {
 					Constants.DEFAULT_STARTING_POSITION
 			);
 
-			if (position != null) {
+			if (startingPosition != null) {
 				// gameParameters.numOfRows = Constants.DEFAULT_NUM_OF_ROWS;
-				startNewGame();
-				placeCheckersToCheckersBoard(position);
+				startNewGame(startingPosition);
 			}
 		});
 
@@ -291,8 +290,7 @@ public class GUI {
 
 		loadCheckpointItem.addActionListener(e -> {
 			if (savedStartingPosition != null) {
-				startNewGame();
-				placeCheckersToCheckersBoard(savedStartingPosition);
+				startNewGame(savedStartingPosition);
 			}
 		});
 
@@ -801,6 +799,10 @@ public class GUI {
 	}
 
 	public static void startNewGame() {
+		startNewGame(Constants.DEFAULT_STARTING_POSITION);
+	}
+
+	public static void startNewGame(String startingPosition) {
 		System.out.println("Starting new game!");
 
 		gameParameters = new GameParameters(newGameParameters);
@@ -831,9 +833,13 @@ public class GUI {
 
 		restoreDefaultValues();
 
-		initializeAI();
+		if (startingPosition.equals(Constants.DEFAULT_STARTING_POSITION)) {
+			redrawCheckersBoard();
+		} else {
+			placeCheckersToCheckersBoard(startingPosition);
+		}
 
-		redrawCheckersBoard();
+		initializeAI();
 
 		String checkersBoardPosition = PositionUtils.getPositionFromCheckersBoard(checkersBoard);
 		halfMoveCheckersBoardPositions.push(checkersBoardPosition);

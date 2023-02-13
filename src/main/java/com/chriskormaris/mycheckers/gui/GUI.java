@@ -1320,7 +1320,6 @@ public class GUI {
 
 	// We are comparing Checkers positions, but without checking the half-move clock and the full-move number.
 	public static boolean checkForThreefoldRepetitionDraw() {
-
 		if (!halfMoveCheckersBoardPositions.isEmpty()) {
 			int N = halfMoveCheckersBoardPositions.size();
 			String lastHalfMoveCheckersBoardPosition = halfMoveCheckersBoardPositions.get(N - 1);

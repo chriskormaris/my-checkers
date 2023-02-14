@@ -3,28 +3,19 @@ package com.chriskormaris.mycheckers.api.ai;
 import com.chriskormaris.mycheckers.api.checkers_board.CheckersBoard;
 import com.chriskormaris.mycheckers.api.checkers_board.Move;
 import com.chriskormaris.mycheckers.api.util.Constants;
-import lombok.Getter;
-import lombok.Setter;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
 
-@Getter
-@Setter
-public class MinimaxAlphaBetaPruningAI extends AI {
-
-	// Variable that holds the maximum depth the MinimaxAi algorithm will reach for this player.
-	private int maxDepth;
+public class MinimaxAlphaBetaPruningAI extends MinimaxAI {
 
 	public MinimaxAlphaBetaPruningAI() {
-		super(Constants.BLACK);
-		maxDepth = 2;
+		super(2, Constants.BLACK);
 	}
 
 	public MinimaxAlphaBetaPruningAI(int maxDepth, boolean aiPlayer) {
-		super(aiPlayer);
-		this.maxDepth = maxDepth;
+		super(maxDepth, aiPlayer);
 	}
 
 	@Override
@@ -48,7 +39,7 @@ public class MinimaxAlphaBetaPruningAI extends AI {
 		/* If MAX is called on a state that is terminal or after a maximum depth is reached,
 		 * then a heuristic is calculated on the state and the move returned.
 		 */
-		if ((checkersBoard.checkForTerminalState()) || (depth == maxDepth)) {
+		if ((checkersBoard.checkForTerminalState()) || (depth == super.getMaxDepth())) {
 			// System.out.println("max, depth: " + depth + ", lastMove -> " + checkerBoard.getLastMove());
 			return new Move(checkersBoard.getLastMove());
 		}
@@ -96,7 +87,7 @@ public class MinimaxAlphaBetaPruningAI extends AI {
 	private Move minAlphaBeta(CheckersBoard checkersBoard, int depth, double a, double b) {
 		Random r = new Random();
 
-		if ((checkersBoard.checkForTerminalState()) || (depth == maxDepth)) {
+		if ((checkersBoard.checkForTerminalState()) || (depth == super.getMaxDepth())) {
 			// System.out.println("min, depth: " + depth + ", lastMove -> " + checkerBoard.getLastMove());
 			return new Move(checkersBoard.getLastMove());
 		}

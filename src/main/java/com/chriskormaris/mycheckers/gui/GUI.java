@@ -1407,12 +1407,13 @@ public class GUI {
 		disableCheckersBoardButtons();
 
 		AI ai1;
-		AI ai2;
 		if (gameParameters.getAi1Type() == AiType.MINIMAX_AI) {
 			ai1 = new MinimaxAI(gameParameters.getAi1MaxDepth(), Constants.WHITE);
 		} else {
 			ai1 = new RandomChoiceAI(Constants.WHITE);
 		}
+
+		AI ai2;
 		if (gameParameters.getAi2Type() == AiType.MINIMAX_AI) {
 			ai2 = new MinimaxAlphaBetaPruningAI(gameParameters.getAi2MaxDepth(), Constants.BLACK);
 		} else {

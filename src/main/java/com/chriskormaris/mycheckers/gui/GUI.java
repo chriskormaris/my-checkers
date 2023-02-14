@@ -1699,7 +1699,7 @@ public class GUI {
 	}
 
 	public static void main(String[] args) {
-		GUI.create(TITLE);
+		create(TITLE);
 
 		placeCheckersToStartingPositions();
 

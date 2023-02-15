@@ -1,28 +1,29 @@
 package com.chriskormaris.mycheckers.gui.util;
 
 import com.chriskormaris.mycheckers.api.util.Utilities;
-import lombok.experimental.UtilityClass;
+import lombok.AccessLevel;
+import lombok.RequiredArgsConstructor;
 
 import javax.sound.sampled.AudioInputStream;
 import javax.sound.sampled.AudioSystem;
 import javax.sound.sampled.Clip;
 import java.net.URL;
 
-@UtilityClass
-public class SoundUtils {
+@RequiredArgsConstructor(access = AccessLevel.PRIVATE)
+public final class SoundUtils {
 
-	private final String CHECKER_MOVE_SOUND = "checker_move.wav";
-	private final String WIN_SOUND = "win.wav";
+	private static final String CHECKER_MOVE_SOUND = "checker_move.wav";
+	private static final String WIN_SOUND = "win.wav";
 
-	public void playMoveSound() {
+	public static void playMoveSound() {
 		playSound(CHECKER_MOVE_SOUND);
 	}
 
-	public void playWinSound() {
+	public static void playWinSound() {
 		playSound(WIN_SOUND);
 	}
 
-	private synchronized void playSound(final String path) {
+	private static synchronized void playSound(final String path) {
 		try {
 			URL defaultSound = Utilities.class.getResource("/sounds/" + path);
 

@@ -5,17 +5,18 @@ import com.chriskormaris.mycheckers.api.checker.EmptySquare;
 import com.chriskormaris.mycheckers.api.checker.King;
 import com.chriskormaris.mycheckers.api.checker.Piece;
 import com.chriskormaris.mycheckers.api.enumeration.Allegiance;
-import lombok.experimental.UtilityClass;
+import lombok.AccessLevel;
+import lombok.RequiredArgsConstructor;
 
 import java.util.ArrayList;
 import java.util.List;
 
 
-@UtilityClass
-public class Utilities {
+@RequiredArgsConstructor(access = AccessLevel.PRIVATE)
+public final class Utilities {
 
 
-	public Checker getChecker(char checkerChar) {
+	public static Checker getChecker(char checkerChar) {
 		if (checkerChar == Constants.WHITE_PIECE) {
 			return new Piece(Allegiance.WHITE);
 		} else if (checkerChar == Constants.WHITE_KING) {
@@ -32,7 +33,7 @@ public class Utilities {
 	}
 
 
-	public char getCheckerChar(Checker checker) {
+	public static char getCheckerChar(Checker checker) {
 		if (checker.getAllegiance() == Allegiance.WHITE) {
 			if (checker instanceof Piece) {
 				return Constants.WHITE_PIECE;
@@ -53,7 +54,7 @@ public class Utilities {
 	}
 
 
-	public Checker[][] copyGameBoard(Checker[][] otherGameBoard) {
+	public static Checker[][] copyGameBoard(Checker[][] otherGameBoard) {
 		int n1 = otherGameBoard.length;
 		int n2 = otherGameBoard[0].length;
 
@@ -67,7 +68,7 @@ public class Utilities {
 	}
 
 
-	public double getCheckerValue(Checker checker) {
+	public static double getCheckerValue(Checker checker) {
 		double value = 0;
 		if (checker instanceof Piece) {
 			value = Constants.PIECE_VALUE;
@@ -77,7 +78,7 @@ public class Utilities {
 		return value;
 	}
 
-	public List<Integer> intRange(int startInclusive, int endExclusive) {
+	public static List<Integer> intRange(int startInclusive, int endExclusive) {
 		List<Integer> integerRangeList = new ArrayList<>();
 		for (int i = startInclusive; i < endExclusive; i++) {
 			integerRangeList.add(i);

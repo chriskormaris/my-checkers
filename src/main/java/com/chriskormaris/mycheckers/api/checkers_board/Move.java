@@ -2,6 +2,7 @@ package com.chriskormaris.mycheckers.api.checkers_board;
 
 import lombok.Getter;
 import lombok.Setter;
+import lombok.ToString;
 
 import java.util.ArrayList;
 import java.util.HashSet;
@@ -14,6 +15,7 @@ import java.util.Set;
  */
 @Getter
 @Setter
+@ToString
 public class Move {
 
 	private double value;
@@ -83,12 +85,6 @@ public class Move {
 			this.capturePositions = new HashSet<>();
 		}
 		this.value = otherMove.value;
-	}
-
-	@Override
-	public String toString() {
-		return "startingPosition: " + positions.get(0) + ", endingPosition: " + positions.get(1)
-				+ ", capturePositions: " + capturePositions + ", value: " + value;
 	}
 
 }

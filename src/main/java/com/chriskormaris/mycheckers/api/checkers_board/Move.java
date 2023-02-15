@@ -85,10 +85,6 @@ public class Move {
 		this.value = otherMove.value;
 	}
 
-	public void setCapturePositions(Set<String> capturePositions) {
-		this.capturePositions = new HashSet<>(capturePositions);
-	}
-
 	@Override
 	public String toString() {
 		return "startingPosition: " + positions.get(0) + ", endingPosition: " + positions.get(1)

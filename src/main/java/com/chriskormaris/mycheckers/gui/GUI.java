@@ -15,9 +15,9 @@ import com.chriskormaris.mycheckers.api.enumeration.AiType;
 import com.chriskormaris.mycheckers.api.enumeration.Allegiance;
 import com.chriskormaris.mycheckers.api.enumeration.GameMode;
 import com.chriskormaris.mycheckers.api.enumeration.GameResult;
-import com.chriskormaris.mycheckers.api.exception.InvalidPositionException;
+import com.chriskormaris.mycheckers.api.exception.InvalidFenPositionException;
 import com.chriskormaris.mycheckers.api.util.Constants;
-import com.chriskormaris.mycheckers.api.util.PositionUtils;
+import com.chriskormaris.mycheckers.api.util.FenUtils;
 import com.chriskormaris.mycheckers.gui.enumeration.GuiStyle;
 import com.chriskormaris.mycheckers.gui.util.GameParameters;
 import com.chriskormaris.mycheckers.gui.util.GuiConstants;
@@ -91,7 +91,8 @@ public final class GUI {
 	// of the JButton array "checkersBoardButtons".
 	public static CheckersBoard checkersBoard;
 
-	private static String savedStartingPosition;
+	private static String savedFenPosition;
+
 	private static String startingPosition;
 	private static String endingPosition;
 
@@ -114,8 +115,8 @@ public final class GUI {
 	private static boolean isGameOver;
 
 	// These stacks of "String" objects are used to check for a threefold repetition of a Checker gameBoard position.
-	private static Stack<String> undoHalfMoveCheckersBoardPositions;
-	private static Stack<String> redoHalfMoveCheckersBoardPositions;
+	private static Stack<String> undoHalfMoveFenPositions;
+	private static Stack<String> redoHalfMoveFenPositions;
 
 	private static Map<String, Set<String>> nextAndCapturePositions;
 
@@ -155,8 +156,8 @@ public final class GUI {
 		hintPositions = new HashSet<>();
 		buttonsEnabled = true;
 
-		undoHalfMoveCheckersBoardPositions = new Stack<>();
-		redoHalfMoveCheckersBoardPositions = new Stack<>();
+		undoHalfMoveFenPositions = new Stack<>();
+		redoHalfMoveFenPositions = new Stack<>();
 
 		nextAndCapturePositions = new HashMap<>();
 
@@ -201,8 +202,8 @@ public final class GUI {
 		redoItem = new JMenuItem("Redo    Ctrl+Y");
 		JMenuItem exportToGifItem = new JMenuItem("Export to .gif");
 		JMenuItem settingsItem = new JMenuItem("Settings");
-		JMenuItem importStartingPositionItem = new JMenuItem("Import Starting Position");
-		JMenuItem exportCurrentPositionItem = new JMenuItem("Export Current Position to file");
+		JMenuItem importStartingFenPositionItem = new JMenuItem("Import starting FEN position");
+		JMenuItem exportFenPositionItem = new JMenuItem("Export FEN position to file");
 		saveCheckpointItem = new JMenuItem("Save Checkpoint");
 		loadCheckpointItem = new JMenuItem("Load Checkpoint");
 		JMenuItem exitItem = new JMenuItem("Exit");
@@ -232,41 +233,41 @@ public final class GUI {
 			settings.setVisible(true);
 		});
 
-		importStartingPositionItem.addActionListener(e -> {
-			String startingPosition = (String) JOptionPane.showInputDialog(
+		importStartingFenPositionItem.addActionListener(e -> {
+			String fenPosition = (String) JOptionPane.showInputDialog(
 					frame,
-					"Please input the position in the text field below:"
+					"Please input the starting \"FEN\" position in the text field below:"
 							+ "                                                     ",
-					"Import Starting Position",
+					"Import starting FEN position",
 					QUESTION_MESSAGE,
 					null,
 					null,
 					Constants.DEFAULT_STARTING_POSITION
 			);
 
-			if (startingPosition != null) {
+			if (fenPosition != null) {
 				// gameParameters.numOfRows = Constants.DEFAULT_NUM_OF_ROWS;
-				startNewGame(startingPosition);
+				startNewGame(fenPosition);
 			}
 		});
 
-		exportCurrentPositionItem.addActionListener(e -> {
-			String exportedCurrentPositionFilename = (String) JOptionPane.showInputDialog(
+		exportFenPositionItem.addActionListener(e -> {
+			String exportedFenPositionsFilename = (String) JOptionPane.showInputDialog(
 					frame,
 					"Please type the name of the export file:",
-					"Export Current Position",
+					"Export FEN Position",
 					QUESTION_MESSAGE,
 					null,
 					null,
-					"exported_position.txt"
+					"exported_FEN_position.txt"
 			);
 
-			if (exportedCurrentPositionFilename != null) {
-				String currentPosition = PositionUtils.getPositionFromCheckersBoard(checkersBoard);
+			if (exportedFenPositionsFilename != null) {
+				String currentPosition = FenUtils.getFenPositionFromCheckersBoard(checkersBoard);
 
 				BufferedWriter bw = null;
 				try {
-					bw = new BufferedWriter(new FileWriter(exportedCurrentPositionFilename));
+					bw = new BufferedWriter(new FileWriter(exportedFenPositionsFilename));
 					bw.write(currentPosition + "\n");
 				} catch (IOException ex) {
 					ex.printStackTrace();
@@ -285,14 +286,14 @@ public final class GUI {
 
 		saveCheckpointItem.addActionListener(e -> {
 			if (!checkersBoard.isTerminalState()) {
-				savedStartingPosition = PositionUtils.getPositionFromCheckersBoard(checkersBoard);
+				savedFenPosition = FenUtils.getFenPositionFromCheckersBoard(checkersBoard);
 				loadCheckpointItem.setEnabled(true);
 			}
 		});
 
 		loadCheckpointItem.addActionListener(e -> {
-			if (savedStartingPosition != null) {
-				startNewGame(savedStartingPosition);
+			if (savedFenPosition != null) {
+				startNewGame(savedFenPosition);
 			}
 		});
 
@@ -333,8 +334,8 @@ public final class GUI {
 		fileMenu.add(redoItem);
 		fileMenu.add(exportToGifItem);
 		fileMenu.add(settingsItem);
-		fileMenu.add(importStartingPositionItem);
-		fileMenu.add(exportCurrentPositionItem);
+		fileMenu.add(importStartingFenPositionItem);
+		fileMenu.add(exportFenPositionItem);
 		fileMenu.add(saveCheckpointItem);
 		fileMenu.add(loadCheckpointItem);
 		fileMenu.add(exitItem);
@@ -478,7 +479,7 @@ public final class GUI {
 
 			checkersBoard = undoCheckersBoards.pop();
 
-			redoHalfMoveCheckersBoardPositions.push(undoHalfMoveCheckersBoardPositions.pop());
+			redoHalfMoveFenPositions.push(undoHalfMoveFenPositions.pop());
 			// System.out.println("size of halfMoveGameBoards: " + halfMoveGameBoards.size());
 
 			// Display the "undo" captured checkers icons.
@@ -553,7 +554,7 @@ public final class GUI {
 
 			undoCheckersBoards.push(new CheckersBoard(checkersBoard));
 
-			undoHalfMoveCheckersBoardPositions.push(redoHalfMoveCheckersBoardPositions.pop());
+			undoHalfMoveFenPositions.push(redoHalfMoveFenPositions.pop());
 			// System.out.println("size of halfMoveGameBoards: " + halfMoveGameBoards.size());
 
 			// Push to the "undoCapturedCheckersImages" Stack.
@@ -804,7 +805,7 @@ public final class GUI {
 		startNewGame(Constants.DEFAULT_STARTING_POSITION);
 	}
 
-	public static void startNewGame(String startingPosition) {
+	public static void startNewGame(String fenPosition) {
 		System.out.println("Starting new game!");
 
 		gameParameters = new GameParameters(newGameParameters);
@@ -835,15 +836,15 @@ public final class GUI {
 
 		restoreDefaultValues();
 
-		if (startingPosition.equals(Constants.DEFAULT_STARTING_POSITION)) {
+		if (fenPosition.equals(Constants.DEFAULT_STARTING_POSITION)) {
 			redrawCheckersBoard();
 		} else {
-			placeCheckersToCheckersBoard(startingPosition);
+			placeCheckersToCheckersBoard(fenPosition);
 		}
 
 		initializeAI();
 
-		undoHalfMoveCheckersBoardPositions.push(PositionUtils.getPositionFromCheckersBoard(checkersBoard));
+		undoHalfMoveFenPositions.push(FenUtils.getFenPositionFromCheckersBoard(checkersBoard));
 
 		System.out.println();
 		System.out.println(checkersBoard);
@@ -868,8 +869,8 @@ public final class GUI {
 		redoCheckersBoards.clear();
 		redoCapturedCheckersImages.clear();
 
-		undoHalfMoveCheckersBoardPositions.clear();
-		redoHalfMoveCheckersBoardPositions.clear();
+		undoHalfMoveFenPositions.clear();
+		redoHalfMoveFenPositions.clear();
 
 		startingButtonIsClicked = false;
 
@@ -1063,9 +1064,9 @@ public final class GUI {
 					makeDisplayMove(move);
 
 					// Store the Checkers board of the HalfMove that was just made.
-					String checkersBoardPosition = PositionUtils.getPositionFromCheckersBoard(
+					String checkersBoardPosition = FenUtils.getFenPositionFromCheckersBoard(
 							new CheckersBoard(checkersBoard));
-					undoHalfMoveCheckersBoardPositions.push(checkersBoardPosition);
+					undoHalfMoveFenPositions.push(checkersBoardPosition);
 					// System.out.println("size of halfMoveGameBoards: " + halfMoveGameBoards.size());
 
 					hideHintPositions(hintPositions);
@@ -1321,19 +1322,19 @@ public final class GUI {
 
 	// We are comparing Checkers positions, but without checking the half-move clock and the full-move number.
 	private static boolean checkForThreefoldRepetitionDraw() {
-		if (!undoHalfMoveCheckersBoardPositions.isEmpty()) {
-			int N = undoHalfMoveCheckersBoardPositions.size();
-			String lastHalfMoveCheckersBoardPosition = undoHalfMoveCheckersBoardPositions.get(N - 1);
-			lastHalfMoveCheckersBoardPosition = PositionUtils.skipCounters(lastHalfMoveCheckersBoardPosition);
+		if (!undoHalfMoveFenPositions.isEmpty()) {
+			int N = undoHalfMoveFenPositions.size();
+			String lastHalfMoveFenPosition = undoHalfMoveFenPositions.get(N - 1);
+			lastHalfMoveFenPosition = FenUtils.skipCounters(lastHalfMoveFenPosition);
 			int numOfRepeats = 0;
 			for (int i = N - 2; i >= 0; i--) {
 				// Skip the last iteration, if the number of repeats found is less ore equal to 1.
 				// Also, skip the second to last iteration, if the number of repeats found is 0.
 				if (!(numOfRepeats <= 1 && i == 0 || numOfRepeats == 0 && i == 1)) {
 					// System.out.println("i: " + i);
-					String otherHalfMoveCheckersBoardPosition = undoHalfMoveCheckersBoardPositions.get(i);
-					otherHalfMoveCheckersBoardPosition = PositionUtils.skipCounters(otherHalfMoveCheckersBoardPosition);
-					if (lastHalfMoveCheckersBoardPosition.equals(otherHalfMoveCheckersBoardPosition)) {
+					String otherHalfMoveFenPosition = undoHalfMoveFenPositions.get(i);
+					otherHalfMoveFenPosition = FenUtils.skipCounters(otherHalfMoveFenPosition);
+					if (lastHalfMoveFenPosition.equals(otherHalfMoveFenPosition)) {
 						// System.out.println("i: " + i + ");
 						// System.out.println(lastHalfMoveCheckersBoardPosition);
 						// System.out.println(otherHalfMoveCheckersBoardPosition);
@@ -1463,7 +1464,7 @@ public final class GUI {
 		// System.out.println("white plays: " + checkersBoard.whitePlays());
 		aiMove(ai);
 
-		undoHalfMoveCheckersBoardPositions.push(PositionUtils.getPositionFromCheckersBoard(checkersBoard));
+		undoHalfMoveFenPositions.push(FenUtils.getFenPositionFromCheckersBoard(checkersBoard));
 
 		setTurnMessage();
 		setScoreMessage();
@@ -1543,14 +1544,8 @@ public final class GUI {
 
 		ImageIcon checkerImage = prepareCheckerIcon(imagePath, GuiConstants.CHECKER_SQUARE_PIXEL_SIZE);
 
-		// int column = (int) Character.toUpperCase(position.charAt(0)) - (int) 'A';
-		// int row = N - Character.getNumericValue(position.charAt(1));
-
 		int column = checkersBoard.getColumnFromPosition(position);
 		int row = checkersBoard.getRowFromPosition(position);
-
-		// System.out.println("checkersBoardButtons.length: " + checkersBoardButtons.length);
-		// System.out.println("checkersBoardButtons[0].length: " + checkersBoardButtons[0].length);
 
 		if (gameParameters.getGameMode() == GameMode.HUMAN_VS_AI
 				&& gameParameters.getHumanPlayerAllegiance() == Allegiance.BLACK) {
@@ -1599,7 +1594,7 @@ public final class GUI {
 		checkersBoard.placeCheckersToStartingPositions(gameParameters.getNumOfCheckers());
 		redrawCheckersBoard();
 
-		undoHalfMoveCheckersBoardPositions.push(PositionUtils.getPositionFromCheckersBoard(checkersBoard));
+		undoHalfMoveFenPositions.push(FenUtils.getFenPositionFromCheckersBoard(checkersBoard));
 
 		setTurnMessage();
 	}
@@ -1612,15 +1607,15 @@ public final class GUI {
 			}
 		}
 
-		undoHalfMoveCheckersBoardPositions.push(PositionUtils.getPositionFromCheckersBoard(checkersBoard));
+		undoHalfMoveFenPositions.push(FenUtils.getFenPositionFromCheckersBoard(checkersBoard));
 
 		setTurnMessage();
 	}
 
-	public static void placeCheckersToCheckersBoard(String startingPosition) {
+	public static void placeCheckersToCheckersBoard(String fenPosition) {
 		try {
-			checkersBoard = PositionUtils.getCheckersBoardFromPosition(startingPosition);
-		} catch (InvalidPositionException ex) {
+			checkersBoard = FenUtils.getCheckersBoardFromPosition(fenPosition);
+		} catch (InvalidFenPositionException ex) {
 			System.err.println(ex.getMessage());
 			System.exit(1);
 		}
@@ -1632,7 +1627,7 @@ public final class GUI {
 			}
 		}
 
-		undoHalfMoveCheckersBoardPositions.push(PositionUtils.getPositionFromCheckersBoard(checkersBoard));
+		undoHalfMoveFenPositions.push(FenUtils.getFenPositionFromCheckersBoard(checkersBoard));
 
 		setTurnMessage();
 	}

@@ -3,42 +3,42 @@ package com.chriskormaris.mycheckers.api.util;
 import com.chriskormaris.mycheckers.api.checker.Checker;
 import com.chriskormaris.mycheckers.api.checker.EmptySquare;
 import com.chriskormaris.mycheckers.api.checkers_board.CheckersBoard;
-import com.chriskormaris.mycheckers.api.exception.InvalidPositionException;
+import com.chriskormaris.mycheckers.api.exception.InvalidFenPositionException;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 
 @RequiredArgsConstructor(access = AccessLevel.PRIVATE)
-public final class PositionUtils {
+public final class FenUtils {
 
 
-	public static CheckersBoard getCheckersBoardFromPosition(String position) throws InvalidPositionException {
+	public static CheckersBoard getCheckersBoardFromPosition(String fenPositions) {
 		CheckersBoard checkersBoard = new CheckersBoard();
 
-		position = position.trim();
-		String[] positionTokens = position.split(" ");
-		if (positionTokens.length != 4) {
-			throw new InvalidPositionException(
-					"position must contain 3 white spaces in between. White spaces in between: "
-							+ (positionTokens.length - 1));
+		fenPositions = fenPositions.trim();
+		String[] fenPositionTokens = fenPositions.split(" ");
+		if (fenPositionTokens.length != 4) {
+			throw new InvalidFenPositionException(
+					"FEN position must contain 3 white spaces in between. White spaces in between: "
+							+ (fenPositionTokens.length - 1));
 		}
 
-		String startingCheckers = positionTokens[0];
+		String startingCheckers = fenPositionTokens[0];
 		Checker[][] gameBoard = createGameBoard(checkersBoard, startingCheckers);
 
-		String nextPlayerChar = positionTokens[1];
+		String nextPlayerChar = fenPositionTokens[1];
 		boolean playerFlag;
 		if (nextPlayerChar.equals("w")) {
 			playerFlag = true;
 		} else if (nextPlayerChar.equals("b")) {
 			playerFlag = false;
 		} else {
-			throw new InvalidPositionException(
+			throw new InvalidFenPositionException(
 					"Invalid player character. It should be \"w\" or \"b\", NOT: \"" + nextPlayerChar + "\"!");
 		}
 
-		int halfMoveClock = Integer.parseInt(positionTokens[2]);
+		int halfMoveClock = Integer.parseInt(fenPositionTokens[2]);
 
-		int fullMoveNumber = Integer.parseInt(positionTokens[3]);
+		int fullMoveNumber = Integer.parseInt(fenPositionTokens[3]);
 		int halfMoveNumber = fullMoveNumber * 2;
 		if (playerFlag) {
 			halfMoveNumber -= 1;
@@ -96,8 +96,8 @@ public final class PositionUtils {
 	}
 
 
-	public static String getPositionFromCheckersBoard(CheckersBoard checkersBoard) {
-		StringBuilder position = new StringBuilder();
+	public static String getFenPositionFromCheckersBoard(CheckersBoard checkersBoard) {
+		StringBuilder fenPosition = new StringBuilder();
 
 		/* Step 1: Append the checkers gameBoard checkers positions */
 		for (int i = 0; i < checkersBoard.getNumOfRows(); i++) {
@@ -111,10 +111,10 @@ public final class PositionUtils {
 					if (emptySquaresCounter != 0) {
 						// Append the number of empty consecutive empty squares in a row
 						// and then, the checker character.
-						position.append(emptySquaresCounter).append(checkerChar);
+						fenPosition.append(emptySquaresCounter).append(checkerChar);
 					} else {
 						// Append the checker character.
-						position.append(checkerChar);
+						fenPosition.append(checkerChar);
 					}
 					emptySquaresCounter = 0;
 				} else {
@@ -123,24 +123,24 @@ public final class PositionUtils {
 			}
 			if (emptySquaresCounter != 0) {
 				// Append the checker character.
-				position.append(emptySquaresCounter);
+				fenPosition.append(emptySquaresCounter);
 			}
 			if (i < checkersBoard.getNumOfRows() - 1) {
 				// Append the row terminator character.
-				position.append('/');
+				fenPosition.append('/');
 			}
 		}
 
 		/* Step 2: Append the player who plays next. */
-		position.append(" ").append(checkersBoard.whitePlays() ? 'w' : 'b');
+		fenPosition.append(" ").append(checkersBoard.whitePlays() ? 'w' : 'b');
 
 		/* Step 3: Append the half move clock. */
-		position.append(" ").append(checkersBoard.getHalfMoveClock());
+		fenPosition.append(" ").append(checkersBoard.getHalfMoveClock());
 
 		/* Step 4: Append the half move number. */
-		position.append(" ").append(checkersBoard.getHalfMoveNumber());
+		fenPosition.append(" ").append(checkersBoard.getHalfMoveNumber());
 
-		return position.toString();
+		return fenPosition.toString();
 	}
 
 

@@ -10,7 +10,7 @@ public class GuiConstants {
 
 	public static final String TITLE = "My Checkers Game";
 
-	public static final String VERSION = "3.6.7";
+	public static final String VERSION = "3.6.8";
 
 	public static final String FIRST_TURN_TEXT = "Turn: 1. White plays first.";
 	public static final String ZERO_SCORE_TEXT = "Score: 0";
@@ -20,8 +20,8 @@ public class GuiConstants {
 	public static final int DEFAULT_HEIGHT = (int) SCREEN_SIZE.getHeight() - 60;
 	public static final int DEFAULT_WIDTH = DEFAULT_HEIGHT + 40;
 
-	public static final int CHECKER_SQUARE_PIXEL_SIZE = 48;
-	public static final int CAPTURED_PIECE_PIXEL_SIZE = 16;
+	public static final int CHECKER_SQUARE_PIXEL_SIZE = 64;
+	public static final int CAPTURED_CHECKER_PIXEL_SIZE = 16;
 
 	public static final Color BROWN = new Color(100, 70, 36);
 	public static final Color BRIGHT_PINK = new Color(240, 207, 207);

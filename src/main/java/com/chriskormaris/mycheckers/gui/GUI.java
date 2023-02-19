@@ -788,8 +788,8 @@ public final class GUI {
 				// We'll "fill this in" using a transparent icon...
 				ImageIcon imageIcon = new ImageIcon(
 						new BufferedImage(
-								GuiConstants.CAPTURED_PIECE_PIXEL_SIZE,
-								GuiConstants.CAPTURED_PIECE_PIXEL_SIZE,
+								GuiConstants.CAPTURED_CHECKER_PIXEL_SIZE,
+								GuiConstants.CAPTURED_CHECKER_PIXEL_SIZE,
 								BufferedImage.TYPE_INT_ARGB
 						)
 				);
@@ -1208,14 +1208,14 @@ public final class GUI {
 		if (allegiance == Allegiance.WHITE) {
 			ImageIcon checkerImage = prepareCheckerIcon(
 					GuiConstants.WHITE_PIECE_IMG_PATH,
-					GuiConstants.CAPTURED_PIECE_PIXEL_SIZE
+					GuiConstants.CAPTURED_CHECKER_PIXEL_SIZE
 			);
 			int index = Math.min(checkersBoard.getWhiteCapturedCheckersCounter(), checkersBoard.getNumOfCheckers() - 1);
 			capturedCheckersImages[index].setIcon(checkerImage);
 		} else if (allegiance == Allegiance.BLACK) {
 			ImageIcon checkerImage = prepareCheckerIcon(
 					GuiConstants.BLACK_PIECE_IMG_PATH,
-					GuiConstants.CAPTURED_PIECE_PIXEL_SIZE
+					GuiConstants.CAPTURED_CHECKER_PIXEL_SIZE
 			);
 			int index = Math.min(checkersBoard.getBlackCapturedCheckersCounter(), checkersBoard.getNumOfCheckers() - 1);
 			index = 2 * checkersBoard.getNumOfCheckers() - index;

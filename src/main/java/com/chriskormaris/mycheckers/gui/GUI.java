@@ -837,13 +837,12 @@ public final class GUI {
 
 		if (fenPosition.equals(Constants.DEFAULT_STARTING_FEN_POSITION)) {
 			redrawCheckersBoardButtons();
+			undoHalfMoveFenPositions.push(FenUtils.getFenPositionFromCheckersBoard(checkersBoard));
 		} else {
 			placeCheckersToCheckersBoard(fenPosition);
 		}
 
 		initializeAI();
-
-		undoHalfMoveFenPositions.push(FenUtils.getFenPositionFromCheckersBoard(checkersBoard));
 
 		System.out.println();
 		System.out.println(checkersBoard);
@@ -1067,10 +1066,6 @@ public final class GUI {
 					Move move = new Move(startingPosition, endingPosition, capturePositions);
 					makeDisplayMove(move);
 
-					// Store the Checkers board of the HalfMove that was just made.
-					undoHalfMoveFenPositions.push(FenUtils.getFenPositionFromCheckersBoard(checkersBoard));
-					// System.out.println("size of halfMoveGameBoards: " + halfMoveGameBoards.size());
-
 					hideHintPositions(hintPositions);
 				}
 
@@ -1158,7 +1153,7 @@ public final class GUI {
 						"White Piece Promotion",
 						JOptionPane.INFORMATION_MESSAGE
 				);
-			} else if (startingChecker.getAllegiance() == Allegiance.BLACK) {
+			} else {
 				JOptionPane.showMessageDialog(
 						null,
 						"Promoting Black Piece to King!",
@@ -1195,6 +1190,8 @@ public final class GUI {
 		}
 		checkersBoard.getPositionsToRemove().clear();
 		checkersBoard.getCheckersToPlace().clear();
+
+		undoHalfMoveFenPositions.push(FenUtils.getFenPositionFromCheckersBoard(checkersBoard));
 	}
 
 	private static void updateCapturedCheckers(Allegiance allegiance) {
@@ -1475,8 +1472,6 @@ public final class GUI {
 		undoCapturedCheckers.push(Utilities.copyCharArray(capturedCheckers));
 
 		aiMove(ai);
-
-		undoHalfMoveFenPositions.push(FenUtils.getFenPositionFromCheckersBoard(checkersBoard));
 
 		setTurnMessage();
 		setScoreMessage();

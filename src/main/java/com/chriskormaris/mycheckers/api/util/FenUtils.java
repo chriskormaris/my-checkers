@@ -11,7 +11,7 @@ import lombok.RequiredArgsConstructor;
 public final class FenUtils {
 
 
-	public static CheckersBoard getCheckersBoardFromPosition(String fenPositions) {
+	public static CheckersBoard getCheckersBoardFromFenPosition(String fenPositions) {
 		CheckersBoard checkersBoard = new CheckersBoard();
 
 		fenPositions = fenPositions.trim();

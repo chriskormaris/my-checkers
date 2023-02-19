@@ -68,6 +68,14 @@ public final class Utilities {
 	}
 
 
+	public static char[] copyCharArray(char[] charArray) {
+		int n = charArray.length;
+		char[] newCharArray = new char[n];
+		System.arraycopy(charArray, 0, newCharArray, 0, n);
+		return newCharArray;
+	}
+
+
 	public static double getCheckerValue(Checker checker) {
 		double value = 0;
 		if (checker instanceof Piece) {

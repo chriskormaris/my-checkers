@@ -18,6 +18,7 @@ import com.chriskormaris.mycheckers.api.enumeration.GameResult;
 import com.chriskormaris.mycheckers.api.exception.InvalidFenPositionException;
 import com.chriskormaris.mycheckers.api.util.Constants;
 import com.chriskormaris.mycheckers.api.util.FenUtils;
+import com.chriskormaris.mycheckers.api.util.Utilities;
 import com.chriskormaris.mycheckers.gui.enumeration.GuiStyle;
 import com.chriskormaris.mycheckers.gui.util.GameParameters;
 import com.chriskormaris.mycheckers.gui.util.GuiConstants;
@@ -82,7 +83,8 @@ public final class GUI {
 	// corresponds to the position (0, 0) of the CheckersBoard's gameBoard.
 	private static JButton[][] checkersBoardButtons;
 
-	// 30 captured checkers at maximum, plus 1 label for displaying the score = 31 labels size.
+	// 2 * checkersBoard.getNumOfCheckers() captured checkers at maximum,
+	// plus 1 label for displaying the score.
 	private static JLabel[] capturedCheckersImages;
 
 	// The position (0, 0) of the "checkersBoard.getGameBoard()" is the lower left button
@@ -96,13 +98,19 @@ public final class GUI {
 	private static String startingPosition;
 	private static String endingPosition;
 
-	// These stacks of "CheckersBoard" objects are used to handle the "undo" and "redo" functionality.
-	private static Stack<CheckersBoard> undoCheckersBoards;
-	private static Stack<CheckersBoard> redoCheckersBoards;
+	// These stacks of "String" objects are used to handle the "undo" and "redo" functionality.
+	private static Stack<String> undoFenPositions;
+	private static Stack<String> redoFenPositions;
 
-	// These stacks of "JLabel" arrays are used to handle the "undo" and "redo" functionality.
-	private static Stack<JLabel[]> undoCapturedCheckersImages;
-	private static Stack<JLabel[]> redoCapturedCheckersImages;
+	// The length of this array is 12 (or 8) elements.
+	// The first 12 elements represent White captured checkers and are capital chars.
+	// The last 12 elements represent Black captured checkers and are lowercase chars.
+	// The elements could also be '-', which is a placeholder for future captured pieces.
+	private static char[] capturedCheckers;
+
+	// These stacks of "char" arrays are used to handle the "undo" and "redo" functionality.
+	private static Stack<char[]> undoCapturedCheckers;
+	private static Stack<char[]> redoCapturedCheckers;
 
 	private static boolean startingButtonIsClicked;
 	private static Set<String> hintPositions;
@@ -147,11 +155,13 @@ public final class GUI {
 		startingPosition = "";
 		endingPosition = "";
 
-		undoCheckersBoards = new Stack<>();
-		redoCheckersBoards = new Stack<>();
+		undoFenPositions = new Stack<>();
+		redoFenPositions = new Stack<>();
 
-		undoCapturedCheckersImages = new Stack<>();
-		redoCapturedCheckersImages = new Stack<>();
+		initializeCapturedCheckers();
+
+		undoCapturedCheckers = new Stack<>();
+		redoCapturedCheckers = new Stack<>();
 
 		hintPositions = new HashSet<>();
 		buttonsEnabled = true;
@@ -309,8 +319,8 @@ public final class GUI {
 		aboutItem.addActionListener(e -> {
 			JLabel label = new JLabel(
 					"<html>A traditional checkers game implementation using Minimax AI,<br>"
-					+ "with Alpha-Beta Pruning.<br>© Created by: Christos Kormaris, Athens 2021<br>"
-					+ "Version " + GuiConstants.VERSION + "</html>"
+							+ "with Alpha-Beta Pruning.<br>© Created by: Christos Kormaris, Athens 2021<br>"
+							+ "Version " + GuiConstants.VERSION + "</html>"
 			);
 
 			BufferedImage img = null;
@@ -428,17 +438,17 @@ public final class GUI {
 
 	private static void setScoreMessage() {
 		if (checkersBoard.getScore() > 0) {
-			capturedCheckersImages[15].setText("White: +" + checkersBoard.getScore());
+			capturedCheckersImages[checkersBoard.getNumOfCheckers()].setText("White: +" + checkersBoard.getScore());
 		} else if (checkersBoard.getScore() < 0) {
-			capturedCheckersImages[15].setText("Black: +" + (-checkersBoard.getScore()));
+			capturedCheckersImages[checkersBoard.getNumOfCheckers()].setText("Black: +" + (-checkersBoard.getScore()));
 		} else {
-			capturedCheckersImages[15].setText(ZERO_SCORE_TEXT);
+			capturedCheckersImages[checkersBoard.getNumOfCheckers()].setText(ZERO_SCORE_TEXT);
 		}
 	}
 
 
 	private static void undo() {
-		if (!undoCheckersBoards.isEmpty()) {
+		if (!undoFenPositions.isEmpty()) {
 			System.out.println("Undo is pressed!");
 
 			if (gameParameters.getGameMode() == GameMode.HUMAN_VS_AI
@@ -468,26 +478,20 @@ public final class GUI {
 				changeSquareColor(startingButton, startingButtonColor);
 			}
 
-			redoCheckersBoards.push(new CheckersBoard(checkersBoard));
+			redoFenPositions.push(FenUtils.getFenPositionFromCheckersBoard(checkersBoard));
 
-			// Push to the redoCapturedCheckersImages Stack.
-			JLabel[] newCapturedCheckersImages = new JLabel[31];
-			for (int i = 0; i <= 30; i++) {
-				newCapturedCheckersImages[i] = new JLabel(capturedCheckersImages[i].getIcon());
-			}
-			redoCapturedCheckersImages.push(newCapturedCheckersImages);
+			redoCapturedCheckers.push(Utilities.copyCharArray(capturedCheckers));
 
-			checkersBoard = undoCheckersBoards.pop();
+			String fenPosition = undoFenPositions.pop();
+			checkersBoard = FenUtils.getCheckersBoardFromFenPosition(fenPosition);
 
 			redoHalfMoveFenPositions.push(undoHalfMoveFenPositions.pop());
-			// System.out.println("size of halfMoveGameBoards: " + halfMoveGameBoards.size());
 
-			// Display the "undo" captured checkers icons.
-			initializeCapturedCheckersPanel();
-			capturedCheckersImages = undoCapturedCheckersImages.pop();
-			for (int i = 0; i < 31; i++) {
-				capturedCheckersPanel.add(capturedCheckersImages[i]);
-			}
+			capturedCheckers = undoCapturedCheckers.pop();
+
+			updateCapturedCheckersPanel();
+
+			setTurnMessage();
 
 			// This is true if any terminal state has occurred.
 			// The terminal states are: "draw", & "win"
@@ -495,20 +499,13 @@ public final class GUI {
 				enableCheckersBoardButtons();
 			}
 
-			// Display the "undo" Checkers board.
-			for (int i = 0; i < numOfRows; i++) {
-				for (int j = 0; j < numOfColumns; j++) {
-					placeCheckerToPosition(checkersBoard.getPositionByRowCol(i, j), checkersBoard.getGameBoard()[i][j]);
-				}
-			}
+			placeCheckersToCheckersBoard(fenPosition);
 
 			System.out.println();
 			System.out.println(checkersBoard);
 
-			setTurnMessage();
-			setScoreMessage();
 
-			if (undoCheckersBoards.isEmpty()) {
+			if (undoFenPositions.isEmpty()) {
 				undoItem.setEnabled(false);
 			}
 
@@ -522,7 +519,7 @@ public final class GUI {
 	// NOTE: We are not able to perform a redo,
 	// if we are in a terminal state, because the game has ended.
 	private static void redo() {
-		if (!redoCheckersBoards.isEmpty()) {
+		if (!redoFenPositions.isEmpty()) {
 			System.out.println("Redo is pressed!");
 
 			if (gameParameters.getGameMode() == GameMode.HUMAN_VS_AI
@@ -552,40 +549,26 @@ public final class GUI {
 				changeSquareColor(startingButton, startingButtonColor);
 			}
 
-			undoCheckersBoards.push(new CheckersBoard(checkersBoard));
+			undoFenPositions.push(FenUtils.getFenPositionFromCheckersBoard(checkersBoard));
 
 			undoHalfMoveFenPositions.push(redoHalfMoveFenPositions.pop());
-			// System.out.println("size of halfMoveGameBoards: " + halfMoveGameBoards.size());
 
-			// Push to the "undoCapturedCheckersImages" Stack.
-			JLabel[] newCapturedCheckersImages = new JLabel[31];
-			for (int i = 0; i <= 30; i++) {
-				newCapturedCheckersImages[i] = new JLabel(capturedCheckersImages[i].getIcon());
-			}
-			undoCapturedCheckersImages.push(newCapturedCheckersImages);
+			undoCapturedCheckers.push(Utilities.copyCharArray(capturedCheckers));
 
-			// Display the "redo" captured checkers icons.
-			initializeCapturedCheckersPanel();
-			capturedCheckersImages = redoCapturedCheckersImages.pop();
-			for (int i = 0; i < 31; i++) {
-				capturedCheckersPanel.add(capturedCheckersImages[i]);
-			}
+			String fenPosition = redoFenPositions.pop();
+			checkersBoard = FenUtils.getCheckersBoardFromFenPosition(fenPosition);
 
-			CheckersBoard redoCheckersBoard = redoCheckersBoards.pop();
+			capturedCheckers = redoCapturedCheckers.pop();
 
-			if (redoCheckersBoards.isEmpty()) {
+			updateCapturedCheckersPanel();
+
+			setTurnMessage();
+
+			if (redoFenPositions.isEmpty()) {
 				redoItem.setEnabled(false);
 			}
 
-			// Display the "redo" Checkers board.
-			for (int i = 0; i < numOfRows; i++) {
-				for (int j = 0; j < numOfColumns; j++) {
-					placeCheckerToPosition(
-							checkersBoard.getPositionByRowCol(i, j),
-							redoCheckersBoard.getGameBoard()[i][j]
-					);
-				}
-			}
+			placeCheckersToCheckersBoard(fenPosition);
 
 			System.out.println();
 			System.out.println(checkersBoard);
@@ -599,6 +582,24 @@ public final class GUI {
 
 			checkForGameOver();
 		}
+	}
+
+
+	private static void updateCapturedCheckersPanel() {
+		initializeCapturedCheckersPanel();
+		initializeCapturedCheckersImages();
+		checkersBoard.setScore(0);
+		checkersBoard.setWhiteCapturedCheckersCounter(0);
+		checkersBoard.setBlackCapturedCheckersCounter(0);
+		for (int i = 0; i < 2 * checkersBoard.getNumOfCheckers(); i++) {
+			char pieceChar = capturedCheckers[i];
+			if (pieceChar != '-') {
+				Checker checker = Utilities.getChecker(pieceChar);
+				addCapturedCheckerImage(checker.getAllegiance());
+				checkersBoard.updateScore(checker.getAllegiance());
+			}
+		}
+		setScoreMessage();
 	}
 
 
@@ -776,14 +777,13 @@ public final class GUI {
 	}
 
 	private static void initializeCapturedCheckersImages() {
-
-		capturedCheckersImages = new JLabel[31];
+		capturedCheckersImages = new JLabel[2 * checkersBoard.getNumOfCheckers() + 1];
 
 		// Create the captured checkers icons.
-		for (int i = 0; i < 31; i++) {
+		for (int i = 0; i < 2 * checkersBoard.getNumOfCheckers() + 1; i++) {
 			capturedCheckersImages[i] = new JLabel();
 
-			if (i == 15) {
+			if (i == checkersBoard.getNumOfCheckers()) {
 				capturedCheckersImages[i].setText(ZERO_SCORE_TEXT);
 			} else {
 				// We'll "fill this in" using a transparent icon...
@@ -864,10 +864,13 @@ public final class GUI {
 		startingPosition = "";
 		endingPosition = "";
 
-		undoCheckersBoards.clear();
-		undoCapturedCheckersImages.clear();
-		redoCheckersBoards.clear();
-		redoCapturedCheckersImages.clear();
+		undoFenPositions.clear();
+		redoFenPositions.clear();
+
+		initializeCapturedCheckers();
+
+		undoCapturedCheckers.clear();
+		redoCapturedCheckers.clear();
 
 		undoHalfMoveFenPositions.clear();
 		redoHalfMoveFenPositions.clear();
@@ -886,6 +889,13 @@ public final class GUI {
 		isGameOver = false;
 
 		setTurnMessage();
+	}
+
+	private static void initializeCapturedCheckers() {
+		capturedCheckers = new char[2 * checkersBoard.getNumOfCheckers()];
+		for (int i = 0; i < 2 * checkersBoard.getNumOfCheckers(); i++) {
+			capturedCheckers[i] = '-';
+		}
 	}
 
 	private static void initializeAI() {
@@ -1039,18 +1049,12 @@ public final class GUI {
 				return;
 			} else {
 				if (hintPositions.contains(endingPosition)) {
+					undoFenPositions.push(FenUtils.getFenPositionFromCheckersBoard(checkersBoard));
 
-					undoCheckersBoards.push(new CheckersBoard(checkersBoard));
+					undoCapturedCheckers.push(Utilities.copyCharArray(capturedCheckers));
 
-					// Push to the "undoCapturedCheckersImages" Stack.
-					JLabel[] newCapturedCheckersImages = new JLabel[31];
-					for (int i = 0; i <= 30; i++) {
-						newCapturedCheckersImages[i] = new JLabel(capturedCheckersImages[i].getIcon());
-					}
-					undoCapturedCheckersImages.push(newCapturedCheckersImages);
-
-					redoCheckersBoards.clear();
-					redoCapturedCheckersImages.clear();
+					redoFenPositions.clear();
+					redoCapturedCheckers.clear();
 
 					// System.out.println("startingPositionGameBoard: ");
 					// CheckersBoard.printCheckersBoard(startingPositionCheckersBoard.getGameBoard());
@@ -1173,10 +1177,12 @@ public final class GUI {
 		if (capturePositions.size() > 0) {
 			if (startingChecker.getAllegiance() == Allegiance.WHITE) {
 				for (int i = 0; i < capturePositions.size(); i++) {
+					updateCapturedCheckers(Allegiance.BLACK);
 					addCapturedCheckerImage(Allegiance.BLACK);
 				}
 			} else if (startingChecker.getAllegiance() == Allegiance.BLACK) {
 				for (int i = 0; i < capturePositions.size(); i++) {
+					updateCapturedCheckers(Allegiance.WHITE);
 					addCapturedCheckerImage(Allegiance.WHITE);
 				}
 			}
@@ -1193,19 +1199,32 @@ public final class GUI {
 		checkersBoard.getCheckersToPlace().clear();
 	}
 
+	private static void updateCapturedCheckers(Allegiance allegiance) {
+		if (allegiance == Allegiance.WHITE) {
+			int index = Math.min(checkersBoard.getWhiteCapturedCheckersCounter(), checkersBoard.getNumOfCheckers() - 1);
+			capturedCheckers[index] = 'P';
+		} else if (allegiance == Allegiance.BLACK) {
+			int index = Math.min(checkersBoard.getBlackCapturedCheckersCounter(), checkersBoard.getNumOfCheckers() - 1);
+			capturedCheckers[2 * checkersBoard.getNumOfCheckers() - index - 1] = 'p';
+		}
+	}
+
 	private static void addCapturedCheckerImage(Allegiance allegiance) {
 		if (allegiance == Allegiance.WHITE) {
 			ImageIcon checkerImage = prepareCheckerIcon(
 					GuiConstants.WHITE_PIECE_IMG_PATH,
 					GuiConstants.CAPTURED_PIECE_PIXEL_SIZE
 			);
-			capturedCheckersImages[checkersBoard.getWhiteCapturedCheckersCounter()].setIcon(checkerImage);
+			int index = Math.min(checkersBoard.getWhiteCapturedCheckersCounter(), checkersBoard.getNumOfCheckers() - 1);
+			capturedCheckersImages[index].setIcon(checkerImage);
 		} else if (allegiance == Allegiance.BLACK) {
 			ImageIcon checkerImage = prepareCheckerIcon(
 					GuiConstants.BLACK_PIECE_IMG_PATH,
 					GuiConstants.CAPTURED_PIECE_PIXEL_SIZE
 			);
-			capturedCheckersImages[31 - checkersBoard.getBlackCapturedCheckersCounter() - 1].setIcon(checkerImage);
+			int index = Math.min(checkersBoard.getBlackCapturedCheckersCounter(), checkersBoard.getNumOfCheckers() - 1);
+			capturedCheckersImages[2 * checkersBoard.getNumOfCheckers() - index]
+					.setIcon(checkerImage);
 		}
 
 		checkersBoard.incrementCapturedCheckersCounter(allegiance);
@@ -1452,16 +1471,10 @@ public final class GUI {
 	}
 
 	private static void aiVsAiMove(AI ai) {
-		undoCheckersBoards.push(new CheckersBoard(checkersBoard));
+		undoFenPositions.push(FenUtils.getFenPositionFromCheckersBoard(checkersBoard));
 
-		// Push to the "undoCapturedCheckersImages" Stack.
-		JLabel[] aiVsAiNewCapturedCheckersImages = new JLabel[31];
-		for (int i = 0; i <= 30; i++) {
-			aiVsAiNewCapturedCheckersImages[i] = new JLabel(capturedCheckersImages[i].getIcon());
-		}
-		undoCapturedCheckersImages.push(aiVsAiNewCapturedCheckersImages);
+		undoCapturedCheckers.push(Utilities.copyCharArray(capturedCheckers));
 
-		// System.out.println("white plays: " + checkersBoard.whitePlays());
 		aiMove(ai);
 
 		undoHalfMoveFenPositions.push(FenUtils.getFenPositionFromCheckersBoard(checkersBoard));
@@ -1470,7 +1483,6 @@ public final class GUI {
 		setScoreMessage();
 
 		frame.revalidate();
-		frame.repaint();
 		frame.paint(frame.getGraphics());
 	}
 
@@ -1614,7 +1626,7 @@ public final class GUI {
 
 	public static void placeCheckersToCheckersBoard(String fenPosition) {
 		try {
-			checkersBoard = FenUtils.getCheckersBoardFromPosition(fenPosition);
+			checkersBoard = FenUtils.getCheckersBoardFromFenPosition(fenPosition);
 		} catch (InvalidFenPositionException ex) {
 			System.err.println(ex.getMessage());
 			System.exit(1);

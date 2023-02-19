@@ -325,28 +325,34 @@ public class CheckersBoard {
 
 			// If a checker capture has occurred.
 			if (capturePositions.size() > 0) {
-				updateScoreAfterCheckersCapture(checker, capturePositions);
+				updateScoreAfterCheckersCapture(checker.getAllegiance(), capturePositions);
 			}
 
 		}
 
 	}
 
-	private void updateScoreAfterCheckersCapture(Checker checker, Set<String> capturePositions) {
-		// System.out.println("capturePositions.size(): " + capturePositions.size());
-		// System.out.println("capturePositions: " + capturePositions);
-		if (checker.getAllegiance() == Allegiance.WHITE) {
+	private void updateScoreAfterCheckersCapture(Allegiance allegiance, Set<String> capturePositions) {
+		if (allegiance == Allegiance.WHITE) {
 			this.score += capturePositions.size();
-		} else if (checker.getAllegiance() == Allegiance.BLACK) {
+		} else if (allegiance == Allegiance.BLACK) {
 			this.score -= capturePositions.size();
+		}
+	}
+
+	public void updateScore(Allegiance allegiance) {
+		if (allegiance == Allegiance.WHITE) {
+			this.score--;
+		} else if (allegiance == Allegiance.BLACK) {
+			this.score++;
 		}
 	}
 
 	public void incrementCapturedCheckersCounter(Allegiance allegiance) {
 		if (allegiance == Allegiance.WHITE) {
-			this.whiteCapturedCheckersCounter++;
+			whiteCapturedCheckersCounter++;
 		} else if (allegiance == Allegiance.BLACK) {
-			this.blackCapturedCheckersCounter++;
+			blackCapturedCheckersCounter++;
 		}
 	}
 

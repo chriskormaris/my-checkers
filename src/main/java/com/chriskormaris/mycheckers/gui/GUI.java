@@ -837,7 +837,7 @@ public final class GUI {
 		restoreDefaultValues();
 
 		if (fenPosition.equals(Constants.DEFAULT_STARTING_FEN_POSITION)) {
-			redrawCheckersBoard();
+			redrawCheckersBoardButtons();
 		} else {
 			placeCheckersToCheckersBoard(fenPosition);
 		}
@@ -1593,7 +1593,7 @@ public final class GUI {
 		checkersBoard.getGameBoard()[row][column] = new EmptySquare();
 	}
 
-	private static void redrawCheckersBoard() {
+	private static void redrawCheckersBoardButtons() {
 		for (int i = 0; i < numOfRows; i++) {
 			for (int j = 0; j < numOfColumns; j++) {
 				Checker checker = checkersBoard.getGameBoard()[i][j];
@@ -1605,7 +1605,7 @@ public final class GUI {
 
 	public static void placeCheckersToStartingPositions() {
 		checkersBoard.placeCheckersToStartingPositions(gameParameters.getNumOfCheckers());
-		redrawCheckersBoard();
+		redrawCheckersBoardButtons();
 
 		undoHalfMoveFenPositions.push(FenUtils.getFenPositionFromCheckersBoard(checkersBoard));
 

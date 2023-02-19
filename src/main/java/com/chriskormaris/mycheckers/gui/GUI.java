@@ -837,7 +837,6 @@ public final class GUI {
 
 		if (fenPosition.equals(Constants.DEFAULT_STARTING_FEN_POSITION)) {
 			redrawCheckersBoardButtons();
-			undoHalfMoveFenPositions.push(FenUtils.getFenPositionFromCheckersBoard(checkersBoard));
 		} else {
 			placeCheckersToCheckersBoard(fenPosition);
 		}
@@ -1600,8 +1599,6 @@ public final class GUI {
 		checkersBoard.placeCheckersToStartingPositions(gameParameters.getNumOfCheckers());
 		redrawCheckersBoardButtons();
 
-		undoHalfMoveFenPositions.push(FenUtils.getFenPositionFromCheckersBoard(checkersBoard));
-
 		setTurnMessage();
 	}
 
@@ -1612,8 +1609,6 @@ public final class GUI {
 				placeCheckerToPosition(checkerPosition, checkersBoard.getGameBoard()[i][j]);
 			}
 		}
-
-		undoHalfMoveFenPositions.push(FenUtils.getFenPositionFromCheckersBoard(checkersBoard));
 
 		setTurnMessage();
 	}
@@ -1627,8 +1622,6 @@ public final class GUI {
 				placeCheckerToPosition(checkerPosition, checkersBoard.getGameBoard()[i][j]);
 			}
 		}
-
-		undoHalfMoveFenPositions.push(FenUtils.getFenPositionFromCheckersBoard(checkersBoard));
 
 		setTurnMessage();
 	}

@@ -15,7 +15,6 @@ import com.chriskormaris.mycheckers.api.enumeration.AiType;
 import com.chriskormaris.mycheckers.api.enumeration.Allegiance;
 import com.chriskormaris.mycheckers.api.enumeration.GameMode;
 import com.chriskormaris.mycheckers.api.enumeration.GameResult;
-import com.chriskormaris.mycheckers.api.exception.InvalidFenPositionException;
 import com.chriskormaris.mycheckers.api.util.Constants;
 import com.chriskormaris.mycheckers.api.util.FenUtils;
 import com.chriskormaris.mycheckers.api.util.Utilities;
@@ -1626,12 +1625,7 @@ public final class GUI {
 	}
 
 	public static void placeCheckersToCheckersBoard(String fenPosition) {
-		try {
-			checkersBoard = FenUtils.getCheckersBoardFromFenPosition(fenPosition);
-		} catch (InvalidFenPositionException ex) {
-			System.err.println(ex.getMessage());
-			System.exit(1);
-		}
+		checkersBoard = FenUtils.getCheckersBoardFromFenPosition(fenPosition);
 
 		for (int i = 0; i < numOfRows; i++) {
 			for (int j = 0; j < numOfColumns; j++) {

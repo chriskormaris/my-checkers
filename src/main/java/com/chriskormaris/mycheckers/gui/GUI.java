@@ -102,8 +102,8 @@ public final class GUI {
 	private static Stack<String> redoFenPositions;
 
 	// The length of this array is 12 (or 8) elements.
-	// The first 12 elements represent White captured checkers and are capital chars.
-	// The last 12 elements represent Black captured checkers and are lowercase chars.
+	// The first 12 (or 8) elements represent White captured checkers and are capital chars.
+	// The last 12 (or 8) elements represent Black captured checkers and are lowercase chars.
 	// The elements could also be '-', which is a placeholder for future captured pieces.
 	private static char[] capturedCheckers;
 

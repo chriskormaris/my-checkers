@@ -54,7 +54,7 @@ public class Constants {
 	public static final char BLACK_KING = 'k';
 
 	public static final String DEFAULT_STARTING_PIECES = "1p1p1p1p/p1p1p1p1/1p1p1p1p/8/8/P1P1P1P1/1P1P1P1P/P1P1P1P1";
-	public static final String DEFAULT_STARTING_POSITION = DEFAULT_STARTING_PIECES + " w 0 1";
+	public static final String DEFAULT_STARTING_FEN_POSITION = DEFAULT_STARTING_PIECES + " w 0 1";
 
 	public static final double PIECE_VALUE = 1;
 	public static final double KING_VALUE = 10;

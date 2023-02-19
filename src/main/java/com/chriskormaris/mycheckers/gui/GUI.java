@@ -242,7 +242,7 @@ public final class GUI {
 					QUESTION_MESSAGE,
 					null,
 					null,
-					Constants.DEFAULT_STARTING_POSITION
+					Constants.DEFAULT_STARTING_FEN_POSITION
 			);
 
 			if (fenPosition != null) {
@@ -802,7 +802,7 @@ public final class GUI {
 	}
 
 	public static void startNewGame() {
-		startNewGame(Constants.DEFAULT_STARTING_POSITION);
+		startNewGame(Constants.DEFAULT_STARTING_FEN_POSITION);
 	}
 
 	public static void startNewGame(String fenPosition) {
@@ -836,7 +836,7 @@ public final class GUI {
 
 		restoreDefaultValues();
 
-		if (fenPosition.equals(Constants.DEFAULT_STARTING_POSITION)) {
+		if (fenPosition.equals(Constants.DEFAULT_STARTING_FEN_POSITION)) {
 			redrawCheckersBoard();
 		} else {
 			placeCheckersToCheckersBoard(fenPosition);

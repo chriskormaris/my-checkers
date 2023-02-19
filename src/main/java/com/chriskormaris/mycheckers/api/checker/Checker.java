@@ -47,27 +47,45 @@ public abstract class Checker {
 		// System.out.println("currentPosition: " + currentPosition);
 
 		if (this.getAllegiance() == Allegiance.WHITE || this instanceof King) {
-
 			// Find all the forward left diagonal positions.
-			getDiagonalNoCapturePositionsGivenDirection(nextNoCapturePositions, currentPosition, checkersBoard,
-					Constants.FORWARD, Constants.LEFT);
+			getDiagonalNoCapturePositionsGivenDirection(
+					nextNoCapturePositions,
+					currentPosition,
+					checkersBoard,
+					Constants.FORWARD,
+					Constants.LEFT
+			);
 
 			// Find all the forward right diagonal positions.
-			getDiagonalNoCapturePositionsGivenDirection(nextNoCapturePositions, currentPosition, checkersBoard,
-					Constants.FORWARD, Constants.RIGHT);
+			getDiagonalNoCapturePositionsGivenDirection(
+					nextNoCapturePositions,
+					currentPosition,
+					checkersBoard,
+					Constants.FORWARD,
+					Constants.RIGHT
+			);
 
 		}
 
 		if (this.getAllegiance() == Allegiance.BLACK || this instanceof King) {
 
 			// Find all the backwards right diagonal positions.
-			getDiagonalNoCapturePositionsGivenDirection(nextNoCapturePositions, currentPosition, checkersBoard,
-					Constants.BACKWARDS, Constants.RIGHT);
+			getDiagonalNoCapturePositionsGivenDirection(
+					nextNoCapturePositions,
+					currentPosition,
+					checkersBoard,
+					Constants.BACKWARDS,
+					Constants.RIGHT
+			);
 
 			// Find all the backwards left diagonal positions.
-			getDiagonalNoCapturePositionsGivenDirection(nextNoCapturePositions, currentPosition, checkersBoard,
-					Constants.BACKWARDS, Constants.LEFT);
-
+			getDiagonalNoCapturePositionsGivenDirection(
+					nextNoCapturePositions,
+					currentPosition,
+					checkersBoard,
+					Constants.BACKWARDS,
+					Constants.LEFT
+			);
 		}
 
 	}
@@ -104,7 +122,6 @@ public abstract class Checker {
 		}
 
 		for (Integer newRow : is) {
-
 			if (forwardOrBackwards == Constants.FORWARD) {
 				previousNewRow = newRow + 1;
 				if (previousNewRow > checkersBoard.getNumOfRows() - 1) {

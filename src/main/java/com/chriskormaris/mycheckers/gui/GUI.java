@@ -1053,6 +1053,7 @@ public final class GUI {
 					undoCapturedCheckers.push(Utilities.copyCharArray(capturedCheckers));
 
 					redoFenPositions.clear();
+					redoHalfMoveFenPositions.clear();
 					redoCapturedCheckers.clear();
 
 					// System.out.println("startingPositionGameBoard: ");
@@ -1067,9 +1068,7 @@ public final class GUI {
 					makeDisplayMove(move);
 
 					// Store the Checkers board of the HalfMove that was just made.
-					String checkersBoardPosition = FenUtils.getFenPositionFromCheckersBoard(
-							new CheckersBoard(checkersBoard));
-					undoHalfMoveFenPositions.push(checkersBoardPosition);
+					undoHalfMoveFenPositions.push(FenUtils.getFenPositionFromCheckersBoard(checkersBoard));
 					// System.out.println("size of halfMoveGameBoards: " + halfMoveGameBoards.size());
 
 					hideHintPositions(hintPositions);

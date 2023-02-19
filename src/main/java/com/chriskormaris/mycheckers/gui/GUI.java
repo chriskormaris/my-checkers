@@ -1205,7 +1205,8 @@ public final class GUI {
 			capturedCheckers[index] = 'P';
 		} else if (allegiance == Allegiance.BLACK) {
 			int index = Math.min(checkersBoard.getBlackCapturedCheckersCounter(), checkersBoard.getNumOfCheckers() - 1);
-			capturedCheckers[2 * checkersBoard.getNumOfCheckers() - index - 1] = 'p';
+			index = 2 * checkersBoard.getNumOfCheckers() - index - 1;
+			capturedCheckers[index] = 'p';
 		}
 	}
 
@@ -1223,8 +1224,8 @@ public final class GUI {
 					GuiConstants.CAPTURED_PIECE_PIXEL_SIZE
 			);
 			int index = Math.min(checkersBoard.getBlackCapturedCheckersCounter(), checkersBoard.getNumOfCheckers() - 1);
-			capturedCheckersImages[2 * checkersBoard.getNumOfCheckers() - index]
-					.setIcon(checkerImage);
+			index = 2 * checkersBoard.getNumOfCheckers() - index;
+			capturedCheckersImages[index].setIcon(checkerImage);
 		}
 
 		checkersBoard.incrementCapturedCheckersCounter(allegiance);

@@ -410,16 +410,19 @@ public final class GUI {
 
 	private static void initializeGUI() {
 		// Set up the main GUI.
-		// gui.setBorder(new EmptyBorder(0,0,0,0));
+		// gui.setBorder(new EmptyBorder(0, 0, 0, 0));
 		gui.setLayout(new BoxLayout(gui, BoxLayout.Y_AXIS));
 
 		initializeTurnTextPaneBar();
+		setTurnMessage();
 
 		initializeCheckersPanel();
 		initializeCheckersButtons();
 
 		initializeCapturedCheckersPanel();
 		initializeCapturedCheckersImages();
+
+		setScoreMessage();
 	}
 
 
@@ -807,11 +810,7 @@ public final class GUI {
 		/* If running "CheckersGUI.java", you must use this! */
 		checkersPanel.removeAll();
 
-		initializeCheckersPanel();
-		initializeCapturedCheckersPanel();
-
-		initializeCheckersButtons();
-		initializeCapturedCheckersImages();
+		initializeGUI();
 
 		// if (!buttonsEnabled) {
 		//     enableCheckersButtons();

@@ -4,7 +4,6 @@ package com.chriskormaris.mycheckers.gui;
 import com.chriskormaris.mycheckers.api.enumeration.AiType;
 import com.chriskormaris.mycheckers.api.enumeration.Allegiance;
 import com.chriskormaris.mycheckers.api.enumeration.GameMode;
-import com.chriskormaris.mycheckers.api.util.Constants;
 import com.chriskormaris.mycheckers.gui.enumeration.GuiStyle;
 import com.chriskormaris.mycheckers.gui.util.GameParameters;
 import com.chriskormaris.mycheckers.gui.util.GuiConstants;
@@ -33,9 +32,14 @@ public class SettingsWindow extends JFrame {
 	private final JButton apply;
 	private final JButton cancel;
 
+	private final Component parentComponent;
+	private final GameParameters newGameParameters;
 
-	public SettingsWindow(Component parentComponent) {
+	public SettingsWindow(Component parentComponent, GameParameters gameParameters, GameParameters newGameParameters) {
 		super("Settings");
+
+		this.parentComponent = parentComponent;
+		this.newGameParameters = newGameParameters;
 
 		setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
 		setLayout(null);
@@ -47,18 +51,18 @@ public class SettingsWindow extends JFrame {
 
 		EventHandler handler = new EventHandler();
 
-		GuiStyle selectedGuiStyle = GUI.gameParameters.getGuiStyle();
-		boolean enableSounds = GUI.gameParameters.isEnableSounds();
-		Allegiance humanPlayerAllegiance = GUI.gameParameters.getHumanPlayerAllegiance();
-		GameMode selectedGameMode = GUI.gameParameters.getGameMode();
-		AiType selectedAi1Mode = GUI.gameParameters.getAi1Type();
-		AiType selectedAi2Mode = GUI.gameParameters.getAi2Type();
-		int maxDepth1 = GUI.gameParameters.getAi1MaxDepth() - 1;
-		int maxDepth2 = GUI.gameParameters.getAi2MaxDepth() - 1;
-		Color selectedWhiteSquareColor = GUI.gameParameters.getWhiteSquareColor();
-		Color selectedBlackSquareColor = GUI.gameParameters.getBlackSquareColor();
-		int numOfCheckers = GUI.gameParameters.getNumOfCheckers();
-		// int numOfRowsAndColumns = CheckersGUI.gameParameters.getNumOfRowsAndColumns();
+		GuiStyle selectedGuiStyle = gameParameters.getGuiStyle();
+		boolean enableSounds = gameParameters.isEnableSounds();
+		Allegiance humanPlayerAllegiance = gameParameters.getHumanPlayerAllegiance();
+		GameMode selectedGameMode = gameParameters.getGameMode();
+		AiType selectedAi1Mode = gameParameters.getAi1Type();
+		AiType selectedAi2Mode = gameParameters.getAi2Type();
+		int maxDepth1 = gameParameters.getAi1MaxDepth() - 1;
+		int maxDepth2 = gameParameters.getAi2MaxDepth() - 1;
+		Color selectedWhiteSquareColor = gameParameters.getWhiteSquareColor();
+		Color selectedBlackSquareColor = gameParameters.getBlackSquareColor();
+		int numOfCheckers = gameParameters.getNumOfCheckers();
+		// int numOfRowsAndColumns = gameParameters.getNumOfRowsAndColumns();
 
 		JLabel guiStyleLabel = new JLabel("GUI style");
 		JLabel enableSoundsLabel = new JLabel("Sounds");
@@ -292,8 +296,8 @@ public class SettingsWindow extends JFrame {
 							.replace(" ", "_"));
 					AiType ai2Type = AiType.valueOf(ai2_type_drop_down.getSelectedItem().toString().toUpperCase()
 							.replace(" ", "_"));
-					int maxDepth1 = (int) max_depth1_drop_down.getSelectedItem();
-					int maxDepth2 = (int) max_depth2_drop_down.getSelectedItem();
+					int ai1MaxDepth = (int) max_depth1_drop_down.getSelectedItem();
+					int ai2MaxDepth = (int) max_depth2_drop_down.getSelectedItem();
 					int whiteSquareColorDropdownIndex = white_square_color_drop_down.getSelectedIndex();
 					int blackSquareColorDropdownIndex = black_square_color_drop_down.getSelectedIndex();
 					int numOfCheckers = Integer.parseInt(num_of_checkers_drop_down.getSelectedItem().toString());
@@ -321,23 +325,20 @@ public class SettingsWindow extends JFrame {
 					}
 
 					// Change game parameters based on the settings.
-					GUI.newGameParameters = new GameParameters(
-							guiStyle,
-							enableSounds,
-							humanPlayerAllegiance,
-							gameMode,
-							ai1Type,
-							ai2Type,
-							maxDepth1,
-							maxDepth2,
-							whiteSquareColor,
-							blackSquareColor,
-							numOfCheckers,
-							Constants.DEFAULT_NUM_OF_ROWS_AND_COLUMNS
-					);
+					newGameParameters.setGuiStyle(guiStyle);
+					newGameParameters.setEnableSounds(enableSounds);
+					newGameParameters.setHumanPlayerAllegiance(humanPlayerAllegiance);
+					newGameParameters.setGameMode(gameMode);
+					newGameParameters.setAi1Type(ai1Type);
+					newGameParameters.setAi2Type(ai2Type);
+					newGameParameters.setAi1MaxDepth(ai1MaxDepth);
+					newGameParameters.setAi2MaxDepth(ai2MaxDepth);
+					newGameParameters.setWhiteSquareColor(whiteSquareColor);
+					newGameParameters.setBlackSquareColor(blackSquareColor);
+					newGameParameters.setNumOfCheckers(numOfCheckers);
 
 					JOptionPane.showMessageDialog(
-							GUI.frame,
+							parentComponent,
 							"Game settings have been changed.\n" +
 									"The changes will be applied in the next new game.",
 							"",

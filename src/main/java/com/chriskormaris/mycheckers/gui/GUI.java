@@ -134,7 +134,8 @@ public final class GUI {
 
 
 	public static void create(String title) {
-		height = (int) Toolkit.getDefaultToolkit().getScreenSize().getHeight() - 60;
+		Dimension dimension = Toolkit.getDefaultToolkit().getScreenSize();
+		height = (int) dimension.getHeight() - 60;
 		width = height + 60;
 
 		gameParameters = new GameParameters();
@@ -191,7 +192,7 @@ public final class GUI {
 		// ensures the minimum size is enforced.
 		frame.setMinimumSize(frame.getSize());
 
-		frame.setLocation((int) (Toolkit.getDefaultToolkit().getScreenSize().getWidth() - frame.getWidth()) / 2, 5);
+		frame.setLocation((int) (dimension.getWidth() - frame.getWidth()) / 2, 5);
 
 		frame.setResizable(false);
 		// frame.setFocusable(true);

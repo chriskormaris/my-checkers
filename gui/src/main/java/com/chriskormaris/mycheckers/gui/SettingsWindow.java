@@ -16,18 +16,19 @@ import java.awt.event.ActionListener;
 
 public class SettingsWindow extends JFrame {
 
-	private final JComboBox<String> gui_style_drop_down;
-	private final JCheckBox enable_sounds_check_box;
-	private final JComboBox<String> human_player_allegiance_drop_down;
-	private final JComboBox<String> game_mode_drop_down;
-	private final JComboBox<String> ai1_type_drop_down;
-	private final JComboBox<String> ai2_type_drop_down;
-	private final JComboBox<Integer> max_depth1_drop_down;
-	private final JComboBox<Integer> max_depth2_drop_down;
-	private final JComboBox<String> white_square_color_drop_down;
-	// private final JComboBox<Integer> num_of_rows_and_columns_drop_down;
-	private final JComboBox<String> black_square_color_drop_down;
-	private final JComboBox<Integer> num_of_checkers_drop_down;
+	private final JComboBox<String> guiStyleDropDown;
+	private final JCheckBox enableSoundsCheckBox;
+	private final JComboBox<String> humanPlayerAllegianceDropDown;
+	private final JComboBox<String> gameModeDropDown;
+	private final JComboBox<String> ai1TypeDropDown;
+	private final JComboBox<String> ai2TypeDropDown;
+	private final JComboBox<Integer> ai1MaxDepthDropDown;
+	private final JComboBox<Integer> ai2MaxDepthDropDown;
+	private final JComboBox<String> whiteSquareColorDropDown;
+	// private final JComboBox<Integer> numOfRowsAndColumnsDropDown;
+
+	private final JComboBox<String> blackSquareColorDropDown;
+	private final JComboBox<Integer> numOfCheckersDropDown;
 
 	private final JButton apply;
 	private final JButton cancel;
@@ -57,8 +58,8 @@ public class SettingsWindow extends JFrame {
 		GameMode selectedGameMode = gameParameters.getGameMode();
 		AiType selectedAi1Mode = gameParameters.getAi1Type();
 		AiType selectedAi2Mode = gameParameters.getAi2Type();
-		int maxDepth1 = gameParameters.getAi1MaxDepth() - 1;
-		int maxDepth2 = gameParameters.getAi2MaxDepth() - 1;
+		int ai1MaxDepth = gameParameters.getAi1MaxDepth() - 1;
+		int ai2MaxDepth = gameParameters.getAi2MaxDepth() - 1;
 		Color selectedWhiteSquareColor = gameParameters.getWhiteSquareColor();
 		Color selectedBlackSquareColor = gameParameters.getBlackSquareColor();
 		int numOfCheckers = gameParameters.getNumOfCheckers();
@@ -70,8 +71,8 @@ public class SettingsWindow extends JFrame {
 		JLabel gameModeLabel = new JLabel("Game mode");
 		JLabel ai1TypeLabel = new JLabel("AI 1 type");
 		JLabel ai2TypeLabel = new JLabel("AI 2 type (AIvsAI)");
-		JLabel maxDepth1Label = new JLabel("Minimax AI 1 depth");
-		JLabel maxDepth2Label = new JLabel("Minimax AI 2 depth (AIvsAI)");
+		JLabel ai1MaxDepthLabel = new JLabel("Minimax AI 1 depth");
+		JLabel ai2MaxDepthLabel = new JLabel("Minimax AI 2 depth (AIvsAI)");
 		JLabel whiteSquareColorLabel = new JLabel("White square color");
 		JLabel blackSquareColorLabel = new JLabel("Black square color");
 		JLabel numOfCheckersLabel = new JLabel("Number of checkers");
@@ -83,158 +84,158 @@ public class SettingsWindow extends JFrame {
 		add(gameModeLabel);
 		add(ai1TypeLabel);
 		add(ai2TypeLabel);
-		add(maxDepth1Label);
-		add(maxDepth2Label);
+		add(ai1MaxDepthLabel);
+		add(ai2MaxDepthLabel);
 		add(whiteSquareColorLabel);
 		add(blackSquareColorLabel);
 		add(numOfCheckersLabel);
 		// add(numOfRowsAndColumnsLabel);
 
-		gui_style_drop_down = new JComboBox<>();
-		gui_style_drop_down.addItem("Cross-platform style");
-		gui_style_drop_down.addItem("Nimbus style");
+		guiStyleDropDown = new JComboBox<>();
+		guiStyleDropDown.addItem("Cross-platform style");
+		guiStyleDropDown.addItem("Nimbus style");
 
 		if (selectedGuiStyle == GuiStyle.CROSS_PLATFORM_STYLE) {
-			gui_style_drop_down.setSelectedIndex(0);
+			guiStyleDropDown.setSelectedIndex(0);
 		} else if (selectedGuiStyle == GuiStyle.NIMBUS_STYLE) {
-			gui_style_drop_down.setSelectedIndex(1);
+			guiStyleDropDown.setSelectedIndex(1);
 		}
 
-		enable_sounds_check_box = new JCheckBox();
-		enable_sounds_check_box.setSelected(enableSounds);
+		enableSoundsCheckBox = new JCheckBox();
+		enableSoundsCheckBox.setSelected(enableSounds);
 
-		human_player_allegiance_drop_down = new JComboBox<>();
-		human_player_allegiance_drop_down.addItem("White");
-		human_player_allegiance_drop_down.addItem("Black");
+		humanPlayerAllegianceDropDown = new JComboBox<>();
+		humanPlayerAllegianceDropDown.addItem("White");
+		humanPlayerAllegianceDropDown.addItem("Black");
 
 		if (humanPlayerAllegiance == Allegiance.WHITE) {
-			human_player_allegiance_drop_down.setSelectedIndex(0);
+			humanPlayerAllegianceDropDown.setSelectedIndex(0);
 		} else if (humanPlayerAllegiance == Allegiance.BLACK) {
-			human_player_allegiance_drop_down.setSelectedIndex(1);
+			humanPlayerAllegianceDropDown.setSelectedIndex(1);
 		}
 
-		game_mode_drop_down = new JComboBox<>();
-		game_mode_drop_down.addItem("Human Vs AI");
-		game_mode_drop_down.addItem("Human Vs Human");
-		game_mode_drop_down.addItem("AI Vs AI");
+		gameModeDropDown = new JComboBox<>();
+		gameModeDropDown.addItem("Human Vs AI");
+		gameModeDropDown.addItem("Human Vs Human");
+		gameModeDropDown.addItem("AI Vs AI");
 
 		if (selectedGameMode == GameMode.HUMAN_VS_AI) {
-			game_mode_drop_down.setSelectedIndex(0);
+			gameModeDropDown.setSelectedIndex(0);
 		} else if (selectedGameMode == GameMode.HUMAN_VS_HUMAN) {
-			game_mode_drop_down.setSelectedIndex(1);
+			gameModeDropDown.setSelectedIndex(1);
 		} else if (selectedGameMode == GameMode.AI_VS_AI) {
-			game_mode_drop_down.setSelectedIndex(2);
+			gameModeDropDown.setSelectedIndex(2);
 		}
 
-		ai1_type_drop_down = new JComboBox<>();
-		ai1_type_drop_down.addItem("Minimax AI");
-		ai1_type_drop_down.addItem("Random AI");
+		ai1TypeDropDown = new JComboBox<>();
+		ai1TypeDropDown.addItem("Minimax AI");
+		ai1TypeDropDown.addItem("Random AI");
 
 		if (selectedAi1Mode == AiType.MINIMAX_AI) {
-			ai1_type_drop_down.setSelectedIndex(0);
+			ai1TypeDropDown.setSelectedIndex(0);
 		} else if (selectedAi1Mode == AiType.RANDOM_AI) {
-			ai1_type_drop_down.setSelectedIndex(1);
+			ai1TypeDropDown.setSelectedIndex(1);
 		}
 
-		ai2_type_drop_down = new JComboBox<>();
-		ai2_type_drop_down.addItem("Minimax AI");
-		ai2_type_drop_down.addItem("Random AI");
+		ai2TypeDropDown = new JComboBox<>();
+		ai2TypeDropDown.addItem("Minimax AI");
+		ai2TypeDropDown.addItem("Random AI");
 
 		if (selectedAi2Mode == AiType.MINIMAX_AI) {
-			ai2_type_drop_down.setSelectedIndex(0);
+			ai2TypeDropDown.setSelectedIndex(0);
 		} else if (selectedAi2Mode == AiType.RANDOM_AI) {
-			ai2_type_drop_down.setSelectedIndex(1);
+			ai2TypeDropDown.setSelectedIndex(1);
 		}
 
-		max_depth1_drop_down = new JComboBox<>();
-		max_depth1_drop_down.addItem(1);
-		max_depth1_drop_down.addItem(2);
-		max_depth1_drop_down.addItem(3);
-		max_depth1_drop_down.addItem(4);
-		max_depth1_drop_down.addItem(5);
+		ai1MaxDepthDropDown = new JComboBox<>();
+		ai1MaxDepthDropDown.addItem(1);
+		ai1MaxDepthDropDown.addItem(2);
+		ai1MaxDepthDropDown.addItem(3);
+		ai1MaxDepthDropDown.addItem(4);
+		ai1MaxDepthDropDown.addItem(5);
 
-		max_depth1_drop_down.setSelectedIndex(maxDepth1);
+		ai1MaxDepthDropDown.setSelectedIndex(ai1MaxDepth);
 
-		max_depth2_drop_down = new JComboBox<>();
-		max_depth2_drop_down.addItem(1);
-		max_depth2_drop_down.addItem(2);
-		max_depth2_drop_down.addItem(3);
-		max_depth2_drop_down.addItem(4);
-		max_depth2_drop_down.addItem(5);
+		ai2MaxDepthDropDown = new JComboBox<>();
+		ai2MaxDepthDropDown.addItem(1);
+		ai2MaxDepthDropDown.addItem(2);
+		ai2MaxDepthDropDown.addItem(3);
+		ai2MaxDepthDropDown.addItem(4);
+		ai2MaxDepthDropDown.addItem(5);
 
-		max_depth2_drop_down.setSelectedIndex(maxDepth2);
+		ai2MaxDepthDropDown.setSelectedIndex(ai2MaxDepth);
 
-		white_square_color_drop_down = new JComboBox<>();
-		white_square_color_drop_down.addItem("White");
-		white_square_color_drop_down.addItem("Pink");
+		whiteSquareColorDropDown = new JComboBox<>();
+		whiteSquareColorDropDown.addItem("White");
+		whiteSquareColorDropDown.addItem("Pink");
 
 		if (selectedWhiteSquareColor == Color.WHITE) {
-			white_square_color_drop_down.setSelectedIndex(0);
+			whiteSquareColorDropDown.setSelectedIndex(0);
 		} else if (selectedWhiteSquareColor == GuiConstants.BRIGHT_PINK) {
-			white_square_color_drop_down.setSelectedIndex(1);
+			whiteSquareColorDropDown.setSelectedIndex(1);
 		}
 
-		black_square_color_drop_down = new JComboBox<>();
-		black_square_color_drop_down.addItem("Brown");
-		black_square_color_drop_down.addItem("Dark Green");
-		black_square_color_drop_down.addItem("Black");
-		black_square_color_drop_down.addItem("Dark Gray");
-		black_square_color_drop_down.addItem("Gray");
+		blackSquareColorDropDown = new JComboBox<>();
+		blackSquareColorDropDown.addItem("Brown");
+		blackSquareColorDropDown.addItem("Dark Green");
+		blackSquareColorDropDown.addItem("Black");
+		blackSquareColorDropDown.addItem("Dark Gray");
+		blackSquareColorDropDown.addItem("Gray");
 
 		if (selectedBlackSquareColor == GuiConstants.BROWN) {
-			black_square_color_drop_down.setSelectedIndex(0);
+			blackSquareColorDropDown.setSelectedIndex(0);
 		} else if (selectedBlackSquareColor == GuiConstants.DARK_GREEN) {
-			black_square_color_drop_down.setSelectedIndex(1);
+			blackSquareColorDropDown.setSelectedIndex(1);
 		} else if (selectedBlackSquareColor == Color.BLACK) {
-			black_square_color_drop_down.setSelectedIndex(2);
+			blackSquareColorDropDown.setSelectedIndex(2);
 		} else if (selectedBlackSquareColor == Color.DARK_GRAY) {
-			black_square_color_drop_down.setSelectedIndex(3);
+			blackSquareColorDropDown.setSelectedIndex(3);
 		} else if (selectedBlackSquareColor == Color.GRAY) {
-			black_square_color_drop_down.setSelectedIndex(4);
+			blackSquareColorDropDown.setSelectedIndex(4);
 		}
 
-		num_of_checkers_drop_down = new JComboBox<>();
-		num_of_checkers_drop_down.addItem(8);
-		num_of_checkers_drop_down.addItem(12);
+		numOfCheckersDropDown = new JComboBox<>();
+		numOfCheckersDropDown.addItem(8);
+		numOfCheckersDropDown.addItem(12);
 
 		if (numOfCheckers == 8) {
-			num_of_checkers_drop_down.setSelectedIndex(0);
+			numOfCheckersDropDown.setSelectedIndex(0);
 		} else if (numOfCheckers == 12) {
-			num_of_checkers_drop_down.setSelectedIndex(1);
+			numOfCheckersDropDown.setSelectedIndex(1);
 		}
 		// else if (numOfCheckers == 20) {
-		//	num_of_checkers_drop_down.setSelectedIndex(2);
+		//	numOfCheckersDropDown.setSelectedIndex(2);
 		// }
 		// else if (numOfCheckers == 30) {
-		//	num_of_checkers_drop_down.setSelectedIndex(3);
+		//	numOfCheckersDropDown.setSelectedIndex(3);
 		// }
 
 		/*
-		num_of_rows_and_columns_drop_down = new JComboBox<>();
-		num_of_rows_and_columns_drop_down.addItem(8);
-		num_of_rows_and_columns_drop_down.addItem(12);
+		numOfRowsAndColumnsDropDown = new JComboBox<>();
+		numOfRowsAndColumnsDropDown.addItem(8);
+		numOfRowsAndColumnsDropDown.addItem(12);
 
 		if (numOfRowsAndColumns == 8) {
-			num_of_rows_and_columns_drop_down.setSelectedIndex(0);
+			numOfRowsAndColumnsDropDown.setSelectedIndex(0);
 		} else if (numOfRowsAndColumns == 10) {
-			num_of_rows_and_columns_drop_down.setSelectedIndex(1);
+			numOfRowsAndColumnsDropDown.setSelectedIndex(1);
 		} else if (numOfRowsAndColumns == 12) {
-			num_of_rows_and_columns_drop_down.setSelectedIndex(2);
+			numOfRowsAndColumnsDropDown.setSelectedIndex(2);
 		}
 		*/
 
-		add(gui_style_drop_down);
-		add(enable_sounds_check_box);
-		add(human_player_allegiance_drop_down);
-		add(game_mode_drop_down);
-		add(ai1_type_drop_down);
-		add(ai2_type_drop_down);
-		add(max_depth1_drop_down);
-		add(max_depth2_drop_down);
-		add(white_square_color_drop_down);
-		add(black_square_color_drop_down);
-		add(num_of_checkers_drop_down);
-		// add(num_of_rows_and_columns_drop_down);
+		add(guiStyleDropDown);
+		add(enableSoundsCheckBox);
+		add(humanPlayerAllegianceDropDown);
+		add(gameModeDropDown);
+		add(ai1TypeDropDown);
+		add(ai2TypeDropDown);
+		add(ai1MaxDepthDropDown);
+		add(ai2MaxDepthDropDown);
+		add(whiteSquareColorDropDown);
+		add(blackSquareColorDropDown);
+		add(numOfCheckersDropDown);
+		// add(numOfRowsAndColumnsDropDown);
 
 		guiStyleLabel.setBounds(25, 25, 205, 25);
 		enableSoundsLabel.setBounds(25, 60, 205, 25);
@@ -242,25 +243,25 @@ public class SettingsWindow extends JFrame {
 		gameModeLabel.setBounds(25, 130, 205, 25);
 		ai1TypeLabel.setBounds(25, 165, 205, 25);
 		ai2TypeLabel.setBounds(25, 200, 205, 25);
-		maxDepth1Label.setBounds(25, 235, 205, 25);
-		maxDepth2Label.setBounds(25, 270, 205, 25);
+		ai1MaxDepthLabel.setBounds(25, 235, 205, 25);
+		ai2MaxDepthLabel.setBounds(25, 270, 205, 25);
 		whiteSquareColorLabel.setBounds(25, 305, 205, 25);
 		blackSquareColorLabel.setBounds(25, 340, 205, 25);
 		numOfCheckersLabel.setBounds(25, 375, 205, 25);
 		// numOfRowsAndColumnsLabel.setBounds(25, 405, 205, 25);
 
-		gui_style_drop_down.setBounds(225, 25, 180, 25);
-		enable_sounds_check_box.setBounds(225, 60, 180, 25);
-		human_player_allegiance_drop_down.setBounds(225, 95, 180, 25);
-		game_mode_drop_down.setBounds(225, 130, 180, 25);
-		ai1_type_drop_down.setBounds(225, 165, 180, 25);
-		ai2_type_drop_down.setBounds(225, 200, 180, 25);
-		max_depth1_drop_down.setBounds(225, 235, 180, 25);
-		max_depth2_drop_down.setBounds(225, 270, 180, 25);
-		white_square_color_drop_down.setBounds(225, 305, 180, 25);
-		black_square_color_drop_down.setBounds(225, 340, 180, 25);
-		num_of_checkers_drop_down.setBounds(225, 375, 180, 25);
-		// num_of_rows_and_columns_drop_down.setBounds(225, 405, 180, 25);
+		guiStyleDropDown.setBounds(225, 25, 180, 25);
+		enableSoundsCheckBox.setBounds(225, 60, 180, 25);
+		humanPlayerAllegianceDropDown.setBounds(225, 95, 180, 25);
+		gameModeDropDown.setBounds(225, 130, 180, 25);
+		ai1TypeDropDown.setBounds(225, 165, 180, 25);
+		ai2TypeDropDown.setBounds(225, 200, 180, 25);
+		ai1MaxDepthDropDown.setBounds(225, 235, 180, 25);
+		ai2MaxDepthDropDown.setBounds(225, 270, 180, 25);
+		whiteSquareColorDropDown.setBounds(225, 305, 180, 25);
+		blackSquareColorDropDown.setBounds(225, 340, 180, 25);
+		numOfCheckersDropDown.setBounds(225, 375, 180, 25);
+		// numOfRowsAndColumnsDropDown.setBounds(225, 405, 180, 25);
 
 		apply = new JButton("Apply");
 		cancel = new JButton("Cancel");
@@ -285,23 +286,23 @@ public class SettingsWindow extends JFrame {
 			} else if (ev.getSource() == apply) {
 				try {
 
-					GuiStyle guiStyle = GuiStyle.valueOf(gui_style_drop_down.getSelectedItem().toString().toUpperCase()
+					GuiStyle guiStyle = GuiStyle.valueOf(guiStyleDropDown.getSelectedItem().toString().toUpperCase()
 							.replace("-", "_").replace(" ", "_"));
-					boolean enableSounds = enable_sounds_check_box.isSelected();
-					Allegiance humanPlayerAllegiance = Allegiance.valueOf(human_player_allegiance_drop_down
+					boolean enableSounds = enableSoundsCheckBox.isSelected();
+					Allegiance humanPlayerAllegiance = Allegiance.valueOf(humanPlayerAllegianceDropDown
 							.getSelectedItem().toString().toUpperCase());
-					GameMode gameMode = GameMode.valueOf(game_mode_drop_down.getSelectedItem().toString().toUpperCase()
+					GameMode gameMode = GameMode.valueOf(gameModeDropDown.getSelectedItem().toString().toUpperCase()
 							.replace(" ", "_"));
-					AiType ai1Type = AiType.valueOf(ai1_type_drop_down.getSelectedItem().toString().toUpperCase()
+					AiType ai1Type = AiType.valueOf(ai1TypeDropDown.getSelectedItem().toString().toUpperCase()
 							.replace(" ", "_"));
-					AiType ai2Type = AiType.valueOf(ai2_type_drop_down.getSelectedItem().toString().toUpperCase()
+					AiType ai2Type = AiType.valueOf(ai2TypeDropDown.getSelectedItem().toString().toUpperCase()
 							.replace(" ", "_"));
-					int ai1MaxDepth = (int) max_depth1_drop_down.getSelectedItem();
-					int ai2MaxDepth = (int) max_depth2_drop_down.getSelectedItem();
-					int whiteSquareColorDropdownIndex = white_square_color_drop_down.getSelectedIndex();
-					int blackSquareColorDropdownIndex = black_square_color_drop_down.getSelectedIndex();
-					int numOfCheckers = Integer.parseInt(num_of_checkers_drop_down.getSelectedItem().toString());
-					// int numOfRowsAndColumns = (int) num_of_rows_and_columns_drop_down.getValue();
+					int ai1MaxDepth = (int) ai1MaxDepthDropDown.getSelectedItem();
+					int ai2MaxDepth = (int) ai2MaxDepthDropDown.getSelectedItem();
+					int whiteSquareColorDropdownIndex = whiteSquareColorDropDown.getSelectedIndex();
+					int blackSquareColorDropdownIndex = blackSquareColorDropDown.getSelectedIndex();
+					int numOfCheckers = Integer.parseInt(numOfCheckersDropDown.getSelectedItem().toString());
+					// int numOfRowsAndColumns = (int) numOfRowsAndColumnsDropDown.getValue();
 					// numOfRowsAndColumns = Math.max(numOfRowsAncColumns, 8);
 
 					Color whiteSquareColor = null;

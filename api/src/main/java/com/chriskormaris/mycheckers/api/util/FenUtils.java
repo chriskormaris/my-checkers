@@ -138,7 +138,7 @@ public final class FenUtils {
 		fenPosition.append(" ").append(checkersBoard.getHalfMoveClock());
 
 		/* Step 4: Append the half move number. */
-		fenPosition.append(" ").append(checkersBoard.getHalfMoveNumber());
+		fenPosition.append(" ").append((int) Math.ceil((float) checkersBoard.getHalfMoveNumber() / 2));
 
 		return fenPosition.toString();
 	}

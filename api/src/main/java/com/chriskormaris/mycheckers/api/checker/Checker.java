@@ -17,7 +17,7 @@ import java.util.Set;
 @Setter
 public abstract class Checker {
 
-	// 3 enumerations: WHITE, BLACK, EMPTY
+	// 3 enumerations: WHITE, BLACK, NONE
 	private Allegiance allegiance;
 
 	// A capital letter if the allegiance is White,
@@ -178,7 +178,7 @@ public abstract class Checker {
 					// in the same diagonal, then stop.
 					|| checkersBoard.getGameBoard()
 					[previousNewRow][previousNewColumn].getAllegiance() == endSquare.getAllegiance()
-					&& endSquare.getAllegiance() != Allegiance.EMPTY
+					&& endSquare.getAllegiance() != Allegiance.NONE
 					|| this instanceof Piece) {
 				break;
 			}
@@ -285,8 +285,8 @@ public abstract class Checker {
 		Checker opponentSquare = checkersBoard.getGameBoard()[opponentRow][opponentColumn];
 		// System.out.println("opponentSquare: " + opponentSquare + ", opponentPosition: " + opponentPosition);
 
-		if (this.getAllegiance() != opponentSquare.getAllegiance() && opponentSquare.getAllegiance() != Allegiance.EMPTY
-				&& endSquare.getAllegiance() == Allegiance.EMPTY
+		if (this.getAllegiance() != opponentSquare.getAllegiance() && opponentSquare.getAllegiance() != Allegiance.NONE
+				&& endSquare.getAllegiance() == Allegiance.NONE
 				&& !nextAndCapturePositions.containsKey(newPosition)) {
 			// || (nextAndCapturePositions.containsKey(newPosition)
 			//     && nextAndCapturePositions.containsKey(currentPosition)

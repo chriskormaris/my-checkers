@@ -167,13 +167,13 @@ public class King extends Checker {
 			// or if the current square contains a checker with the same allegiance as the initial checker, then stop.
 			if (previousNewChecker != this
 					&& checkersBoard.getGameBoard()
-					[previousNewRow][previousNewColumn].getAllegiance() != Allegiance.EMPTY
-					&& currentChecker.getAllegiance() != Allegiance.EMPTY
+					[previousNewRow][previousNewColumn].getAllegiance() != Allegiance.NONE
+					&& currentChecker.getAllegiance() != Allegiance.NONE
 					|| currentChecker.getAllegiance() == this.getAllegiance()) {
 				return;
 			}
 
-			if (currentChecker.getAllegiance() == Allegiance.EMPTY) {
+			if (currentChecker.getAllegiance() == Allegiance.NONE) {
 				mergedNextPositions.put(newPosition, new HashSet<>(capturePositions));
 			} else {
 				capturePositions.add(newPosition);

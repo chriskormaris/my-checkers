@@ -11,7 +11,7 @@ import java.util.Set;
 public class EmptySquare extends Checker {
 
 	public EmptySquare() {
-		super(Allegiance.EMPTY);
+		super(Allegiance.NONE);
 	}
 
 	@Override

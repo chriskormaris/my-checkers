@@ -134,10 +134,10 @@ public final class FenUtils {
 		/* Step 2: Append the player who plays next. */
 		fenPosition.append(" ").append(checkersBoard.whitePlays() ? 'w' : 'b');
 
-		/* Step 3: Append the half move clock. */
+		/* Step 3: Append the half-move clock. */
 		fenPosition.append(" ").append(checkersBoard.getHalfMoveClock());
 
-		/* Step 4: Append the half move number. */
+		/* Step 4: Append the full-move number. */
 		fenPosition.append(" ").append((int) Math.ceil((float) checkersBoard.getHalfMoveNumber() / 2));
 
 		return fenPosition.toString();

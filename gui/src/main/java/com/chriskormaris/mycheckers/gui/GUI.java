@@ -1020,11 +1020,9 @@ public final class GUI {
 			} else {
 				if (hintPositions.contains(endingPosition)) {
 					undoFenPositions.push(FenUtils.getFenPositionFromCheckersBoard(checkersBoard));
-
 					undoCapturedCheckers.push(Utilities.copyCharArray(capturedCheckers));
 
 					redoFenPositions.clear();
-					redoHalfMoveFenPositions.clear();
 					redoCapturedCheckers.clear();
 
 					// System.out.println("startingPositionGameBoard: ");
@@ -1144,6 +1142,7 @@ public final class GUI {
 		checkersBoard.getCheckersToPlace().clear();
 
 		undoHalfMoveFenPositions.push(FenUtils.getFenPositionFromCheckersBoard(checkersBoard));
+		redoHalfMoveFenPositions.clear();
 	}
 
 	private static void updateCapturedCheckers(Allegiance allegiance) {
@@ -1235,7 +1234,7 @@ public final class GUI {
 			}
 		}
 
-		// 75 full moves without a checker capture Draw implementation.
+		// 75 full-moves without a checker capture Draw implementation.
 		if (checkersBoard.checkForNoCaptureDraw(75)) {
 			String turnMessage = "Move number: "
 					+ (int) Math.ceil((float) checkersBoard.getHalfMoveNumber() / 2)
@@ -1256,7 +1255,7 @@ public final class GUI {
 			return true;
 		}
 
-		// 50 full moves without a checker capture Draw implementation.
+		// 50 full-moves without a checker capture Draw implementation.
 		if (checkersBoard.checkForNoCaptureDraw(50)) {
 			int dialogResult = -1;
 
@@ -1266,7 +1265,7 @@ public final class GUI {
 					|| checkersBoard.whitePlays() && gameParameters.getHumanPlayerAllegiance() == Allegiance.BLACK)) {
 				dialogResult = JOptionPane.showConfirmDialog(
 						frame,
-						"50 full moves have passed without a checker capture! Do you want to declare a draw?",
+						"50 full-moves have passed without a checker capture! Do you want to declare a draw?",
 						"Draw", JOptionPane.YES_NO_OPTION
 				);
 			}

@@ -18,9 +18,6 @@ public class Constants {
 
 	// public static final int DEFAULT_NUM_OF_CHECKERS = 16;
 
-	public static final int NO_CAPTURE_DRAW_MOVES_LIMIT = 50;
-	public static final int NO_CAPTURE_DRAW_HALF_MOVES_LIMIT = NO_CAPTURE_DRAW_MOVES_LIMIT * 2;
-
 	public static final long AI_MOVE_MILLISECONDS = 250;
 
 	// public static final int MIDDLE_GAME_MOVES_THRESHOLD = 12;

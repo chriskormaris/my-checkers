@@ -498,7 +498,7 @@ public class CheckersBoard {
 
 		if (checkForWhiteWin()) return Constants.WIN_VALUE;
 		if (checkForBlackWin()) return -Constants.WIN_VALUE;
-		if (checkForNoCheckerCaptureDraw()) return 0;
+		if (checkForNoCaptureDraw(50)) return 0;
 
 		// String startPosition = lastMove.getPositions().get(0);
 		String endPosition = lastMove.getPositions().get(1);
@@ -607,7 +607,7 @@ public class CheckersBoard {
 	public boolean checkForTerminalState() {
 		if (checkForWhiteWin()) return true;
 		if (checkForBlackWin()) return true;
-		return checkForNoCheckerCaptureDraw();
+		return checkForNoCaptureDraw(50);
 	}
 
 	public boolean isTerminalState() {
@@ -762,8 +762,8 @@ public class CheckersBoard {
 		return !player;
 	}
 
-	public boolean checkForNoCheckerCaptureDraw() {
-		return this.halfMoveClock >= Constants.NO_CAPTURE_DRAW_HALF_MOVES_LIMIT;
+	public boolean checkForNoCaptureDraw(int numOfFullMoves) {
+		return this.halfMoveClock >= numOfFullMoves * 2;
 	}
 
 	public String getPositionByRowCol(int row, int column) {

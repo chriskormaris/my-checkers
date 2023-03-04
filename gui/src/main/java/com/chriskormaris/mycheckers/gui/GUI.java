@@ -1194,13 +1194,13 @@ public final class GUI {
 				}
 
 				int dialogResult = JOptionPane.showConfirmDialog(
-						gui,
+						frame,
 						"White wins! Black has no moves. Start a new game?",
 						"Win",
 						JOptionPane.YES_NO_OPTION
 				);
 
-				// System.out.println("dialogResult:" + dialogResult);
+				// System.out.println("dialogResult: " + dialogResult);
 
 				startNewGameOrNot(dialogResult);
 
@@ -1221,13 +1221,13 @@ public final class GUI {
 				}
 
 				int dialogResult = JOptionPane.showConfirmDialog(
-						gui,
+						frame,
 						"Black wins! White has no moves. Start a new game?",
 						"Win",
 						JOptionPane.YES_NO_OPTION
 				);
 
-				// System.out.println("dialogResult:" + dialogResult);
+				// System.out.println("dialogResult: " + dialogResult);
 
 				startNewGameOrNot(dialogResult);
 
@@ -1235,47 +1235,91 @@ public final class GUI {
 			}
 		}
 
+		// 75 full moves without a checker capture Draw implementation.
+		if (checkersBoard.checkForNoCaptureDraw(75)) {
+			String turnMessage = "Move number: "
+					+ (int) Math.ceil((float) checkersBoard.getHalfMoveNumber() / 2)
+					+ ". It is a draw.";
+			turnTextPane.setText(turnMessage);
+
+			int dialogResult = JOptionPane.showConfirmDialog(
+					frame,
+					"It is a draw! 75 full-moves have passed without a checker capture! Start a new game?",
+					"Draw",
+					JOptionPane.YES_NO_OPTION
+			);
+
+			// System.out.println("dialogResult: " + dialogResult);
+
+			startNewGameOrNot(dialogResult);
+
+			return true;
+		}
 
 		// 50 full moves without a checker capture Draw implementation.
-		if (checkersBoard.checkForNoCheckerCaptureDraw()) {
+		if (checkersBoard.checkForNoCaptureDraw(50)) {
 			int dialogResult = -1;
 
-			if (!checkersBoard.whitePlays() && gameParameters.getHumanPlayerAllegiance() == Allegiance.WHITE
-					|| !checkersBoard.blackPlays() && gameParameters.getHumanPlayerAllegiance() == Allegiance.BLACK
-					|| gameParameters.getGameMode() == GameMode.AI_VS_AI) {
-				dialogResult = JOptionPane.showConfirmDialog(gui,
-						Constants.NO_CAPTURE_DRAW_MOVES_LIMIT +
-								" full moves have passed without a checker capture! Do you want to declare a draw?",
-						"Draw", JOptionPane.YES_NO_OPTION);
+			// In the HUMAN_VS_AI mode, show the draw dialog, only if the AI has just made a move.
+			if (gameParameters.getGameMode() != GameMode.HUMAN_VS_AI
+					|| (checkersBoard.blackPlays() && gameParameters.getHumanPlayerAllegiance() == Allegiance.WHITE
+					|| checkersBoard.whitePlays() && gameParameters.getHumanPlayerAllegiance() == Allegiance.BLACK)) {
+				dialogResult = JOptionPane.showConfirmDialog(
+						frame,
+						"50 full moves have passed without a checker capture! Do you want to declare a draw?",
+						"Draw", JOptionPane.YES_NO_OPTION
+				);
 			}
 
-			// System.out.println("dialogResult:" + dialogResult);
+			// System.out.println("dialogResult: " + dialogResult);
 			if (dialogResult == JOptionPane.YES_OPTION) {
 				checkersBoard.setGameResult(GameResult.NO_CAPTURE_DRAW);
 				showDeclareDrawDialog();
 				return true;
 			}
-
 		}
-
 
 		// Three-fold repetition draw rule implementation.
 		// This situation occurs when we end up with the same Checkers board 3 different times
 		// at any time in the game, not necessarily successively.
 		if (checkForThreefoldRepetitionDraw()) {
-			int dialogResult = -1;
+			if (checkersBoard.getGameResult() == GameResult.FIVEFOLD_REPETITION_DRAW) {
+				String turnMessage = "Move number: "
+						+ (int) Math.ceil((float) checkersBoard.getHalfMoveNumber() / 2)
+						+ ". It is a draw.";
+				turnTextPane.setText(turnMessage);
 
-			if (gameParameters.getGameMode() == GameMode.HUMAN_VS_AI &&
-					(!checkersBoard.whitePlays() && gameParameters.getHumanPlayerAllegiance() == Allegiance.WHITE
-							|| !checkersBoard.blackPlays() && gameParameters.getHumanPlayerAllegiance() == Allegiance.BLACK)
-					|| gameParameters.getGameMode() == GameMode.HUMAN_VS_HUMAN
-					|| gameParameters.getGameMode() == GameMode.AI_VS_AI) {
-				dialogResult = JOptionPane.showConfirmDialog(gui,
-						"Threefold repetition of the same Checkers board has occurred! "
-								+ "Do you want to declare a draw?", "Draw", JOptionPane.YES_NO_OPTION);
+				int dialogResult = JOptionPane.showConfirmDialog(
+						frame,
+						"It is a draw! Fivefold repetition of the same Checkers board position has occurred! " +
+								"Start a new game?",
+						"Draw",
+						JOptionPane.YES_NO_OPTION
+				);
+
+				// System.out.println("dialogResult: " + dialogResult);
+
+				startNewGameOrNot(dialogResult);
+
+				return true;
 			}
 
-			// System.out.println("dialogResult:" + dialogResult);
+			int dialogResult = -1;
+
+			// In the HUMAN_VS_AI mode, show the draw dialog, only if the AI has just made a move.
+			if (gameParameters.getGameMode() != GameMode.HUMAN_VS_AI
+					|| (checkersBoard.blackPlays() && gameParameters.getHumanPlayerAllegiance() == Allegiance.WHITE
+					|| checkersBoard.whitePlays() && gameParameters.getHumanPlayerAllegiance() == Allegiance.BLACK)) {
+				dialogResult = JOptionPane.showConfirmDialog(
+						frame,
+						"Threefold repetition of the same Checkers board has occurred! "
+								+ "Do you want to declare a draw?",
+						"Draw",
+						JOptionPane.YES_NO_OPTION
+				);
+			}
+
+			// System.out.println("dialogResult: " + dialogResult);
 			if (dialogResult == JOptionPane.YES_OPTION) {
 				checkersBoard.setGameResult(GameResult.THREEFOLD_REPETITION_DRAW);
 				showDeclareDrawDialog();
@@ -1289,25 +1333,21 @@ public final class GUI {
 
 	// We are comparing Checkers positions, but without checking the half-move clock and the full-move number.
 	private static boolean checkForThreefoldRepetitionDraw() {
+		int numOfRepeats = 0;
 		if (!undoHalfMoveFenPositions.isEmpty()) {
 			int N = undoHalfMoveFenPositions.size();
 			String lastHalfMoveFenPosition = undoHalfMoveFenPositions.get(N - 1);
 			lastHalfMoveFenPosition = FenUtils.skipCounters(lastHalfMoveFenPosition);
-			int numOfRepeats = 0;
 			for (int i = N - 2; i >= 0; i--) {
-				// Skip the last iteration, if the number of repeats found is less ore equal to 1.
-				// Also, skip the second to last iteration, if the number of repeats found is 0.
-				if (!(numOfRepeats <= 1 && i == 0 || numOfRepeats == 0 && i == 1)) {
-					// System.out.println("i: " + i);
+				// Skip the last 3 iterations, if the number of repeats is 0.
+				// and there are less than 3 iterations left.
+				if (!(numOfRepeats == 0 && i < 2)) {
 					String otherHalfMoveFenPosition = undoHalfMoveFenPositions.get(i);
 					otherHalfMoveFenPosition = FenUtils.skipCounters(otherHalfMoveFenPosition);
 					if (lastHalfMoveFenPosition.equals(otherHalfMoveFenPosition)) {
-						// System.out.println("i: " + i + ");
-						// System.out.println(lastHalfMoveCheckersBoardPosition);
-						// System.out.println(otherHalfMoveCheckersBoardPosition);
-						// System.out.println("numOfRepeats: " + numOfRepeats);
 						numOfRepeats++;
-						if (numOfRepeats == 3) {
+						if (numOfRepeats == 5) {
+							checkersBoard.setGameResult(GameResult.FIVEFOLD_REPETITION_DRAW);
 							return true;
 						}
 					}
@@ -1315,22 +1355,23 @@ public final class GUI {
 			}
 		}
 
-		return false;
+		return numOfRepeats >= 3;
 	}
 
 	private static void showDeclareDrawDialog() {
-
 		String turnMessage = "Move number: "
 				+ (int) Math.ceil((float) checkersBoard.getHalfMoveNumber() / 2)
 				+ ". It is a draw.";
 		turnTextPane.setText(turnMessage);
 
-		int dialogResult = JOptionPane.showConfirmDialog(gui,
+		int dialogResult = JOptionPane.showConfirmDialog(
+				frame,
 				"It is a draw! Start a new game?",
-				"Draw", JOptionPane.YES_NO_OPTION);
+				"Draw",
+				JOptionPane.YES_NO_OPTION
+		);
 
 		startNewGameOrNot(dialogResult);
-
 	}
 
 	private static void startNewGameOrNot(int dialogResult) {

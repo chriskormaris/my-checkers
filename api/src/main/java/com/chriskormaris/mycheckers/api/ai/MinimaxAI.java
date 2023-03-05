@@ -47,7 +47,6 @@ public class MinimaxAI extends AI {
 		 * then a heuristic is calculated on the state and the move returned.
 		 */
 		if ((checkersBoard.checkForTerminalState()) || (depth == maxDepth)) {
-			// System.out.println("max, depth: " + depth + ", lastMove -> " + checkerBoard.getLastMove());
 			return new Move(checkersBoard.getLastMove());
 		}
 		// The children-moves of the state are calculated
@@ -76,7 +75,6 @@ public class MinimaxAI extends AI {
 				}
 			}
 		}
-		// System.out.println("max, depth: " + depth + ", maxMove -> " + maxMove);
 		return maxMove;
 	}
 
@@ -85,7 +83,6 @@ public class MinimaxAI extends AI {
 		Random r = new Random();
 
 		if ((checkersBoard.checkForTerminalState()) || (depth == maxDepth)) {
-			// System.out.println("min, depth: " + depth + ", lastMove -> " + checkerBoard.getLastMove());
 			return new Move(checkersBoard.getLastMove());
 		}
 		List<CheckersBoard> children = new ArrayList<>(checkersBoard.getChildren(Constants.BLACK));
@@ -110,7 +107,6 @@ public class MinimaxAI extends AI {
 				}
 			}
 		}
-		// System.out.println("min, depth: " + depth + ", minMove -> " + minMove);
 		return minMove;
 	}
 

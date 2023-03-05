@@ -21,8 +21,6 @@ public class Piece extends Checker {
 
 	@Override
 	public Map<String, Set<String>> getNextAndCapturePositions(String initialPosition, CheckersBoard checkersBoard) {
-		// System.out.println("initialPosition: " + initialPosition);
-
 		Map<String, Set<String>> nextAndCapturePositions = new HashMap<>();
 
 		// First, find the row && the column
@@ -36,10 +34,8 @@ public class Piece extends Checker {
 		}
 
 		getDiagonalNoCapturePositions(nextAndCapturePositions, initialPosition, checkersBoard);
-		// System.out.println("nextAndCapturePositions: " + nextAndCapturePositions);
 
 		getDiagonalCapturePositions(nextAndCapturePositions, initialPosition, checkersBoard);
-		// System.out.println("nextAndCapturePositions: " + nextAndCapturePositions);
 
 		return nextAndCapturePositions;
 	}

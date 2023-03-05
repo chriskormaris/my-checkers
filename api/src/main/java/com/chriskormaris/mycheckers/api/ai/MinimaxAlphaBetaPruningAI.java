@@ -22,12 +22,10 @@ public class MinimaxAlphaBetaPruningAI extends MinimaxAI {
 	public Move getNextMove(CheckersBoard checkersBoard) {
 		// If White plays, then it wants to maximize the heuristics value.
 		if (whitePlays()) {
-			// System.out.println("miniMax maxMove -> " + maxMove);
 			return maxAlphaBeta(new CheckersBoard(checkersBoard), 0, Integer.MAX_VALUE, Integer.MIN_VALUE);
 		}
 		// If Black plays, then it wants to minimize the heuristics value.
 		else {
-			// System.out.println("miniMax minMove -> " + minMove);
 			return minAlphaBeta(new CheckersBoard(checkersBoard), 0, Integer.MIN_VALUE, Integer.MAX_VALUE);
 		}
 	}
@@ -40,7 +38,6 @@ public class MinimaxAlphaBetaPruningAI extends MinimaxAI {
 		 * then a heuristic is calculated on the state and the move returned.
 		 */
 		if ((checkersBoard.checkForTerminalState()) || (depth == super.getMaxDepth())) {
-			// System.out.println("max, depth: " + depth + ", lastMove -> " + checkerBoard.getLastMove());
 			return new Move(checkersBoard.getLastMove());
 		}
 		// The children-moves of the state are calculated
@@ -75,11 +72,9 @@ public class MinimaxAlphaBetaPruningAI extends MinimaxAI {
 
 			// Beta pruning.
 			if (a >= b) {
-				// System.out.println("max, depth: " + depth + ", beta pruning move -> " + maxMove);
 				return maxMove;
 			}
 		}
-		// System.out.println("max, depth: " + depth + ", maxMove -> " + maxMove);
 		return maxMove;
 	}
 
@@ -88,7 +83,6 @@ public class MinimaxAlphaBetaPruningAI extends MinimaxAI {
 		Random r = new Random();
 
 		if ((checkersBoard.checkForTerminalState()) || (depth == super.getMaxDepth())) {
-			// System.out.println("min, depth: " + depth + ", lastMove -> " + checkerBoard.getLastMove());
 			return new Move(checkersBoard.getLastMove());
 		}
 		List<CheckersBoard> children = new ArrayList<>(checkersBoard.getChildren(Constants.BLACK));
@@ -118,11 +112,9 @@ public class MinimaxAlphaBetaPruningAI extends MinimaxAI {
 
 			// Alpha pruning.
 			if (b <= a) {
-				// System.out.println("min, depth: " + depth + ", alpha pruning move -> " + minMove);
 				return minMove;
 			}
 		}
-		// System.out.println("min, depth: " + depth + ", minMove -> " + minMove);
 		return minMove;
 	}
 

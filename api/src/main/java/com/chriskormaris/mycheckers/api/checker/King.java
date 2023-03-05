@@ -26,8 +26,6 @@ public class King extends Checker {
 
 	@Override
 	public Map<String, Set<String>> getNextAndCapturePositions(String initialPosition, CheckersBoard checkersBoard) {
-		// System.out.println("initialPosition: " + initialPosition);
-
 		Map<String, Set<String>> nextAndCapturePositions = new HashMap<>();
 
 		// First, find the row && the column
@@ -42,17 +40,14 @@ public class King extends Checker {
 
 		Map<String, Set<String>> nextNoCapturePositions = new HashMap<>();
 		getDiagonalNoCapturePositions(nextNoCapturePositions, initialPosition, checkersBoard);
-		// System.out.println("nextNoCapturePositions: " + nextNoCapturePositions);
 
 		getDiagonalCapturePositions(nextAndCapturePositions, initialPosition, checkersBoard);
-		// System.out.println("nextAndCapturePositions: " + nextAndCapturePositions);
 
 		// Merge two HashMaps into one, keeping the values of the HashMap "nextAndCapturePositions",
 		// where the keys are the same.
 		Map<String, Set<String>> mergedNextPositions = new HashMap<>(nextNoCapturePositions);
 		nextAndCapturePositions.forEach(
 				(key, value) -> mergedNextPositions.merge(key, value, (v1, v2) -> new HashSet<>(v2)));
-		// System.out.println("mergedNextPositions: " + mergedNextPositions);
 
 		// If the next position is after an opponent's checker position,
 		// we should set all the opponent checkers to there as capture checkers.
@@ -93,7 +88,6 @@ public class King extends Checker {
 				Constants.LEFT
 		);
 
-		// System.out.println("mergedNextPositions: " + mergedNextPositions);
 		return mergedNextPositions;
 	}
 
@@ -163,6 +157,7 @@ public class King extends Checker {
 
 			Checker previousNewChecker = checkersBoard.getGameBoard()[previousNewRow][previousNewColumn];
 			Checker currentChecker = checkersBoard.getGameBoard()[newRow][newColumn];
+
 			// If there are two checkers next to each other, in the same diagonal,
 			// or if the current square contains a checker with the same allegiance as the initial checker, then stop.
 			if (previousNewChecker != this

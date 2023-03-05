@@ -44,8 +44,6 @@ public abstract class Checker {
 			String currentPosition,
 			CheckersBoard checkersBoard
 	) {
-		// System.out.println("currentPosition: " + currentPosition);
-
 		if (this.getAllegiance() == Allegiance.WHITE || this instanceof King) {
 			// Find all the forward left diagonal positions.
 			getDiagonalNoCapturePositionsGivenDirection(
@@ -68,7 +66,6 @@ public abstract class Checker {
 		}
 
 		if (this.getAllegiance() == Allegiance.BLACK || this instanceof King) {
-
 			// Find all the backwards right diagonal positions.
 			getDiagonalNoCapturePositionsGivenDirection(
 					nextNoCapturePositions,
@@ -87,7 +84,6 @@ public abstract class Checker {
 					Constants.LEFT
 			);
 		}
-
 	}
 
 
@@ -98,9 +94,6 @@ public abstract class Checker {
 			boolean forwardOrBackwards,
 			boolean leftOrRight
 	) {
-		// System.out.print("currentPosition: " + currentPosition);
-		// System.out.println(", nextAndCapturePositions: " + nextAndCapturePositions);
-
 		String newPosition;
 
 		int currentRow = checkersBoard.getRowFromPosition(currentPosition);
@@ -156,11 +149,8 @@ public abstract class Checker {
 				}
 			}
 
-			// System.out.println("newRow: " + newRow + ", newColumn: " + newColumn);
 			newPosition = checkersBoard.getPositionByRowCol(newRow, newColumn);
-			// System.out.println("newPosition: " + newPosition);
 			Checker endSquare = checkersBoard.getGameBoard()[newRow][newColumn];
-			// System.out.println("endSquare: " + endSquare);
 
 			if (endSquare instanceof EmptySquare && !nextNoCapturePositions.containsKey(newPosition)) {
 				Set<String> capturePositions;
@@ -192,10 +182,6 @@ public abstract class Checker {
 			String currentPosition,
 			CheckersBoard checkersBoard
 	) {
-		// System.out.println("getDiagonalCapturePositions!");
-		// System.out.print("currentPosition: " + currentPosition);
-		// System.out.println(", nextAndCapturePositions: " + nextAndCapturePositions);
-
 		// Two steps diagonally forward left.
 		getDiagonalCapturePositionsGivenDirection(
 				nextAndCapturePositions,
@@ -279,11 +265,9 @@ public abstract class Checker {
 
 		String newPosition = checkersBoard.getPositionByRowCol(newRow, newColumn);
 		Checker endSquare = checkersBoard.getGameBoard()[newRow][newColumn];
-		// System.out.println("endSquare: " + endSquare + ", newPosition: " + newPosition);
 
 		String opponentPosition = checkersBoard.getPositionByRowCol(opponentRow, opponentColumn);
 		Checker opponentSquare = checkersBoard.getGameBoard()[opponentRow][opponentColumn];
-		// System.out.println("opponentSquare: " + opponentSquare + ", opponentPosition: " + opponentPosition);
 
 		if (this.getAllegiance() != opponentSquare.getAllegiance() && opponentSquare.getAllegiance() != Allegiance.NONE
 				&& endSquare.getAllegiance() == Allegiance.NONE

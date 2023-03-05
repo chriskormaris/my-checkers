@@ -250,9 +250,6 @@ public class CheckersBoard {
 	// make the move on the actual board. If the method is called
 	// while searching for a win, then the parameter "displayMove" should be set to false.
 	public void moveCheckerFromAPositionToAnother(Move move, boolean displayMove) {
-		// System.out.println("startPosition: " + startPosition);
-		// System.out.println("endPosition: " + endPosition);
-
 		String positionStart = move.getPositions().get(0);
 		String positionEnd = move.getPositions().get(1);
 		Set<String> capturePositions = move.getCapturePositions();
@@ -271,18 +268,10 @@ public class CheckersBoard {
 		int rowStart = getRowFromPosition(positionStart);
 		int columnStart = getColumnFromPosition(positionStart);
 		Checker checker = this.gameBoard[rowStart][columnStart];
-		// if (displayMove) {
-		// 	System.out.println("rowStart: " + rowStart + ", columnStart: " + columnStart);
-		// 	System.out.println("checker:" + checker);
-		// }
 
 		int rowEnd = getRowFromPosition(positionEnd);
 		int columnEnd = getColumnFromPosition(positionEnd);
 		Checker endSquare = this.gameBoard[rowEnd][columnEnd];
-		// if (displayMove) {
-		// 	System.out.println("rowEnd: " + rowEnd + ", columnEnd: " + columnEnd);
-		// 	System.out.println("endSquare:" + endSquare);
-		// }
 
 		// Allow only valid moves, for all the checkers.
 		// Move only if the square is empty or the square contains an opponent checker.
@@ -371,11 +360,6 @@ public class CheckersBoard {
 	public List<CheckersBoard> getChildren(boolean player) {
 		List<CheckersBoard> children = new ArrayList<>();
 
-		// int childPlayer = (getLastPlayer() == Constants.WHITE) ? Constants.BLACK : Constants.BLACK;
-
-		// int i = 0;
-		// System.out.println("**********************************************");
-
 		Allegiance playerAllegiance = player == Constants.WHITE ? Allegiance.WHITE : Allegiance.BLACK;
 		boolean captureMoveExists = checkIfCapturePositionExists(playerAllegiance);
 		for (int row = 0; row < numOfRows; row++) {
@@ -390,11 +374,9 @@ public class CheckersBoard {
 					}
 
 					Set<String> nextPositions = nextAndCapturePositions.keySet();
-					// System.out.println("nextPositions: " + nextPositions);
 
 					if (nextPositions.size() != 0) {
 						for (String nextPosition : nextPositions) {
-							// System.out.println(initialPosition + ": " + nextPositions);
 							CheckersBoard child = new CheckersBoard(this);
 
 							List<String> moves = new ArrayList<>();
@@ -403,34 +385,21 @@ public class CheckersBoard {
 
 							Set<String> capturePositions = nextAndCapturePositions.get(nextPosition);
 
-							// Move move = new Move(moves, capturePositions, evaluate());
 							Move move = new Move(moves, capturePositions);
-
-							// move.setValue(this.evaluate());
 
 							child.makeMove(move, false);
 							this.player = !this.player;
 
-							// System.out.println("**********************************************");
 							child.getLastMove().setPositions(moves);
 							child.getLastMove().setCapturePositions(capturePositions);
 							child.getLastMove().setValue(child.evaluate());
-							// System.out.println("**********************************************\n");
-
-							// System.out.println("**********************************************");
-							// System.out.print("player " + player + ", child " + i);
-							// System.out.println(", last move -> " + child.getLastMove());
-							// System.out.println("**********************************************\n");
 
 							children.add(child);
-
-							// i++;
 						}
 					}
 				}
 			}
 		}
-		// System.out.println("**********************************************\n");
 
 		return children;
 	}
@@ -492,7 +461,6 @@ public class CheckersBoard {
 	 * how close we are to a win and the importance of
 	 * the opponent's checkers we capture. */
 	public double evaluate() {
-		// System.out.println("EVALUATE!");
 		int whiteScore = 0;
 		int blackScore = 0;
 
@@ -500,20 +468,8 @@ public class CheckersBoard {
 		if (checkForBlackWin()) return -Constants.WIN_VALUE;
 		if (checkForNoCaptureDraw(50)) return 0;
 
-		// String startPosition = lastMove.getPositions().get(0);
 		String endPosition = lastMove.getPositions().get(1);
-		// int endRow = Utilities.getRowFromPosition(endPosition);
-		// int endColumn = Utilities.getColumnFromPosition(endPosition);
 		Checker lastMovedChecker = getCheckerFromPosition(endPosition);
-		// double lastMovedCheckerValue = Utilities.getCheckerValue(lastMovedChecker);
-		// System.out.println("lastChecker: " + Utilities.getCheckerNameByValue(lastChecker));
-
-		/* DEBUGGING. */
-		// System.out.println(lastMove);
-		// System.out.println("lastCapturedCheckersValue: " + this.lastCapturedCheckersValue);
-
-		// System.out.println("gameBoard");
-		// printCheckerBoard(gameBoard);
 
 		// Calculate the values of each checker and store them in the "valueBoard" array.
 		int n1 = numOfRows;
@@ -688,7 +644,6 @@ public class CheckersBoard {
 
 	// Check if White wins!
 	public boolean checkForWhiteWin() {
-
 		boolean isWhiteWin = true;
 		boolean captureMoveExists = checkIfCapturePositionExists(Allegiance.BLACK);
 		for (int i = 0; i < numOfRows; i++) {
@@ -720,7 +675,6 @@ public class CheckersBoard {
 
 	// Check if Black wins!
 	public boolean checkForBlackWin() {
-
 		boolean isBlackWin = true;
 		boolean captureMoveExists = checkIfCapturePositionExists(Allegiance.WHITE);
 		for (int i = 0; i < numOfRows; i++) {

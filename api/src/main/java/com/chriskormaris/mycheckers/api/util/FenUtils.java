@@ -69,7 +69,6 @@ public final class FenUtils {
 		int i = 0, j = 0;
 		while (counter < startingCheckers.length()) {
 			char checkerChar = startingCheckers.charAt(counter);
-			// System.out.println("counter: " + counter + ", checkerChar: " + checkerChar);
 
 			j = j % checkersBoard.getNumOfColumns();
 
@@ -84,8 +83,6 @@ public final class FenUtils {
 				continue;
 			}
 
-			// System.out.println("i: " + i + ", j: " + j);
-			// System.out.println("checker: " + getCheckerByChar(checkerChar));
 			gameBoard[i][j] = Utilities.getChecker(checkerChar);
 
 			j++;

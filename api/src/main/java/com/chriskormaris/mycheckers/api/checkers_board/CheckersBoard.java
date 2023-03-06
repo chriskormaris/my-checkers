@@ -139,7 +139,7 @@ public class CheckersBoard {
 		this.positionsToRemove = new HashSet<>(otherBoard.getPositionsToRemove());
 		this.checkersToPlace = new HashMap<>(otherBoard.getCheckersToPlace());
 
-		this.previousHalfMoveFenPositions = otherBoard.getPreviousHalfMoveFenPositions();
+		this.previousHalfMoveFenPositions = (Stack<String>) otherBoard.getPreviousHalfMoveFenPositions().clone();
 	}
 
 	public void placeCheckersToStartingPositions(int numOfCheckers) {

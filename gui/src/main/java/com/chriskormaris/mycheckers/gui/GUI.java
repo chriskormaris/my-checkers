@@ -463,7 +463,7 @@ public final class GUI {
 
 			String fenPosition = undoFenPositions.pop();
 			checkersBoard = FenUtils.getCheckersBoardFromFenPosition(fenPosition);
-			checkersBoard.setPreviousFenPositions(undoHalfMoveFenPositions);
+			checkersBoard.setPreviousHalfMoveFenPositions(undoHalfMoveFenPositions);
 
 			capturedCheckers = undoCapturedCheckers.pop();
 
@@ -511,7 +511,7 @@ public final class GUI {
 
 			String fenPosition = redoFenPositions.pop();
 			checkersBoard = FenUtils.getCheckersBoardFromFenPosition(fenPosition);
-			checkersBoard.setPreviousFenPositions(undoHalfMoveFenPositions);
+			checkersBoard.setPreviousHalfMoveFenPositions(undoHalfMoveFenPositions);
 
 			capturedCheckers = redoCapturedCheckers.pop();
 
@@ -1075,7 +1075,7 @@ public final class GUI {
 		checkersBoard.getCheckersToPlace().clear();
 
 		undoHalfMoveFenPositions.push(FenUtils.getFenPositionFromCheckersBoard(checkersBoard));
-		checkersBoard.setPreviousFenPositions(undoHalfMoveFenPositions);
+		checkersBoard.setPreviousHalfMoveFenPositions(undoHalfMoveFenPositions);
 		redoHalfMoveFenPositions.clear();
 	}
 

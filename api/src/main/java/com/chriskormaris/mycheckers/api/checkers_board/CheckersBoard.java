@@ -75,7 +75,7 @@ public class CheckersBoard {
 	private Map<String, Checker> checkersToPlace;
 
 	// This stack of "String" objects is used to check for a threefold repetition of the current Checkers board position.
-	private Stack<String> previousFenPositions;
+	private Stack<String> previousHalfMoveFenPositions;
 
 	public CheckersBoard() {
 		this(Constants.DEFAULT_NUM_OF_ROWS_AND_COLUMNS, Constants.DEFAULT_NUM_OF_CHECKERS);
@@ -109,7 +109,7 @@ public class CheckersBoard {
 		this.positionsToRemove = new HashSet<>();
 		this.checkersToPlace = new HashMap<>();
 
-		this.previousFenPositions = new Stack<>();
+		this.previousHalfMoveFenPositions = new Stack<>();
 	}
 
 
@@ -139,7 +139,7 @@ public class CheckersBoard {
 		this.positionsToRemove = new HashSet<>(otherBoard.getPositionsToRemove());
 		this.checkersToPlace = new HashMap<>(otherBoard.getCheckersToPlace());
 
-		this.previousFenPositions = otherBoard.getPreviousFenPositions();
+		this.previousHalfMoveFenPositions = otherBoard.getPreviousHalfMoveFenPositions();
 	}
 
 	public void placeCheckersToStartingPositions(int numOfCheckers) {
@@ -677,15 +677,15 @@ public class CheckersBoard {
 	// We are comparing Checkers positions, but without checking the half-move clock and the full-move number.
 	public boolean checkForThreefoldRepetitionDraw() {
 		int numOfRepeats = 0;
-		if (!previousFenPositions.isEmpty()) {
-			int N = previousFenPositions.size();
-			String lastHalfMoveFenPosition = previousFenPositions.get(N - 1);
+		if (!previousHalfMoveFenPositions.isEmpty()) {
+			int N = previousHalfMoveFenPositions.size();
+			String lastHalfMoveFenPosition = previousHalfMoveFenPositions.get(N - 1);
 			lastHalfMoveFenPosition = FenUtils.skipCounters(lastHalfMoveFenPosition);
 			for (int i = N - 2; i >= 0; i--) {
 				// Skip the last 3 iterations, if the number of repeats is 0.
 				// and there are less than 3 iterations left.
 				if (!(numOfRepeats == 0 && i < 2)) {
-					String otherHalfMoveFenPosition = previousFenPositions.get(i);
+					String otherHalfMoveFenPosition = previousHalfMoveFenPositions.get(i);
 					otherHalfMoveFenPosition = FenUtils.skipCounters(otherHalfMoveFenPosition);
 					if (lastHalfMoveFenPosition.equals(otherHalfMoveFenPosition)) {
 						numOfRepeats++;

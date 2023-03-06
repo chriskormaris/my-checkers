@@ -1074,8 +1074,7 @@ public final class GUI {
 		checkersBoard.getPositionsToRemove().clear();
 		checkersBoard.getCheckersToPlace().clear();
 
-		undoHalfMoveFenPositions.push(FenUtils.getFenPositionFromCheckersBoard(checkersBoard));
-		checkersBoard.setPreviousHalfMoveFenPositions(undoHalfMoveFenPositions);
+		undoHalfMoveFenPositions = checkersBoard.getPreviousHalfMoveFenPositions();
 		redoHalfMoveFenPositions.clear();
 	}
 

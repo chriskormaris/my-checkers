@@ -225,16 +225,11 @@ public class CheckersBoard {
     }
     */
 
-	// Make a move; it places a letter in the board
-	public void makeMove(Move move, boolean displayMove) {
-		moveCheckerFromAPositionToAnother(move, displayMove);
-		this.lastMove = new Move(move);
-	}
-
+	// Make a move; it places a letter in the board.
 	// The parameter "displayMove" should be set to true when we
 	// make the move on the actual board. If the method is called
 	// while searching for a win, then the parameter "displayMove" should be set to false.
-	public void moveCheckerFromAPositionToAnother(Move move, boolean displayMove) {
+	public void makeMove(Move move, boolean displayMove) {
 		String positionStart = move.getPositions().get(0);
 		String positionEnd = move.getPositions().get(1);
 		Set<String> capturePositions = move.getCapturePositions();
@@ -302,9 +297,12 @@ public class CheckersBoard {
 				updateScoreAfterCheckersCapture(checker.getAllegiance(), capturePositions);
 			}
 
+			previousHalfMoveFenPositions.push(FenUtils.getFenPositionFromCheckersBoard(this));
 		}
 
+		this.lastMove = new Move(move);
 	}
+
 
 	private void updateScoreAfterCheckersCapture(Allegiance allegiance, Set<String> capturePositions) {
 		if (allegiance == Allegiance.WHITE) {

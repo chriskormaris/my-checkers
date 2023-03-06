@@ -7,6 +7,7 @@ import com.chriskormaris.mycheckers.api.checker.Piece;
 import com.chriskormaris.mycheckers.api.enumeration.Allegiance;
 import com.chriskormaris.mycheckers.api.enumeration.GameResult;
 import com.chriskormaris.mycheckers.api.util.Constants;
+import com.chriskormaris.mycheckers.api.util.FenUtils;
 import com.chriskormaris.mycheckers.api.util.Utilities;
 import lombok.Getter;
 import lombok.Setter;
@@ -17,6 +18,7 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.Stack;
 
 
 @Getter
@@ -72,6 +74,9 @@ public class CheckersBoard {
 	private Set<String> positionsToRemove;
 	private Map<String, Checker> checkersToPlace;
 
+	// This stack of "String" objects is used to check for a threefold repetition of the current Checkers board position.
+	private Stack<String> previousFenPositions;
+
 	public CheckersBoard() {
 		this(Constants.DEFAULT_NUM_OF_ROWS_AND_COLUMNS, Constants.DEFAULT_NUM_OF_CHECKERS);
 	}
@@ -103,6 +108,8 @@ public class CheckersBoard {
 
 		this.positionsToRemove = new HashSet<>();
 		this.checkersToPlace = new HashMap<>();
+
+		this.previousFenPositions = new Stack<>();
 	}
 
 
@@ -131,6 +138,8 @@ public class CheckersBoard {
 
 		this.positionsToRemove = new HashSet<>(otherBoard.getPositionsToRemove());
 		this.checkersToPlace = new HashMap<>(otherBoard.getCheckersToPlace());
+
+		this.previousFenPositions = otherBoard.getPreviousFenPositions();
 	}
 
 	public void placeCheckersToStartingPositions(int numOfCheckers) {
@@ -542,21 +551,6 @@ public class CheckersBoard {
 		return numOfCheckers;
 	}
 
-	@SuppressWarnings("unused")
-	private boolean isKingLost(Allegiance playerAllegiance) {
-		int n1 = this.gameBoard.length;
-		int n2 = this.gameBoard[0].length;
-		for (int i = 0; i < n1; i++) {
-			for (int j = 0; j < n2; j++) {
-				if (this.gameBoard[i][j] instanceof King &&
-						playerAllegiance == this.gameBoard[i][j].getAllegiance())
-					return false;
-			}
-		}
-
-		return true;
-	}
-
 	/*
 	 * A state is terminal if there is a win or draw condition.
 	 */
@@ -702,6 +696,33 @@ public class CheckersBoard {
 		}
 
 		return isBlackWin;
+	}
+
+	// We are comparing Checkers positions, but without checking the half-move clock and the full-move number.
+	public boolean checkForThreefoldRepetitionDraw() {
+		int numOfRepeats = 0;
+		if (!previousFenPositions.isEmpty()) {
+			int N = previousFenPositions.size();
+			String lastHalfMoveFenPosition = previousFenPositions.get(N - 1);
+			lastHalfMoveFenPosition = FenUtils.skipCounters(lastHalfMoveFenPosition);
+			for (int i = N - 2; i >= 0; i--) {
+				// Skip the last 3 iterations, if the number of repeats is 0.
+				// and there are less than 3 iterations left.
+				if (!(numOfRepeats == 0 && i < 2)) {
+					String otherHalfMoveFenPosition = previousFenPositions.get(i);
+					otherHalfMoveFenPosition = FenUtils.skipCounters(otherHalfMoveFenPosition);
+					if (lastHalfMoveFenPosition.equals(otherHalfMoveFenPosition)) {
+						numOfRepeats++;
+						if (numOfRepeats == 5) {
+							setGameResult(GameResult.FIVEFOLD_REPETITION_DRAW);
+							return true;
+						}
+					}
+				}
+			}
+		}
+
+		return numOfRepeats >= 3;
 	}
 
 	public boolean whitePlays() {

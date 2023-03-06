@@ -458,13 +458,12 @@ public final class GUI {
 			}
 
 			redoFenPositions.push(FenUtils.getFenPositionFromCheckersBoard(checkersBoard));
-
+			redoHalfMoveFenPositions.push(undoHalfMoveFenPositions.pop());
 			redoCapturedCheckers.push(Utilities.copyCharArray(capturedCheckers));
 
 			String fenPosition = undoFenPositions.pop();
 			checkersBoard = FenUtils.getCheckersBoardFromFenPosition(fenPosition);
-
-			redoHalfMoveFenPositions.push(undoHalfMoveFenPositions.pop());
+			checkersBoard.setPreviousFenPositions(undoHalfMoveFenPositions);
 
 			capturedCheckers = undoCapturedCheckers.pop();
 
@@ -507,13 +506,12 @@ public final class GUI {
 			}
 
 			undoFenPositions.push(FenUtils.getFenPositionFromCheckersBoard(checkersBoard));
-
 			undoHalfMoveFenPositions.push(redoHalfMoveFenPositions.pop());
-
 			undoCapturedCheckers.push(Utilities.copyCharArray(capturedCheckers));
 
 			String fenPosition = redoFenPositions.pop();
 			checkersBoard = FenUtils.getCheckersBoardFromFenPosition(fenPosition);
+			checkersBoard.setPreviousFenPositions(undoHalfMoveFenPositions);
 
 			capturedCheckers = redoCapturedCheckers.pop();
 
@@ -1077,6 +1075,7 @@ public final class GUI {
 		checkersBoard.getCheckersToPlace().clear();
 
 		undoHalfMoveFenPositions.push(FenUtils.getFenPositionFromCheckersBoard(checkersBoard));
+		checkersBoard.setPreviousFenPositions(undoHalfMoveFenPositions);
 		redoHalfMoveFenPositions.clear();
 	}
 
@@ -1209,7 +1208,7 @@ public final class GUI {
 		// Three-fold repetition draw rule implementation.
 		// This situation occurs when we end up with the same Checkers board 3 different times
 		// at any time in the game, not necessarily successively.
-		if (checkForThreefoldRepetitionDraw()) {
+		if (checkersBoard.checkForThreefoldRepetitionDraw()) {
 			if (checkersBoard.getGameResult() == GameResult.FIVEFOLD_REPETITION_DRAW) {
 				String turnMessage = "Move number: "
 						+ (int) Math.ceil((float) checkersBoard.getHalfMoveNumber() / 2)
@@ -1252,33 +1251,6 @@ public final class GUI {
 		}
 
 		return false;
-	}
-
-	// We are comparing Checkers positions, but without checking the half-move clock and the full-move number.
-	private static boolean checkForThreefoldRepetitionDraw() {
-		int numOfRepeats = 0;
-		if (!undoHalfMoveFenPositions.isEmpty()) {
-			int N = undoHalfMoveFenPositions.size();
-			String lastHalfMoveFenPosition = undoHalfMoveFenPositions.get(N - 1);
-			lastHalfMoveFenPosition = FenUtils.skipCounters(lastHalfMoveFenPosition);
-			for (int i = N - 2; i >= 0; i--) {
-				// Skip the last 3 iterations, if the number of repeats is 0.
-				// and there are less than 3 iterations left.
-				if (!(numOfRepeats == 0 && i < 2)) {
-					String otherHalfMoveFenPosition = undoHalfMoveFenPositions.get(i);
-					otherHalfMoveFenPosition = FenUtils.skipCounters(otherHalfMoveFenPosition);
-					if (lastHalfMoveFenPosition.equals(otherHalfMoveFenPosition)) {
-						numOfRepeats++;
-						if (numOfRepeats == 5) {
-							checkersBoard.setGameResult(GameResult.FIVEFOLD_REPETITION_DRAW);
-							return true;
-						}
-					}
-				}
-			}
-		}
-
-		return numOfRepeats >= 3;
 	}
 
 	private static void showDeclareDrawDialog() {

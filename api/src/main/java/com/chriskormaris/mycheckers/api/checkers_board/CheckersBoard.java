@@ -225,30 +225,6 @@ public class CheckersBoard {
     }
     */
 
-	// It prints the Checkers board on the console.
-	public static void printCheckerBoard(Checker[][] checkerBoard) {
-		System.out.println(getCheckerBoardString(checkerBoard));
-	}
-
-	public static String getCheckerBoardString(Checker[][] checkerBoard) {
-		StringBuilder output = new StringBuilder();
-		output.append("    A   B   C   D   E   F   G   H\n");
-		output.append("  ---------------------------------\n");
-		int n1 = checkerBoard.length;
-		int n2 = checkerBoard[0].length;
-		for (int i = 0; i < n1; i++) {
-			output.append(n1 - i).append(" |");
-			for (int j = 0; j < n2; j++) {
-				output.append(" ").append(checkerBoard[i][j].getCheckerChar()).append(" |");
-			}
-			output.append(" ").append(n1 - i).append("\n");
-		}
-		output.append("  ---------------------------------\n");
-		output.append("    A   B   C   D   E   F   G   H\n");
-
-		return output.toString();
-	}
-
 	// Make a move; it places a letter in the board
 	public void makeMove(Move move, boolean displayMove) {
 		moveCheckerFromAPositionToAnother(move, displayMove);
@@ -778,7 +754,20 @@ public class CheckersBoard {
 
 	@Override
 	public String toString() {
-		return getCheckerBoardString(this.gameBoard);
+		StringBuilder output = new StringBuilder();
+		output.append("    A   B   C   D   E   F   G   H\n");
+		output.append("  ---------------------------------\n");
+		for (int i = 0; i < numOfRows; i++) {
+			output.append(numOfRows - i).append(" |");
+			for (int j = 0; j < numOfColumns; j++) {
+				output.append(" ").append(gameBoard[i][j].getCheckerChar()).append(" |");
+			}
+			output.append(" ").append(numOfRows - i).append("\n");
+		}
+		output.append("  ---------------------------------\n");
+		output.append("    A   B   C   D   E   F   G   H\n");
+
+		return output.toString();
 	}
 
 }

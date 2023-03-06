@@ -1,7 +1,6 @@
 package com.chriskormaris.mycheckers.gui;
 
 
-import com.chriskormaris.mycheckers.api.checkers_board.CheckersBoard;
 import org.junit.jupiter.api.Test;
 
 
@@ -18,7 +17,7 @@ public class PiecesCaptureTest {
 
 		GUI.placeCheckersToCheckersBoard(fenPosition);
 
-		CheckersBoard.printCheckerBoard(GUI.checkersBoard.getGameBoard());
+		System.out.println(GUI.checkersBoard);
 
 		System.out.println();
 

@@ -97,9 +97,8 @@ public final class GUI {
 	private static String startingPosition;
 	private static String endingPosition;
 
-	// These stacks of "String" objects are used to handle the "undo" and "redo" functionality.
-	private static Stack<String> undoFenPositions;
-	private static Stack<String> redoFenPositions;
+	// This stack of "String" objects is used to handle the "undo" and "redo" functionality.
+	private static Stack<String> nextHalfMoveFenPositions;
 
 	// The length of this array is 12 (or 8) elements.
 	// The first 12 (or 8) elements represent White captured checkers and are capital chars.
@@ -120,10 +119,6 @@ public final class GUI {
 
 	// This variable is used for the implementation of "AI Vs AI".
 	private static boolean isGameOver;
-
-	// These stacks of "String" objects are used to check for a threefold repetition of a Checker gameBoard position.
-	private static Stack<String> undoHalfMoveFenPositions;
-	private static Stack<String> redoHalfMoveFenPositions;
 
 	private static Map<String, Set<String>> nextAndCapturePositions;
 
@@ -155,8 +150,7 @@ public final class GUI {
 		startingPosition = "";
 		endingPosition = "";
 
-		undoFenPositions = new Stack<>();
-		redoFenPositions = new Stack<>();
+		nextHalfMoveFenPositions = new Stack<>();
 
 		initializeCapturedCheckers();
 
@@ -165,9 +159,6 @@ public final class GUI {
 
 		hintPositions = new HashSet<>();
 		buttonsEnabled = true;
-
-		undoHalfMoveFenPositions = new Stack<>();
-		redoHalfMoveFenPositions = new Stack<>();
 
 		nextAndCapturePositions = new HashMap<>();
 
@@ -448,7 +439,10 @@ public final class GUI {
 
 
 	private static void undo() {
-		if (!undoFenPositions.isEmpty()) {
+		if (gameParameters.getGameMode() != GameMode.HUMAN_VS_AI
+				&& !checkersBoard.getPreviousHalfMoveFenPositions().isEmpty()
+				|| gameParameters.getGameMode() == GameMode.HUMAN_VS_AI
+				&& checkersBoard.getPreviousHalfMoveFenPositions().size() > 1) {
 			System.out.println("Undo is pressed!");
 
 			if (gameParameters.getGameMode() == GameMode.HUMAN_VS_AI
@@ -457,14 +451,17 @@ public final class GUI {
 				hideHintPositions();
 			}
 
-			redoFenPositions.push(FenUtils.getFenPositionFromCheckersBoard(checkersBoard));
-			redoHalfMoveFenPositions.push(undoHalfMoveFenPositions.pop());
+			nextHalfMoveFenPositions.push(FenUtils.getFenPositionFromCheckersBoard(checkersBoard));
 			redoCapturedCheckers.push(Utilities.copyCharArray(capturedCheckers));
+			if (gameParameters.getGameMode() == GameMode.HUMAN_VS_AI) {
+				nextHalfMoveFenPositions.push(checkersBoard.getPreviousHalfMoveFenPositions().pop());
+				redoCapturedCheckers.push(undoCapturedCheckers.pop());
+			}
 
-			String fenPosition = undoFenPositions.pop();
-			checkersBoard = FenUtils.getCheckersBoardFromFenPosition(fenPosition);
-			checkersBoard.setPreviousHalfMoveFenPositions(undoHalfMoveFenPositions);
-
+			String fenPosition = checkersBoard.getPreviousHalfMoveFenPositions().pop();
+			Stack<String> previousHalfMoveFenPositions = checkersBoard.getPreviousHalfMoveFenPositions();
+			placeCheckersToCheckersBoard(fenPosition);
+			checkersBoard.setPreviousHalfMoveFenPositions(previousHalfMoveFenPositions);
 			capturedCheckers = undoCapturedCheckers.pop();
 
 			updateCapturedCheckersPanel();
@@ -477,12 +474,10 @@ public final class GUI {
 				enableCheckersButtons();
 			}
 
-			placeCheckersToCheckersBoard(fenPosition);
-
 			System.out.println();
 			System.out.println(checkersBoard);
 
-			if (undoFenPositions.isEmpty()) {
+			if (checkersBoard.getPreviousHalfMoveFenPositions().isEmpty()) {
 				undoItem.setEnabled(false);
 			}
 
@@ -496,7 +491,8 @@ public final class GUI {
 	// NOTE: We are not able to perform a redo,
 	// if we are in a terminal state, because the game has ended.
 	private static void redo() {
-		if (!redoFenPositions.isEmpty()) {
+		if (gameParameters.getGameMode() != GameMode.HUMAN_VS_AI && !nextHalfMoveFenPositions.isEmpty()
+				|| gameParameters.getGameMode() == GameMode.HUMAN_VS_AI && nextHalfMoveFenPositions.size() > 1) {
 			System.out.println("Redo is pressed!");
 
 			if (gameParameters.getGameMode() == GameMode.HUMAN_VS_AI
@@ -505,25 +501,25 @@ public final class GUI {
 				hideHintPositions();
 			}
 
-			undoFenPositions.push(FenUtils.getFenPositionFromCheckersBoard(checkersBoard));
-			undoHalfMoveFenPositions.push(redoHalfMoveFenPositions.pop());
+			checkersBoard.getPreviousHalfMoveFenPositions().push(FenUtils.getFenPositionFromCheckersBoard(checkersBoard));
 			undoCapturedCheckers.push(Utilities.copyCharArray(capturedCheckers));
+			if (gameParameters.getGameMode() == GameMode.HUMAN_VS_AI) {
+				checkersBoard.getPreviousHalfMoveFenPositions().push(nextHalfMoveFenPositions.pop());
+				undoCapturedCheckers.push(redoCapturedCheckers.pop());
+			}
+			Stack<String> previousHalfMoveFenPositions = checkersBoard.getPreviousHalfMoveFenPositions();
 
-			String fenPosition = redoFenPositions.pop();
-			checkersBoard = FenUtils.getCheckersBoardFromFenPosition(fenPosition);
-			checkersBoard.setPreviousHalfMoveFenPositions(undoHalfMoveFenPositions);
-
+			placeCheckersToCheckersBoard(nextHalfMoveFenPositions.pop());
+			checkersBoard.setPreviousHalfMoveFenPositions(previousHalfMoveFenPositions);
 			capturedCheckers = redoCapturedCheckers.pop();
 
 			updateCapturedCheckersPanel();
 
 			setTurnMessage();
 
-			if (redoFenPositions.isEmpty()) {
+			if (nextHalfMoveFenPositions.isEmpty()) {
 				redoItem.setEnabled(false);
 			}
-
-			placeCheckersToCheckersBoard(fenPosition);
 
 			System.out.println();
 			System.out.println(checkersBoard);
@@ -813,16 +809,12 @@ public final class GUI {
 		startingPosition = "";
 		endingPosition = "";
 
-		undoFenPositions.clear();
-		redoFenPositions.clear();
+		nextHalfMoveFenPositions.clear();
 
 		initializeCapturedCheckers();
 
 		undoCapturedCheckers.clear();
 		redoCapturedCheckers.clear();
-
-		undoHalfMoveFenPositions.clear();
-		redoHalfMoveFenPositions.clear();
 
 		startingButtonIsClicked = false;
 
@@ -958,12 +950,6 @@ public final class GUI {
 				return;
 			} else {
 				if (hintPositions.contains(endingPosition)) {
-					undoFenPositions.push(FenUtils.getFenPositionFromCheckersBoard(checkersBoard));
-					undoCapturedCheckers.push(Utilities.copyCharArray(capturedCheckers));
-
-					redoFenPositions.clear();
-					redoCapturedCheckers.clear();
-
 					Set<String> capturePositions = nextAndCapturePositions.get(endingPosition);
 
 					Move move = new Move(startingPosition, endingPosition, capturePositions);
@@ -990,9 +976,6 @@ public final class GUI {
 					redoItem.setEnabled(false);
 				}
 
-				// Change checkersBoard turn.
-				checkersBoard.setHalfMoveNumber(checkersBoard.getHalfMoveNumber() + 1);
-				checkersBoard.setPlayer(checkersBoard.getNextPlayer());
 				if (gameParameters.getGameMode() == GameMode.HUMAN_VS_HUMAN) {
 					setTurnMessage();
 				} else if (gameParameters.getGameMode() == GameMode.HUMAN_VS_AI) {
@@ -1012,6 +995,11 @@ public final class GUI {
 		int rowEnd = checkersBoard.getRowFromPosition(positionEnd);
 
 		Set<String> capturePositions = move.getCapturePositions();
+
+		undoCapturedCheckers.push(Utilities.copyCharArray(capturedCheckers));
+
+		nextHalfMoveFenPositions.clear();
+		redoCapturedCheckers.clear();
 
 		checkersBoard.makeMove(move, true);
 
@@ -1073,9 +1061,6 @@ public final class GUI {
 		}
 		checkersBoard.getPositionsToRemove().clear();
 		checkersBoard.getCheckersToPlace().clear();
-
-		undoHalfMoveFenPositions = checkersBoard.getPreviousHalfMoveFenPositions();
-		redoHalfMoveFenPositions.clear();
 	}
 
 	private static void updateCapturedCheckers(Allegiance allegiance) {
@@ -1114,7 +1099,7 @@ public final class GUI {
 
 	private static boolean checkForGameOver() {
 		/* Check for White win. */
-		if (checkersBoard.whitePlays()) {
+		if (checkersBoard.blackPlays()) {
 			checkersBoard.checkForWhiteWin();
 			if (checkersBoard.getGameResult() == GameResult.WHITE_WIN) {
 				String turnMessage = "Move number: "
@@ -1291,11 +1276,7 @@ public final class GUI {
 		makeDisplayMove(aiMove);
 		System.out.println("board value after aiMove -> " + checkersBoard.evaluate());
 
-		isGameOver = checkForGameOver();
-		if (isGameOver) return;
-
-		checkersBoard.setHalfMoveNumber(checkersBoard.getHalfMoveNumber() + 1);
-		checkersBoard.setPlayer(checkersBoard.getNextPlayer());
+		if (checkForGameOver()) return;
 
 		setTurnMessage();
 		setScoreMessage();
@@ -1352,10 +1333,6 @@ public final class GUI {
 	}
 
 	private static void aiVsAiMove(AI ai) {
-		undoFenPositions.push(FenUtils.getFenPositionFromCheckersBoard(checkersBoard));
-
-		undoCapturedCheckers.push(Utilities.copyCharArray(capturedCheckers));
-
 		aiMove(ai);
 
 		setTurnMessage();

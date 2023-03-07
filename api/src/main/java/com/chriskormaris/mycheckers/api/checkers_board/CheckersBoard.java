@@ -257,6 +257,7 @@ public class CheckersBoard {
 		// Move only if the square is empty or the square contains an opponent checker.
 		// Also allow promotion moves.
 		if (endSquare instanceof EmptySquare || checker.getAllegiance() != endSquare.getAllegiance()) {
+			previousHalfMoveFenPositions.push(FenUtils.getFenPositionFromCheckersBoard(this));
 
 			for (String capturePosition : getLastMove().getCapturePositions()) {
 				int captureRow = getRowFromPosition(capturePosition);
@@ -292,12 +293,14 @@ public class CheckersBoard {
 				this.halfMoveClock = 0;
 			}
 
+			// Change turn.
+			halfMoveNumber++;
+			player = getNextPlayer();
+
 			// If a checker capture has occurred.
 			if (capturePositions.size() > 0) {
 				updateScoreAfterCheckersCapture(checker.getAllegiance(), capturePositions);
 			}
-
-			previousHalfMoveFenPositions.push(FenUtils.getFenPositionFromCheckersBoard(this));
 		}
 
 		this.lastMove = new Move(move);
@@ -371,7 +374,6 @@ public class CheckersBoard {
 							Move move = new Move(moves, capturePositions);
 
 							child.makeMove(move, false);
-							this.player = !this.player;
 
 							child.getLastMove().setPositions(moves);
 							child.getLastMove().setCapturePositions(capturePositions);
@@ -450,6 +452,7 @@ public class CheckersBoard {
 		if (checkForWhiteWin()) return Constants.WIN_VALUE;
 		if (checkForBlackWin()) return -Constants.WIN_VALUE;
 		if (checkForNoCaptureDraw(50)) return 0;
+		if (checkForThreefoldRepetitionDraw()) return 0;
 
 		String endPosition = lastMove.getPositions().get(1);
 		Checker lastMovedChecker = getCheckerFromPosition(endPosition);
@@ -531,7 +534,8 @@ public class CheckersBoard {
 	public boolean checkForTerminalState() {
 		if (checkForWhiteWin()) return true;
 		if (checkForBlackWin()) return true;
-		return checkForNoCaptureDraw(50);
+		if (checkForNoCaptureDraw(50)) return true;
+		return checkForThreefoldRepetitionDraw();
 	}
 
 	public boolean isTerminalState() {
@@ -674,18 +678,18 @@ public class CheckersBoard {
 
 	// We are comparing Checkers positions, but without checking the half-move clock and the full-move number.
 	public boolean checkForThreefoldRepetitionDraw() {
-		int numOfRepeats = 0;
+		int numOfRepeats = 1;
 		if (!previousHalfMoveFenPositions.isEmpty()) {
+			String currentHalfMoveFenPosition = FenUtils.getFenPositionFromCheckersBoard(this);
+			currentHalfMoveFenPosition = FenUtils.skipCounters(currentHalfMoveFenPosition);
 			int N = previousHalfMoveFenPositions.size();
-			String lastHalfMoveFenPosition = previousHalfMoveFenPositions.get(N - 1);
-			lastHalfMoveFenPosition = FenUtils.skipCounters(lastHalfMoveFenPosition);
-			for (int i = N - 2; i >= 0; i--) {
-				// Skip the last 3 iterations, if the number of repeats is 0.
-				// and there are less than 3 iterations left.
-				if (!(numOfRepeats == 0 && i < 2)) {
+			for (int i = N - 1; i >= 0; i--) {
+				// Skip the last 2 iterations, if the number of repeats is 1.
+				// and there are less 2 or fewer iterations left.
+				if (!(numOfRepeats == 1 && i < 2)) {
 					String otherHalfMoveFenPosition = previousHalfMoveFenPositions.get(i);
 					otherHalfMoveFenPosition = FenUtils.skipCounters(otherHalfMoveFenPosition);
-					if (lastHalfMoveFenPosition.equals(otherHalfMoveFenPosition)) {
+					if (currentHalfMoveFenPosition.equals(otherHalfMoveFenPosition)) {
 						numOfRepeats++;
 						if (numOfRepeats == 5) {
 							setGameResult(GameResult.FIVEFOLD_REPETITION_DRAW);

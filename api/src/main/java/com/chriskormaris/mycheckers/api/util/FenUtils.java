@@ -12,8 +12,6 @@ public final class FenUtils {
 
 
 	public static CheckersBoard getCheckersBoardFromFenPosition(String fenPositions) {
-		CheckersBoard checkersBoard = new CheckersBoard();
-
 		fenPositions = fenPositions.trim();
 		String[] fenPositionTokens = fenPositions.split(" ");
 		if (fenPositionTokens.length != 4) {
@@ -23,7 +21,6 @@ public final class FenUtils {
 		}
 
 		String startingCheckers = fenPositionTokens[0];
-		Checker[][] gameBoard = createGameBoard(checkersBoard, startingCheckers);
 
 		String nextPlayerChar = fenPositionTokens[1];
 		boolean playerFlag;
@@ -44,8 +41,10 @@ public final class FenUtils {
 			halfMoveNumber -= 1;
 		}
 
+		CheckersBoard checkersBoard = new CheckersBoard();
+
 		// set the CheckerBoard parameters, according to the given position
-		checkersBoard.setGameBoard(gameBoard);
+		populateGameBoard(checkersBoard, startingCheckers);
 
 		checkersBoard.setPlayer(playerFlag);
 
@@ -57,11 +56,10 @@ public final class FenUtils {
 	}
 
 
-	public static Checker[][] createGameBoard(CheckersBoard checkersBoard, String startingCheckers) {
-		Checker[][] gameBoard = new Checker[checkersBoard.getNumOfRows()][checkersBoard.getNumOfColumns()];
+	public static void populateGameBoard(CheckersBoard checkersBoard, String startingCheckers) {
 		for (int i = 0; i < checkersBoard.getNumOfRows(); i++) {
 			for (int j = 0; j < checkersBoard.getNumOfColumns(); j++) {
-				gameBoard[i][j] = new EmptySquare();
+				checkersBoard.getGameBoard()[i][j] = new EmptySquare();
 			}
 		}
 
@@ -83,13 +81,11 @@ public final class FenUtils {
 				continue;
 			}
 
-			gameBoard[i][j] = Utilities.getChecker(checkerChar);
+			checkersBoard.getGameBoard()[i][j] = Utilities.getChecker(checkerChar);
 
 			j++;
 			counter++;
 		}
-
-		return gameBoard;
 	}
 
 

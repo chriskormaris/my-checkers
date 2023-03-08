@@ -864,8 +864,8 @@ public final class GUI {
 		String position = checkersBoard.getPositionByRowCol(row, column);
 		Checker checker = checkersBoard.getGameBoard()[row][column];
 
-		int startingPositionRow = 0;
-		int startingPositionColumn = 0;
+		int startingPositionRow;
+		int startingPositionColumn;
 		Checker startingChecker = null;
 		if (!startingPosition.equals("")) {
 			startingPositionRow = checkersBoard.getRowFromPosition(startingPosition);
@@ -876,9 +876,10 @@ public final class GUI {
 		if (!startingButtonIsClicked &&
 				(checker.getAllegiance() == Allegiance.WHITE && checkersBoard.whitePlays()
 						|| checker.getAllegiance() == Allegiance.BLACK && checkersBoard.blackPlays())) {
-			startingPosition = position;
-			if (!(checker instanceof EmptySquare)) {
 
+			startingPosition = position;
+
+			if (!(checker instanceof EmptySquare)) {
 				Allegiance playerAllegiance = checkersBoard.whitePlays() ? Allegiance.WHITE : Allegiance.BLACK;
 				boolean captureMoveExists = checkersBoard.checkIfCapturePositionExists(playerAllegiance);
 				nextAndCapturePositions = checkersBoard.getNextAndCapturePositions(position);
@@ -886,13 +887,11 @@ public final class GUI {
 					checkersBoard.removeNoCapturePositions(nextAndCapturePositions);
 				}
 
-				// Get the hint positions.
 				hintPositions = nextAndCapturePositions.keySet();
-
 				changeSquareColor(button, Color.CYAN);
 
 				// Display the hint positions.
-				if (hintPositions != null && hintPositions.size() != 0) {
+				if (hintPositions != null && hintPositions.size() > 0) {
 					for (String hintPosition : hintPositions) {
 						int hintPositionRow = checkersBoard.getRowFromPosition(hintPosition);
 						int hintPositionColumn = checkersBoard.getColumnFromPosition(hintPosition);
@@ -933,16 +932,6 @@ public final class GUI {
 
 			startingButtonIsClicked = false;
 			endingPosition = position;
-
-			if (gameParameters.getGameMode() == GameMode.HUMAN_VS_AI
-					&& gameParameters.getHumanPlayerAllegiance() == Allegiance.BLACK) {
-				startingPositionRow = numOfRows - 1 - startingPositionRow;
-				startingPositionColumn = numOfColumns - 1 - startingPositionColumn;
-			}
-			JButton startingButton = checkersButtons[startingPositionRow][startingPositionColumn];
-			Color startingButtonColor = getColorByRowCol(startingPositionRow, startingPositionColumn);
-
-			changeSquareColor(startingButton, startingButtonColor);
 
 			if (hintPositions.contains(endingPosition)) {
 				Set<String> capturePositions = nextAndCapturePositions.get(endingPosition);

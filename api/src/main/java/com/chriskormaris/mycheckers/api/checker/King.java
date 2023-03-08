@@ -20,11 +20,6 @@ public class King extends Checker {
 	}
 
 	@Override
-	public Checker makeCopy() {
-		return new King(super.getAllegiance());
-	}
-
-	@Override
 	public Map<String, Set<String>> getNextAndCapturePositions(String initialPosition, CheckersBoard checkersBoard) {
 		Map<String, Set<String>> nextAndCapturePositions = new HashMap<>();
 

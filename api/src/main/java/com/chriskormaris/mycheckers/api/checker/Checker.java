@@ -34,8 +34,6 @@ public abstract class Checker {
 		return checkerChar;
 	}
 
-	public abstract Checker makeCopy();
-
 	public abstract Map<String, Set<String>> getNextAndCapturePositions(String position, CheckersBoard checkersBoard);
 
 

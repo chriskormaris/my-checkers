@@ -60,19 +60,9 @@ public final class Utilities {
 
 		Checker[][] newGameBoard = new Checker[n1][n2];
 		for (int i = 0; i < n1; i++) {
-			for (int j = 0; j < n2; j++) {
-				newGameBoard[i][j] = otherGameBoard[i][j].makeCopy();
-			}
+			System.arraycopy(otherGameBoard[i], 0, newGameBoard[i], 0, n2);
 		}
 		return newGameBoard;
-	}
-
-
-	public static char[] copyCharArray(char[] charArray) {
-		int n = charArray.length;
-		char[] newCharArray = new char[n];
-		System.arraycopy(charArray, 0, newCharArray, 0, n);
-		return newCharArray;
 	}
 
 

@@ -452,7 +452,7 @@ public final class GUI {
 			}
 
 			nextHalfMoveFenPositions.push(FenUtils.getFenPositionFromCheckersBoard(checkersBoard));
-			redoCapturedCheckers.push(Utilities.copyCharArray(capturedCheckers));
+			redoCapturedCheckers.push(capturedCheckers.clone());
 			if (gameParameters.getGameMode() == GameMode.HUMAN_VS_AI) {
 				nextHalfMoveFenPositions.push(checkersBoard.getPreviousHalfMoveFenPositions().pop());
 				redoCapturedCheckers.push(undoCapturedCheckers.pop());
@@ -502,7 +502,7 @@ public final class GUI {
 			}
 
 			checkersBoard.getPreviousHalfMoveFenPositions().push(FenUtils.getFenPositionFromCheckersBoard(checkersBoard));
-			undoCapturedCheckers.push(Utilities.copyCharArray(capturedCheckers));
+			undoCapturedCheckers.push(capturedCheckers.clone());
 			if (gameParameters.getGameMode() == GameMode.HUMAN_VS_AI) {
 				checkersBoard.getPreviousHalfMoveFenPositions().push(nextHalfMoveFenPositions.pop());
 				undoCapturedCheckers.push(redoCapturedCheckers.pop());
@@ -843,9 +843,17 @@ public final class GUI {
 		if (gameParameters.getGameMode() == GameMode.HUMAN_VS_AI) {
 			if (gameParameters.getAi1Type() == AiType.MINIMAX_AI) {
 				if (gameParameters.getHumanPlayerAllegiance() == Allegiance.WHITE) {
-					ai = new MinimaxAlphaBetaPruningAI(gameParameters.getAi1MaxDepth(), Constants.BLACK);
+					if (gameParameters.getAi1MaxDepth() <= 2) {
+						ai = new MinimaxAI(gameParameters.getAi1MaxDepth(), Constants.BLACK);
+					} else {
+						ai = new MinimaxAlphaBetaPruningAI(gameParameters.getAi1MaxDepth(), Constants.BLACK);
+					}
 				} else if (gameParameters.getHumanPlayerAllegiance() == Allegiance.BLACK) {
-					ai = new MinimaxAI(gameParameters.getAi1MaxDepth(), Constants.WHITE);
+					if (gameParameters.getAi1MaxDepth() <= 2) {
+						ai = new MinimaxAI(gameParameters.getAi1MaxDepth(), Constants.WHITE);
+					} else {
+						ai = new MinimaxAlphaBetaPruningAI(gameParameters.getAi1MaxDepth(), Constants.WHITE);
+					}
 				}
 			} else if (gameParameters.getAi1Type() == AiType.RANDOM_AI) {
 				if (gameParameters.getHumanPlayerAllegiance() == Allegiance.WHITE) {
@@ -970,7 +978,7 @@ public final class GUI {
 
 		Set<String> capturePositions = move.getCapturePositions();
 
-		undoCapturedCheckers.push(Utilities.copyCharArray(capturedCheckers));
+		undoCapturedCheckers.push(capturedCheckers.clone());
 
 		nextHalfMoveFenPositions.clear();
 		redoCapturedCheckers.clear();
@@ -1265,14 +1273,22 @@ public final class GUI {
 
 		AI ai1;
 		if (gameParameters.getAi1Type() == AiType.MINIMAX_AI) {
-			ai1 = new MinimaxAI(gameParameters.getAi1MaxDepth(), Constants.WHITE);
+			if (gameParameters.getAi1MaxDepth() <= 2) {
+				ai1 = new MinimaxAI(gameParameters.getAi1MaxDepth(), Constants.WHITE);
+			} else {
+				ai1 = new MinimaxAlphaBetaPruningAI(gameParameters.getAi1MaxDepth(), Constants.WHITE);
+			}
 		} else {
 			ai1 = new RandomChoiceAI(Constants.WHITE);
 		}
 
 		AI ai2;
 		if (gameParameters.getAi2Type() == AiType.MINIMAX_AI) {
-			ai2 = new MinimaxAlphaBetaPruningAI(gameParameters.getAi2MaxDepth(), Constants.BLACK);
+			if (gameParameters.getAi2MaxDepth() <= 2) {
+				ai2 = new MinimaxAI(gameParameters.getAi2MaxDepth(), Constants.BLACK);
+			} else {
+				ai2 = new MinimaxAlphaBetaPruningAI(gameParameters.getAi2MaxDepth(), Constants.BLACK);
+			}
 		} else {
 			ai2 = new RandomChoiceAI(Constants.BLACK);
 		}

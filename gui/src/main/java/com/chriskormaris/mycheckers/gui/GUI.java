@@ -932,7 +932,6 @@ public final class GUI {
 						|| startingChecker.getAllegiance() == Allegiance.BLACK && checkersBoard.blackPlays())) {
 
 			startingButtonIsClicked = false;
-
 			endingPosition = position;
 
 			if (gameParameters.getGameMode() == GameMode.HUMAN_VS_AI

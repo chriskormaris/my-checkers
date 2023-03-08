@@ -1270,7 +1270,6 @@ public final class GUI {
 	}
 
 
-	// Gets called after the human player makes a move. It makes a Minimax AI move.
 	private static void aiMove(AI ai) {
 		Move aiMove = ai.getNextMove(checkersBoard);
 		System.out.println("aiMove: " + aiMove);
@@ -1336,9 +1335,6 @@ public final class GUI {
 
 	private static void aiVsAiMove(AI ai) {
 		aiMove(ai);
-
-		setTurnMessage();
-		setScoreMessage();
 
 		frame.revalidate();
 		frame.paint(frame.getGraphics());

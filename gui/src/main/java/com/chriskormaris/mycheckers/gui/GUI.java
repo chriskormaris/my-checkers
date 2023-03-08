@@ -945,29 +945,17 @@ public final class GUI {
 
 			changeSquareColor(startingButton, startingButtonColor);
 
-			if (startingPosition.equals(endingPosition) || !hintPositions.contains(endingPosition)) {
-				startingButtonIsClicked = false;
-				return;
-			} else {
-				if (hintPositions.contains(endingPosition)) {
-					Set<String> capturePositions = nextAndCapturePositions.get(endingPosition);
-
-					Move move = new Move(startingPosition, endingPosition, capturePositions);
-					makeDisplayMove(move);
-
-					hideHintPositions();
-				}
-			}
-
-			if (checkForGameOver()) return;
-
-			if (gameParameters.isEnableSounds()) {
-				SoundUtils.playMoveSound();
-			}
-
 			if (hintPositions.contains(endingPosition)) {
-				System.out.println();
-				System.out.println(checkersBoard);
+				Set<String> capturePositions = nextAndCapturePositions.get(endingPosition);
+
+				Move move = new Move(startingPosition, endingPosition, capturePositions);
+				makeDisplayMove(move);
+
+				if (checkForGameOver()) return;
+
+				if (gameParameters.isEnableSounds()) {
+					SoundUtils.playMoveSound();
+				}
 
 				if (undoItem != null) {
 					undoItem.setEnabled(true);
@@ -976,9 +964,7 @@ public final class GUI {
 					redoItem.setEnabled(false);
 				}
 
-				if (gameParameters.getGameMode() == GameMode.HUMAN_VS_HUMAN) {
-					setTurnMessage();
-				} else if (gameParameters.getGameMode() == GameMode.HUMAN_VS_AI) {
+				if (gameParameters.getGameMode() == GameMode.HUMAN_VS_AI) {
 					aiMove(ai);
 				}
 			}
@@ -1061,6 +1047,12 @@ public final class GUI {
 		}
 		checkersBoard.getPositionsToRemove().clear();
 		checkersBoard.getCheckersToPlace().clear();
+
+		setTurnMessage();
+		setScoreMessage();
+
+		System.out.println();
+		System.out.println(checkersBoard);
 	}
 
 	private static void updateCapturedCheckers(Allegiance allegiance) {
@@ -1277,13 +1269,7 @@ public final class GUI {
 		makeDisplayMove(aiMove);
 		System.out.println("board value after aiMove -> " + checkersBoard.evaluate());
 
-		if (checkForGameOver()) return;
-
-		setTurnMessage();
-		setScoreMessage();
-
-		System.out.println();
-		System.out.println(checkersBoard);
+		checkForGameOver();
 	}
 
 	public static void playAiVsAi() {

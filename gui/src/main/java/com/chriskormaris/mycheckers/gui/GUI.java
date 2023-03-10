@@ -124,6 +124,9 @@ public final class GUI {
 
 	private static JMenuItem undoItem;
 	private static JMenuItem redoItem;
+
+	private static  JMenuItem exportFenPositionItem;
+
 	private static JMenuItem saveCheckpointItem;
 	private static JMenuItem loadCheckpointItem;
 
@@ -204,7 +207,7 @@ public final class GUI {
 		JMenuItem exportToGifItem = new JMenuItem("Export to .gif");
 		JMenuItem settingsItem = new JMenuItem("Settings");
 		JMenuItem importStartingFenPositionItem = new JMenuItem("Import starting FEN position");
-		JMenuItem exportFenPositionItem = new JMenuItem("Export FEN position to file");
+		exportFenPositionItem = new JMenuItem("Export FEN position to file");
 		saveCheckpointItem = new JMenuItem("Save Checkpoint");
 		loadCheckpointItem = new JMenuItem("Load Checkpoint");
 		JMenuItem exitItem = new JMenuItem("Exit");
@@ -445,15 +448,18 @@ public final class GUI {
 				&& checkersBoard.getPreviousHalfMoveFenPositions().size() >= 2) {
 			System.out.println("Undo is pressed!");
 
-			if (gameParameters.getGameMode() == GameMode.HUMAN_VS_AI
-					|| gameParameters.getGameMode() == GameMode.HUMAN_VS_HUMAN) {
+			if (!buttonsEnabled) {
+				enableCheckersButtons();
+			}
+
+			if (gameParameters.getGameMode() != GameMode.AI_VS_AI) {
 				startingButtonIsClicked = false;
 				hideHintPositions();
 			}
 
 			nextHalfMoveFenPositions.push(FenUtils.getFenPositionFromCheckersBoard(checkersBoard));
 			redoCapturedCheckers.push(capturedCheckers.clone());
-			if (gameParameters.getGameMode() == GameMode.HUMAN_VS_AI) {
+			if (gameParameters.getGameMode() == GameMode.HUMAN_VS_AI && !(checkersBoard.blackPlays() && isGameOver)) {
 				nextHalfMoveFenPositions.push(checkersBoard.getPreviousHalfMoveFenPositions().pop());
 				redoCapturedCheckers.push(undoCapturedCheckers.pop());
 			}
@@ -468,12 +474,6 @@ public final class GUI {
 
 			setTurnMessage();
 
-			// This is true if any terminal state has occurred.
-			// The terminal states are: "draw", & "win"
-			if (!buttonsEnabled && gameParameters.getGameMode() != GameMode.AI_VS_AI) {
-				enableCheckersButtons();
-			}
-
 			System.out.println();
 			System.out.println(checkersBoard);
 
@@ -484,6 +484,16 @@ public final class GUI {
 			if (redoItem != null) {
 				redoItem.setEnabled(true);
 			}
+
+			if (exportFenPositionItem != null) {
+				exportFenPositionItem.setEnabled(true);
+			}
+
+			if (saveCheckpointItem != null) {
+				saveCheckpointItem.setEnabled(true);
+			}
+
+			isGameOver = false;
 		}
 	}
 
@@ -495,8 +505,7 @@ public final class GUI {
 				|| gameParameters.getGameMode() == GameMode.HUMAN_VS_AI && nextHalfMoveFenPositions.size() >= 2) {
 			System.out.println("Redo is pressed!");
 
-			if (gameParameters.getGameMode() == GameMode.HUMAN_VS_AI
-					|| gameParameters.getGameMode() == GameMode.HUMAN_VS_HUMAN) {
+			if (gameParameters.getGameMode() != GameMode.AI_VS_AI) {
 				startingButtonIsClicked = false;
 				hideHintPositions();
 			}
@@ -1252,6 +1261,12 @@ public final class GUI {
 			}
 			if (redoItem != null) {
 				redoItem.setEnabled(false);
+			}
+			if (exportFenPositionItem != null) {
+				exportFenPositionItem.setEnabled(false);
+			}
+			if (saveCheckpointItem != null) {
+				saveCheckpointItem.setEnabled(false);
 			}
 			disableCheckersButtons();
 		}

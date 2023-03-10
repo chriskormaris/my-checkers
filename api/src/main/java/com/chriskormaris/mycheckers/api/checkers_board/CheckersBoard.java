@@ -291,13 +291,6 @@ public class CheckersBoard {
 		this.lastMove = new Move(move);
 	}
 
-	// Checks whether a given square (with given row and column) contains a checker of the given player.
-	// White checkers have positive values. Black checkers have negative values.
-	private boolean rowColContainsPlayerChecker(int row, int column, boolean player) {
-		return player == Constants.WHITE && gameBoard[row][column].getAllegiance() == Allegiance.WHITE
-				|| player == Constants.BLACK && gameBoard[row][column].getAllegiance() == Allegiance.BLACK;
-	}
-
 	/* Generates the children of the state
 	 * Any square in the board that is empty,
 	 * or is an opponent checker, results to a child.
@@ -349,58 +342,6 @@ public class CheckersBoard {
 		return children;
 	}
 
-	@SuppressWarnings("unused")
-	private int countLegalMoves(boolean player) {
-
-		Allegiance playerAllegiance = player == Constants.WHITE ? Allegiance.WHITE : Allegiance.BLACK;
-		boolean captureMoveExists = checkIfCapturePositionExists(playerAllegiance);
-		int counter = 0;
-		for (int row = 0; row < numOfRows; row++) {
-			for (int column = 0; column < numOfColumns; column++) {
-				Checker currentChecker = this.gameBoard[row][column];
-				if (currentChecker.getAllegiance() == playerAllegiance) {
-					String initialPosition = getPositionByRowCol(row, column);
-
-					Map<String, Set<String>> nextAndCapturePositions = getNextAndCapturePositions(initialPosition);
-					if (captureMoveExists) {
-						removeNoCapturePositions(nextAndCapturePositions);
-					}
-					Set<String> nextPositions = nextAndCapturePositions.keySet();
-
-					if (nextPositions.size() != 0) {
-						counter += nextPositions.size();
-					}
-
-				}
-			}
-		}
-
-		return counter;
-
-	}
-
-	@SuppressWarnings("unused")
-	private int countLegalMovesFromRowCol(int row, int column, boolean player, boolean captureMoveExists) {
-
-		int counter = 0;
-		if (rowColContainsPlayerChecker(row, column, player)) {
-			String initialPosition = getPositionByRowCol(row, column);
-
-			Map<String, Set<String>> nextAndCapturePositions = getNextAndCapturePositions(initialPosition);
-			if (captureMoveExists) {
-				removeNoCapturePositions(nextAndCapturePositions);
-			}
-
-			Set<String> nextPositions = nextAndCapturePositions.keySet();
-
-			if (nextPositions.size() != 0) {
-				counter += nextPositions.size();
-			}
-
-		}
-
-		return counter;
-	}
 
 	/* We use a heuristic function that takes into consideration
 	 * how close we are to a win and the importance of
@@ -451,9 +392,6 @@ public class CheckersBoard {
 				if (this.gameBoard[i][j].getAllegiance() == Allegiance.BLACK) {
 					blackScore += valueBoard[i][j];
 				}
-
-				// whiteLegalMoves += countLegalMovesFromRowCol(i, j, Constants.WHITE, whiteCaptureMoveExists);
-				// blackLegalMoves += countLegalMovesFromRowCol(i, j, Constants.BLACK, blackCaptureMoveExists);
 			}
 		}
 

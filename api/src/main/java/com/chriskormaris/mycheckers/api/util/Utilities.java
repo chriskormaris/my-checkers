@@ -76,6 +76,7 @@ public final class Utilities {
 		return value;
 	}
 
+
 	public static List<Integer> intRange(int startInclusive, int endExclusive) {
 		List<Integer> integerRangeList = new ArrayList<>();
 		for (int i = startInclusive; i < endExclusive; i++) {
@@ -83,5 +84,6 @@ public final class Utilities {
 		}
 		return integerRangeList;
 	}
+
 
 }

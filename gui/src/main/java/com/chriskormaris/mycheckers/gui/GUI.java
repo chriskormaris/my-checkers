@@ -86,6 +86,11 @@ public final class GUI {
 	// plus 1 label for displaying the score.
 	private static JLabel[] capturedCheckersImages;
 
+	private static int score;
+
+	private static int whiteCapturedCheckersCounter;
+	private static int blackCapturedCheckersCounter;
+
 	// The position (0, 0) of the "checkersBoard.getGameBoard()" is the lower left button
 	// of the JButton array "checkersButtons".
 	// The position (NUM_OF_ROWS-1, 0) of the "checkersBoard.getGameBoard()" is the upper left button
@@ -431,10 +436,10 @@ public final class GUI {
 
 
 	private static void setScoreMessage() {
-		if (checkersBoard.getScore() > 0) {
-			capturedCheckersImages[checkersBoard.getNumOfCheckers()].setText("White: +" + checkersBoard.getScore());
-		} else if (checkersBoard.getScore() < 0) {
-			capturedCheckersImages[checkersBoard.getNumOfCheckers()].setText("Black: +" + (-checkersBoard.getScore()));
+		if (score > 0) {
+			capturedCheckersImages[checkersBoard.getNumOfCheckers()].setText("White: +" + score);
+		} else if (score < 0) {
+			capturedCheckersImages[checkersBoard.getNumOfCheckers()].setText("Black: +" + (-score));
 		} else {
 			capturedCheckersImages[checkersBoard.getNumOfCheckers()].setText(ZERO_SCORE_TEXT);
 		}
@@ -548,15 +553,19 @@ public final class GUI {
 	private static void updateCapturedCheckersPanel() {
 		initializeCapturedCheckersPanel();
 		initializeCapturedCheckersImages();
-		checkersBoard.setScore(0);
-		checkersBoard.setWhiteCapturedCheckersCounter(0);
-		checkersBoard.setBlackCapturedCheckersCounter(0);
+		score = 0;
+		whiteCapturedCheckersCounter = 0;
+		blackCapturedCheckersCounter = 0;
 		for (int i = 0; i < 2 * checkersBoard.getNumOfCheckers(); i++) {
 			char pieceChar = capturedCheckers[i];
 			if (pieceChar != '-') {
 				Checker checker = Utilities.getChecker(pieceChar);
 				addCapturedCheckerImage(checker.getAllegiance());
-				checkersBoard.updateScore(checker.getAllegiance());
+				if (checker.getAllegiance() == Allegiance.WHITE) {
+					score--;
+				} else if (checker.getAllegiance() == Allegiance.BLACK) {
+					score++;
+				}
 			}
 		}
 		setScoreMessage();
@@ -784,13 +793,9 @@ public final class GUI {
 		/* If running "CheckersGUI.java", you must use this! */
 		checkersPanel.removeAll();
 
-		initializeGUI();
-
-		// if (!buttonsEnabled) {
-		//     enableCheckersButtons();
-		// }
-
 		restoreDefaultValues();
+
+		initializeGUI();
 
 		if (fenPosition.equals(Constants.DEFAULT_STARTING_FEN_POSITION)) {
 			redrawCheckersButtons();
@@ -825,9 +830,16 @@ public final class GUI {
 		undoCapturedCheckers.clear();
 		redoCapturedCheckers.clear();
 
+		score = 0;
+
+		whiteCapturedCheckersCounter = 0;
+		blackCapturedCheckersCounter = 0;
+
 		startingButtonIsClicked = false;
 
 		hintPositions = new HashSet<>();
+
+		buttonsEnabled = true;
 
 		if (undoItem != null) {
 			undoItem.setEnabled(false);
@@ -1044,6 +1056,12 @@ public final class GUI {
 		}
 
 		for (String position : checkersBoard.getPositionsToRemove()) {
+			if (startingChecker.getAllegiance() == Allegiance.WHITE) {
+				score += capturePositions.size();
+			} else if (startingChecker.getAllegiance() == Allegiance.BLACK) {
+				score -= capturePositions.size();
+			}
+
 			removeCheckerFromPosition(position);
 		}
 		for (String position : checkersBoard.getCheckersToPlace().keySet()) {
@@ -1062,10 +1080,10 @@ public final class GUI {
 
 	private static void updateCapturedCheckers(Allegiance allegiance) {
 		if (allegiance == Allegiance.WHITE) {
-			int index = Math.min(checkersBoard.getWhiteCapturedCheckersCounter(), checkersBoard.getNumOfCheckers() - 1);
+			int index = Math.min(whiteCapturedCheckersCounter, checkersBoard.getNumOfCheckers() - 1);
 			capturedCheckers[index] = 'P';
 		} else if (allegiance == Allegiance.BLACK) {
-			int index = Math.min(checkersBoard.getBlackCapturedCheckersCounter(), checkersBoard.getNumOfCheckers() - 1);
+			int index = Math.min(blackCapturedCheckersCounter, checkersBoard.getNumOfCheckers() - 1);
 			index = 2 * checkersBoard.getNumOfCheckers() - index - 1;
 			capturedCheckers[index] = 'p';
 		}
@@ -1077,21 +1095,29 @@ public final class GUI {
 					GuiConstants.WHITE_PIECE_IMG_PATH,
 					GuiConstants.CAPTURED_CHECKER_PIXEL_SIZE
 			);
-			int index = Math.min(checkersBoard.getWhiteCapturedCheckersCounter(), checkersBoard.getNumOfCheckers() - 1);
+			int index = Math.min(whiteCapturedCheckersCounter, checkersBoard.getNumOfCheckers() - 1);
 			capturedCheckersImages[index].setIcon(checkerImage);
 		} else if (allegiance == Allegiance.BLACK) {
 			ImageIcon checkerImage = prepareCheckerIcon(
 					GuiConstants.BLACK_PIECE_IMG_PATH,
 					GuiConstants.CAPTURED_CHECKER_PIXEL_SIZE
 			);
-			int index = Math.min(checkersBoard.getBlackCapturedCheckersCounter(), checkersBoard.getNumOfCheckers() - 1);
+			int index = Math.min(blackCapturedCheckersCounter, checkersBoard.getNumOfCheckers() - 1);
 			index = 2 * checkersBoard.getNumOfCheckers() - index;
 			capturedCheckersImages[index].setIcon(checkerImage);
 		}
 
-		checkersBoard.incrementCapturedCheckersCounter(allegiance);
+		incrementCapturedCheckersCounter(allegiance);
 
 		setScoreMessage();
+	}
+
+	public static void incrementCapturedCheckersCounter(Allegiance allegiance) {
+		if (allegiance == Allegiance.WHITE) {
+			whiteCapturedCheckersCounter++;
+		} else if (allegiance == Allegiance.BLACK) {
+			blackCapturedCheckersCounter++;
+		}
 	}
 
 	private static boolean checkForGameOver() {

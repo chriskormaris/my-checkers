@@ -65,10 +65,6 @@ public class CheckersBoard {
 
 	public GameResult gameResult;
 
-	private int whiteCapturedCheckersCounter;
-	private int blackCapturedCheckersCounter;
-
-	private int score;
 	private double lastCapturedCheckersValue;
 
 	// These variables should be used on the GUI implementation.
@@ -102,10 +98,6 @@ public class CheckersBoard {
 
 		this.gameResult = GameResult.NONE;
 
-		this.whiteCapturedCheckersCounter = 0;
-		this.blackCapturedCheckersCounter = 0;
-
-		this.score = 0;
 		this.lastCapturedCheckersValue = 0;
 
 		this.positionsToRemove = new HashSet<>();
@@ -132,10 +124,6 @@ public class CheckersBoard {
 
 		this.gameResult = otherBoard.getGameResult();
 
-		this.whiteCapturedCheckersCounter = otherBoard.getWhiteCapturedCheckersCounter();
-		this.blackCapturedCheckersCounter = otherBoard.getBlackCapturedCheckersCounter();
-
-		this.score = otherBoard.getScore();
 		this.lastCapturedCheckersValue = otherBoard.getLastCapturedCheckersValue();
 
 		this.positionsToRemove = new HashSet<>(otherBoard.getPositionsToRemove());
@@ -298,39 +286,9 @@ public class CheckersBoard {
 			// Change turn.
 			halfMoveNumber++;
 			player = getNextPlayer();
-
-			// If a checker capture has occurred.
-			if (capturePositions.size() > 0) {
-				updateScoreAfterCheckersCapture(checker.getAllegiance(), capturePositions);
-			}
 		}
 
 		this.lastMove = new Move(move);
-	}
-
-
-	private void updateScoreAfterCheckersCapture(Allegiance allegiance, Set<String> capturePositions) {
-		if (allegiance == Allegiance.WHITE) {
-			this.score += capturePositions.size();
-		} else if (allegiance == Allegiance.BLACK) {
-			this.score -= capturePositions.size();
-		}
-	}
-
-	public void updateScore(Allegiance allegiance) {
-		if (allegiance == Allegiance.WHITE) {
-			this.score--;
-		} else if (allegiance == Allegiance.BLACK) {
-			this.score++;
-		}
-	}
-
-	public void incrementCapturedCheckersCounter(Allegiance allegiance) {
-		if (allegiance == Allegiance.WHITE) {
-			whiteCapturedCheckersCounter++;
-		} else if (allegiance == Allegiance.BLACK) {
-			blackCapturedCheckersCounter++;
-		}
 	}
 
 	// Checks whether a given square (with given row and column) contains a checker of the given player.

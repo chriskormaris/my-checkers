@@ -57,7 +57,7 @@ public class CheckersBoard {
 	private boolean player;
 
 	/* This variable is used to determine a draw,
-	 * if no checker has been captured in 50 fullMoves (100 halfMoves). */
+	 * if no checker has been captured in 50 full-moves (100 half-moves). */
 	private int halfMoveClock;
 
 	/* 1 fullMove corresponds to 2 halfMoves. */
@@ -352,7 +352,7 @@ public class CheckersBoard {
 
 		if (checkForWhiteWin()) return Constants.WIN_VALUE;
 		if (checkForBlackWin()) return -Constants.WIN_VALUE;
-		if (checkForNoCaptureDraw(50)) return 0;
+		if (checkForConditionalNoCaptureDraw()) return 0;
 		if (checkForThreefoldRepetitionDraw()) return 0;
 
 		String endPosition = lastMove.getPositions().get(1);
@@ -432,7 +432,7 @@ public class CheckersBoard {
 	public boolean checkForTerminalState() {
 		if (checkForWhiteWin()) return true;
 		if (checkForBlackWin()) return true;
-		if (checkForNoCaptureDraw(50)) return true;
+		if (checkForUnconditionalNoCaptureDraw()) return true;
 		return checkForThreefoldRepetitionDraw();
 	}
 
@@ -613,8 +613,12 @@ public class CheckersBoard {
 		return !player;
 	}
 
-	public boolean checkForNoCaptureDraw(int numOfFullMoves) {
-		return this.halfMoveClock >= numOfFullMoves * 2;
+	public boolean checkForConditionalNoCaptureDraw() {
+		return this.halfMoveClock >= Constants.CONDITIONAL_NO_CAPTURE_DRAW_MOVES_LIMIT * 2;
+	}
+
+	public boolean checkForUnconditionalNoCaptureDraw() {
+		return this.halfMoveClock >= Constants.UNCONDITIONAL_NO_CAPTURE_DRAW_MOVES_LIMIT * 2;
 	}
 
 	public String getPositionByRowCol(int row, int column) {

@@ -8,20 +8,21 @@ public class Constants {
 
 	/* the default number of rows, (this may not always be 8) */
 	public static final int DEFAULT_NUM_OF_ROWS_AND_COLUMNS = 8;
+	// public static final int DEFAULT_NUM_OF_ROWS_AND_COLUMNS = 12;
 
 	// public static final int DEFAULT_NUM_OF_CHECKERS = 8;
 	public static final int DEFAULT_NUM_OF_CHECKERS = 12;
+	// public static final int DEFAULT_NUM_OF_CHECKERS = 16;
 
-	// public static final int DEFAULT_NUM_OF_ROWS_AND_COLUMNS = 12;
 	/* this could be 1, 2, 3, 4 or 5 at maximum */
 	public static final int DEFAULT_MAX_DEPTH = 4;
 
-	// public static final int DEFAULT_NUM_OF_CHECKERS = 16;
+	public static final int CONDITIONAL_NO_CAPTURE_DRAW_MOVES_LIMIT = 50;
+	public static final int UNCONDITIONAL_NO_CAPTURE_DRAW_MOVES_LIMIT = 75;
 
 	public static final long AI_MOVE_MILLISECONDS = 250;
 
 	// public static final int MIDDLE_GAME_MOVES_THRESHOLD = 12;
-	// public static final int MIDDLE_GAME_HALF_MOVES_THRESHOLD = MIDDLE_GAME_MOVES_THRESHOLD * 2;
 
 	public static final boolean WHITE = true;
 	public static final boolean BLACK = false;

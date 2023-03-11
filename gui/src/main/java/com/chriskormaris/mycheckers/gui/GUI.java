@@ -1173,7 +1173,7 @@ public final class GUI {
 		}
 
 		// 75 full-moves without a checker capture Draw implementation.
-		if (checkersBoard.checkForNoCaptureDraw(75)) {
+		if (checkersBoard.checkForUnconditionalNoCaptureDraw()) {
 			String turnMessage = "Move number: "
 					+ (int) Math.ceil((float) checkersBoard.getHalfMoveNumber() / 2)
 					+ ". It is a draw.";
@@ -1192,7 +1192,7 @@ public final class GUI {
 		}
 
 		// 50 full-moves without a checker capture Draw implementation.
-		if (checkersBoard.checkForNoCaptureDraw(50)) {
+		if (checkersBoard.checkForConditionalNoCaptureDraw()) {
 			int dialogResult = -1;
 
 			// In the HUMAN_VS_AI mode, show the draw dialog, only if the AI has just made a move.

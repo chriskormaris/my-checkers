@@ -322,20 +322,21 @@ public final class GUI {
 							+ "Version " + GuiConstants.VERSION + "</html>"
 			);
 
-			BufferedImage img = null;
+			BufferedImage img;
 			try {
 				img = ImageIO.read(ResourceLoader.load(GuiConstants.ICON_PATH));
+
+				Image dImg = img.getScaledInstance(
+						GuiConstants.CHECKER_SQUARE_PIXEL_SIZE,
+						GuiConstants.CHECKER_SQUARE_PIXEL_SIZE,
+						Image.SCALE_SMOOTH
+				);
+				ImageIcon imageIcon = new ImageIcon(dImg);
+
+				JOptionPane.showMessageDialog(frame, label, "About", PLAIN_MESSAGE, imageIcon);
 			} catch (IOException ex) {
 				ex.printStackTrace();
 			}
-			Image dImg = img.getScaledInstance(
-					GuiConstants.CHECKER_SQUARE_PIXEL_SIZE,
-					GuiConstants.CHECKER_SQUARE_PIXEL_SIZE,
-					Image.SCALE_SMOOTH
-			);
-			ImageIcon imageIcon = new ImageIcon(dImg);
-
-			JOptionPane.showMessageDialog(frame, label, "About", PLAIN_MESSAGE, imageIcon);
 		});
 
 		fileMenu.add(newGameItem);

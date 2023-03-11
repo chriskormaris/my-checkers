@@ -433,7 +433,8 @@ public class CheckersBoard {
 		if (checkForWhiteWin()) return true;
 		if (checkForBlackWin()) return true;
 		if (checkForUnconditionalNoCaptureDraw()) return true;
-		return checkForThreefoldRepetitionDraw();
+		checkForThreefoldRepetitionDraw();
+		return isTerminalState();
 	}
 
 	public boolean isTerminalState() {

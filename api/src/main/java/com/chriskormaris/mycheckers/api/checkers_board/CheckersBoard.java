@@ -412,20 +412,6 @@ public class CheckersBoard {
 		return whiteScore - blackScore;
 	}
 
-	// Might be used to determine if we are in a late game state.
-	@SuppressWarnings("unused")
-	private int getPlayerNumOfCheckersLeft(boolean player) {
-		int numOfCheckers = 0;
-		for (int i = 0; i < numOfRows; i++) {
-			for (int j = 0; j < numOfColumns; j++) {
-				if ((player == Constants.WHITE && gameBoard[i][j].getAllegiance() == Allegiance.WHITE)
-						|| (player == Constants.BLACK && gameBoard[i][j].getAllegiance() == Allegiance.BLACK))
-					numOfCheckers++;
-			}
-		}
-		return numOfCheckers;
-	}
-
 	/*
 	 * A state is terminal if there is a win or draw condition.
 	 */
@@ -439,32 +425,6 @@ public class CheckersBoard {
 
 	public boolean isTerminalState() {
 		return gameResult != GameResult.NONE;
-	}
-
-	@SuppressWarnings("unused")
-	public void emptyTheCheckerBoard() {
-		for (int i = 0; i < numOfRows; i++) {
-			for (int j = 0; j < numOfColumns; j++) {
-				gameBoard[i][j] = new EmptySquare();
-			}
-		}
-	}
-
-	// This function is used for the Draw implementation.
-	// If the number of empty squares before the HalfMove,
-	// is the same as the number of empty squares after the HalfMove,
-	// the halfMoveClock increments by 1.
-	@SuppressWarnings("unused")
-	public int countNumberOfEmptySquares() {
-		int numEmptySquares = 0;
-		for (int i = 0; i < numOfRows; i++) {
-			for (int j = 0; j < numOfColumns; j++) {
-				if (gameBoard[i][j] instanceof EmptySquare) {
-					numEmptySquares++;
-				}
-			}
-		}
-		return numEmptySquares;
 	}
 
 	public Map<String, Set<String>> getNextAndCapturePositions(String position) {

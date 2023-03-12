@@ -1043,16 +1043,15 @@ public final class GUI {
 
 		// Add captured pieces to "capturedCheckersPanel".
 		if (capturePositions.size() > 0) {
+			Allegiance capturedCheckersAllegiance = Allegiance.NONE;
 			if (startingChecker.getAllegiance() == Allegiance.WHITE) {
-				for (int i = 0; i < capturePositions.size(); i++) {
-					updateCapturedCheckers(Allegiance.BLACK);
-					addCapturedCheckerImage(Allegiance.BLACK);
-				}
+				capturedCheckersAllegiance = Allegiance.BLACK;
 			} else if (startingChecker.getAllegiance() == Allegiance.BLACK) {
-				for (int i = 0; i < capturePositions.size(); i++) {
-					updateCapturedCheckers(Allegiance.WHITE);
-					addCapturedCheckerImage(Allegiance.WHITE);
-				}
+				capturedCheckersAllegiance = Allegiance.WHITE;
+			}
+			for (int i = 0; i < capturePositions.size(); i++) {
+				updateCapturedCheckers(capturedCheckersAllegiance);
+				addCapturedCheckerImage(capturedCheckersAllegiance);
 			}
 		}
 

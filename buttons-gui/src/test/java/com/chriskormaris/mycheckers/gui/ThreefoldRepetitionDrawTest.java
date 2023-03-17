@@ -18,14 +18,7 @@ public class ThreefoldRepetitionDrawTest {
 
 		String fenPosition = "8/8/3k4/8/8/4K3/8/8 w 0 1";
 
-		GUI.placeCheckersToCheckersBoard(fenPosition);
-
-		System.out.println(GUI.checkersBoard);
-
-		System.out.println();
-
-		System.out.println("*****************************");
-		System.out.println();
+		GUI.startNewGame(fenPosition);
 
 		while (true) ;
 	}

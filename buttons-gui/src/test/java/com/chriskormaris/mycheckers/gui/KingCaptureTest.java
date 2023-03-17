@@ -47,14 +47,7 @@ public class KingCaptureTest {
 		// String fenPosition = "8/8/5p2/8/8/2P5/8/K7 w 0 1";
 		// String fenPosition = "8/8/8/6k1/8/2P5/8/K7 w 0 1";
 
-		GUI.placeCheckersToCheckersBoard(fenPosition);
-
-		System.out.println(GUI.checkersBoard);
-
-		System.out.println();
-
-		System.out.println("*****************************");
-		System.out.println();
+		GUI.startNewGame(fenPosition);
 
 		while (true) ;
 	}

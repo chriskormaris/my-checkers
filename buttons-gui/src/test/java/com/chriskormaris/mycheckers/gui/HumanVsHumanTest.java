@@ -17,15 +17,6 @@ public class HumanVsHumanTest {
 
 		GUI.startNewGame();
 
-		GUI.placeCheckersToStartingPositions();
-
-		System.out.println(GUI.checkersBoard);
-
-		System.out.println();
-
-		System.out.println("*****************************");
-		System.out.println();
-
 		while (true) ;
 	}
 

@@ -1454,24 +1454,6 @@ public final class GUI {
 		}
 	}
 
-	public static void placeCheckersToStartingPositions() {
-		checkersBoard.placeCheckersToStartingPositions(gameParameters.getNumOfCheckers());
-		redrawCheckersButtons();
-
-		setTurnMessage();
-	}
-
-	public static void placeCheckersToCheckersBoard(CheckersBoard checkersBoard) {
-		for (int i = 0; i < checkersBoard.getNumOfRows(); i++) {
-			for (int j = 0; j < checkersBoard.getNumOfColumns(); j++) {
-				String checkerPosition = checkersBoard.getPositionByRowCol(i, j);
-				placeCheckerToPosition(checkerPosition, checkersBoard.getGameBoard()[i][j]);
-			}
-		}
-
-		setTurnMessage();
-	}
-
 	public static void placeCheckersToCheckersBoard(String fenPosition) {
 		checkersBoard = FenUtils.getCheckersBoardFromFenPosition(fenPosition);
 
@@ -1522,10 +1504,7 @@ public final class GUI {
 
 	public static void main(String[] args) {
 		create(TITLE);
-
-		placeCheckersToStartingPositions();
-
-		System.out.println(checkersBoard);
+		startNewGame();
 	}
 
 }

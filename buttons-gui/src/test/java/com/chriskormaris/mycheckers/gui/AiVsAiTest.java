@@ -18,17 +18,6 @@ public class AiVsAiTest {
 
 		GUI.startNewGame();
 
-		GUI.placeCheckersToStartingPositions();
-
-		System.out.println(GUI.checkersBoard);
-
-		GUI.playAiVsAi();
-
-		System.out.println();
-
-		System.out.println("*****************************");
-		System.out.println();
-
 		while (!GUI.checkersBoard.isTerminalState()) ;
 	}
 

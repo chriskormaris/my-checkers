@@ -92,7 +92,7 @@ public final class GUI {
 
 	// The position (0, 0) of the "checkersBoard.getGameBoard()" is the lower left button
 	// of the JButton array "checkersButtons".
-	// The position (checkersBoard.getNumOfRows()-1, 0) of the "checkersBoard.getGameBoard()" is the upper left button
+	// The position (checkersBoard.getNumOfRows() - 1, 0) of the "checkersBoard.getGameBoard()" is the upper left button
 	// of the JButton array "checkersButtons".
 	public static CheckersBoard checkersBoard;
 
@@ -1483,29 +1483,6 @@ public final class GUI {
 		}
 
 		setTurnMessage();
-	}
-
-	public static void makeCheckersButtonsEmpty() {
-		for (int i = 0; i < checkersBoard.getNumOfRows(); i++) {
-			for (int j = 0; j < checkersBoard.getNumOfColumns(); j++) {
-				// Our checkers are 64x64 px in size, so we'll
-				// 'fill this in' using a transparent icon.
-				ImageIcon imageIcon = new ImageIcon(
-						new BufferedImage(
-								GuiConstants.CHECKER_SQUARE_PIXEL_SIZE,
-								GuiConstants.CHECKER_SQUARE_PIXEL_SIZE,
-								BufferedImage.TYPE_INT_ARGB
-						)
-				);
-				checkersButtons[i][j].setIcon(imageIcon);
-
-				Color color = getColorByRowCol(i, j);
-				checkersButtons[i][j].setBackground(color);
-				checkersButtons[i][j].setOpaque(true);
-
-				checkersBoard.getGameBoard()[checkersBoard.getNumOfRows() - 1 - i][j] = new EmptySquare();
-			}
-		}
 	}
 
 	private static void enableCheckersButtons() {

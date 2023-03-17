@@ -88,9 +88,9 @@ public class GUI extends JFrame implements MouseListener, MouseMotionListener {
 	Stack<char[]> undoCapturedCheckers;
 	Stack<char[]> redoCapturedCheckers;
 
-	// The position (0, 0) of the "checkersBoard.getGameBoard()" is the upper left button
+	// The position (0, 0) of the "checkersBoard.getGameBoard()" is the upper left square
 	// of the JPanel "checkersPanel".
-	// The position (checkersBoard.getNumOfRows()-1, 0) of the "checkersBoard.getGameBoard()" is the lower left button
+	// The position (checkersBoard.getNumOfRows() - 1, 0) of the "checkersBoard.getGameBoard()" is the lower left square
 	// of the JPanel "checkersPanel".
 	CheckersBoard checkersBoard;
 
@@ -961,16 +961,6 @@ public class GUI extends JFrame implements MouseListener, MouseMotionListener {
 			for (int j = 0; j < 8; j++) {
 				String piecePosition = checkersBoard.getPositionByRowCol(i, j);
 				placeCheckerToPosition(piecePosition, checkersBoard.getGameBoard()[i][j]);
-			}
-		}
-	}
-
-	public void makeCheckersButtonsEmpty() {
-		for (int i = 0; i < checkersBoard.getNumOfRows(); i++) {
-			for (int j = 0; j < checkersBoard.getNumOfColumns(); j++) {
-				String position = checkersBoard.getPositionByRowCol(i, j);
-				removeCheckerFromPosition(position);
-				checkersBoard.getGameBoard()[i][j] = new EmptySquare();
 			}
 		}
 	}

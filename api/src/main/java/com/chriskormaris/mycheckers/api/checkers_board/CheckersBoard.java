@@ -224,17 +224,6 @@ public class CheckersBoard {
 		String positionEnd = move.getPositions().get(1);
 		Set<String> capturePositions = move.getCapturePositions();
 
-		// Remove captured checkers implementation here.
-		if (capturePositions.size() > 0) {
-			for (String capturePosition : capturePositions) {
-				if (!capturePosition.equals(positionEnd)) {
-					int row = getRowFromPosition(capturePosition);
-					int column = getColumnFromPosition(capturePosition);
-					this.gameBoard[row][column] = new EmptySquare();
-				}
-			}
-		}
-
 		int rowStart = getRowFromPosition(positionStart);
 		int columnStart = getColumnFromPosition(positionStart);
 		Checker checker = this.gameBoard[rowStart][columnStart];
@@ -248,6 +237,17 @@ public class CheckersBoard {
 		// Also allow promotion moves.
 		if (endSquare instanceof EmptySquare || checker.getAllegiance() != endSquare.getAllegiance()) {
 			previousHalfMoveFenPositions.push(FenUtils.getFenPositionFromCheckersBoard(this));
+
+			// Remove captured checkers implementation here.
+			if (capturePositions.size() > 0) {
+				for (String capturePosition : capturePositions) {
+					if (!capturePosition.equals(positionEnd)) {
+						int row = getRowFromPosition(capturePosition);
+						int column = getColumnFromPosition(capturePosition);
+						this.gameBoard[row][column] = new EmptySquare();
+					}
+				}
+			}
 
 			for (String capturePosition : getLastMove().getCapturePositions()) {
 				int captureRow = getRowFromPosition(capturePosition);

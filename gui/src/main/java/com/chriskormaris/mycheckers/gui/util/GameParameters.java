@@ -5,6 +5,7 @@ import com.chriskormaris.mycheckers.api.enumeration.Allegiance;
 import com.chriskormaris.mycheckers.api.enumeration.GameMode;
 import com.chriskormaris.mycheckers.api.util.Constants;
 import com.chriskormaris.mycheckers.gui.enumeration.GuiStyle;
+import com.chriskormaris.mycheckers.gui.enumeration.GuiType;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.Setter;
@@ -16,6 +17,7 @@ import java.awt.*;
 @AllArgsConstructor
 public class GameParameters {
 
+	private GuiType guiType;
 	private GuiStyle guiStyle;
 
 	private boolean enableSounds;
@@ -41,6 +43,8 @@ public class GameParameters {
 	// Default constructor
 	public GameParameters() {
 		/* Default values */
+		this.guiType = GuiType.BUTTONS;
+
 		this.guiStyle = GuiStyle.CROSS_PLATFORM_STYLE;
 		// this.guiStyle = GuiStyle.NIMBUS_STYLE;
 

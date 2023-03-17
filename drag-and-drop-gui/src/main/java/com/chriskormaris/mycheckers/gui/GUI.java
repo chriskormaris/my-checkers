@@ -46,9 +46,6 @@ import java.util.Map;
 import java.util.Set;
 import java.util.Stack;
 
-import static com.chriskormaris.mycheckers.gui.util.GuiConstants.FIRST_TURN_TEXT;
-import static com.chriskormaris.mycheckers.gui.util.GuiConstants.TITLE;
-import static com.chriskormaris.mycheckers.gui.util.GuiConstants.ZERO_SCORE_TEXT;
 import static javax.swing.JOptionPane.QUESTION_MESSAGE;
 
 /**
@@ -63,7 +60,7 @@ import static javax.swing.JOptionPane.QUESTION_MESSAGE;
  * setPosition to move it. When the mouse is released, use the x.y position of the release
  * to decide what to do with it next.
  */
-public class DragAndDropGui extends JFrame implements MouseListener, MouseMotionListener {
+public class GUI extends JFrame implements MouseListener, MouseMotionListener {
 
 
 	GameParameters gameParameters;
@@ -161,8 +158,8 @@ public class DragAndDropGui extends JFrame implements MouseListener, MouseMotion
 		}
 	};
 
-	public DragAndDropGui() {
-		super(TITLE);
+	public GUI() {
+		super(GuiConstants.TITLE);
 
 		Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
 		height = (int) screenSize.getHeight() - 120;
@@ -651,7 +648,7 @@ public class DragAndDropGui extends JFrame implements MouseListener, MouseMotion
 			capturedCheckersImages[i] = new JLabel();
 
 			if (i == checkersBoard.getNumOfCheckers()) {
-				capturedCheckersImages[i].setText(ZERO_SCORE_TEXT);
+				capturedCheckersImages[i].setText(GuiConstants.ZERO_SCORE_TEXT);
 			} else {
 				// We'll "fill this in" using a transparent icon...
 				ImageIcon imageIcon = new ImageIcon(
@@ -712,7 +709,7 @@ public class DragAndDropGui extends JFrame implements MouseListener, MouseMotion
 
 	private void setTurnMessage() {
 		if (checkersBoard.getHalfMoveNumber() == 1) {
-			turnTextPane.setText(FIRST_TURN_TEXT);
+			turnTextPane.setText(GuiConstants.FIRST_TURN_TEXT);
 		} else {
 			String turnMessage = "Turn: " + (int) Math.ceil((float) checkersBoard.getHalfMoveNumber() / 2) + ". ";
 			turnMessage += (checkersBoard.whitePlays()) ? "White plays." : "Black plays.";
@@ -727,7 +724,7 @@ public class DragAndDropGui extends JFrame implements MouseListener, MouseMotion
 		} else if (score < 0) {
 			capturedCheckersImages[checkersBoard.getNumOfCheckers()].setText("Black: +" + (-score));
 		} else {
-			capturedCheckersImages[checkersBoard.getNumOfCheckers()].setText(ZERO_SCORE_TEXT);
+			capturedCheckersImages[checkersBoard.getNumOfCheckers()].setText(GuiConstants.ZERO_SCORE_TEXT);
 		}
 	}
 
@@ -1562,7 +1559,7 @@ public class DragAndDropGui extends JFrame implements MouseListener, MouseMotion
 	}
 
 	public static void main(String[] args) {
-		DragAndDropGui gui = new DragAndDropGui();
+		GUI gui = new GUI();
 		gui.startNewGame();
 	}
 

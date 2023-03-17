@@ -9,6 +9,7 @@ repositories {
 
 dependencies {
     implementation project(path: ':api')
+    implementation project(path: ':common')
 
     testImplementation "org.junit.jupiter:junit-jupiter-api:${junitVersion}"
     testRuntimeOnly "org.junit.jupiter:junit-jupiter-engine:${junitVersion}"

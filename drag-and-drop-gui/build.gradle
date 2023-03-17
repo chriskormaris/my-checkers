@@ -1,0 +1,13 @@
+plugins {
+    id 'java'
+    id 'io.freefair.lombok' version "$lombokPluginVersion"
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    implementation project(path: ':api')
+    implementation project(path: ':common')
+}

@@ -1,7 +1,5 @@
 rootProject.name = 'MyCheckers'
 
 include 'api'
-include 'buttons-gui'
-include 'common'
-include 'drag-and-drop-gui'
+include 'gui'
 

@@ -174,6 +174,7 @@ public class GUI extends JFrame implements MouseListener, MouseMotionListener {
 
 		gameParameters = new GameParameters();
 		gameParameters.setGuiType(GuiType.DRAG_AND_DROP);
+		gameParameters.setNumOfRowsAndColumns(Constants.DEFAULT_NUM_OF_ROWS_AND_COLUMNS);
 		newGameParameters = new GameParameters(gameParameters);
 
 		nextHalfMoveFenPositions = new Stack<>();

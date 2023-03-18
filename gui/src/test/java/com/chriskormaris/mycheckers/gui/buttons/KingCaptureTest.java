@@ -1,4 +1,4 @@
-package com.chriskormaris.mycheckers.gui;
+package com.chriskormaris.mycheckers.gui.buttons;
 
 
 import com.chriskormaris.mycheckers.api.enumeration.GameMode;

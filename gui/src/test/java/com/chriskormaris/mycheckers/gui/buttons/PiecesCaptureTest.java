@@ -1,4 +1,4 @@
-package com.chriskormaris.mycheckers.gui;
+package com.chriskormaris.mycheckers.gui.buttons;
 
 
 import org.junit.jupiter.api.Test;

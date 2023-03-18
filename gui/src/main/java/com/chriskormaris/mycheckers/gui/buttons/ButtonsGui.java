@@ -1,4 +1,4 @@
-package com.chriskormaris.mycheckers.gui;
+package com.chriskormaris.mycheckers.gui.buttons;
 
 
 import com.chriskormaris.mycheckers.api.ai.AI;
@@ -18,8 +18,10 @@ import com.chriskormaris.mycheckers.api.enumeration.GameResult;
 import com.chriskormaris.mycheckers.api.util.Constants;
 import com.chriskormaris.mycheckers.api.util.FenUtils;
 import com.chriskormaris.mycheckers.api.util.Utilities;
+import com.chriskormaris.mycheckers.gui.drag_and_drop.DragAndDropGui;
 import com.chriskormaris.mycheckers.gui.enumeration.GuiStyle;
 import com.chriskormaris.mycheckers.gui.enumeration.GuiType;
+import com.chriskormaris.mycheckers.gui.settings.SettingsWindow;
 import com.chriskormaris.mycheckers.gui.util.GameParameters;
 import com.chriskormaris.mycheckers.gui.util.GuiConstants;
 import com.chriskormaris.mycheckers.gui.util.GuiUtils;

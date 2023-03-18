@@ -63,7 +63,7 @@ public class ButtonsGui extends JFrame {
 	GameParameters gameParameters;
 	GameParameters newGameParameters;
 
-	JPanel gui;
+	JPanel guiPanel;
 
 	JToolBar tools;
 
@@ -144,7 +144,7 @@ public class ButtonsGui extends JFrame {
 		gameParameters.setGuiType(GuiType.BUTTONS);
 		newGameParameters = new GameParameters(gameParameters);
 
-		gui = new JPanel();
+		guiPanel = new JPanel();
 
 		tools = new JToolBar();
 
@@ -174,7 +174,7 @@ public class ButtonsGui extends JFrame {
 		initializeGUI();
 		initializeAI();
 
-		super.add(gui);
+		super.add(guiPanel);
 		super.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
 		super.setLocationByPlatform(true);
 
@@ -404,7 +404,7 @@ public class ButtonsGui extends JFrame {
 	private void initializeGUI() {
 		// Set up the main GUI.
 		// gui.setBorder(new EmptyBorder(0, 0, 0, 0));
-		gui.setLayout(new BoxLayout(gui, BoxLayout.Y_AXIS));
+		guiPanel.setLayout(new BoxLayout(guiPanel, BoxLayout.Y_AXIS));
 
 		initializeTurnTextPaneBar();
 		setTurnMessage();
@@ -577,12 +577,12 @@ public class ButtonsGui extends JFrame {
 
 		if (gifName != null) {
 			BufferedImage bufferedImage = new BufferedImage(
-					gui.getSize().width,
-					gui.getSize().height,
+					guiPanel.getSize().width,
+					guiPanel.getSize().height,
 					BufferedImage.TYPE_INT_ARGB
 			);
 			Graphics graphics = bufferedImage.createGraphics();
-			gui.paint(graphics);
+			guiPanel.paint(graphics);
 			graphics.dispose();
 			try {
 				ImageIO.write(bufferedImage, "gif", new File(gifName));
@@ -596,7 +596,7 @@ public class ButtonsGui extends JFrame {
 
 	private void initializeTurnTextPaneBar() {
 		if (tools != null) {
-			gui.remove(tools);
+			guiPanel.remove(tools);
 		}
 
 		tools = new JToolBar();
@@ -608,7 +608,7 @@ public class ButtonsGui extends JFrame {
 
 		tools.add(turnTextPane);
 
-		gui.add(tools, BorderLayout.NORTH);
+		guiPanel.add(tools, BorderLayout.NORTH);
 	}
 
 	private void centerTextPaneAndMakeBold(JTextPane textPane) {
@@ -626,20 +626,20 @@ public class ButtonsGui extends JFrame {
 
 	private void initializeCheckersPanel() {
 		if (checkersPanel != null) {
-			gui.remove(checkersPanel);
+			guiPanel.remove(checkersPanel);
 		}
 		checkersPanel = new JPanel(new GridLayout(checkersBoard.getNumOfRows() + 2, checkersBoard.getNumOfColumns() + 2));
 		checkersPanel.setBorder(new LineBorder(Color.BLACK));
 		checkersPanel.setPreferredSize(new Dimension(width, height - 100));
-		gui.add(checkersPanel, BorderLayout.CENTER);
+		guiPanel.add(checkersPanel, BorderLayout.CENTER);
 	}
 
 	private void initializeCapturedCheckersPanel() {
 		if (capturedCheckersPanel != null) {
-			gui.remove(capturedCheckersPanel);
+			guiPanel.remove(capturedCheckersPanel);
 		}
 		capturedCheckersPanel = new JPanel();
-		gui.add(capturedCheckersPanel, BorderLayout.SOUTH);
+		guiPanel.add(capturedCheckersPanel, BorderLayout.SOUTH);
 	}
 
 	private void initializeCheckersButtons() {

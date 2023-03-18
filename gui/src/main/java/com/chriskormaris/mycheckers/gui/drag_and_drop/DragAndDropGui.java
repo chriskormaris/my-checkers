@@ -100,7 +100,7 @@ public class DragAndDropGui extends JFrame implements MouseListener, MouseMotion
 	// This variable is used for the implementation of "Human Vs AI".
 	AI ai;
 
-	JPanel gui;
+	JPanel guiPanel;
 
 	JToolBar tools;
 	JPanel capturedCheckersPanel;
@@ -172,7 +172,7 @@ public class DragAndDropGui extends JFrame implements MouseListener, MouseMotion
 		height = (int) screenSize.getHeight() - 120;
 		width = height + 60;
 
-		gui = new JPanel();
+		guiPanel = new JPanel();
 		turnTextPane = new JTextPane();
 
 		gameParameters = new GameParameters();
@@ -368,7 +368,7 @@ public class DragAndDropGui extends JFrame implements MouseListener, MouseMotion
 
 	private void initializeGUI() {
 		// Set up the main GUI.
-		gui.setLayout(new BoxLayout(gui, BoxLayout.Y_AXIS));
+		guiPanel.setLayout(new BoxLayout(guiPanel, BoxLayout.Y_AXIS));
 
 		initializeTurnTextPaneBar();
 		setTurnMessage();
@@ -458,13 +458,13 @@ public class DragAndDropGui extends JFrame implements MouseListener, MouseMotion
 			}
 		}
 
-		gui.add(layeredPane, BorderLayout.CENTER);
-		super.getContentPane().add(gui);
+		guiPanel.add(layeredPane, BorderLayout.CENTER);
+		super.getContentPane().add(guiPanel);
 	}
 
 	private void initializeTurnTextPaneBar() {
 		if (tools != null) {
-			gui.remove(tools);
+			guiPanel.remove(tools);
 		}
 
 		tools = new JToolBar();
@@ -476,7 +476,7 @@ public class DragAndDropGui extends JFrame implements MouseListener, MouseMotion
 
 		tools.add(turnTextPane);
 
-		gui.add(tools, BorderLayout.NORTH);
+		guiPanel.add(tools, BorderLayout.NORTH);
 	}
 
 	private void centerTextPaneAndMakeBold() {
@@ -643,10 +643,10 @@ public class DragAndDropGui extends JFrame implements MouseListener, MouseMotion
 
 	private void initializeCapturedCheckersPanel() {
 		if (capturedCheckersPanel != null) {
-			gui.remove(capturedCheckersPanel);
+			guiPanel.remove(capturedCheckersPanel);
 		}
 		capturedCheckersPanel = new JPanel();
-		gui.add(capturedCheckersPanel, BorderLayout.SOUTH);
+		guiPanel.add(capturedCheckersPanel, BorderLayout.SOUTH);
 	}
 
 	private void initializeCapturedCheckersImages() {
@@ -769,14 +769,14 @@ public class DragAndDropGui extends JFrame implements MouseListener, MouseMotion
 			redoItem.setEnabled(false);
 		}
 
-		gui.removeAll();
+		guiPanel.removeAll();
 
 		restoreDefaultValues();
 
 		initializeGUI();
 
-		gui.revalidate();
-		gui.repaint();
+		guiPanel.revalidate();
+		guiPanel.repaint();
 		super.paint(getGraphics());
 		super.repaint();
 

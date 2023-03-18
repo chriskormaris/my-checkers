@@ -1046,6 +1046,16 @@ public class GUI extends JFrame implements MouseListener, MouseMotionListener {
 		if (startingChecker instanceof Piece
 				&& (startingChecker.getAllegiance() == Allegiance.WHITE && rowEnd == 0
 				|| startingChecker.getAllegiance() == Allegiance.BLACK && rowEnd == checkersBoard.getNumOfRows() - 1)) {
+
+			for (String position : checkersBoard.getPositionsToRemove()) {
+				removeCheckerFromPosition(position);
+			}
+			for (String position : checkersBoard.getCheckersToPlace().keySet()) {
+				removeCheckerFromPosition(position);
+				Checker checkerToPlace = checkersBoard.getCheckersToPlace().get(position);
+				placeCheckerToPosition(position, checkerToPlace);
+			}
+
 			if (startingChecker.getAllegiance() == Allegiance.WHITE) {
 				JOptionPane.showMessageDialog(
 						this,
@@ -1061,8 +1071,6 @@ public class GUI extends JFrame implements MouseListener, MouseMotionListener {
 						JOptionPane.INFORMATION_MESSAGE
 				);
 			}
-			removeCheckerFromPosition(positionEnd);
-			placeCheckerToPosition(positionEnd, startingChecker);
 
 			Checker king = new King(startingChecker.getAllegiance());
 			checkersBoard.getCheckersToPlace().put(positionEnd, king);

@@ -355,7 +355,7 @@ public class GUI extends JFrame {
 		this.addKeyListener(undoRedoKeyListener);
 	}
 
-	private final KeyListener undoRedoKeyListener = new KeyListener() {
+	KeyListener undoRedoKeyListener = new KeyListener() {
 		@Override
 		public void keyTyped(KeyEvent e) {
 		}

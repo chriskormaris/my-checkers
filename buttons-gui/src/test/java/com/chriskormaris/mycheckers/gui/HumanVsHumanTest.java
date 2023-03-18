@@ -11,11 +11,11 @@ public class HumanVsHumanTest {
 	public void testHumanVsHuman() {
 		String title = "Human Vs Human Test";
 
-		GUI.create(title);
+		GUI gui = new GUI(title);
 
-		GUI.newGameParameters.setGameMode(GameMode.HUMAN_VS_HUMAN);
+		gui.newGameParameters.setGameMode(GameMode.HUMAN_VS_HUMAN);
 
-		GUI.startNewGame();
+		gui.startNewGame();
 
 		while (true) ;
 	}

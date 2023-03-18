@@ -11,14 +11,14 @@ public class ThreefoldRepetitionDrawTest {
 	public void testThreefoldRepetition() {
 		String title = "Threefold Repetition Test";
 
-		GUI.create(title);
+		GUI gui = new GUI(title);
 
-		GUI.newGameParameters.setGameMode(GameMode.HUMAN_VS_HUMAN);
-		GUI.startNewGame();
+		gui.newGameParameters.setGameMode(GameMode.HUMAN_VS_HUMAN);
+		gui.startNewGame();
 
 		String fenPosition = "8/8/3k4/8/8/4K3/8/8 w 0 1";
 
-		GUI.startNewGame(fenPosition);
+		gui.startNewGame(fenPosition);
 
 		while (true) ;
 	}

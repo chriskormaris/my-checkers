@@ -12,12 +12,12 @@ public class HumanVsRandomAiTest {
 	public void testHumanVsRandomAi() {
 		String title = "Human Vs Random AI Test";
 
-		GUI.create(title);
+		GUI gui = new GUI(title);
 
-		GUI.newGameParameters.setGameMode(GameMode.HUMAN_VS_AI);
-		GUI.newGameParameters.setAi1Type(AiType.RANDOM_AI);
+		gui.newGameParameters.setGameMode(GameMode.HUMAN_VS_AI);
+		gui.newGameParameters.setAi1Type(AiType.RANDOM_AI);
 
-		GUI.startNewGame();
+		gui.startNewGame();
 
 		while (true) ;
 	}

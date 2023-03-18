@@ -11,10 +11,10 @@ public class KingCaptureTest {
 	public void testKingCapture() {
 		String title = "King Capture Test";
 
-		GUI.create(title);
+		GUI gui = new GUI(title);
 
-		GUI.newGameParameters.setGameMode(GameMode.HUMAN_VS_HUMAN);
-		GUI.startNewGame();
+		gui.newGameParameters.setGameMode(GameMode.HUMAN_VS_HUMAN);
+		gui.startNewGame();
 
 		// String fenPosition = "1k1k1k1k/k1k1k1k1/1k1k1k1k/8/8/K1K1K1K1/1K1K1K1K/K1K1K1K1 w 0 1";
 		// String fenPosition = "8/k1k1k1k1/8/k1k1k1k1/1K1K1K1K/K1K1K1K1/8/K1K1K1K1 w 0 1";
@@ -47,7 +47,7 @@ public class KingCaptureTest {
 		// String fenPosition = "8/8/5p2/8/8/2P5/8/K7 w 0 1";
 		// String fenPosition = "8/8/8/6k1/8/2P5/8/K7 w 0 1";
 
-		GUI.startNewGame(fenPosition);
+		gui.startNewGame(fenPosition);
 
 		while (true) ;
 	}

@@ -10,12 +10,12 @@ public class PiecesCaptureTest {
 	public void testPiecesCapture() {
 		String title = "Pieces Capture Test";
 
-		GUI.create(title);
+		GUI gui = new GUI(title);
 
 		String fenPosition = "8/p1p1p1p1/8/p1p1p1p1/1P1P1P1P/P1P1P1P1/8/P1P1P1P1 w 0 1";
 		// String fenPosition = "8/p1p1p1p1/8/p1p1k1p1/3P4/p1p1p1p1/8/8 w 0 1";
 
-		GUI.startNewGame(fenPosition);
+		gui.startNewGame(fenPosition);
 
 		while (true) ;
 	}

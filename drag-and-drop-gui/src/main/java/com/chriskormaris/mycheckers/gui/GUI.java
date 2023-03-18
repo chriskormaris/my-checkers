@@ -159,7 +159,11 @@ public class GUI extends JFrame implements MouseListener, MouseMotionListener {
 	};
 
 	public GUI() {
-		super(GuiConstants.TITLE);
+		this(GuiConstants.TITLE);
+	}
+
+	public GUI(String title) {
+		super(title);
 
 		Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
 		height = (int) screenSize.getHeight() - 120;

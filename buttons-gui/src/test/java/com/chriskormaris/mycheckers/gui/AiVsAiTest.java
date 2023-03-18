@@ -11,14 +11,14 @@ public class AiVsAiTest {
 	public void testAiVsAi() {
 		String title = "AI Vs AI Test";
 
-		GUI.create(title);
+		GUI gui = new GUI(title);
 
-		GUI.newGameParameters.setGameMode(GameMode.AI_VS_AI);
-		// GUI.newGameParameters.setAiType(AiType.RANDOM_AI);
+		gui.newGameParameters.setGameMode(GameMode.AI_VS_AI);
+		// gui.newGameParameters.setAiType(AiType.RANDOM_AI);
 
-		GUI.startNewGame();
+		gui.startNewGame();
 
-		while (!GUI.checkersBoard.isTerminalState()) ;
+		while (!gui.checkersBoard.isTerminalState()) ;
 	}
 
 }

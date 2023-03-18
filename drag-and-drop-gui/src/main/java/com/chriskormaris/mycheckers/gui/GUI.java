@@ -729,8 +729,8 @@ public class GUI extends JFrame implements MouseListener, MouseMotionListener {
 	}
 
 	private void initializeCapturedCheckers() {
-		capturedCheckers = new char[30];
-		for (int i = 0; i < 30; i++) {
+		capturedCheckers = new char[2 * checkersBoard.getNumOfCheckers()];
+		for (int i = 0; i < 2 * checkersBoard.getNumOfCheckers(); i++) {
 			capturedCheckers[i] = '-';
 		}
 	}

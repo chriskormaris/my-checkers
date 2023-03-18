@@ -1076,7 +1076,7 @@ public class GUI extends JFrame implements MouseListener, MouseMotionListener {
 			checkersBoard.getCheckersToPlace().put(positionEnd, king);
 		}
 
-		/// Add captured checkers to "capturedCheckersPanel".
+		// Add captured checkers to "capturedCheckersPanel".
 		if (capturePositions.size() > 0) {
 			Allegiance capturedCheckersAllegiance = Allegiance.NONE;
 			if (startingChecker.getAllegiance() == Allegiance.WHITE) {

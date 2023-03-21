@@ -207,7 +207,7 @@ public class DragAndDropGui extends JFrame implements MouseListener, MouseMotion
 			ex.printStackTrace();
 		}
 
-		super.setDefaultCloseOperation(DISPOSE_ON_CLOSE);
+		super.setDefaultCloseOperation(WindowConstants.EXIT_ON_CLOSE);
 		super.pack();
 		super.setLocationRelativeTo(null);
 		super.setVisible(true);

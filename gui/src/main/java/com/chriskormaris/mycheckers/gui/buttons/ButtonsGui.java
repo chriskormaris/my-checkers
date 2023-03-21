@@ -193,7 +193,7 @@ public class ButtonsGui extends JFrame {
 		initializeAI();
 
 		super.add(guiPanel);
-		super.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
+		super.setDefaultCloseOperation(WindowConstants.EXIT_ON_CLOSE);
 		super.setLocationByPlatform(true);
 
 		// ensures the frame is the minimum size it needs to be

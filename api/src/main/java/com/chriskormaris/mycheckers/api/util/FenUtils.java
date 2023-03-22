@@ -81,7 +81,11 @@ public final class FenUtils {
 				continue;
 			}
 
-			checkersBoard.getGameBoard()[i][j] = Utilities.getChecker(checkerChar);
+			try {
+				checkersBoard.getGameBoard()[i][j] = Utilities.getChecker(checkerChar);
+			} catch (ArrayIndexOutOfBoundsException ex) {
+				ex.printStackTrace();
+			}
 
 			j++;
 			counter++;

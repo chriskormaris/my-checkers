@@ -451,11 +451,11 @@ public class ButtonsGui extends JFrame {
 				&& checkersBoard.getPreviousHalfMoveFenPositions().size() >= 2) {
 			System.out.println("Undo is pressed!");
 
-			if (!buttonsEnabled) {
-				enableCheckersButtons();
-			}
-
 			if (gameParameters.getGameMode() != GameMode.AI_VS_AI) {
+				if (!buttonsEnabled) {
+					enableCheckersButtons();
+				}
+
 				startingButtonIsClicked = false;
 				hideHintPositions();
 			}

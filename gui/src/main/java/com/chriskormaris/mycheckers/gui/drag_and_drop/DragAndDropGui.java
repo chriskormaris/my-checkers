@@ -553,11 +553,11 @@ public class DragAndDropGui extends JFrame implements MouseListener, MouseMotion
 				&& checkersBoard.getPreviousHalfMoveFenPositions().size() >= 2) {
 			System.out.println("Undo is pressed!");
 
-			if (!checkersPanelEnabled) {
-				checkersPanelEnabled = true;
-			}
-
 			if (gameParameters.getGameMode() != GameMode.AI_VS_AI) {
+				if (!checkersPanelEnabled) {
+					checkersPanelEnabled = true;
+				}
+
 				mouseIsPressed = false;
 			}
 

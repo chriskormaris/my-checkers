@@ -75,9 +75,9 @@ public class SettingsWindow extends JFrame {
 		JLabel humanPlayerAllegianceLabel = new JLabel("Human Player Allegiance");
 		JLabel gameModeLabel = new JLabel("Game mode");
 		JLabel ai1TypeLabel = new JLabel("AI 1 type");
-		JLabel ai2TypeLabel = new JLabel("AI 2 type (AIvsAI)");
+		JLabel ai2TypeLabel = new JLabel("AI 2 type (AI vs AI)");
 		JLabel ai1MaxDepthLabel = new JLabel("Minimax AI 1 depth");
-		JLabel ai2MaxDepthLabel = new JLabel("Minimax AI 2 depth (AIvsAI)");
+		JLabel ai2MaxDepthLabel = new JLabel("Minimax AI 2 depth (AI vs AI)");
 		JLabel whiteSquareColorLabel = new JLabel("White square color");
 		JLabel blackSquareColorLabel = new JLabel("Black square color");
 		JLabel numOfCheckersLabel = new JLabel("Number of checkers");
@@ -136,9 +136,9 @@ public class SettingsWindow extends JFrame {
 		}
 
 		gameModeDropDown = new JComboBox<>();
-		gameModeDropDown.addItem("Human Vs AI");
-		gameModeDropDown.addItem("Human Vs Human");
-		gameModeDropDown.addItem("AI Vs AI");
+		gameModeDropDown.addItem("Human vs AI");
+		gameModeDropDown.addItem("Human vs Human");
+		gameModeDropDown.addItem("AI vs AI");
 
 		if (selectedGameMode == GameMode.HUMAN_VS_AI) {
 			gameModeDropDown.setSelectedIndex(0);

@@ -15,7 +15,7 @@ public class EmptySquare extends Checker {
 	}
 
 	@Override
-	public Map<String, Set<String>> getNextAndCapturePositions(String position, CheckersBoard checkersBoard) {
+	public Map<String, Set<String>> getNextAndCapturePositions(String startingPosition, CheckersBoard checkersBoard) {
 		return new HashMap<>();
 	}
 

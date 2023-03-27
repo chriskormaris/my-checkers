@@ -20,13 +20,13 @@ public class King extends Checker {
 	}
 
 	@Override
-	public Map<String, Set<String>> getNextAndCapturePositions(String initialPosition, CheckersBoard checkersBoard) {
+	public Map<String, Set<String>> getNextAndCapturePositions(String startingPosition, CheckersBoard checkersBoard) {
 		Map<String, Set<String>> nextAndCapturePositions = new HashMap<>();
 
 		// First, find the row && the column
-		// that corresponds to the given initialPosition String.
-		int row = checkersBoard.getRowFromPosition(initialPosition);
-		int column = checkersBoard.getColumnFromPosition(initialPosition);
+		// that corresponds to the given startingPosition String.
+		int row = checkersBoard.getRowFromPosition(startingPosition);
+		int column = checkersBoard.getColumnFromPosition(startingPosition);
 		Checker checker = checkersBoard.getGameBoard()[row][column];
 
 		if (!(checker instanceof King)) {
@@ -34,9 +34,9 @@ public class King extends Checker {
 		}
 
 		Map<String, Set<String>> nextNoCapturePositions = new HashMap<>();
-		getDiagonalNoCapturePositions(nextNoCapturePositions, initialPosition, checkersBoard);
+		getDiagonalNoCapturePositions(nextNoCapturePositions, startingPosition, checkersBoard);
 
-		getDiagonalCapturePositions(nextAndCapturePositions, initialPosition, checkersBoard);
+		getDiagonalCapturePositions(nextAndCapturePositions, startingPosition, checkersBoard);
 
 		// Merge two HashMaps into one, keeping the values of the HashMap "nextAndCapturePositions",
 		// where the keys are the same.
@@ -50,7 +50,7 @@ public class King extends Checker {
 		// Forward left positions.
 		updateMergedNextPositions(
 				mergedNextPositions,
-				initialPosition,
+				startingPosition,
 				checkersBoard,
 				Constants.FORWARD,
 				Constants.LEFT
@@ -59,7 +59,7 @@ public class King extends Checker {
 		// Forward right positions.
 		updateMergedNextPositions(
 				mergedNextPositions,
-				initialPosition,
+				startingPosition,
 				checkersBoard,
 				Constants.FORWARD,
 				Constants.RIGHT
@@ -68,7 +68,7 @@ public class King extends Checker {
 		// Backwards right positions.
 		updateMergedNextPositions(
 				mergedNextPositions,
-				initialPosition,
+				startingPosition,
 				checkersBoard,
 				Constants.BACKWARDS,
 				Constants.RIGHT
@@ -77,7 +77,7 @@ public class King extends Checker {
 		// Backwards left positions.
 		updateMergedNextPositions(
 				mergedNextPositions,
-				initialPosition,
+				startingPosition,
 				checkersBoard,
 				Constants.BACKWARDS,
 				Constants.LEFT
@@ -89,13 +89,13 @@ public class King extends Checker {
 
 	void updateMergedNextPositions(
 			Map<String, Set<String>> mergedNextPositions,
-			String initialPosition,
+			String startingPosition,
 			CheckersBoard checkersBoard,
 			boolean forwardOrBackwards,
 			boolean leftOrRight
 	) {
-		int row = checkersBoard.getRowFromPosition(initialPosition);
-		int column = checkersBoard.getColumnFromPosition(initialPosition);
+		int row = checkersBoard.getRowFromPosition(startingPosition);
+		int column = checkersBoard.getColumnFromPosition(startingPosition);
 
 		int newColumn = 0;
 		int previousNewRow = 0;

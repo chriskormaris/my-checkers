@@ -34,7 +34,7 @@ public abstract class Checker {
 		return checkerChar;
 	}
 
-	public abstract Map<String, Set<String>> getNextAndCapturePositions(String position, CheckersBoard checkersBoard);
+	public abstract Map<String, Set<String>> getNextAndCapturePositions(String startingPosition, CheckersBoard checkersBoard);
 
 
 	void getDiagonalNoCapturePositions(
@@ -322,7 +322,6 @@ public abstract class Checker {
 
 			return returnString;
 		}
-
 	}
 
 }

@@ -15,22 +15,22 @@ public class Piece extends Checker {
 	}
 
 	@Override
-	public Map<String, Set<String>> getNextAndCapturePositions(String initialPosition, CheckersBoard checkersBoard) {
+	public Map<String, Set<String>> getNextAndCapturePositions(String startingPosition, CheckersBoard checkersBoard) {
 		Map<String, Set<String>> nextAndCapturePositions = new HashMap<>();
 
 		// First, find the row && the column
-		// that corresponds to the given initialPosition String.
-		int row = checkersBoard.getRowFromPosition(initialPosition);
-		int column = checkersBoard.getColumnFromPosition(initialPosition);
+		// that corresponds to the given startingPosition String.
+		int row = checkersBoard.getRowFromPosition(startingPosition);
+		int column = checkersBoard.getColumnFromPosition(startingPosition);
 		Checker checker = checkersBoard.getGameBoard()[row][column];
 
 		if (!(checker instanceof Piece)) {
 			return nextAndCapturePositions;
 		}
 
-		getDiagonalNoCapturePositions(nextAndCapturePositions, initialPosition, checkersBoard);
+		getDiagonalNoCapturePositions(nextAndCapturePositions, startingPosition, checkersBoard);
 
-		getDiagonalCapturePositions(nextAndCapturePositions, initialPosition, checkersBoard);
+		getDiagonalCapturePositions(nextAndCapturePositions, startingPosition, checkersBoard);
 
 		return nextAndCapturePositions;
 	}

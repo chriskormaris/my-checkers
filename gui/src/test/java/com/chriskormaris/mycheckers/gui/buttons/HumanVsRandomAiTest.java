@@ -10,7 +10,7 @@ public class HumanVsRandomAiTest {
 
 	@Test
 	public void testHumanVsRandomAi() {
-		String title = "Human Vs Random AI Test";
+		String title = "Human vs Random AI Test";
 
 		ButtonsGui buttonsGui = new ButtonsGui(title);
 

@@ -9,7 +9,7 @@ public class HumanVsHumanTest {
 
 	@Test
 	public void testHumanVsHuman() {
-		String title = "Human Vs Human Test";
+		String title = "Human vs Human Test";
 
 		ButtonsGui buttonsGui = new ButtonsGui(title);
 

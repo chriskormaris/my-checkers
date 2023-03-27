@@ -113,10 +113,10 @@ public class ButtonsGui extends JFrame {
 	Set<String> hintPositions;
 	boolean buttonsEnabled;
 
-	// This variable is used for the implementation of "Human Vs AI".
+	// This variable is used for the implementation of "Human vs AI".
 	AI ai;
 
-	// This variable is used for the implementation of "AI Vs AI".
+	// This variable is used for the implementation of "AI vs AI".
 	boolean isGameOver;
 
 	Map<String, Set<String>> nextAndCapturePositions;

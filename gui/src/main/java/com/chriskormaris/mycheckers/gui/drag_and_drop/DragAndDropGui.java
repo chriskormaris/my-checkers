@@ -97,7 +97,7 @@ public class DragAndDropGui extends JFrame implements MouseListener, MouseMotion
 	// of the JPanel "checkersPanel".
 	CheckersBoard checkersBoard;
 
-	// This variable is used for the implementation of "Human Vs AI".
+	// This variable is used for the implementation of "Human vs AI".
 	AI ai;
 
 	JPanel guiPanel;

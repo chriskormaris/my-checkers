@@ -38,7 +38,7 @@ public class SettingsWindow extends JFrame {
 	private final Component parentComponent;
 	private final GameParameters newGameParameters;
 
-	public SettingsWindow(Component parentComponent, GameParameters gameParameters, GameParameters newGameParameters) {
+	public SettingsWindow(Component parentComponent, GameParameters newGameParameters) {
 		super("Settings");
 
 		this.parentComponent = parentComponent;
@@ -55,19 +55,19 @@ public class SettingsWindow extends JFrame {
 
 		EventHandler handler = new EventHandler();
 
-		GuiType selectedGuiType = gameParameters.getGuiType();
-		GuiStyle selectedGuiStyle = gameParameters.getGuiStyle();
-		boolean enableSounds = gameParameters.isEnableSounds();
-		Allegiance humanPlayerAllegiance = gameParameters.getHumanPlayerAllegiance();
-		GameMode selectedGameMode = gameParameters.getGameMode();
-		AiType selectedAi1Mode = gameParameters.getAi1Type();
-		AiType selectedAi2Mode = gameParameters.getAi2Type();
-		int ai1MaxDepth = gameParameters.getAi1MaxDepth() - 1;
-		int ai2MaxDepth = gameParameters.getAi2MaxDepth() - 1;
-		Color selectedWhiteSquareColor = gameParameters.getWhiteSquareColor();
-		Color selectedBlackSquareColor = gameParameters.getBlackSquareColor();
-		int numOfCheckers = gameParameters.getNumOfCheckers();
-		// int numOfRowsAndColumns = gameParameters.getNumOfRowsAndColumns();
+		GuiType selectedGuiType = newGameParameters.getGuiType();
+		GuiStyle selectedGuiStyle = newGameParameters.getGuiStyle();
+		boolean enableSounds = newGameParameters.isEnableSounds();
+		Allegiance humanPlayerAllegiance = newGameParameters.getHumanPlayerAllegiance();
+		GameMode selectedGameMode = newGameParameters.getGameMode();
+		AiType selectedAi1Mode = newGameParameters.getAi1Type();
+		AiType selectedAi2Mode = newGameParameters.getAi2Type();
+		int ai1MaxDepth = newGameParameters.getAi1MaxDepth() - 1;
+		int ai2MaxDepth = newGameParameters.getAi2MaxDepth() - 1;
+		Color selectedWhiteSquareColor = newGameParameters.getWhiteSquareColor();
+		Color selectedBlackSquareColor = newGameParameters.getBlackSquareColor();
+		int numOfCheckers = newGameParameters.getNumOfCheckers();
+		// int numOfRowsAndColumns = newGameParameters.getNumOfRowsAndColumns();
 
 		JLabel guiTypeLabel = new JLabel("GUI type");
 		JLabel guiStyleLabel = new JLabel("GUI style");
@@ -95,7 +95,7 @@ public class SettingsWindow extends JFrame {
 		add(whiteSquareColorLabel);
 		add(blackSquareColorLabel);
 		add(numOfCheckersLabel);
-		// if (gameParameters.getGuiType() == GuiType.BUTTONS) {
+		// if (newGameParameters.getGuiType() == GuiType.BUTTONS) {
 		//     add(numOfRowsAndColumnsLabel);
 		// }
 
@@ -257,7 +257,7 @@ public class SettingsWindow extends JFrame {
 		add(whiteSquareColorDropDown);
 		add(blackSquareColorDropDown);
 		add(numOfCheckersDropDown);
-		// if (gameParameters.getGuiType() == GuiType.BUTTONS) {
+		// if (newGameParameters.getGuiType() == GuiType.BUTTONS) {
 		//     add(numOfRowsAndColumnsDropDown);
 		// }
 

@@ -18,7 +18,7 @@ dist/
 
 # Package files
 jar/
-*.jar
+#*.jar
 
 # Maven
 target/
@@ -56,5 +56,10 @@ Thumbs.db
 *.mov
 *.wmv
 
-# added by user
-*.txt
+######################
+# Added by User
+######################
+build/
+.gradle/
+exported_FEN_position.txt
+timer_bug.txt

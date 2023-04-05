@@ -13,6 +13,8 @@ import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.util.ArrayList;
+import java.util.List;
 
 
 public class SettingsWindow extends JFrame {
@@ -47,13 +49,11 @@ public class SettingsWindow extends JFrame {
 		int width = 450;
 		int height = 560;
 
-		setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
-		setLayout(null);
-		setSize(width, height);
-		setLocationRelativeTo(parentComponent);
-		setResizable(false);
-
-		EventHandler handler = new EventHandler();
+		super.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
+		super.setLayout(null);
+		super.setSize(width, height);
+		super.setLocationRelativeTo(parentComponent);
+		super.setResizable(false);
 
 		GuiType selectedGuiType = newGameParameters.getGuiType();
 		GuiStyle selectedGuiStyle = newGameParameters.getGuiStyle();
@@ -69,6 +69,9 @@ public class SettingsWindow extends JFrame {
 		int numOfCheckers = newGameParameters.getNumOfCheckers();
 		// int numOfRowsAndColumns = newGameParameters.getNumOfRowsAndColumns();
 
+		List<JLabel> labels = new ArrayList<>();
+		List<JComponent> components = new ArrayList<>();
+
 		JLabel guiTypeLabel = new JLabel("GUI type");
 		JLabel guiStyleLabel = new JLabel("GUI style");
 		JLabel enableSoundsLabel = new JLabel("Sounds");
@@ -83,20 +86,20 @@ public class SettingsWindow extends JFrame {
 		JLabel numOfCheckersLabel = new JLabel("Number of checkers");
 		// JLabel numOfRowsAndColumnsLabel = new JLabel("Number of rows & columns");
 
-		add(guiTypeLabel);
-		add(guiStyleLabel);
-		add(enableSoundsLabel);
-		add(humanPlayerAllegianceLabel);
-		add(gameModeLabel);
-		add(ai1TypeLabel);
-		add(ai2TypeLabel);
-		add(ai1MaxDepthLabel);
-		add(ai2MaxDepthLabel);
-		add(whiteSquareColorLabel);
-		add(blackSquareColorLabel);
-		add(numOfCheckersLabel);
+		labels.add(guiTypeLabel);
+		labels.add(guiStyleLabel);
+		labels.add(enableSoundsLabel);
+		labels.add(humanPlayerAllegianceLabel);
+		labels.add(gameModeLabel);
+		labels.add(ai1TypeLabel);
+		labels.add(ai2TypeLabel);
+		labels.add(ai1MaxDepthLabel);
+		labels.add(ai2MaxDepthLabel);
+		labels.add(whiteSquareColorLabel);
+		labels.add(blackSquareColorLabel);
+		labels.add(numOfCheckersLabel);
 		// if (newGameParameters.getGuiType() == GuiType.BUTTONS) {
-		//     add(numOfRowsAndColumnsLabel);
+		//     labels.add(numOfRowsAndColumnsLabel);
 		// }
 
 		guiTypeDropDown = new JComboBox<>();
@@ -245,20 +248,20 @@ public class SettingsWindow extends JFrame {
 		}
 		*/
 
-		add(guiTypeDropDown);
-		add(guiStyleDropDown);
-		add(enableSoundsCheckBox);
-		add(humanPlayerAllegianceDropDown);
-		add(gameModeDropDown);
-		add(ai1TypeDropDown);
-		add(ai2TypeDropDown);
-		add(ai1MaxDepthDropDown);
-		add(ai2MaxDepthDropDown);
-		add(whiteSquareColorDropDown);
-		add(blackSquareColorDropDown);
-		add(numOfCheckersDropDown);
+		components.add(guiTypeDropDown);
+		components.add(guiStyleDropDown);
+		components.add(enableSoundsCheckBox);
+		components.add(humanPlayerAllegianceDropDown);
+		components.add(gameModeDropDown);
+		components.add(ai1TypeDropDown);
+		components.add(ai2TypeDropDown);
+		components.add(ai1MaxDepthDropDown);
+		components.add(ai2MaxDepthDropDown);
+		components.add(whiteSquareColorDropDown);
+		components.add(blackSquareColorDropDown);
+		components.add(numOfCheckersDropDown);
 		// if (newGameParameters.getGuiType() == GuiType.BUTTONS) {
-		//     add(numOfRowsAndColumnsDropDown);
+		//     components.add(numOfRowsAndColumnsDropDown);
 		// }
 
 		int x = 25;
@@ -266,60 +269,46 @@ public class SettingsWindow extends JFrame {
 		int distance = 35;
 		int w = 205;
 		int h = 25;
-		guiTypeLabel.setBounds(x, y, w, h);
-		guiStyleLabel.setBounds(x, y = y + distance, w, h);
-		enableSoundsLabel.setBounds(x, y = y + distance, w, h);
-		humanPlayerAllegianceLabel.setBounds(x, y = y + distance, w, h);
-		gameModeLabel.setBounds(x, y = y + distance, w, h);
-		ai1TypeLabel.setBounds(x, y = y + distance, w, h);
-		ai2TypeLabel.setBounds(x, y = y + distance, w, h);
-		ai1MaxDepthLabel.setBounds(x, y = y + distance, w, h);
-		ai2MaxDepthLabel.setBounds(x, y = y + distance, w, h);
-		whiteSquareColorLabel.setBounds(x, y = y + distance, w, h);
-		blackSquareColorLabel.setBounds(x, y = y + distance, w, h);
-		numOfCheckersLabel.setBounds(x, y + distance, w, h);
-		// numOfRowsAndColumnsLabel.setBounds(x, y + distance, w, h);
+		for (JLabel label : labels) {
+			label.setBounds(x, y, w, h);
+			y = y + distance;
+			super.add(label);
+		}
 
 		x = 225;
 		y = 25;
 		w = 180;
-		guiTypeDropDown.setBounds(x, y, w, h);
-		guiStyleDropDown.setBounds(x, y = y + distance, w, h);
-		enableSoundsCheckBox.setBounds(x, y = y + distance, w, h);
-		humanPlayerAllegianceDropDown.setBounds(x, y = y + distance, w, h);
-		gameModeDropDown.setBounds(x, y = y + distance, w, h);
-		ai1TypeDropDown.setBounds(x, y = y + distance, w, h);
-		ai2TypeDropDown.setBounds(x, y = y + distance, w, h);
-		ai1MaxDepthDropDown.setBounds(x, y = y + distance, w, h);
-		ai2MaxDepthDropDown.setBounds(x, y = y + distance, w, h);
-		whiteSquareColorDropDown.setBounds(x, y = y + distance, w, h);
-		blackSquareColorDropDown.setBounds(x, y = y + distance, w, h);
-		numOfCheckersDropDown.setBounds(x, y + distance, w, h);
-		// numOfRowsAndColumnsDropDown.setBounds(x, y + distance, w, h);
+		for (JComponent component : components) {
+			component.setBounds(x, y, w, h);
+			y = y + distance;
+			super.add(component);
+		}
 
 		apply = new JButton("Apply");
 		cancel = new JButton("Cancel");
-		add(apply);
-		add(cancel);
 
 		distance = 10;
 		y = 475;
 		w = 100;
 		h = 30;
+		EventHandler handler = new EventHandler();
 		apply.setBounds((width / 2) - 110 - (distance / 2), y, w, h);
 		apply.addActionListener(handler);
 		cancel.setBounds((width / 2) - 10 + (distance / 2), y, w, h);
 		cancel.addActionListener(handler);
+
+		super.add(apply);
+		super.add(cancel);
 	}
 
 
 	private class EventHandler implements ActionListener {
 
 		@Override
-		public void actionPerformed(ActionEvent ev) {
-			if (ev.getSource() == cancel) {
+		public void actionPerformed(ActionEvent event) {
+			if (event.getSource() == cancel) {
 				dispose();
-			} else if (ev.getSource() == apply) {
+			} else if (event.getSource() == apply) {
 				try {
 					GuiType guiType = GuiType.valueOf(guiTypeDropDown.getSelectedItem().toString().toUpperCase()
 							.replace(" ", "_"));

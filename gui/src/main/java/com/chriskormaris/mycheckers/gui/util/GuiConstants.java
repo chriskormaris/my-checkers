@@ -1,16 +1,15 @@
 package com.chriskormaris.mycheckers.gui.util;
 
+import java.awt.Color;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
-
-import java.awt.*;
 
 @RequiredArgsConstructor(access = AccessLevel.PRIVATE)
 public class GuiConstants {
 
 	public static final String TITLE = "My Checkers Game";
 
-	public static final String VERSION = "4.2.0";
+	public static final String VERSION = "4.2.1";
 
 	public static final String FIRST_TURN_TEXT = "Turn: 1. White plays first.";
 	public static final String ZERO_SCORE_TEXT = "Score: 0";

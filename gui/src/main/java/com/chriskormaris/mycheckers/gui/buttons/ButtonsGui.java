@@ -1,6 +1,9 @@
 package com.chriskormaris.mycheckers.gui.buttons;
 
 
+import static javax.swing.JOptionPane.PLAIN_MESSAGE;
+import static javax.swing.JOptionPane.QUESTION_MESSAGE;
+
 import com.chriskormaris.mycheckers.api.ai.AI;
 import com.chriskormaris.mycheckers.api.ai.MinimaxAI;
 import com.chriskormaris.mycheckers.api.ai.MinimaxAlphaBetaPruningAI;
@@ -27,16 +30,14 @@ import com.chriskormaris.mycheckers.gui.util.GuiConstants;
 import com.chriskormaris.mycheckers.gui.util.GuiUtils;
 import com.chriskormaris.mycheckers.gui.util.ResourceLoader;
 import com.chriskormaris.mycheckers.gui.util.SoundUtils;
-
-import javax.imageio.ImageIO;
-import javax.swing.*;
-import javax.swing.border.LineBorder;
-import javax.swing.plaf.metal.MetalButtonUI;
-import javax.swing.text.MutableAttributeSet;
-import javax.swing.text.SimpleAttributeSet;
-import javax.swing.text.StyleConstants;
-import javax.swing.text.StyledDocument;
-import java.awt.*;
+import java.awt.BorderLayout;
+import java.awt.Color;
+import java.awt.Dimension;
+import java.awt.Graphics;
+import java.awt.GridLayout;
+import java.awt.Image;
+import java.awt.Insets;
+import java.awt.Toolkit;
 import java.awt.event.ActionListener;
 import java.awt.event.KeyEvent;
 import java.awt.event.KeyListener;
@@ -50,9 +51,28 @@ import java.util.HashSet;
 import java.util.Map;
 import java.util.Set;
 import java.util.Stack;
-
-import static javax.swing.JOptionPane.PLAIN_MESSAGE;
-import static javax.swing.JOptionPane.QUESTION_MESSAGE;
+import javax.imageio.ImageIO;
+import javax.swing.BoxLayout;
+import javax.swing.ImageIcon;
+import javax.swing.JButton;
+import javax.swing.JFrame;
+import javax.swing.JLabel;
+import javax.swing.JMenu;
+import javax.swing.JMenuBar;
+import javax.swing.JMenuItem;
+import javax.swing.JOptionPane;
+import javax.swing.JPanel;
+import javax.swing.JTextPane;
+import javax.swing.JToolBar;
+import javax.swing.SwingConstants;
+import javax.swing.UIManager;
+import javax.swing.WindowConstants;
+import javax.swing.border.LineBorder;
+import javax.swing.plaf.metal.MetalButtonUI;
+import javax.swing.text.MutableAttributeSet;
+import javax.swing.text.SimpleAttributeSet;
+import javax.swing.text.StyleConstants;
+import javax.swing.text.StyledDocument;
 
 
 public class ButtonsGui extends JFrame {
@@ -377,13 +397,13 @@ public class ButtonsGui extends JFrame {
 
 	private void configureGuiStyle() {
 		try {
-			if (gameParameters.getGuiStyle() == GuiStyle.CROSS_PLATFORM_STYLE) {
+			if (gameParameters.getGuiStyle() == GuiStyle.CROSS_PLATFORM) {
 				// Option 1
 				UIManager.setLookAndFeel(UIManager.getCrossPlatformLookAndFeelClassName());
-			} else if (gameParameters.getGuiStyle() == GuiStyle.SYSTEM_STYLE) {
+			} else if (gameParameters.getGuiStyle() == GuiStyle.SYSTEM) {
 				// Option 2
 				UIManager.setLookAndFeel(UIManager.getSystemLookAndFeelClassName());
-			} else if (gameParameters.getGuiStyle() == GuiStyle.NIMBUS_STYLE) {
+			} else if (gameParameters.getGuiStyle() == GuiStyle.NIMBUS) {
 				// Option 3
 				for (UIManager.LookAndFeelInfo info : UIManager.getInstalledLookAndFeels()) {
 					if ("Nimbus".equals(info.getName())) {
@@ -675,7 +695,7 @@ public class ButtonsGui extends JFrame {
 				// button.setRolloverEnabled(true);
 				// button.setOpaque(false);
 
-				if (gameParameters.getGuiStyle() == GuiStyle.SYSTEM_STYLE) {
+				if (gameParameters.getGuiStyle() == GuiStyle.SYSTEM) {
 					button.setUI(new MetalButtonUI());
 				}
 

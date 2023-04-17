@@ -6,11 +6,10 @@ import com.chriskormaris.mycheckers.api.enumeration.GameMode;
 import com.chriskormaris.mycheckers.api.util.Constants;
 import com.chriskormaris.mycheckers.gui.enumeration.GuiStyle;
 import com.chriskormaris.mycheckers.gui.enumeration.GuiType;
+import java.awt.Color;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.Setter;
-
-import java.awt.*;
 
 @Getter
 @Setter
@@ -43,36 +42,36 @@ public class GameParameters {
 	// Default constructor
 	public GameParameters() {
 		/* Default values */
+
+		// Other values: GuiType.BUTTONS
 		this.guiType = GuiType.DRAG_AND_DROP;
 
-		this.guiStyle = GuiStyle.CROSS_PLATFORM_STYLE;
-		// this.guiStyle = GuiStyle.NIMBUS_STYLE;
+		// Other values: GuiStyle.SYSTEM, GuiStyle.NIMBUS
+		this.guiStyle = GuiStyle.CROSS_PLATFORM;
 
 		this.enableSounds = true;
 
 		this.humanPlayerAllegiance = Allegiance.WHITE;
 
+		// Other values: GameMode.HUMAN_VS_HUMAN, GameMode.AI_VS_AI
 		this.gameMode = GameMode.HUMAN_VS_AI;
-		// this.gameMode = GameMode.HUMAN_VS_HUMAN;
-		// this.gameMode = GameMode.AI_VS_AI;
 
+		// Other values: AiType.RANDOM_AI
 		this.ai1Type = AiType.MINIMAX_AI;
-		// this.ai1Type = AiType.RANDOM_AI;
-
 		this.ai2Type = AiType.MINIMAX_AI;
-		// this.ai2Type = AiType.RANDOM_AI;
 
 		this.ai1MaxDepth = Constants.DEFAULT_MAX_DEPTH;
 		this.ai2MaxDepth = Constants.DEFAULT_MAX_DEPTH;
 
+		// Other values: GuiConstants.BRIGHT_PINK
 		this.whiteSquareColor = Color.WHITE;
-		// this.whiteSquareColor = Color.PINK;
 
+		/* Other values:
+		 * GuiConstants.DARK_GREEN
+		 * Color.BLACK
+		 * Color.DARK_GRAY
+		 * Color.GRAY */
 		this.blackSquareColor = GuiConstants.BROWN;
-		// this.blackSquareColor = GuiConstants.DARK_GREEN;
-		// this.blackSquareColor = Color.BLACK;
-		// this.blackSquareColor = Color.DARK_GRAY;
-		// this.blackSquareColor = Color.GRAY;
 
 		this.numOfCheckers = Constants.DEFAULT_NUM_OF_CHECKERS;
 
@@ -95,6 +94,5 @@ public class GameParameters {
 		this.numOfCheckers = otherGameParameters.getNumOfCheckers();
 		this.numOfRowsAndColumns = otherGameParameters.getNumOfRowsAndColumns();
 	}
-
 
 }

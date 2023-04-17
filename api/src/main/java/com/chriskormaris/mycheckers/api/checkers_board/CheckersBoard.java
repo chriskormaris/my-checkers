@@ -9,9 +9,6 @@ import com.chriskormaris.mycheckers.api.enumeration.GameResult;
 import com.chriskormaris.mycheckers.api.util.Constants;
 import com.chriskormaris.mycheckers.api.util.FenUtils;
 import com.chriskormaris.mycheckers.api.util.Utilities;
-import lombok.Getter;
-import lombok.Setter;
-
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -19,6 +16,8 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.Stack;
+import lombok.Getter;
+import lombok.Setter;
 
 
 @Getter
@@ -220,8 +219,8 @@ public class CheckersBoard {
 	// make the move on the actual board. If the method is called
 	// while searching for a win, then the parameter "displayMove" should be set to false.
 	public void makeMove(Move move, boolean displayMove) {
-		String positionStart = move.getPositions().get(0);
-		String positionEnd = move.getPositions().get(1);
+		String positionStart = move.getPositionStart();
+		String positionEnd = move.getPositionEnd();
 		Set<String> capturePositions = move.getCapturePositions();
 
 		int rowStart = getRowFromPosition(positionStart);
@@ -317,14 +316,14 @@ public class CheckersBoard {
 
 						Set<String> capturePositions = nextAndCapturePositions.get(nextPosition);
 
-						Move move = new Move(moves, capturePositions);
+						Move move = new Move(startingPosition, nextPosition, capturePositions);
 
 						child.makeMove(move, false);
 
-						child.getLastMove().setPositions(moves);
+						child.getLastMove().setPositionStart(startingPosition);
+						child.getLastMove().setPositionEnd(nextPosition);
 						child.getLastMove().setCapturePositions(capturePositions);
 						child.getLastMove().setValue(child.evaluate());
-
 						children.add(child);
 					}
 				}
@@ -347,7 +346,7 @@ public class CheckersBoard {
 		if (checkForConditionalNoCaptureDraw()) return 0;
 		if (checkForThreefoldRepetitionDraw()) return 0;
 
-		String endPosition = lastMove.getPositions().get(1);
+		String endPosition = lastMove.getPositionEnd();
 		Checker lastMovedChecker = getCheckerFromPosition(endPosition);
 
 		// Calculate the values of each checker and store them in the "valueBoard" array.

@@ -1,13 +1,10 @@
 package com.chriskormaris.mycheckers.api.checkers_board;
 
+import java.util.HashSet;
+import java.util.Set;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
-
-import java.util.ArrayList;
-import java.util.HashSet;
-import java.util.List;
-import java.util.Set;
 
 /* A class describing a move in the board
  * Every produced child corresponds to a move,
@@ -18,25 +15,23 @@ import java.util.Set;
 @ToString
 public class Move {
 
-	private double value;
-
-	// In this list we are going to keep 2 String objects.
-	// The first one is starting position and
-	// the second one is the ending position.
-	private List<String> positions;
+	private String positionStart;
+	private String positionEnd;
 
 	private Set<String> capturePositions;
 
+	private double value;
+
 	public Move() {
-		this.positions = new ArrayList<>();
-		this.positions.add("A1");
-		this.positions.add("A1");
+		this.positionStart = "A1";
+		this.positionEnd = "A1";
 		this.capturePositions = new HashSet<>();
 		this.value = 0;
 	}
 
-	public Move(List<String> positions, Set<String> capturePositions) {
-		this.positions = new ArrayList<>(positions);
+	public Move(String positionStart, String positionEnd, Set<String> capturePositions) {
+		this.positionStart = positionStart;
+		this.positionEnd = positionEnd;
 		if (capturePositions != null) {
 			this.capturePositions = new HashSet<>(capturePositions);
 		} else {
@@ -45,22 +40,9 @@ public class Move {
 		this.value = 0;
 	}
 
-	public Move(String startingPosition, String endingPosition, Set<String> capturePositions) {
-		this.positions = new ArrayList<>();
-		this.positions.add(startingPosition);
-		this.positions.add(endingPosition);
-		if (capturePositions != null) {
-			this.capturePositions = new HashSet<>(capturePositions);
-		} else {
-			this.capturePositions = new HashSet<>();
-		}
-		this.value = 0;
-	}
-
-	public Move(String startingPosition, String endingPosition, Set<String> capturePositions, double value) {
-		this.positions = new ArrayList<>();
-		this.positions.add(startingPosition);
-		this.positions.add(endingPosition);
+	public Move(String positionStart, String positionEnd, Set<String> capturePositions, double value) {
+		this.positionStart = positionStart;
+		this.positionEnd = positionEnd;
 		if (capturePositions != null) {
 			this.capturePositions = new HashSet<>(capturePositions);
 		} else {
@@ -70,21 +52,21 @@ public class Move {
 	}
 
 	public Move(int value) {
-		this.positions = new ArrayList<>();
-		this.positions.add("A1");
-		this.positions.add("A1");
+		this.positionStart = "A1";
+		this.positionEnd = "A1";
 		this.capturePositions = new HashSet<>();
 		this.value = value;
 	}
 
 	public Move(Move otherMove) {
-		this.positions = new ArrayList<>(otherMove.positions);
-		if (otherMove.capturePositions != null) {
-			this.capturePositions = new HashSet<>(otherMove.capturePositions);
+		this.positionStart = otherMove.getPositionStart();
+		this.positionEnd = otherMove.getPositionEnd();
+		if (otherMove.getCapturePositions() != null) {
+			this.capturePositions = new HashSet<>(otherMove.getCapturePositions());
 		} else {
 			this.capturePositions = new HashSet<>();
 		}
-		this.value = otherMove.value;
+		this.value = otherMove.getValue();
 	}
 
 }

@@ -1083,12 +1083,12 @@ public class DragAndDropGui extends JFrame implements MouseListener, MouseMotion
 	}
 
 	private void makeDisplayMove(Move move) {
-		String positionStart = move.getPositions().get(0);
+		String positionStart = move.getPositionStart();
 		int rowStart = checkersBoard.getRowFromPosition(positionStart);
 		int columnStart = checkersBoard.getColumnFromPosition(positionStart);
 		Checker startingChecker = checkersBoard.getGameBoard()[rowStart][columnStart];
 
-		String positionEnd = move.getPositions().get(1);
+		String positionEnd = move.getPositionEnd();
 		int rowEnd = checkersBoard.getRowFromPosition(positionEnd);
 
 		Set<String> capturePositions = move.getCapturePositions();

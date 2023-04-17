@@ -10,12 +10,12 @@ public class GuiConstants {
 
 	public static final String TITLE = "My Checkers Game";
 
-	public static final String VERSION = "4.1.9";
+	public static final String VERSION = "4.2.0";
 
 	public static final String FIRST_TURN_TEXT = "Turn: 1. White plays first.";
 	public static final String ZERO_SCORE_TEXT = "Score: 0";
 
-	public static final int CHECKER_SQUARE_PIXEL_SIZE = 64;
+	public static final int CHECKER_SQUARE_PIXEL_SIZE = 56;
 	public static final int CAPTURED_CHECKER_PIXEL_SIZE = 16;
 
 	public static final Color BROWN = new Color(100, 70, 36);

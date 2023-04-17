@@ -1045,7 +1045,7 @@ public class DragAndDropGui extends JFrame implements MouseListener, MouseMotion
 			row = checkersBoard.getNumOfRows() - 1 - row;
 		}
 
-		int threshold = 2;
+		int threshold = 4;
 		Component component = checkersPanel.findComponentAt(
 				(squareWidth + threshold) * (column + 1),
 				(squareHeight + threshold) * (row + 1)
@@ -1462,8 +1462,8 @@ public class DragAndDropGui extends JFrame implements MouseListener, MouseMotion
 		// Point parentLocation = component.getParent().getLocation();
 
 		Point componentLocation = component.getLocation();
-		xAdjustment = componentLocation.x - GuiConstants.CHECKER_SQUARE_PIXEL_SIZE;
-		yAdjustment = componentLocation.y - GuiConstants.CHECKER_SQUARE_PIXEL_SIZE;
+		xAdjustment = componentLocation.x - GuiConstants.CHECKER_SQUARE_PIXEL_SIZE * 2/3;
+		yAdjustment = componentLocation.y - GuiConstants.CHECKER_SQUARE_PIXEL_SIZE * 2/3;
 		pieceLabel.setLocation(event.getX() + xAdjustment, event.getY() + yAdjustment);
 
 		// Evidently, this removes it from the default layer also.

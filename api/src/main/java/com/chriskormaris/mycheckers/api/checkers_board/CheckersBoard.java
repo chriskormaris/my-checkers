@@ -363,11 +363,11 @@ public class CheckersBoard {
 
 		/* Evaluation for a capture move. */
 		// Check if a White checker captured a Black checker, which means that the score has increased.
-		if (lastMovedChecker.getAllegiance() == Allegiance.WHITE && this.lastCapturedCheckersValue > 0) {
+		if (lastMovedChecker.getAllegiance() == Allegiance.WHITE && this.lastCapturedCheckersValue != 0) {
 			whiteScore += this.lastCapturedCheckersValue;
 		}
 		// If a Black checker captured a White checker, which means that the score has decreased.
-		else if (lastMovedChecker.getAllegiance() == Allegiance.BLACK && this.lastCapturedCheckersValue > 0) {
+		else if (lastMovedChecker.getAllegiance() == Allegiance.BLACK && this.lastCapturedCheckersValue != 0) {
 			blackScore += this.lastCapturedCheckersValue;
 		}
 

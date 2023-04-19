@@ -3,11 +3,12 @@ package com.chriskormaris.mycheckers.api.ai;
 import com.chriskormaris.mycheckers.api.checkers_board.CheckersBoard;
 import com.chriskormaris.mycheckers.api.checkers_board.Move;
 import com.chriskormaris.mycheckers.api.util.Constants;
+import lombok.Getter;
+import lombok.Setter;
+
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
-import lombok.Getter;
-import lombok.Setter;
 
 @Getter
 @Setter
@@ -61,9 +62,9 @@ public class MinimaxAI extends AI {
 			// The child-move with the greatest value is selected and returned by max
 			if (move.getValue() >= maxMove.getValue()) {
 				if (move.getValue() > maxMove.getValue()
-                    // If the heuristic has the same value, then we randomly choose one of the two moves
-                    || r.nextInt(2) == 0
-                    || move.getValue() == Integer.MIN_VALUE) {
+                        // If the heuristic has the same value, then we randomly choose one of the two moves
+                        || r.nextInt(2) == 0
+                        || move.getValue() == Integer.MIN_VALUE) {
 					maxMove.setPositionStart(child.getLastMove().getPositionStart());
 					maxMove.setPositionEnd(child.getLastMove().getPositionEnd());
 					maxMove.setValue(move.getValue());
@@ -90,8 +91,8 @@ public class MinimaxAI extends AI {
 			Move move = max(child, depth + 1);
 			if (move.getValue() <= minMove.getValue()) {
 				if (move.getValue() < minMove.getValue()
-                    || r.nextInt(2) == 0
-                    || move.getValue() == Integer.MAX_VALUE) {
+                        || r.nextInt(2) == 0
+                        || move.getValue() == Integer.MAX_VALUE) {
 					minMove.setPositionStart(child.getLastMove().getPositionStart());
 					minMove.setPositionEnd(child.getLastMove().getPositionEnd());
 					minMove.setCapturePositions(child.getLastMove().getCapturePositions());

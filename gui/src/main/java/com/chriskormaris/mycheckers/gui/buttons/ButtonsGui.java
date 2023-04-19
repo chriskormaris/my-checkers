@@ -350,8 +350,9 @@ public class ButtonsGui extends JFrame {
 
 		aboutItem.addActionListener(e -> {
 			JLabel label = new JLabel(
-					"<html>A traditional checkers game implementation using Minimax AI,<br>"
-							+ "with Alpha-Beta Pruning.<br>© Created by: Christos Kormaris, Athens 2021<br>"
+					"<html>A traditional Checkers game implementation using Minimax AI,<br>"
+							+ "with Alpha-Beta Pruning.<br>"
+							+ "&copy; Created by: Christos Kormaris, Athens 2021<br>"
 							+ "Version " + GuiConstants.VERSION + "</html>"
 			);
 

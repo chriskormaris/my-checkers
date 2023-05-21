@@ -1,9 +1,6 @@
 package com.chriskormaris.mycheckers.gui.buttons;
 
 
-import static javax.swing.JOptionPane.PLAIN_MESSAGE;
-import static javax.swing.JOptionPane.QUESTION_MESSAGE;
-
 import com.chriskormaris.mycheckers.api.ai.AI;
 import com.chriskormaris.mycheckers.api.ai.MinimaxAI;
 import com.chriskormaris.mycheckers.api.ai.MinimaxAlphaBetaPruningAI;
@@ -30,14 +27,16 @@ import com.chriskormaris.mycheckers.gui.util.GuiConstants;
 import com.chriskormaris.mycheckers.gui.util.GuiUtils;
 import com.chriskormaris.mycheckers.gui.util.ResourceLoader;
 import com.chriskormaris.mycheckers.gui.util.SoundUtils;
-import java.awt.BorderLayout;
-import java.awt.Color;
-import java.awt.Dimension;
-import java.awt.Graphics;
-import java.awt.GridLayout;
-import java.awt.Image;
-import java.awt.Insets;
-import java.awt.Toolkit;
+
+import javax.imageio.ImageIO;
+import javax.swing.*;
+import javax.swing.border.LineBorder;
+import javax.swing.plaf.metal.MetalButtonUI;
+import javax.swing.text.MutableAttributeSet;
+import javax.swing.text.SimpleAttributeSet;
+import javax.swing.text.StyleConstants;
+import javax.swing.text.StyledDocument;
+import java.awt.*;
 import java.awt.event.ActionListener;
 import java.awt.event.KeyEvent;
 import java.awt.event.KeyListener;
@@ -51,28 +50,9 @@ import java.util.HashSet;
 import java.util.Map;
 import java.util.Set;
 import java.util.Stack;
-import javax.imageio.ImageIO;
-import javax.swing.BoxLayout;
-import javax.swing.ImageIcon;
-import javax.swing.JButton;
-import javax.swing.JFrame;
-import javax.swing.JLabel;
-import javax.swing.JMenu;
-import javax.swing.JMenuBar;
-import javax.swing.JMenuItem;
-import javax.swing.JOptionPane;
-import javax.swing.JPanel;
-import javax.swing.JTextPane;
-import javax.swing.JToolBar;
-import javax.swing.SwingConstants;
-import javax.swing.UIManager;
-import javax.swing.WindowConstants;
-import javax.swing.border.LineBorder;
-import javax.swing.plaf.metal.MetalButtonUI;
-import javax.swing.text.MutableAttributeSet;
-import javax.swing.text.SimpleAttributeSet;
-import javax.swing.text.StyleConstants;
-import javax.swing.text.StyledDocument;
+
+import static javax.swing.JOptionPane.PLAIN_MESSAGE;
+import static javax.swing.JOptionPane.QUESTION_MESSAGE;
 
 
 public class ButtonsGui extends JFrame {
@@ -494,7 +474,10 @@ public class ButtonsGui extends JFrame {
 			checkersBoard.setPreviousHalfMoveFenPositions(previousHalfMoveFenPositions);
 			capturedCheckers = undoCapturedCheckers.pop();
 
-			updateCapturedCheckersPanel();
+			resetCapturedCheckersPanel();
+
+			resetScore();
+			setScoreMessage();
 
 			setTurnMessage();
 
@@ -546,7 +529,10 @@ public class ButtonsGui extends JFrame {
 			checkersBoard.setPreviousHalfMoveFenPositions(previousHalfMoveFenPositions);
 			capturedCheckers = redoCapturedCheckers.pop();
 
-			updateCapturedCheckersPanel();
+			resetCapturedCheckersPanel();
+
+			resetScore();
+			setScoreMessage();
 
 			setTurnMessage();
 
@@ -569,10 +555,9 @@ public class ButtonsGui extends JFrame {
 	}
 
 
-	private void updateCapturedCheckersPanel() {
+	private void resetCapturedCheckersPanel() {
 		initializeCapturedCheckersPanel();
 		initializeCapturedCheckersImages();
-		score = 0;
 		whiteCapturedCheckersCounter = 0;
 		blackCapturedCheckersCounter = 0;
 		for (int i = 0; i < 2 * checkersBoard.getNumOfCheckers(); i++) {
@@ -580,14 +565,25 @@ public class ButtonsGui extends JFrame {
 			if (pieceChar != '-') {
 				Checker checker = Utilities.getChecker(pieceChar);
 				addCapturedCheckerImage(checker.getAllegiance());
+			}
+		}
+	}
+
+
+	private void resetScore() {
+		score = 0;
+		for (int i = 0; i < checkersBoard.getNumOfRows(); i++) {
+			for (int j = 0; j < checkersBoard.getNumOfColumns(); j++) {
+				String position = checkersBoard.getPositionByRowCol(i, j);
+				Checker checker = checkersBoard.getCheckerFromPosition(position);
+
 				if (checker.getAllegiance() == Allegiance.WHITE) {
-					score--;
+					score += Utilities.getCheckerValue(checker);
 				} else if (checker.getAllegiance() == Allegiance.BLACK) {
-					score++;
+					score -= Utilities.getCheckerValue(checker);
 				}
 			}
 		}
-		setScoreMessage();
 	}
 
 
@@ -794,18 +790,17 @@ public class ButtonsGui extends JFrame {
 	}
 
 	public void startNewGame() {
-		startNewGame(Constants.DEFAULT_STARTING_FEN_POSITION);
-	}
-
-	public void startNewGame(String fenPosition) {
-		if (newGameParameters.getGuiType() == GuiType.DRAG_AND_DROP) {
+		if (newGameParameters.getGuiType() == GuiType.BUTTONS) {
+			startNewGame(Constants.DEFAULT_STARTING_FEN_POSITION);
+		} else if (newGameParameters.getGuiType() == GuiType.DRAG_AND_DROP) {
 			super.dispose();
 			DragAndDropGui dragAndDropGui = new DragAndDropGui();
 			dragAndDropGui.newGameParameters = newGameParameters;
 			dragAndDropGui.startNewGame();
-			return;
 		}
+	}
 
+	public void startNewGame(String fenPosition) {
 		System.out.println("Starting new game!");
 
 		gameParameters = new GameParameters(newGameParameters);
@@ -820,15 +815,11 @@ public class ButtonsGui extends JFrame {
 		/* If running "CheckersGUI.java", you must use this! */
 		checkersPanel.removeAll();
 
-		restoreDefaultValues();
+		restoreDefaultValues(fenPosition);
 
 		initializeGUI();
 
-		if (fenPosition.equals(Constants.DEFAULT_STARTING_FEN_POSITION)) {
-			redrawCheckersButtons();
-		} else {
-			placeCheckersToCheckersBoard(fenPosition);
-		}
+		redrawCheckersButtons();
 
 		initializeAI();
 
@@ -844,8 +835,15 @@ public class ButtonsGui extends JFrame {
 	}
 
 	// Restores all the default values.
-	private void restoreDefaultValues() {
-		checkersBoard = new CheckersBoard(gameParameters.getNumOfRowsAndColumns(), gameParameters.getNumOfCheckers());
+	private void restoreDefaultValues(String fenPosition) {
+		if (fenPosition.equals(Constants.DEFAULT_STARTING_FEN_POSITION)) {
+			checkersBoard = new CheckersBoard(
+					gameParameters.getNumOfRowsAndColumns(),
+					gameParameters.getNumOfCheckers()
+			);
+		} else {
+			checkersBoard = FenUtils.getCheckersBoardFromFenPosition(fenPosition);
+		}
 
 		startingPosition = "";
 		endingPosition = "";
@@ -857,7 +855,11 @@ public class ButtonsGui extends JFrame {
 		undoCapturedCheckers.clear();
 		redoCapturedCheckers.clear();
 
-		score = 0;
+		if (fenPosition.equals(Constants.DEFAULT_STARTING_FEN_POSITION)) {
+			score = 0;
+		} else {
+			resetScore();
+		}
 
 		whiteCapturedCheckersCounter = 0;
 		blackCapturedCheckersCounter = 0;
@@ -1079,12 +1081,6 @@ public class ButtonsGui extends JFrame {
 		}
 
 		for (String position : checkersBoard.getPositionsToRemove()) {
-			if (startingChecker.getAllegiance() == Allegiance.WHITE) {
-				score += capturePositions.size();
-			} else if (startingChecker.getAllegiance() == Allegiance.BLACK) {
-				score -= capturePositions.size();
-			}
-
 			removeCheckerFromPosition(position);
 		}
 		for (String position : checkersBoard.getCheckersToPlace().keySet()) {
@@ -1095,6 +1091,8 @@ public class ButtonsGui extends JFrame {
 		checkersBoard.getCheckersToPlace().clear();
 
 		setTurnMessage();
+
+		resetScore();
 		setScoreMessage();
 
 		System.out.println();

@@ -9,6 +9,9 @@ import com.chriskormaris.mycheckers.api.enumeration.GameResult;
 import com.chriskormaris.mycheckers.api.util.Constants;
 import com.chriskormaris.mycheckers.api.util.FenUtils;
 import com.chriskormaris.mycheckers.api.util.Utilities;
+import lombok.Getter;
+import lombok.Setter;
+
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -16,8 +19,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.Stack;
-import lombok.Getter;
-import lombok.Setter;
 
 
 @Getter
@@ -269,8 +270,8 @@ public class CheckersBoard {
 				}
 			}
 
-			// Increase the halfMoveClock if no capture has occurred.
-			if (capturePositions.size() == 0) {
+			// Increase the halfMoveClock if no capture has occurred and no Piece has been moved.
+			if (!(checker instanceof Piece) && capturePositions.size() == 0) {
 				this.halfMoveClock++;
 			} else {  // a capture has occurred
 				this.halfMoveClock = 0;

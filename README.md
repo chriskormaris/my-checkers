@@ -7,6 +7,9 @@ Programming Language: `Java`
 Video for this project:
 - https://www.youtube.com/watch?v=nD-oe63bFfc
 
+Download `.jar` executable:
+- https://drive.google.com/file/d/1-Ghos7Ufz6ARa-gRP0wr31wZgYMZszKp
+
 A traditional Checkers game implementation using Minimax AI, with Alpha-Beta Pruning.
 
 

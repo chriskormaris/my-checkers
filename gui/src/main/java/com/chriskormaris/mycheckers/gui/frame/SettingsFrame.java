@@ -1,4 +1,4 @@
-package com.chriskormaris.mycheckers.gui.settings;
+package com.chriskormaris.mycheckers.gui.frame;
 
 
 import com.chriskormaris.mycheckers.api.enumeration.AiType;
@@ -8,22 +8,16 @@ import com.chriskormaris.mycheckers.gui.enumeration.GuiStyle;
 import com.chriskormaris.mycheckers.gui.enumeration.GuiType;
 import com.chriskormaris.mycheckers.gui.util.GameParameters;
 import com.chriskormaris.mycheckers.gui.util.GuiConstants;
-import java.awt.Color;
-import java.awt.Component;
+
+import javax.swing.*;
+import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.util.ArrayList;
 import java.util.List;
-import javax.swing.JButton;
-import javax.swing.JCheckBox;
-import javax.swing.JComboBox;
-import javax.swing.JComponent;
-import javax.swing.JFrame;
-import javax.swing.JLabel;
-import javax.swing.JOptionPane;
 
 
-public class SettingsWindow extends JFrame {
+public class SettingsFrame extends JFrame {
 
 	private final JComboBox<String> guiTypeDropDown;
 	private final JComboBox<String> guiStyleDropDown;
@@ -46,7 +40,7 @@ public class SettingsWindow extends JFrame {
 	private final Component parentComponent;
 	private final GameParameters newGameParameters;
 
-	public SettingsWindow(Component parentComponent, GameParameters newGameParameters) {
+	public SettingsFrame(Component parentComponent, GameParameters newGameParameters) {
 		super("Settings");
 
 		this.parentComponent = parentComponent;

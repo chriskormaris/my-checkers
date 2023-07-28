@@ -2,6 +2,7 @@ package com.chriskormaris.mycheckers.gui.buttons;
 
 
 import com.chriskormaris.mycheckers.api.enumeration.GameMode;
+import com.chriskormaris.mycheckers.gui.frame.ButtonsFrame;
 import org.junit.jupiter.api.Test;
 
 
@@ -11,10 +12,10 @@ public class KingCaptureTest {
 	public void testKingCapture() {
 		String title = "King Capture Test";
 
-		ButtonsGui buttonsGui = new ButtonsGui(title);
+		ButtonsFrame buttonsFrame = new ButtonsFrame(title);
 
-		buttonsGui.newGameParameters.setGameMode(GameMode.HUMAN_VS_HUMAN);
-		buttonsGui.startNewGame();
+		buttonsFrame.newGameParameters.setGameMode(GameMode.HUMAN_VS_HUMAN);
+		buttonsFrame.startNewGame();
 
 		// String fenPosition = "1k1k1k1k/k1k1k1k1/1k1k1k1k/8/8/K1K1K1K1/1K1K1K1K/K1K1K1K1 w 0 1";
 		// String fenPosition = "8/k1k1k1k1/8/k1k1k1k1/1K1K1K1K/K1K1K1K1/8/K1K1K1K1 w 0 1";
@@ -47,7 +48,7 @@ public class KingCaptureTest {
 		// String fenPosition = "8/8/5p2/8/8/2P5/8/K7 w 0 1";
 		// String fenPosition = "8/8/8/6k1/8/2P5/8/K7 w 0 1";
 
-		buttonsGui.startNewGame(fenPosition);
+		buttonsFrame.startNewGame(fenPosition);
 
 		while (true) ;
 	}

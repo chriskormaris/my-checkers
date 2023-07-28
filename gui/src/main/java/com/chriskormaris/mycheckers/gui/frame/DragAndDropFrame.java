@@ -1,4 +1,4 @@
-package com.chriskormaris.mycheckers.gui.drag_and_drop;
+package com.chriskormaris.mycheckers.gui.frame;
 
 import com.chriskormaris.mycheckers.api.ai.AI;
 import com.chriskormaris.mycheckers.api.ai.MinimaxAI;
@@ -17,10 +17,7 @@ import com.chriskormaris.mycheckers.api.enumeration.GameResult;
 import com.chriskormaris.mycheckers.api.util.Constants;
 import com.chriskormaris.mycheckers.api.util.FenUtils;
 import com.chriskormaris.mycheckers.api.util.Utilities;
-import com.chriskormaris.mycheckers.gui.buttons.ButtonsGui;
-import com.chriskormaris.mycheckers.gui.enumeration.GuiStyle;
 import com.chriskormaris.mycheckers.gui.enumeration.GuiType;
-import com.chriskormaris.mycheckers.gui.settings.SettingsWindow;
 import com.chriskormaris.mycheckers.gui.util.GameParameters;
 import com.chriskormaris.mycheckers.gui.util.GuiConstants;
 import com.chriskormaris.mycheckers.gui.util.GuiUtils;
@@ -29,10 +26,6 @@ import com.chriskormaris.mycheckers.gui.util.SoundUtils;
 
 import javax.imageio.ImageIO;
 import javax.swing.*;
-import javax.swing.text.MutableAttributeSet;
-import javax.swing.text.SimpleAttributeSet;
-import javax.swing.text.StyleConstants;
-import javax.swing.text.StyledDocument;
 import java.awt.*;
 import java.awt.event.KeyEvent;
 import java.awt.event.KeyListener;
@@ -41,11 +34,9 @@ import java.awt.event.MouseListener;
 import java.awt.event.MouseMotionListener;
 import java.awt.image.BufferedImage;
 import java.io.BufferedWriter;
-import java.io.File;
 import java.io.FileWriter;
 import java.io.IOException;
 import java.util.HashSet;
-import java.util.Map;
 import java.util.Set;
 import java.util.Stack;
 
@@ -63,84 +54,22 @@ import static javax.swing.JOptionPane.QUESTION_MESSAGE;
  * setPosition to move it. When the mouse is released, use the x.y position of the release
  * to decide what to do with it next.
  */
-public class DragAndDropGui extends JFrame implements MouseListener, MouseMotionListener {
-
-
-	public GameParameters gameParameters;
-	public GameParameters newGameParameters;
-
-	int width;
-	int height;
+public class DragAndDropFrame extends CheckersFrame implements MouseListener, MouseMotionListener {
 
 	// The size of each square on the checkersPanel is almost: 125 x 120
 	int squareWidth;
 	int squareHeight;
 
-	JTextPane turnTextPane;
-
-	// This stack of "String" objects is used to handle the "undo" and "redo" functionality.
-	Stack<String> nextHalfMoveFenPositions;
-
-	// The length of this array is 12 (or 8) elements.
-	// The first 12 (or 8) elements represent White captured checkers and are capital chars.
-	// The last 12 (or 8) elements represent Black captured checkers and are lowercase chars.
-	// The elements could also be '-', which is a placeholder for future captured checkers.
-	char[] capturedCheckers;
-
-	// These stacks of "char" arrays are used to handle the "undo" and "redo" functionality.
-	Stack<char[]> undoCapturedCheckers;
-	Stack<char[]> redoCapturedCheckers;
-
-	// The position (0, 0) of the "checkersBoard.getGameBoard()" is the upper left square
-	// of the JPanel "checkersPanel".
-	// The position (checkersBoard.getNumOfRows() - 1, 0) of the "checkersBoard.getGameBoard()" is the lower left square
-	// of the JPanel "checkersPanel".
-	CheckersBoard checkersBoard;
-
-	// This variable is used for the implementation of "Human vs AI".
-	AI ai;
-
-	JPanel guiPanel;
-
-	JToolBar tools;
-	JPanel capturedCheckersPanel;
-
-	// 2 * checkersBoard.getNumOfCheckers() captured checkers at maximum,
-	// plus 1 label for displaying the score.
-	JLabel[] capturedCheckersImages;
-
-	int score;
-
-	int whiteCapturedCheckersCounter;
-	int blackCapturedCheckersCounter;
-
 	JLayeredPane layeredPane;
-	JPanel checkersPanel;
 
 	JLabel pieceLabel;
 
 	int xAdjustment;
 	int yAdjustment;
 
-	String startingPosition;
-	String endingPosition;
-
 	boolean mouseIsPressed;
 
-	Set<String> hintPositions;
-
 	boolean checkersPanelEnabled;
-	boolean isGameOver;
-
-	Map<String, Set<String>> nextAndCapturePositions;
-
-	String savedFenPosition;
-
-	JMenuItem undoItem;
-	JMenuItem redoItem;
-	JMenuItem exportFenPositionItem;
-	JMenuItem saveCheckpointItem;
-	JMenuItem loadCheckpointItem;
 
 	KeyListener undoRedoKeyListener = new KeyListener() {
 		@Override
@@ -161,11 +90,11 @@ public class DragAndDropGui extends JFrame implements MouseListener, MouseMotion
 		}
 	};
 
-	public DragAndDropGui() {
+	public DragAndDropFrame() {
 		this(GuiConstants.TITLE);
 	}
 
-	public DragAndDropGui(String title) {
+	public DragAndDropFrame(String title) {
 		super(title);
 
 		Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
@@ -254,7 +183,7 @@ public class DragAndDropGui extends JFrame implements MouseListener, MouseMotion
 		exportToGifItem.addActionListener(e -> exportToGif());
 
 		settingsItem.addActionListener(e -> {
-			SettingsWindow settings = new SettingsWindow(this, newGameParameters);
+			SettingsFrame settings = new SettingsFrame(this, newGameParameters);
 			settings.setVisible(true);
 		});
 
@@ -366,32 +295,6 @@ public class DragAndDropGui extends JFrame implements MouseListener, MouseMotion
 		super.addKeyListener(undoRedoKeyListener);
 	}
 
-	private void configureGuiStyle() {
-		try {
-			if (gameParameters.getGuiStyle() == GuiStyle.CROSS_PLATFORM) {
-				// Option 1
-				UIManager.setLookAndFeel(UIManager.getCrossPlatformLookAndFeelClassName());
-			} else if (gameParameters.getGuiStyle() == GuiStyle.SYSTEM) {
-				// Option 2
-				UIManager.setLookAndFeel(UIManager.getSystemLookAndFeelClassName());
-			} else if (gameParameters.getGuiStyle() == GuiStyle.NIMBUS) {
-				// Option 3
-				for (UIManager.LookAndFeelInfo info : UIManager.getInstalledLookAndFeels()) {
-					if ("Nimbus".equals(info.getName())) {
-						UIManager.setLookAndFeel(info.getClassName());
-						break;
-					}
-				}
-			}
-		} catch (Exception ex1) {
-			try {
-				UIManager.setLookAndFeel(UIManager.getCrossPlatformLookAndFeelClassName());
-			} catch (Exception ex2) {
-				ex2.printStackTrace();
-			}
-		}
-	}
-
 	private void initializeGUI() {
 		configureGuiStyle();
 
@@ -426,7 +329,6 @@ public class DragAndDropGui extends JFrame implements MouseListener, MouseMotion
 
 		layeredPane.add(checkersPanel, JLayeredPane.DEFAULT_LAYER);
 		layeredPane.setFocusable(false);
-
 
 		// fill the checkers panel
 		checkersPanel.add(new JLabel(""));
@@ -488,62 +390,6 @@ public class DragAndDropGui extends JFrame implements MouseListener, MouseMotion
 
 		guiPanel.add(layeredPane, BorderLayout.CENTER);
 		super.getContentPane().add(guiPanel);
-	}
-
-	private void initializeTurnTextPaneBar() {
-		if (tools != null) {
-			guiPanel.remove(tools);
-		}
-
-		tools = new JToolBar();
-		tools.setFloatable(false);
-
-		turnTextPane.setEditable(false);
-		turnTextPane.setFocusable(false);
-		centerTextPaneAndMakeBold();
-
-		tools.add(turnTextPane);
-
-		guiPanel.add(tools, BorderLayout.NORTH);
-	}
-
-	private void centerTextPaneAndMakeBold() {
-		// Center textPane
-		StyledDocument style = turnTextPane.getStyledDocument();
-		SimpleAttributeSet align = new SimpleAttributeSet();
-		StyleConstants.setAlignment(align, StyleConstants.ALIGN_CENTER);
-		style.setParagraphAttributes(0, style.getLength(), align, false);
-
-		// Make textPane bold
-		MutableAttributeSet attrs = turnTextPane.getInputAttributes();
-		StyleConstants.setBold(attrs, true);
-		turnTextPane.getStyledDocument().setCharacterAttributes(0, style.getLength(), attrs, false);
-	}
-
-	private void exportToGif() {
-		String gifName = JOptionPane.showInputDialog(
-				this,
-				"Please type the exported \".gif\" file name:",
-				"checkers_board.gif"
-		);
-
-		if (gifName != null) {
-			BufferedImage bufferedImage = new BufferedImage(
-					checkersPanel.getSize().width,
-					checkersPanel.getSize().height,
-					BufferedImage.TYPE_INT_ARGB
-			);
-			Graphics graphics = bufferedImage.createGraphics();
-			checkersPanel.paint(graphics);
-			graphics.dispose();
-			try {
-				ImageIO.write(bufferedImage, "gif", new File(gifName));
-				System.out.println("Exported .gif file!");
-			} catch (Exception ex) {
-				System.err.println("Error exporting .gif file!");
-				System.err.flush();
-			}
-		}
 	}
 
 	private void undo() {
@@ -671,58 +517,6 @@ public class DragAndDropGui extends JFrame implements MouseListener, MouseMotion
 				}
 			}
 		}
-		setScoreMessage();
-	}
-
-
-	private void resetScore() {
-		score = 0;
-		for (int i = 0; i < checkersBoard.getNumOfRows(); i++) {
-			for (int j = 0; j < checkersBoard.getNumOfColumns(); j++) {
-				String position = checkersBoard.getPositionByRowCol(i, j);
-				Checker checker = checkersBoard.getCheckerFromPosition(position);
-
-				if (checker.getAllegiance() == Allegiance.WHITE) {
-					score += Utilities.getCheckerValue(checker);
-				} else if (checker.getAllegiance() == Allegiance.BLACK) {
-					score -= Utilities.getCheckerValue(checker);
-				}
-			}
-		}
-	}
-
-
-	private void initializeCapturedCheckersPanel() {
-		if (capturedCheckersPanel != null) {
-			guiPanel.remove(capturedCheckersPanel);
-		}
-		capturedCheckersPanel = new JPanel();
-		guiPanel.add(capturedCheckersPanel, BorderLayout.SOUTH);
-	}
-
-	private void initializeCapturedCheckersImages() {
-		capturedCheckersImages = new JLabel[2 * checkersBoard.getNumOfCheckers() + 1];
-
-		// Create the captured checkers icons.
-		for (int i = 0; i < 2 * checkersBoard.getNumOfCheckers() + 1; i++) {
-			capturedCheckersImages[i] = new JLabel();
-
-			if (i == checkersBoard.getNumOfCheckers()) {
-				capturedCheckersImages[i].setText(GuiConstants.ZERO_SCORE_TEXT);
-			} else {
-				// We'll "fill this in" using a transparent icon...
-				ImageIcon imageIcon = new ImageIcon(
-						new BufferedImage(
-								GuiConstants.CAPTURED_CHECKER_PIXEL_SIZE,
-								GuiConstants.CAPTURED_CHECKER_PIXEL_SIZE,
-								BufferedImage.TYPE_INT_ARGB
-						)
-				);
-				capturedCheckersImages[i].setIcon(imageIcon);
-			}
-
-			capturedCheckersPanel.add(capturedCheckersImages[i]);
-		}
 	}
 
 	private void updateCapturedCheckers(Allegiance allegiance) {
@@ -767,27 +561,6 @@ public class DragAndDropGui extends JFrame implements MouseListener, MouseMotion
 		}
 	}
 
-	private void setTurnMessage() {
-		if (checkersBoard.getHalfMoveNumber() == 1) {
-			turnTextPane.setText(GuiConstants.FIRST_TURN_TEXT);
-		} else {
-			String turnMessage = "Turn: " + (int) Math.ceil((float) checkersBoard.getHalfMoveNumber() / 2) + ". ";
-			turnMessage += (checkersBoard.whitePlays()) ? "White plays." : "Black plays.";
-
-			turnTextPane.setText(turnMessage);
-		}
-	}
-
-	private void setScoreMessage() {
-		if (score > 0) {
-			capturedCheckersImages[checkersBoard.getNumOfCheckers()].setText("White: +" + score);
-		} else if (score < 0) {
-			capturedCheckersImages[checkersBoard.getNumOfCheckers()].setText("Black: +" + (-score));
-		} else {
-			capturedCheckersImages[checkersBoard.getNumOfCheckers()].setText(GuiConstants.ZERO_SCORE_TEXT);
-		}
-	}
-
 	private void initializeCapturedCheckers() {
 		capturedCheckers = new char[2 * checkersBoard.getNumOfCheckers()];
 		for (int i = 0; i < 2 * checkersBoard.getNumOfCheckers(); i++) {
@@ -800,9 +573,9 @@ public class DragAndDropGui extends JFrame implements MouseListener, MouseMotion
 			startNewGame(Constants.DEFAULT_STARTING_FEN_POSITION);
 		} else if (newGameParameters.getGuiType() == GuiType.BUTTONS) {
 			super.dispose();
-			ButtonsGui buttonsGui = new ButtonsGui();
-			buttonsGui.newGameParameters = newGameParameters;
-			buttonsGui.startNewGame();
+			ButtonsFrame buttonsFrame = new ButtonsFrame();
+			buttonsFrame.newGameParameters = newGameParameters;
+			buttonsFrame.startNewGame();
 		}
 	}
 
@@ -916,32 +689,6 @@ public class DragAndDropGui extends JFrame implements MouseListener, MouseMotion
 		super.paint(getGraphics());
 	}
 
-	private void initializeAI() {
-		if (gameParameters.getGameMode() == GameMode.HUMAN_VS_AI) {
-			if (gameParameters.getAi1Type() == AiType.MINIMAX_AI) {
-				if (gameParameters.getHumanPlayerAllegiance() == Allegiance.WHITE) {
-					if (gameParameters.getAi1MaxDepth() <= 2) {
-						ai = new MinimaxAI(gameParameters.getAi1MaxDepth(), Constants.BLACK);
-					} else {
-						ai = new MinimaxAlphaBetaPruningAI(gameParameters.getAi1MaxDepth(), Constants.BLACK);
-					}
-				} else if (gameParameters.getHumanPlayerAllegiance() == Allegiance.BLACK) {
-					if (gameParameters.getAi1MaxDepth() <= 2) {
-						ai = new MinimaxAI(gameParameters.getAi1MaxDepth(), Constants.WHITE);
-					} else {
-						ai = new MinimaxAlphaBetaPruningAI(gameParameters.getAi1MaxDepth(), Constants.WHITE);
-					}
-				}
-			} else if (gameParameters.getAi1Type() == AiType.RANDOM_AI) {
-				if (gameParameters.getHumanPlayerAllegiance() == Allegiance.WHITE) {
-					ai = new RandomChoiceAI(Constants.BLACK);
-				} else if (gameParameters.getHumanPlayerAllegiance() == Allegiance.BLACK) {
-					ai = new RandomChoiceAI(Constants.WHITE);
-				}
-			}
-		}
-	}
-
 	private void redrawCheckersPanel() {
 		for (int i = 0; i < checkersBoard.getNumOfRows(); i++) {
 			for (int j = 0; j < checkersBoard.getNumOfColumns(); j++) {
@@ -1028,17 +775,13 @@ public class DragAndDropGui extends JFrame implements MouseListener, MouseMotion
 		}
 	}
 
-	public void placeCheckersToCheckersBoard() {
-		placeCheckersToCheckersBoard(Constants.DEFAULT_STARTING_FEN_POSITION);
-	}
-
-	public void placeCheckersToCheckersBoard(String fenPosition) {
+	private void placeCheckersToCheckersBoard(String fenPosition) {
 		checkersBoard = FenUtils.getCheckersBoardFromFenPosition(fenPosition);
 
 		for (int i = 0; i < 8; i++) {
 			for (int j = 0; j < 8; j++) {
-				String piecePosition = checkersBoard.getPositionByRowCol(i, j);
-				placeCheckerToPosition(piecePosition, checkersBoard.getGameBoard()[i][j]);
+				String checkerPosition = checkersBoard.getPositionByRowCol(i, j);
+				placeCheckerToPosition(checkerPosition, checkersBoard.getGameBoard()[i][j]);
 			}
 		}
 	}
@@ -1369,7 +1112,8 @@ public class DragAndDropGui extends JFrame implements MouseListener, MouseMotion
 	}
 
 	private void hideHintPositions() {
-		int startingPositionRow = checkersBoard.getRowFromPosition(startingPosition);
+		if (startingPosition != null && !startingPosition.equals("")) {
+			int startingPositionRow = checkersBoard.getRowFromPosition(startingPosition);
 		int startingPositionColumn = checkersBoard.getColumnFromPosition(startingPosition);
 
 		if (gameParameters.getGameMode() == GameMode.HUMAN_VS_AI
@@ -1386,7 +1130,7 @@ public class DragAndDropGui extends JFrame implements MouseListener, MouseMotion
 		startingComponent.setBackground((startingPositionRow + startingPositionColumn) % 2 == 0
 				? gameParameters.getWhiteSquareColor()
 				: gameParameters.getBlackSquareColor());
-
+		}
 		for (String hintPosition : hintPositions) {
 			int hintPositionRow = checkersBoard.getRowFromPosition(hintPosition);
 			int hintPositionColumn = checkersBoard.getColumnFromPosition(hintPosition);
@@ -1638,8 +1382,8 @@ public class DragAndDropGui extends JFrame implements MouseListener, MouseMotion
 	}
 
 	public static void main(String[] args) {
-		DragAndDropGui dragAndDropGui = new DragAndDropGui();
-		dragAndDropGui.startNewGame();
+		DragAndDropFrame dragAndDropFrame = new DragAndDropFrame();
+		dragAndDropFrame.startNewGame();
 	}
 
 }

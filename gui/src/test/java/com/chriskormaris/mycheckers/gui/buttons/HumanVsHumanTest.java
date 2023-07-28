@@ -2,6 +2,7 @@ package com.chriskormaris.mycheckers.gui.buttons;
 
 
 import com.chriskormaris.mycheckers.api.enumeration.GameMode;
+import com.chriskormaris.mycheckers.gui.frame.ButtonsFrame;
 import org.junit.jupiter.api.Test;
 
 
@@ -11,11 +12,11 @@ public class HumanVsHumanTest {
 	public void testHumanVsHuman() {
 		String title = "Human vs Human Test";
 
-		ButtonsGui buttonsGui = new ButtonsGui(title);
+		ButtonsFrame buttonsFrame = new ButtonsFrame(title);
 
-		buttonsGui.newGameParameters.setGameMode(GameMode.HUMAN_VS_HUMAN);
+		buttonsFrame.newGameParameters.setGameMode(GameMode.HUMAN_VS_HUMAN);
 
-		buttonsGui.startNewGame();
+		buttonsFrame.startNewGame();
 
 		while (true) ;
 	}

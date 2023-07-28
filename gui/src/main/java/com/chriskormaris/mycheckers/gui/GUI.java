@@ -1,11 +1,11 @@
 package com.chriskormaris.mycheckers.gui;
 
-import com.chriskormaris.mycheckers.gui.drag_and_drop.DragAndDropGui;
+import com.chriskormaris.mycheckers.gui.frame.DragAndDropFrame;
 
 public class GUI {
 
 	public static void main(String[] args) {
-		DragAndDropGui.main(args);
+		DragAndDropFrame.main(args);
 	}
 
 }

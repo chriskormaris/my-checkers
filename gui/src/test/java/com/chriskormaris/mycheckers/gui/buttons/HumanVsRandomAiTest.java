@@ -3,6 +3,7 @@ package com.chriskormaris.mycheckers.gui.buttons;
 
 import com.chriskormaris.mycheckers.api.enumeration.AiType;
 import com.chriskormaris.mycheckers.api.enumeration.GameMode;
+import com.chriskormaris.mycheckers.gui.frame.ButtonsFrame;
 import org.junit.jupiter.api.Test;
 
 
@@ -12,12 +13,12 @@ public class HumanVsRandomAiTest {
 	public void testHumanVsRandomAi() {
 		String title = "Human vs Random AI Test";
 
-		ButtonsGui buttonsGui = new ButtonsGui(title);
+		ButtonsFrame buttonsFrame = new ButtonsFrame(title);
 
-		buttonsGui.newGameParameters.setGameMode(GameMode.HUMAN_VS_AI);
-		buttonsGui.newGameParameters.setAi1Type(AiType.RANDOM_AI);
+		buttonsFrame.newGameParameters.setGameMode(GameMode.HUMAN_VS_AI);
+		buttonsFrame.newGameParameters.setAi1Type(AiType.RANDOM_AI);
 
-		buttonsGui.startNewGame();
+		buttonsFrame.startNewGame();
 
 		while (true) ;
 	}

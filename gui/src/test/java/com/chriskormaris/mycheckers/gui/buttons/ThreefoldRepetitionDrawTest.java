@@ -2,6 +2,7 @@ package com.chriskormaris.mycheckers.gui.buttons;
 
 
 import com.chriskormaris.mycheckers.api.enumeration.GameMode;
+import com.chriskormaris.mycheckers.gui.frame.ButtonsFrame;
 import org.junit.jupiter.api.Test;
 
 
@@ -11,14 +12,14 @@ public class ThreefoldRepetitionDrawTest {
 	public void testThreefoldRepetition() {
 		String title = "Threefold Repetition Test";
 
-		ButtonsGui buttonsGui = new ButtonsGui(title);
+		ButtonsFrame buttonsFrame = new ButtonsFrame(title);
 
-		buttonsGui.newGameParameters.setGameMode(GameMode.HUMAN_VS_HUMAN);
-		buttonsGui.startNewGame();
+		buttonsFrame.newGameParameters.setGameMode(GameMode.HUMAN_VS_HUMAN);
+		buttonsFrame.startNewGame();
 
 		String fenPosition = "8/8/3k4/8/8/4K3/8/8 w 0 1";
 
-		buttonsGui.startNewGame(fenPosition);
+		buttonsFrame.startNewGame(fenPosition);
 
 		while (true) ;
 	}

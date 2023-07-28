@@ -8,11 +8,14 @@ import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 
 import javax.swing.*;
+import javax.swing.text.MutableAttributeSet;
+import javax.swing.text.SimpleAttributeSet;
+import javax.swing.text.StyleConstants;
+import javax.swing.text.StyledDocument;
 import java.awt.*;
 
 @RequiredArgsConstructor(access = AccessLevel.PRIVATE)
 public final class GuiUtils {
-
 
 	public static ImageIcon prepareCheckerIcon(String imagePath, int size) {
 		ImageIcon checkerIcon = new ImageIcon(ResourceLoader.load(imagePath));
@@ -22,7 +25,6 @@ public final class GuiUtils {
 		checkerIcon = new ImageIcon(newImg);  // transform it back
 		return checkerIcon;
 	}
-
 
 	public static String getImagePath(Checker checker) {
 		String imagePath = "";
@@ -44,9 +46,17 @@ public final class GuiUtils {
 		return imagePath;
 	}
 
+	public static void centerTextPaneAndMakeBold(JTextPane textPane) {
+		// Center textPane
+		StyledDocument style = textPane.getStyledDocument();
+		SimpleAttributeSet align = new SimpleAttributeSet();
+		StyleConstants.setAlignment(align, StyleConstants.ALIGN_CENTER);
+		style.setParagraphAttributes(0, style.getLength(), align, false);
 
-	public static void changeSquareColor(JButton button, Color color) {
-		button.setBackground(color);
+		// Make textPane bold
+		MutableAttributeSet attrs = textPane.getInputAttributes();
+		StyleConstants.setBold(attrs, true);
+		textPane.getStyledDocument().setCharacterAttributes(0, style.getLength(), attrs, false);
 	}
 
 }

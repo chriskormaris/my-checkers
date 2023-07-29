@@ -6,26 +6,31 @@ import com.chriskormaris.mycheckers.api.ai.MinimaxAlphaBetaPruningAI;
 import com.chriskormaris.mycheckers.api.ai.RandomChoiceAI;
 import com.chriskormaris.mycheckers.api.checker.Checker;
 import com.chriskormaris.mycheckers.api.checkers_board.CheckersBoard;
+import com.chriskormaris.mycheckers.api.checkers_board.Move;
 import com.chriskormaris.mycheckers.api.enumeration.AiType;
 import com.chriskormaris.mycheckers.api.enumeration.Allegiance;
 import com.chriskormaris.mycheckers.api.enumeration.GameMode;
+import com.chriskormaris.mycheckers.api.enumeration.GameResult;
 import com.chriskormaris.mycheckers.api.util.Constants;
 import com.chriskormaris.mycheckers.api.util.Utilities;
 import com.chriskormaris.mycheckers.gui.enumeration.GuiStyle;
 import com.chriskormaris.mycheckers.gui.util.GameParameters;
 import com.chriskormaris.mycheckers.gui.util.GuiConstants;
 import com.chriskormaris.mycheckers.gui.util.GuiUtils;
+import com.chriskormaris.mycheckers.gui.util.SoundUtils;
 
 import javax.imageio.ImageIO;
 import javax.swing.*;
 import java.awt.*;
+import java.awt.event.KeyEvent;
+import java.awt.event.KeyListener;
 import java.awt.image.BufferedImage;
 import java.io.File;
 import java.util.Map;
 import java.util.Set;
 import java.util.Stack;
 
-public class CheckersFrame extends JFrame {
+public abstract class CheckersFrame extends JFrame {
 
     public GameParameters gameParameters;
     public GameParameters newGameParameters;
@@ -89,6 +94,25 @@ public class CheckersFrame extends JFrame {
 
     // This variable is used for the implementation of "Human vs AI" game mode.
     AI ai;
+
+    KeyListener undoRedoKeyListener = new KeyListener() {
+        @Override
+        public void keyTyped(KeyEvent e) {
+        }
+
+        @Override
+        public void keyPressed(KeyEvent e) {
+            if ((e.getModifiersEx() & KeyEvent.CTRL_DOWN_MASK) != 0 && e.getKeyCode() == KeyEvent.VK_Z) {
+                undo();
+            } else if ((e.getModifiersEx() & KeyEvent.CTRL_DOWN_MASK) != 0 && e.getKeyCode() == KeyEvent.VK_Y) {
+                redo();
+            }
+        }
+
+        @Override
+        public void keyReleased(KeyEvent e) {
+        }
+    };
 
     public CheckersFrame(String title) throws HeadlessException {
         super(title);
@@ -233,6 +257,69 @@ public class CheckersFrame extends JFrame {
         }
     }
 
+    void resetCapturedCheckersPanel() {
+        initializeCapturedCheckersPanel();
+        initializeCapturedCheckersImages();
+        whiteCapturedCheckersCounter = 0;
+        blackCapturedCheckersCounter = 0;
+        for (int i = 0; i < 2 * checkersBoard.getNumOfCheckers(); i++) {
+            char pieceChar = capturedCheckers[i];
+            if (pieceChar != '-') {
+                Checker checker = Utilities.getChecker(pieceChar);
+                addCapturedCheckerImage(checker.getAllegiance());
+            }
+        }
+    }
+
+    void updateCapturedCheckers(Allegiance allegiance) {
+        if (allegiance == Allegiance.WHITE) {
+            int index = Math.min(whiteCapturedCheckersCounter, checkersBoard.getNumOfCheckers() - 1);
+            capturedCheckers[index] = 'P';
+        } else if (allegiance == Allegiance.BLACK) {
+            int index = Math.min(blackCapturedCheckersCounter, checkersBoard.getNumOfCheckers() - 1);
+            index = 2 * checkersBoard.getNumOfCheckers() - index - 1;
+            capturedCheckers[index] = 'p';
+        }
+    }
+
+    void addCapturedCheckerImage(Allegiance allegiance) {
+        if (allegiance == Allegiance.WHITE) {
+            ImageIcon checkerImage = GuiUtils.prepareCheckerIcon(
+                    GuiConstants.WHITE_PIECE_IMG_PATH,
+                    GuiConstants.CAPTURED_CHECKER_PIXEL_SIZE
+            );
+            int index = Math.min(whiteCapturedCheckersCounter, checkersBoard.getNumOfCheckers() - 1);
+            capturedCheckersImages[index].setIcon(checkerImage);
+        } else if (allegiance == Allegiance.BLACK) {
+            ImageIcon checkerImage = GuiUtils.prepareCheckerIcon(
+                    GuiConstants.BLACK_PIECE_IMG_PATH,
+                    GuiConstants.CAPTURED_CHECKER_PIXEL_SIZE
+            );
+            int index = Math.min(blackCapturedCheckersCounter, checkersBoard.getNumOfCheckers() - 1);
+            index = 2 * checkersBoard.getNumOfCheckers() - index;
+            capturedCheckersImages[index].setIcon(checkerImage);
+        }
+
+        incrementCapturedCheckersCounter(allegiance);
+
+        setScoreMessage();
+    }
+
+    void incrementCapturedCheckersCounter(Allegiance allegiance) {
+        if (allegiance == Allegiance.WHITE) {
+            whiteCapturedCheckersCounter++;
+        } else if (allegiance == Allegiance.BLACK) {
+            blackCapturedCheckersCounter++;
+        }
+    }
+
+    void initializeCapturedCheckers() {
+        capturedCheckers = new char[2 * checkersBoard.getNumOfCheckers()];
+        for (int i = 0; i < 2 * checkersBoard.getNumOfCheckers(); i++) {
+            capturedCheckers[i] = '-';
+        }
+    }
+
     void initializeAI() {
         if (gameParameters.getGameMode() == GameMode.HUMAN_VS_AI) {
             if (gameParameters.getAi1Type() == AiType.MINIMAX_AI) {
@@ -258,5 +345,292 @@ public class CheckersFrame extends JFrame {
             }
         }
     }
+
+    void aiMove(AI ai) {
+        Move aiMove = ai.getNextMove(checkersBoard);
+        System.out.println("aiMove: " + aiMove);
+
+        makeDisplayMove(aiMove);
+        System.out.println("board value after aiMove -> " + checkersBoard.evaluate());
+
+        checkForGameOver();
+    }
+
+    void playAiVsAi() {
+        AI ai1;
+        if (gameParameters.getAi1Type() == AiType.MINIMAX_AI) {
+            if (gameParameters.getAi1MaxDepth() <= 2) {
+                ai1 = new MinimaxAI(gameParameters.getAi1MaxDepth(), Constants.WHITE);
+            } else {
+                ai1 = new MinimaxAlphaBetaPruningAI(gameParameters.getAi1MaxDepth(), Constants.WHITE);
+            }
+        } else {
+            ai1 = new RandomChoiceAI(Constants.WHITE);
+        }
+
+        AI ai2;
+        if (gameParameters.getAi2Type() == AiType.MINIMAX_AI) {
+            if (gameParameters.getAi2MaxDepth() <= 2) {
+                ai2 = new MinimaxAI(gameParameters.getAi2MaxDepth(), Constants.BLACK);
+            } else {
+                ai2 = new MinimaxAlphaBetaPruningAI(gameParameters.getAi2MaxDepth(), Constants.BLACK);
+            }
+        } else {
+            ai2 = new RandomChoiceAI(Constants.BLACK);
+        }
+
+        while (!isGameOver) {
+            System.out.println(turnTextPane.getText());
+            aiVsAiMove(ai1);
+
+            if (!isGameOver) {
+                System.out.println(turnTextPane.getText());
+
+                try {
+                    Thread.sleep(Constants.AI_MOVE_MILLISECONDS);
+                } catch (InterruptedException ex) {
+                    ex.printStackTrace();
+                }
+
+                aiVsAiMove(ai2);
+            }
+
+            if (!isGameOver) {
+                try {
+                    Thread.sleep(Constants.AI_MOVE_MILLISECONDS);
+                } catch (InterruptedException ex) {
+                    ex.printStackTrace();
+                }
+            }
+        }
+
+        if (undoItem != null) {
+            undoItem.setEnabled(true);
+        }
+    }
+
+    void aiVsAiMove(AI ai) {
+        aiMove(ai);
+
+        super.revalidate();
+        super.paint(super.getGraphics());
+    }
+
+    Color getColorByRowCol(int row, int column) {
+        Color color;
+        if ((row + column) % 2 == 0) {
+            color = gameParameters.getWhiteSquareColor();
+        } else {
+            color = gameParameters.getBlackSquareColor();
+        }
+        return color;
+    }
+
+    boolean checkForGameOver() {
+        /* Check for White win. */
+        if (checkersBoard.blackPlays()) {
+            checkersBoard.checkForWhiteWin();
+            if (checkersBoard.getGameResult() == GameResult.WHITE_WIN) {
+                String turnMessage = "Move number: "
+                        + (int) Math.ceil((float) checkersBoard.getHalfMoveNumber() / 2) + ". White wins!";
+                turnTextPane.setText(turnMessage);
+
+                if (gameParameters.isEnableSounds()) {
+                    SoundUtils.playWinSound();
+                }
+
+                int dialogResult = JOptionPane.showConfirmDialog(
+                        this,
+                        "White wins! Black has no moves. Start a new game?",
+                        "Win",
+                        JOptionPane.YES_NO_OPTION
+                );
+
+                startNewGameOrNot(dialogResult);
+
+                return true;
+            }
+        }
+
+        /* Check for Black win. */
+        else {
+            checkersBoard.checkForBlackWin();
+            if (checkersBoard.getGameResult() == GameResult.BLACK_WIN) {
+                String turnMessage = "Move number: "
+                        + (int) Math.ceil((float) checkersBoard.getHalfMoveNumber() / 2) + ". Black wins!";
+                turnTextPane.setText(turnMessage);
+
+                if (gameParameters.isEnableSounds()) {
+                    SoundUtils.playWinSound();
+                }
+
+                int dialogResult = JOptionPane.showConfirmDialog(
+                        this,
+                        "Black wins! White has no moves. Start a new game?",
+                        "Win",
+                        JOptionPane.YES_NO_OPTION
+                );
+
+                startNewGameOrNot(dialogResult);
+
+                return true;
+            }
+        }
+
+        // 75 full-moves without a checker capture Draw implementation.
+        if (checkersBoard.checkForUnconditionalNoCaptureDraw()) {
+            String turnMessage = "Move number: "
+                    + (int) Math.ceil((float) checkersBoard.getHalfMoveNumber() / 2)
+                    + ". It is a draw.";
+            turnTextPane.setText(turnMessage);
+
+            int dialogResult = JOptionPane.showConfirmDialog(
+                    this,
+                    "It is a draw! 75 full-moves have passed without a checker capture! Start a new game?",
+                    "Draw",
+                    JOptionPane.YES_NO_OPTION
+            );
+
+            startNewGameOrNot(dialogResult);
+
+            return true;
+        }
+
+        // 50 full-moves without a checker capture Draw implementation.
+        if (checkersBoard.checkForConditionalNoCaptureDraw()) {
+            int dialogResult = -1;
+
+            // In the HUMAN_VS_AI mode, show the draw dialog, only if the AI has just made a move.
+            if (gameParameters.getGameMode() != GameMode.HUMAN_VS_AI
+                    || (checkersBoard.blackPlays() && gameParameters.getHumanPlayerAllegiance() == Allegiance.WHITE
+                    || checkersBoard.whitePlays() && gameParameters.getHumanPlayerAllegiance() == Allegiance.BLACK)) {
+                dialogResult = JOptionPane.showConfirmDialog(
+                        this,
+                        "50 full-moves have passed without a checker capture! Do you want to declare a draw?",
+                        "Draw", JOptionPane.YES_NO_OPTION
+                );
+            }
+
+            if (dialogResult == JOptionPane.YES_OPTION) {
+                checkersBoard.setGameResult(GameResult.NO_CAPTURE_DRAW);
+                showDeclareDrawDialog();
+                return true;
+            }
+        }
+
+        // Three-fold repetition draw rule implementation.
+        // This situation occurs when we end up with the same Checkers board 3 different times
+        // at any time in the game, not necessarily successively.
+        if (checkersBoard.checkForThreefoldRepetitionDraw()) {
+            if (checkersBoard.getGameResult() == GameResult.FIVEFOLD_REPETITION_DRAW) {
+                String turnMessage = "Move number: "
+                        + (int) Math.ceil((float) checkersBoard.getHalfMoveNumber() / 2)
+                        + ". It is a draw.";
+                turnTextPane.setText(turnMessage);
+
+                int dialogResult = JOptionPane.showConfirmDialog(
+                        this,
+                        "It is a draw! Fivefold repetition of the same Checkers board position has occurred! " +
+                                "Start a new game?",
+                        "Draw",
+                        JOptionPane.YES_NO_OPTION
+                );
+
+                startNewGameOrNot(dialogResult);
+
+                return true;
+            }
+
+            int dialogResult = -1;
+
+            // In the HUMAN_VS_AI mode, show the draw dialog, only if the AI has just made a move.
+            if (gameParameters.getGameMode() != GameMode.HUMAN_VS_AI
+                    || (checkersBoard.blackPlays() && gameParameters.getHumanPlayerAllegiance() == Allegiance.WHITE
+                    || checkersBoard.whitePlays() && gameParameters.getHumanPlayerAllegiance() == Allegiance.BLACK)) {
+                dialogResult = JOptionPane.showConfirmDialog(
+                        this,
+                        "Threefold repetition of the same Checkers board has occurred! "
+                                + "Do you want to declare a draw?",
+                        "Draw",
+                        JOptionPane.YES_NO_OPTION
+                );
+            }
+
+            if (dialogResult == JOptionPane.YES_OPTION) {
+                checkersBoard.setGameResult(GameResult.THREEFOLD_REPETITION_DRAW);
+                showDeclareDrawDialog();
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    private void showDeclareDrawDialog() {
+        String turnMessage = "Move number: "
+                + (int) Math.ceil((float) checkersBoard.getHalfMoveNumber() / 2)
+                + ". It is a draw.";
+        turnTextPane.setText(turnMessage);
+
+        int dialogResult = JOptionPane.showConfirmDialog(
+                this,
+                "It is a draw! Start a new game?",
+                "Draw",
+                JOptionPane.YES_NO_OPTION
+        );
+
+        startNewGameOrNot(dialogResult);
+    }
+
+    private void startNewGameOrNot(int dialogResult) {
+        isGameOver = true;
+
+        if (dialogResult == JOptionPane.YES_OPTION) {
+            startNewGame();
+        } else {
+            if (undoItem != null) {
+                undoItem.setEnabled(true);
+            }
+            if (redoItem != null) {
+                redoItem.setEnabled(false);
+            }
+            if (exportFenPositionItem != null) {
+                exportFenPositionItem.setEnabled(false);
+            }
+            if (saveCheckpointItem != null) {
+                saveCheckpointItem.setEnabled(false);
+            }
+
+            if (this instanceof ButtonsFrame) {
+                ((ButtonsFrame) this).disableCheckersButtons();
+            } else if (this instanceof DragAndDropFrame) {
+                ((DragAndDropFrame) this).checkersPanelEnabled = false;
+            }
+        }
+    }
+
+    abstract void initializeGUI();
+
+    abstract void initializeCheckersPanel();
+
+    abstract void undo();
+
+    abstract void redo();
+
+    abstract void startNewGame();
+
+    abstract void startNewGame(String fenPosition);
+
+    abstract void restoreDefaultValues(String fenPosition);
+
+    abstract void makeDisplayMove(Move move);
+
+    abstract void hideHintPositions();
+
+    abstract void placeCheckerToPosition(String position, Checker checker);
+
+    abstract void removeCheckerFromPosition(String position);
+
+    abstract void placeCheckersToCheckersBoard(String fenPosition);
 
 }

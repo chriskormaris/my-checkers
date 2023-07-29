@@ -66,8 +66,8 @@ public final class Utilities {
 	}
 
 
-	public static double getCheckerValue(Checker checker) {
-		double value = 0;
+	public static int getCheckerValue(Checker checker) {
+		int value = 0;
 		if (checker instanceof Piece) {
 			value = Constants.PIECE_VALUE;
 		} else if (checker instanceof King) {

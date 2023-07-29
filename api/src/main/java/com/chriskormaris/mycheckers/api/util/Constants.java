@@ -54,8 +54,8 @@ public class Constants {
 	public static final String DEFAULT_STARTING_PIECES = "1p1p1p1p/p1p1p1p1/1p1p1p1p/8/8/P1P1P1P1/1P1P1P1P/P1P1P1P1";
 	public static final String DEFAULT_STARTING_FEN_POSITION = DEFAULT_STARTING_PIECES + " w 0 1";
 
-	public static final double PIECE_VALUE = 1;
-	public static final double KING_VALUE = 10;
+	public static final int PIECE_VALUE = 1;
+	public static final int KING_VALUE = 10;
 
 	// public static final double MOBILITY_MULTIPLIER = 1;
 	// public static final double ATTACK_MULTIPLIER = 1;

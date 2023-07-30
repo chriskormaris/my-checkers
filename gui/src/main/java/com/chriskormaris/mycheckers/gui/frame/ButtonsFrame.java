@@ -1,22 +1,16 @@
 package com.chriskormaris.mycheckers.gui.frame;
 
 
-import com.chriskormaris.mycheckers.api.ai.AI;
-import com.chriskormaris.mycheckers.api.ai.MinimaxAI;
-import com.chriskormaris.mycheckers.api.ai.MinimaxAlphaBetaPruningAI;
-import com.chriskormaris.mycheckers.api.ai.RandomChoiceAI;
 import com.chriskormaris.mycheckers.api.checker.Checker;
 import com.chriskormaris.mycheckers.api.checker.EmptySquare;
 import com.chriskormaris.mycheckers.api.checker.King;
 import com.chriskormaris.mycheckers.api.checker.Piece;
 import com.chriskormaris.mycheckers.api.checkers_board.CheckersBoard;
 import com.chriskormaris.mycheckers.api.checkers_board.Move;
-import com.chriskormaris.mycheckers.api.enumeration.AiType;
 import com.chriskormaris.mycheckers.api.enumeration.Allegiance;
 import com.chriskormaris.mycheckers.api.enumeration.GameMode;
 import com.chriskormaris.mycheckers.api.util.Constants;
 import com.chriskormaris.mycheckers.api.util.FenUtils;
-import com.chriskormaris.mycheckers.api.util.Utilities;
 import com.chriskormaris.mycheckers.gui.enumeration.GuiStyle;
 import com.chriskormaris.mycheckers.gui.enumeration.GuiType;
 import com.chriskormaris.mycheckers.gui.util.GameParameters;
@@ -32,16 +26,11 @@ import javax.swing.plaf.metal.MetalButtonUI;
 import java.awt.*;
 import java.awt.event.ActionListener;
 import java.awt.image.BufferedImage;
-import java.io.BufferedWriter;
-import java.io.FileWriter;
 import java.io.IOException;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Set;
 import java.util.Stack;
-
-import static javax.swing.JOptionPane.PLAIN_MESSAGE;
-import static javax.swing.JOptionPane.QUESTION_MESSAGE;
 
 
 public class ButtonsFrame extends CheckersFrame {
@@ -68,25 +57,6 @@ public class ButtonsFrame extends CheckersFrame {
 		gameParameters.setGuiType(GuiType.BUTTONS);
 		newGameParameters = new GameParameters(gameParameters);
 
-		guiPanel = new JPanel();
-
-		tools = new JToolBar();
-
-		turnTextPane = new JTextPane();
-
-		checkersBoard = new CheckersBoard();
-
-		startingPosition = "";
-		endingPosition = "";
-
-		nextHalfMoveFenPositions = new Stack<>();
-
-		initializeCapturedCheckers();
-
-		undoCapturedCheckers = new Stack<>();
-		redoCapturedCheckers = new Stack<>();
-
-		hintPositions = new HashSet<>();
 		buttonsEnabled = true;
 
 		nextAndCapturePositions = new HashMap<>();
@@ -99,19 +69,10 @@ public class ButtonsFrame extends CheckersFrame {
 
 		super.add(guiPanel);
 		super.setDefaultCloseOperation(WindowConstants.EXIT_ON_CLOSE);
-		super.setLocationByPlatform(true);
-
-		// ensures the frame is the minimum size it needs to be
-		// in order display the components within it
 		super.pack();
-
 		super.setSize(new Dimension(width, height));
-
-		// ensures the minimum size is enforced.
 		super.setMinimumSize(super.getSize());
-
 		super.setLocation((int) (screenSize.getWidth() - super.getWidth()) / 2, 5);
-
 		super.setResizable(false);
 		// super.setFocusable(true);
 
@@ -122,163 +83,6 @@ public class ButtonsFrame extends CheckersFrame {
 		} catch (IOException ex) {
 			ex.printStackTrace();
 		}
-
-		JMenuBar menuBar = new JMenuBar();
-		JMenu fileMenu = new JMenu("File");
-		JMenuItem newGameItem = new JMenuItem("New Game");
-		undoItem = new JMenuItem("Undo    Ctrl+Z");
-		redoItem = new JMenuItem("Redo    Ctrl+Y");
-		JMenuItem exportToGifItem = new JMenuItem("Export to .gif");
-		JMenuItem settingsItem = new JMenuItem("Settings");
-		JMenuItem importStartingFenPositionItem = new JMenuItem("Import starting FEN position");
-		exportFenPositionItem = new JMenuItem("Export FEN position to file");
-		saveCheckpointItem = new JMenuItem("Save Checkpoint");
-		loadCheckpointItem = new JMenuItem("Load Checkpoint");
-		JMenuItem exitItem = new JMenuItem("Exit");
-
-		JMenu helpMenu = new JMenu("Help");
-		JMenuItem howToPlayItem = new JMenuItem("How to Play");
-		JMenuItem aboutItem = new JMenuItem("About");
-
-		undoItem.setEnabled(false);
-		redoItem.setEnabled(false);
-
-		loadCheckpointItem.setEnabled(false);
-
-		newGameItem.addActionListener(e -> startNewGame());
-
-		undoItem.addActionListener(e -> {
-			undo();
-			saveCheckpointItem.setEnabled(true);
-		});
-
-		redoItem.addActionListener(e -> redo());
-
-		exportToGifItem.addActionListener(e -> exportToGif());
-
-		settingsItem.addActionListener(e -> {
-			SettingsFrame settings = new SettingsFrame(this, newGameParameters);
-			settings.setVisible(true);
-		});
-
-		importStartingFenPositionItem.addActionListener(e -> {
-			String fenPosition = (String) JOptionPane.showInputDialog(
-					this,
-					"Please input the starting \"FEN\" position in the text field below:"
-							+ "                                                     ",
-					"Import starting FEN position",
-					QUESTION_MESSAGE,
-					null,
-					null,
-					Constants.DEFAULT_STARTING_FEN_POSITION
-			);
-
-			if (fenPosition != null) {
-				startNewGame(fenPosition);
-			}
-		});
-
-		exportFenPositionItem.addActionListener(e -> {
-			String exportedFenPositionsFilename = (String) JOptionPane.showInputDialog(
-					this,
-					"Please type the name of the export file:",
-					"Export FEN Position",
-					QUESTION_MESSAGE,
-					null,
-					null,
-					"exported_FEN_position.txt"
-			);
-
-			if (exportedFenPositionsFilename != null) {
-				String currentPosition = FenUtils.getFenPositionFromCheckersBoard(checkersBoard);
-
-				BufferedWriter bw = null;
-				try {
-					bw = new BufferedWriter(new FileWriter(exportedFenPositionsFilename));
-					bw.write(currentPosition + "\n");
-				} catch (IOException ex) {
-					ex.printStackTrace();
-				} finally {
-					try {
-						if (bw != null) {
-							bw.flush();
-							bw.close();
-						}
-					} catch (IOException ex) {
-						ex.printStackTrace();
-					}
-				}
-			}
-		});
-
-		saveCheckpointItem.addActionListener(e -> {
-			if (!checkersBoard.isTerminalState()) {
-				savedFenPosition = FenUtils.getFenPositionFromCheckersBoard(checkersBoard);
-				loadCheckpointItem.setEnabled(true);
-			}
-		});
-
-		loadCheckpointItem.addActionListener(e -> {
-			if (savedFenPosition != null) {
-				startNewGame(savedFenPosition);
-			}
-		});
-
-		exitItem.addActionListener(e -> System.exit(0));
-
-		howToPlayItem.addActionListener(e -> JOptionPane.showMessageDialog(
-				this,
-				GuiConstants.RULES,
-				"How to Play",
-				JOptionPane.INFORMATION_MESSAGE
-		));
-
-		aboutItem.addActionListener(e -> {
-			JLabel label = new JLabel(
-					"<html>A traditional Checkers game implementation using Minimax AI,<br>"
-							+ "with Alpha-Beta Pruning.<br>"
-							+ "&copy; Created by: Christos Kormaris, Athens 2021<br>"
-							+ "Version " + GuiConstants.VERSION + "</html>"
-			);
-
-			BufferedImage img;
-			try {
-				img = ImageIO.read(ResourceLoader.load(GuiConstants.ICON_PATH));
-
-				Image dImg = img.getScaledInstance(
-						GuiConstants.CHECKER_SQUARE_PIXEL_SIZE,
-						GuiConstants.CHECKER_SQUARE_PIXEL_SIZE,
-						Image.SCALE_SMOOTH
-				);
-				ImageIcon imageIcon = new ImageIcon(dImg);
-
-				JOptionPane.showMessageDialog(this, label, "About", PLAIN_MESSAGE, imageIcon);
-			} catch (IOException ex) {
-				ex.printStackTrace();
-			}
-		});
-
-		fileMenu.add(newGameItem);
-		fileMenu.add(undoItem);
-		fileMenu.add(redoItem);
-		fileMenu.add(exportToGifItem);
-		fileMenu.add(settingsItem);
-		fileMenu.add(importStartingFenPositionItem);
-		fileMenu.add(exportFenPositionItem);
-		fileMenu.add(saveCheckpointItem);
-		fileMenu.add(loadCheckpointItem);
-		fileMenu.add(exitItem);
-
-		helpMenu.add(howToPlayItem);
-		helpMenu.add(aboutItem);
-
-		menuBar.add(fileMenu);
-		menuBar.add(helpMenu);
-
-		super.setJMenuBar(menuBar);
-
-		super.setVisible(true);
-		super.addKeyListener(undoRedoKeyListener);
 	}
 
 	@Override

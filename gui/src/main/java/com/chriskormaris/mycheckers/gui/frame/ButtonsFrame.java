@@ -457,32 +457,34 @@ public class ButtonsFrame extends CheckersFrame {
 				button.setBackground(Color.CYAN);
 
 				// Display the hint positions.
-				for (String hintPosition : hintPositions) {
-					int hintPositionRow = checkersBoard.getRowFromPosition(hintPosition);
-					int hintPositionColumn = checkersBoard.getColumnFromPosition(hintPosition);
+				if (gameParameters.isShowHintPositions()) {
+					for (String hintPosition : hintPositions) {
+						int hintPositionRow = checkersBoard.getRowFromPosition(hintPosition);
+						int hintPositionColumn = checkersBoard.getColumnFromPosition(hintPosition);
 
-					int hintPositionButtonRow = hintPositionRow;
-					int hintPositionButtonColumn = hintPositionColumn;
-					if (gameParameters.getGameMode() == GameMode.HUMAN_VS_AI
-							&& gameParameters.getHumanPlayerAllegiance() == Allegiance.BLACK) {
-						hintPositionButtonRow = checkersBoard.getNumOfRows() - 1 - hintPositionRow;
-						hintPositionButtonColumn = checkersBoard.getNumOfColumns() - 1 - hintPositionColumn;
-					}
-					JButton hintPositionButton = checkersButtons[hintPositionButtonRow][hintPositionButtonColumn];
-					Checker hintPositionChecker = checkersBoard.getGameBoard()[hintPositionRow][hintPositionColumn];
+						int hintPositionButtonRow = hintPositionRow;
+						int hintPositionButtonColumn = hintPositionColumn;
+						if (gameParameters.getGameMode() == GameMode.HUMAN_VS_AI
+								&& gameParameters.getHumanPlayerAllegiance() == Allegiance.BLACK) {
+							hintPositionButtonRow = checkersBoard.getNumOfRows() - 1 - hintPositionRow;
+							hintPositionButtonColumn = checkersBoard.getNumOfColumns() - 1 - hintPositionColumn;
+						}
+						JButton hintPositionButton = checkersButtons[hintPositionButtonRow][hintPositionButtonColumn];
+						Checker hintPositionChecker = checkersBoard.getGameBoard()[hintPositionRow][hintPositionColumn];
 
-					Set<String> capturePositions = nextAndCapturePositions.get(hintPosition);
-					if (!capturePositions.isEmpty()) {
-						hintPositionButton.setBackground(Color.RED);
-					} else if (hintPositionChecker instanceof EmptySquare) {
-						hintPositionButton.setBackground(Color.BLUE);
-					}
+						Set<String> capturePositions = nextAndCapturePositions.get(hintPosition);
+						if (!capturePositions.isEmpty()) {
+							hintPositionButton.setBackground(Color.RED);
+						} else if (hintPositionChecker instanceof EmptySquare) {
+							hintPositionButton.setBackground(Color.BLUE);
+						}
 
-					if (checker instanceof Piece &&
-							(checker.getAllegiance() == Allegiance.WHITE && hintPositionRow == 0
-									|| checker.getAllegiance() == Allegiance.BLACK
-									&& hintPositionRow == checkersBoard.getNumOfRows() - 1)) {
-						hintPositionButton.setBackground(Color.GREEN);
+						if (checker instanceof Piece &&
+								(checker.getAllegiance() == Allegiance.WHITE && hintPositionRow == 0
+										|| checker.getAllegiance() == Allegiance.BLACK
+										&& hintPositionRow == checkersBoard.getNumOfRows() - 1)) {
+							hintPositionButton.setBackground(Color.GREEN);
+						}
 					}
 				}
 
@@ -623,18 +625,20 @@ public class ButtonsFrame extends CheckersFrame {
 
 			startingButton.setBackground(getColorByRowCol(startingPositionRow, startingPositionColumn));
 		}
-		for (String hintPosition : hintPositions) {
-			int row = checkersBoard.getRowFromPosition(hintPosition);
-			int column = checkersBoard.getColumnFromPosition(hintPosition);
+		if (gameParameters.isShowHintPositions()) {
+			for (String hintPosition : hintPositions) {
+				int row = checkersBoard.getRowFromPosition(hintPosition);
+				int column = checkersBoard.getColumnFromPosition(hintPosition);
 
-			if (gameParameters.getGameMode() == GameMode.HUMAN_VS_AI
-					&& gameParameters.getHumanPlayerAllegiance() == Allegiance.BLACK) {
-				row = checkersBoard.getNumOfRows() - 1 - row;
-				column = checkersBoard.getNumOfColumns() - 1 - column;
+				if (gameParameters.getGameMode() == GameMode.HUMAN_VS_AI
+						&& gameParameters.getHumanPlayerAllegiance() == Allegiance.BLACK) {
+					row = checkersBoard.getNumOfRows() - 1 - row;
+					column = checkersBoard.getNumOfColumns() - 1 - column;
+				}
+				JButton button = checkersButtons[row][column];
+
+				button.setBackground(getColorByRowCol(row, column));
 			}
-			JButton button = checkersButtons[row][column];
-
-			button.setBackground(getColorByRowCol(row, column));
 		}
 	}
 

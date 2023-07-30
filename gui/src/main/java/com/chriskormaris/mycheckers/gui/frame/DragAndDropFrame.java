@@ -529,19 +529,21 @@ public class DragAndDropFrame extends CheckersFrame implements MouseListener, Mo
 			Component startingComponent = checkersPanel.getComponent(startingIndex);
 			startingComponent.setBackground(getColorByRowCol(startingPositionRow, startingPositionColumn));
 		}
-		for (String hintPosition : hintPositions) {
-			int hintPositionRow = checkersBoard.getRowFromPosition(hintPosition);
-			int hintPositionColumn = checkersBoard.getColumnFromPosition(hintPosition);
+		if (gameParameters.isShowHintPositions()) {
+			for (String hintPosition : hintPositions) {
+				int hintPositionRow = checkersBoard.getRowFromPosition(hintPosition);
+				int hintPositionColumn = checkersBoard.getColumnFromPosition(hintPosition);
 
-			if (gameParameters.getGameMode() == GameMode.HUMAN_VS_AI
-					&& gameParameters.getHumanPlayerAllegiance() == Allegiance.BLACK) {
-				hintPositionRow = checkersBoard.getNumOfRows() - 1 - hintPositionRow;
-				hintPositionColumn = checkersBoard.getNumOfColumns() - 1 - hintPositionColumn;
+				if (gameParameters.getGameMode() == GameMode.HUMAN_VS_AI
+						&& gameParameters.getHumanPlayerAllegiance() == Allegiance.BLACK) {
+					hintPositionRow = checkersBoard.getNumOfRows() - 1 - hintPositionRow;
+					hintPositionColumn = checkersBoard.getNumOfColumns() - 1 - hintPositionColumn;
+				}
+
+				int hintPositionIndex = getSquareIndex(hintPositionRow + 1, hintPositionColumn + 1);
+				Component hintPositionComponent = checkersPanel.getComponent(hintPositionIndex);
+				hintPositionComponent.setBackground(getColorByRowCol(hintPositionRow, hintPositionColumn));
 			}
-
-			int hintPositionIndex = getSquareIndex(hintPositionRow + 1, hintPositionColumn + 1);
-			Component hintPositionComponent = checkersPanel.getComponent(hintPositionIndex);
-			hintPositionComponent.setBackground(getColorByRowCol(hintPositionRow, hintPositionColumn));
 		}
 	}
 
@@ -699,32 +701,34 @@ public class DragAndDropFrame extends CheckersFrame implements MouseListener, Mo
 			startingComponent.setBackground(Color.CYAN);
 
 			// Display the hint positions.
-			for (String hintPosition : hintPositions) {
-				int hintPositionRow = checkersBoard.getRowFromPosition(hintPosition);
-				int hintPositionColumn = checkersBoard.getColumnFromPosition(hintPosition);
+			if (gameParameters.isShowHintPositions()) {
+				for (String hintPosition : hintPositions) {
+					int hintPositionRow = checkersBoard.getRowFromPosition(hintPosition);
+					int hintPositionColumn = checkersBoard.getColumnFromPosition(hintPosition);
 
-				if (gameParameters.getGameMode() == GameMode.HUMAN_VS_AI
-						&& gameParameters.getHumanPlayerAllegiance() == Allegiance.BLACK) {
-					hintPositionRow = checkersBoard.getNumOfRows() - 1 - hintPositionRow;
-					hintPositionColumn = checkersBoard.getNumOfColumns() - 1 - hintPositionColumn;
-				}
+					if (gameParameters.getGameMode() == GameMode.HUMAN_VS_AI
+							&& gameParameters.getHumanPlayerAllegiance() == Allegiance.BLACK) {
+						hintPositionRow = checkersBoard.getNumOfRows() - 1 - hintPositionRow;
+						hintPositionColumn = checkersBoard.getNumOfColumns() - 1 - hintPositionColumn;
+					}
 
-				int hintPositionIndex = getSquareIndex(hintPositionRow + 1, hintPositionColumn + 1);
-				Component hintPositionComponent = checkersPanel.getComponent(hintPositionIndex);
-				Checker hintPositionChecker = checkersBoard.getCheckerFromPosition(hintPosition);
+					int hintPositionIndex = getSquareIndex(hintPositionRow + 1, hintPositionColumn + 1);
+					Component hintPositionComponent = checkersPanel.getComponent(hintPositionIndex);
+					Checker hintPositionChecker = checkersBoard.getCheckerFromPosition(hintPosition);
 
-				Set<String> capturePositions = nextAndCapturePositions.get(hintPosition);
-				if (!capturePositions.isEmpty()) {
-					hintPositionComponent.setBackground(Color.RED);
-				} else if (hintPositionChecker instanceof EmptySquare) {
-					hintPositionComponent.setBackground(Color.BLUE);
-				}
+					Set<String> capturePositions = nextAndCapturePositions.get(hintPosition);
+					if (!capturePositions.isEmpty()) {
+						hintPositionComponent.setBackground(Color.RED);
+					} else if (hintPositionChecker instanceof EmptySquare) {
+						hintPositionComponent.setBackground(Color.BLUE);
+					}
 
-				if (checker instanceof Piece &&
-						(checker.getAllegiance() == Allegiance.WHITE && hintPositionRow == 0
-								|| checker.getAllegiance() == Allegiance.BLACK
-								&& hintPositionRow == checkersBoard.getNumOfRows() - 1)) {
-					hintPositionComponent.setBackground(Color.GREEN);
+					if (checker instanceof Piece &&
+							(checker.getAllegiance() == Allegiance.WHITE && hintPositionRow == 0
+									|| checker.getAllegiance() == Allegiance.BLACK
+									&& hintPositionRow == checkersBoard.getNumOfRows() - 1)) {
+						hintPositionComponent.setBackground(Color.GREEN);
+					}
 				}
 			}
 		}

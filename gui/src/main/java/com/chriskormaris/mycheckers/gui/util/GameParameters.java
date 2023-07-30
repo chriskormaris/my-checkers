@@ -6,10 +6,11 @@ import com.chriskormaris.mycheckers.api.enumeration.GameMode;
 import com.chriskormaris.mycheckers.api.util.Constants;
 import com.chriskormaris.mycheckers.gui.enumeration.GuiStyle;
 import com.chriskormaris.mycheckers.gui.enumeration.GuiType;
-import java.awt.Color;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.Setter;
+
+import java.awt.*;
 
 @Getter
 @Setter
@@ -38,6 +39,8 @@ public class GameParameters {
 	private int numOfCheckers;
 
 	private int numOfRowsAndColumns;
+
+	private boolean showHintPositions;
 
 	// Default constructor
 	public GameParameters() {
@@ -76,6 +79,8 @@ public class GameParameters {
 		this.numOfCheckers = Constants.DEFAULT_NUM_OF_CHECKERS;
 
 		this.numOfRowsAndColumns = Constants.DEFAULT_NUM_OF_ROWS_AND_COLUMNS;
+
+		this.showHintPositions = true;
 	}
 
 	// Copy constructor
@@ -93,6 +98,7 @@ public class GameParameters {
 		this.blackSquareColor = otherGameParameters.getBlackSquareColor();
 		this.numOfCheckers = otherGameParameters.getNumOfCheckers();
 		this.numOfRowsAndColumns = otherGameParameters.getNumOfRowsAndColumns();
+		this.showHintPositions = otherGameParameters.isShowHintPositions();
 	}
 
 }

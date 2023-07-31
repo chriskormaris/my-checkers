@@ -40,7 +40,7 @@ public class GameParameters {
 
 	private int numOfRowsAndColumns;
 
-	private boolean showHintPositions;
+	private boolean showHints;
 
 	// Default constructor
 	public GameParameters() {
@@ -80,7 +80,7 @@ public class GameParameters {
 
 		this.numOfRowsAndColumns = Constants.DEFAULT_NUM_OF_ROWS_AND_COLUMNS;
 
-		this.showHintPositions = true;
+		this.showHints = true;
 	}
 
 	// Copy constructor
@@ -98,7 +98,7 @@ public class GameParameters {
 		this.blackSquareColor = otherGameParameters.getBlackSquareColor();
 		this.numOfCheckers = otherGameParameters.getNumOfCheckers();
 		this.numOfRowsAndColumns = otherGameParameters.getNumOfRowsAndColumns();
-		this.showHintPositions = otherGameParameters.isShowHintPositions();
+		this.showHints = otherGameParameters.isShowHints();
 	}
 
 }

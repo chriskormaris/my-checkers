@@ -30,7 +30,7 @@ public class SettingsFrame extends JFrame {
 	private final JComboBox<Integer> ai2MaxDepthDropDown;
 	private final JComboBox<String> whiteSquareColorDropDown;
 	// private final JComboBox<Integer> numOfRowsAndColumnsDropDown;
-	private final JCheckBox showHintPositionsCheckBox;
+	private final JCheckBox showHintsCheckBox;
 
 	private final JComboBox<String> blackSquareColorDropDown;
 	private final JComboBox<Integer> numOfCheckersDropDown;
@@ -69,7 +69,7 @@ public class SettingsFrame extends JFrame {
 		Color selectedBlackSquareColor = newGameParameters.getBlackSquareColor();
 		int numOfCheckers = newGameParameters.getNumOfCheckers();
 		// int numOfRowsAndColumns = newGameParameters.getNumOfRowsAndColumns();
-		boolean showHintPositions = newGameParameters.isShowHintPositions();
+		boolean showHintPositions = newGameParameters.isShowHints();
 
 		List<JLabel> labels = new ArrayList<>();
 		List<JComponent> components = new ArrayList<>();
@@ -87,7 +87,7 @@ public class SettingsFrame extends JFrame {
 		JLabel blackSquareColorLabel = new JLabel("Black square color");
 		JLabel numOfCheckersLabel = new JLabel("Number of checkers");
 		// JLabel numOfRowsAndColumnsLabel = new JLabel("Number of rows & columns");
-		JLabel showHintPositionsLabel = new JLabel("Show hint positions");
+		JLabel showHintsLabel = new JLabel("Hints");
 
 		labels.add(guiTypeLabel);
 		labels.add(guiStyleLabel);
@@ -104,7 +104,7 @@ public class SettingsFrame extends JFrame {
 		// if (newGameParameters.getGuiType() == GuiType.BUTTONS) {
 		//     labels.add(numOfRowsAndColumnsLabel);
 		// }
-		labels.add(showHintPositionsLabel);
+		labels.add(showHintsLabel);
 
 		guiTypeDropDown = new JComboBox<>();
 		guiTypeDropDown.addItem("Drag and Drop");
@@ -252,8 +252,8 @@ public class SettingsFrame extends JFrame {
 		}
 		*/
 
-		showHintPositionsCheckBox = new JCheckBox();
-		showHintPositionsCheckBox.setSelected(showHintPositions);
+		showHintsCheckBox = new JCheckBox();
+		showHintsCheckBox.setSelected(showHintPositions);
 
 		components.add(guiTypeDropDown);
 		components.add(guiStyleDropDown);
@@ -270,7 +270,7 @@ public class SettingsFrame extends JFrame {
 		// if (newGameParameters.getGuiType() == GuiType.BUTTONS) {
 		//     components.add(numOfRowsAndColumnsDropDown);
 		// }
-		components.add(showHintPositionsCheckBox);
+		components.add(showHintsCheckBox);
 
 		int x = 25;
 		int y = 25;
@@ -338,7 +338,7 @@ public class SettingsFrame extends JFrame {
 					int numOfCheckers = Integer.parseInt(numOfCheckersDropDown.getSelectedItem().toString());
 					// int numOfRowsAndColumns = (int) numOfRowsAndColumnsDropDown.getValue();
 					// numOfRowsAndColumns = Math.max(numOfRowsAncColumns, 8);
-					boolean showHintPositions = showHintPositionsCheckBox.isSelected();
+					boolean showHints = showHintsCheckBox.isSelected();
 
 					Color whiteSquareColor = null;
 					if (whiteSquareColorDropdownIndex == 0) {
@@ -373,7 +373,7 @@ public class SettingsFrame extends JFrame {
 					newGameParameters.setWhiteSquareColor(whiteSquareColor);
 					newGameParameters.setBlackSquareColor(blackSquareColor);
 					newGameParameters.setNumOfCheckers(numOfCheckers);
-					newGameParameters.setShowHintPositions(showHintPositions);
+					newGameParameters.setShowHints(showHints);
 
 					JOptionPane.showMessageDialog(
 							parentComponent,

@@ -784,11 +784,7 @@ public abstract class CheckersFrame extends JFrame {
                 saveCheckpointItem.setEnabled(false);
             }
 
-            if (this instanceof ButtonsFrame) {
-                ((ButtonsFrame) this).disableCheckersButtons();
-            } else if (this instanceof DragAndDropFrame) {
-                ((DragAndDropFrame) this).checkersPanelEnabled = false;
-            }
+            disableCheckersPanelClicks();
         }
     }
 
@@ -815,5 +811,7 @@ public abstract class CheckersFrame extends JFrame {
     abstract void removeCheckerFromPosition(String position);
 
     abstract void placeCheckersToCheckersBoard(String fenPosition);
+
+    abstract void disableCheckersPanelClicks();
 
 }

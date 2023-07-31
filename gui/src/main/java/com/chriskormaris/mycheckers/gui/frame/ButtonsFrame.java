@@ -457,7 +457,7 @@ public class ButtonsFrame extends CheckersFrame {
 				button.setBackground(Color.CYAN);
 
 				// Display the hint positions.
-				if (gameParameters.isShowHintPositions()) {
+				if (gameParameters.isShowHints()) {
 					for (String hintPosition : hintPositions) {
 						int hintPositionRow = checkersBoard.getRowFromPosition(hintPosition);
 						int hintPositionColumn = checkersBoard.getColumnFromPosition(hintPosition);
@@ -625,7 +625,7 @@ public class ButtonsFrame extends CheckersFrame {
 
 			startingButton.setBackground(getColorByRowCol(startingPositionRow, startingPositionColumn));
 		}
-		if (gameParameters.isShowHintPositions()) {
+		if (gameParameters.isShowHints()) {
 			for (String hintPosition : hintPositions) {
 				int row = checkersBoard.getRowFromPosition(hintPosition);
 				int column = checkersBoard.getColumnFromPosition(hintPosition);
@@ -732,7 +732,7 @@ public class ButtonsFrame extends CheckersFrame {
 		buttonsEnabled = true;
 	}
 
-	void disableCheckersButtons() {
+	private void disableCheckersButtons() {
 		for (int i = 0; i < checkersBoard.getNumOfRows(); i++) {
 			for (int j = 0; j < checkersBoard.getNumOfColumns(); j++) {
 				ActionListener[] actionListeners = checkersButtons[i][j].getActionListeners();
@@ -742,6 +742,11 @@ public class ButtonsFrame extends CheckersFrame {
 			}
 		}
 		buttonsEnabled = false;
+	}
+
+	@Override
+	void disableCheckersPanelClicks() {
+		disableCheckersButtons();
 	}
 
 	public static void main(String[] args) {

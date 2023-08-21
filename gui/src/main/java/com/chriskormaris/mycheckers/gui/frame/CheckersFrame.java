@@ -2,7 +2,6 @@ package com.chriskormaris.mycheckers.gui.frame;
 
 import com.chriskormaris.mycheckers.api.ai.AI;
 import com.chriskormaris.mycheckers.api.ai.MinimaxAI;
-import com.chriskormaris.mycheckers.api.ai.MinimaxAlphaBetaPruningAI;
 import com.chriskormaris.mycheckers.api.ai.RandomChoiceAI;
 import com.chriskormaris.mycheckers.api.checker.Checker;
 import com.chriskormaris.mycheckers.api.checkers_board.CheckersBoard;
@@ -74,8 +73,9 @@ public abstract class CheckersFrame extends JFrame {
     int whiteCapturedCheckersCounter;
     int blackCapturedCheckersCounter;
 
-    // This stack of "String" objects is used to handle the "undo" and "redo" functionality.
-    Stack<String> nextHalfMoveFenPositions;
+    // These stacks of "CheckersBoard" objects are used to handle the "undo" and "redo" functionality.
+    Stack<CheckersBoard> undoCheckersBoards;
+    Stack<CheckersBoard> redoCheckersBoards;
 
     // The length of this array is 12 (or 8) elements.
     // The first 12 (or 8) elements represent White captured checkers and are capital chars.
@@ -133,7 +133,8 @@ public abstract class CheckersFrame extends JFrame {
 
         checkersBoard = new CheckersBoard();
 
-        nextHalfMoveFenPositions = new Stack<>();
+        undoCheckersBoards = new Stack<>();
+        redoCheckersBoards = new Stack<>();
 
         initializeCapturedCheckers();
 
@@ -257,8 +258,7 @@ public abstract class CheckersFrame extends JFrame {
 
         aboutItem.addActionListener(e -> {
             JLabel label = new JLabel(
-                    "<html>A traditional Checkers game implementation using Minimax AI,<br>"
-                            + "with Alpha-Beta Pruning.<br>"
+                    "<html>A traditional Checkers game implementation using Minimax AI.<br>"
                             + "&copy; Created by: Christos Kormaris, Athens 2021<br>"
                             + "Version " + GuiConstants.VERSION + "</html>"
             );
@@ -509,17 +509,9 @@ public abstract class CheckersFrame extends JFrame {
         if (gameParameters.getGameMode() == GameMode.HUMAN_VS_AI) {
             if (gameParameters.getAi1Type() == AiType.MINIMAX_AI) {
                 if (gameParameters.getHumanPlayerAllegiance() == Allegiance.WHITE) {
-                    if (gameParameters.getAi1MaxDepth() <= 2) {
-                        ai = new MinimaxAI(gameParameters.getAi1MaxDepth(), Constants.BLACK);
-                    } else {
-                        ai = new MinimaxAlphaBetaPruningAI(gameParameters.getAi1MaxDepth(), Constants.BLACK);
-                    }
+                    ai = new MinimaxAI(gameParameters.getAi1MaxDepth(), Constants.BLACK);
                 } else if (gameParameters.getHumanPlayerAllegiance() == Allegiance.BLACK) {
-                    if (gameParameters.getAi1MaxDepth() <= 2) {
-                        ai = new MinimaxAI(gameParameters.getAi1MaxDepth(), Constants.WHITE);
-                    } else {
-                        ai = new MinimaxAlphaBetaPruningAI(gameParameters.getAi1MaxDepth(), Constants.WHITE);
-                    }
+                    ai = new MinimaxAI(gameParameters.getAi1MaxDepth(), Constants.WHITE);
                 }
             } else if (gameParameters.getAi1Type() == AiType.RANDOM_AI) {
                 if (gameParameters.getHumanPlayerAllegiance() == Allegiance.WHITE) {
@@ -544,22 +536,14 @@ public abstract class CheckersFrame extends JFrame {
     void playAiVsAi() {
         AI ai1;
         if (gameParameters.getAi1Type() == AiType.MINIMAX_AI) {
-            if (gameParameters.getAi1MaxDepth() <= 2) {
-                ai1 = new MinimaxAI(gameParameters.getAi1MaxDepth(), Constants.WHITE);
-            } else {
-                ai1 = new MinimaxAlphaBetaPruningAI(gameParameters.getAi1MaxDepth(), Constants.WHITE);
-            }
+            ai1 = new MinimaxAI(gameParameters.getAi1MaxDepth(), Constants.WHITE);
         } else {
             ai1 = new RandomChoiceAI(Constants.WHITE);
         }
 
         AI ai2;
         if (gameParameters.getAi2Type() == AiType.MINIMAX_AI) {
-            if (gameParameters.getAi2MaxDepth() <= 2) {
-                ai2 = new MinimaxAI(gameParameters.getAi2MaxDepth(), Constants.BLACK);
-            } else {
-                ai2 = new MinimaxAlphaBetaPruningAI(gameParameters.getAi2MaxDepth(), Constants.BLACK);
-            }
+            ai2 = new MinimaxAI(gameParameters.getAi2MaxDepth(), Constants.BLACK);
         } else {
             ai2 = new RandomChoiceAI(Constants.BLACK);
         }
@@ -804,11 +788,15 @@ public abstract class CheckersFrame extends JFrame {
 
     abstract void makeDisplayMove(Move move);
 
+    abstract void showHintPositions(Checker checker);
+
     abstract void hideHintPositions();
 
     abstract void placeCheckerToPosition(String position, Checker checker);
 
     abstract void removeCheckerFromPosition(String position);
+
+    abstract void placeCheckersToCheckersBoard(CheckersBoard checkersBoard);
 
     abstract void placeCheckersToCheckersBoard(String fenPosition);
 

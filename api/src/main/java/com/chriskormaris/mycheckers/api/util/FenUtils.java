@@ -11,9 +11,21 @@ import lombok.RequiredArgsConstructor;
 public final class FenUtils {
 
 
-	public static CheckersBoard getCheckersBoardFromFenPosition(String fenPositions) {
-		fenPositions = fenPositions.trim();
-		String[] fenPositionTokens = fenPositions.split(" ");
+	public static CheckersBoard getCheckersBoardFromFenPosition(String fenPosition) {
+		return getCheckersBoardFromFenPosition(
+				fenPosition,
+				Constants.DEFAULT_NUM_OF_ROWS_AND_COLUMNS,
+				Constants.DEFAULT_NUM_OF_CHECKERS
+		);
+	}
+
+	public static CheckersBoard getCheckersBoardFromFenPosition(
+			String fenPosition,
+			int numOfRowsAndColumns,
+			int numOfCheckers
+	) {
+		fenPosition = fenPosition.trim();
+		String[] fenPositionTokens = fenPosition.split(" ");
 		if (fenPositionTokens.length != 4) {
 			throw new InvalidFenPositionException(
 					"FEN position must contain 3 white spaces in between. White spaces in between: "
@@ -41,7 +53,7 @@ public final class FenUtils {
 			halfMoveNumber -= 1;
 		}
 
-		CheckersBoard checkersBoard = new CheckersBoard();
+		CheckersBoard checkersBoard = new CheckersBoard(numOfRowsAndColumns, numOfCheckers);
 
 		// set the CheckerBoard parameters, according to the given position
 		populateGameBoard(checkersBoard, startingCheckers);

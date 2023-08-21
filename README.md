@@ -10,7 +10,7 @@ Video for this project:
 Download `.jar` executable:
 - https://drive.google.com/file/d/1-Ghos7Ufz6ARa-gRP0wr31wZgYMZszKp
 
-A traditional Checkers game implementation using Minimax AI, with Alpha-Beta Pruning.
+A traditional Checkers game implementation using Minimax AI.
 
 
 ### Screenshots

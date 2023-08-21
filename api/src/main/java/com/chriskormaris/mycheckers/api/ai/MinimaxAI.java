@@ -67,6 +67,7 @@ public class MinimaxAI extends AI {
                         || move.getValue() == Integer.MIN_VALUE) {
 					maxMove.setPositionStart(child.getLastMove().getPositionStart());
 					maxMove.setPositionEnd(child.getLastMove().getPositionEnd());
+					maxMove.setCapturePositions(child.getLastMove().getCapturePositions());
 					maxMove.setValue(move.getValue());
 				}
 			}

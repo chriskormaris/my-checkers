@@ -72,7 +72,6 @@ public class CheckersBoard {
 	private Map<String, Checker> checkersToPlace;
 
 	// This stack of "String" objects is used to check for a threefold repetition of the current Checkers board position.
-	// It can also be used to handle the "undo" and "redo" functionality, if used on a GUI implementation.
 	private Stack<String> previousHalfMoveFenPositions;
 
 	public CheckersBoard() {
@@ -271,7 +270,7 @@ public class CheckersBoard {
 			}
 
 			// Increase the halfMoveClock if no capture has occurred and no Piece has been moved.
-			if (!(checker instanceof Piece) && capturePositions.size() == 0) {
+			if (!(checker instanceof Piece) && capturePositions.isEmpty()) {
 				this.halfMoveClock++;
 			} else {  // a capture has occurred
 				this.halfMoveClock = 0;
@@ -443,7 +442,7 @@ public class CheckersBoard {
 					Set<String> currentNextPositions = currentNextAndCapturePositions.keySet();
 					for (String currentNextPosition : currentNextPositions) {
 						Set<String> currentCapturePositions = currentNextAndCapturePositions.get(currentNextPosition);
-						if (currentCapturePositions != null && currentCapturePositions.size() > 0) {
+						if (currentCapturePositions != null && !currentCapturePositions.isEmpty()) {
 							return true;
 						}
 					}
@@ -459,7 +458,7 @@ public class CheckersBoard {
 
 		for (String nextPosition : nextPositions) {
 			Set<String> capturePositions = nextAndCapturePositions.get(nextPosition);
-			if (capturePositions.size() == 0) {
+			if (capturePositions.isEmpty()) {
 				nextAndCapturePositions.remove(nextPosition);
 			}
 		}
@@ -482,7 +481,7 @@ public class CheckersBoard {
 
 					Set<String> nextPositions = nextAndCapturePositions.keySet();
 
-					if (nextPositions.size() > 0) {
+					if (!nextPositions.isEmpty()) {
 						isWhiteWin = false;
 					}
 				}
@@ -513,7 +512,7 @@ public class CheckersBoard {
 
 					Set<String> nextPositions = nextAndCapturePositions.keySet();
 
-					if (nextPositions.size() > 0) {
+					if (!nextPositions.isEmpty()) {
 						isBlackWin = false;
 					}
 				}

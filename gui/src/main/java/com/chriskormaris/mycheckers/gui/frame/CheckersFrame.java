@@ -2,6 +2,7 @@ package com.chriskormaris.mycheckers.gui.frame;
 
 import com.chriskormaris.mycheckers.api.ai.AI;
 import com.chriskormaris.mycheckers.api.ai.MinimaxAI;
+import com.chriskormaris.mycheckers.api.ai.MinimaxAlphaBetaPruningAI;
 import com.chriskormaris.mycheckers.api.ai.RandomChoiceAI;
 import com.chriskormaris.mycheckers.api.checker.Checker;
 import com.chriskormaris.mycheckers.api.checkers_board.CheckersBoard;
@@ -513,7 +514,13 @@ public abstract class CheckersFrame extends JFrame {
                 } else if (gameParameters.getHumanPlayerAllegiance() == Allegiance.BLACK) {
                     ai = new MinimaxAI(gameParameters.getAi1MaxDepth(), Constants.WHITE);
                 }
-            } else if (gameParameters.getAi1Type() == AiType.RANDOM_AI) {
+            } else if (gameParameters.getAi1Type() == AiType.MINIMAX_ALPHA_BETA_PRUNING_AI) {
+                if (gameParameters.getHumanPlayerAllegiance() == Allegiance.WHITE) {
+                    ai = new MinimaxAlphaBetaPruningAI(gameParameters.getAi1MaxDepth(), Constants.BLACK);
+                } else if (gameParameters.getHumanPlayerAllegiance() == Allegiance.BLACK) {
+                    ai = new MinimaxAlphaBetaPruningAI(gameParameters.getAi1MaxDepth(), Constants.WHITE);
+                }
+            }else if (gameParameters.getAi1Type() == AiType.RANDOM_AI) {
                 if (gameParameters.getHumanPlayerAllegiance() == Allegiance.WHITE) {
                     ai = new RandomChoiceAI(Constants.BLACK);
                 } else if (gameParameters.getHumanPlayerAllegiance() == Allegiance.BLACK) {
@@ -537,6 +544,8 @@ public abstract class CheckersFrame extends JFrame {
         AI ai1;
         if (gameParameters.getAi1Type() == AiType.MINIMAX_AI) {
             ai1 = new MinimaxAI(gameParameters.getAi1MaxDepth(), Constants.WHITE);
+        } else if (gameParameters.getAi1Type() == AiType.MINIMAX_ALPHA_BETA_PRUNING_AI) {
+            ai1 = new MinimaxAlphaBetaPruningAI(gameParameters.getAi1MaxDepth(), Constants.WHITE);
         } else {
             ai1 = new RandomChoiceAI(Constants.WHITE);
         }
@@ -544,6 +553,8 @@ public abstract class CheckersFrame extends JFrame {
         AI ai2;
         if (gameParameters.getAi2Type() == AiType.MINIMAX_AI) {
             ai2 = new MinimaxAI(gameParameters.getAi2MaxDepth(), Constants.BLACK);
+        } else if (gameParameters.getAi2Type() == AiType.MINIMAX_ALPHA_BETA_PRUNING_AI) {
+            ai2 = new MinimaxAlphaBetaPruningAI(gameParameters.getAi2MaxDepth(), Constants.BLACK);
         } else {
             ai2 = new RandomChoiceAI(Constants.BLACK);
         }

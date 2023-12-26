@@ -65,7 +65,7 @@ public class CheckersBoard {
 
 	public GameResult gameResult;
 
-	private double lastCapturedCheckersValue;
+	private int lastCapturedCheckersValue;
 
 	// These variables should be used on the GUI implementation.
 	private Set<String> positionsToRemove;
@@ -310,10 +310,6 @@ public class CheckersBoard {
 					for (String nextPosition : nextPositions) {
 						CheckersBoard child = new CheckersBoard(this);
 
-						List<String> moves = new ArrayList<>();
-						moves.add(startingPosition);
-						moves.add(nextPosition);
-
 						Set<String> capturePositions = nextAndCapturePositions.get(nextPosition);
 
 						Move move = new Move(startingPosition, nextPosition, capturePositions);
@@ -352,7 +348,7 @@ public class CheckersBoard {
 		// Calculate the values of each checker and store them in the "valueBoard" array.
 		int n1 = numOfRows;
 		int n2 = numOfColumns;
-		double[][] valueBoard = new double[n1][n2];
+		int[][] valueBoard = new int[n1][n2];
 		for (int i = 0; i < n1; i++) {
 			for (int j = 0; j < n2; j++) {
 				/* In the beginning, these sum up to 12, for each player. */

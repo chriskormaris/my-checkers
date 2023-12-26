@@ -42,7 +42,8 @@ public class King extends Checker {
 		// where the keys are the same.
 		Map<String, Set<String>> mergedNextPositions = new HashMap<>(nextNoCapturePositions);
 		nextAndCapturePositions.forEach(
-				(key, value) -> mergedNextPositions.merge(key, value, (v1, v2) -> new HashSet<>(v2)));
+				(key, value) -> mergedNextPositions.merge(key, value, (v1, v2) -> new HashSet<>(v2))
+		);
 
 		// If the next position is after an opponent's checker position,
 		// we should set all the opponent checkers to there as capture checkers.
@@ -85,7 +86,6 @@ public class King extends Checker {
 
 		return mergedNextPositions;
 	}
-
 
 	void updateMergedNextPositions(
 			Map<String, Set<String>> mergedNextPositions,

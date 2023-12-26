@@ -67,13 +67,12 @@ public final class Utilities {
 
 
 	public static int getCheckerValue(Checker checker) {
-		int value = 0;
 		if (checker instanceof Piece) {
-			value = Constants.PIECE_VALUE;
+			return Constants.PIECE_VALUE;
 		} else if (checker instanceof King) {
-			value = Constants.KING_VALUE;
+			return Constants.KING_VALUE;
 		}
-		return value;
+		return 0;
 	}
 
 

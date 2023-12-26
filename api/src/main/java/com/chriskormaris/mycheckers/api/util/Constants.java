@@ -42,7 +42,7 @@ public class Constants {
     */
 
 	public static final boolean FORWARD = true;
-	public static final boolean BACKWARDS = false;
+	public static final boolean BACKWARD = false;
 	public static final boolean LEFT = true;
 	public static final boolean RIGHT = false;
 

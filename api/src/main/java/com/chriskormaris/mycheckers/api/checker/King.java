@@ -66,21 +66,21 @@ public class King extends Checker {
 				Constants.RIGHT
 		);
 
-		// Backwards right positions.
+		// Backward right positions.
 		updateMergedNextPositions(
 				mergedNextPositions,
 				startingPosition,
 				checkersBoard,
-				Constants.BACKWARDS,
+				Constants.BACKWARD,
 				Constants.RIGHT
 		);
 
-		// Backwards left positions.
+		// Backward left positions.
 		updateMergedNextPositions(
 				mergedNextPositions,
 				startingPosition,
 				checkersBoard,
-				Constants.BACKWARDS,
+				Constants.BACKWARD,
 				Constants.LEFT
 		);
 
@@ -91,7 +91,7 @@ public class King extends Checker {
 			Map<String, Set<String>> mergedNextPositions,
 			String startingPosition,
 			CheckersBoard checkersBoard,
-			boolean forwardOrBackwards,
+			boolean forwardOrBackward,
 			boolean leftOrRight
 	) {
 		int row = checkersBoard.getRowFromPosition(startingPosition);
@@ -104,7 +104,7 @@ public class King extends Checker {
 		int counter = 1;
 
 		List<Integer> is;
-		if (forwardOrBackwards == Constants.FORWARD) {
+		if (forwardOrBackward == Constants.FORWARD) {
 			is = Utilities.intRange(0, row);
 			Collections.reverse(is);
 		} else {
@@ -114,12 +114,12 @@ public class King extends Checker {
 		Set<String> capturePositions = new HashSet<>();
 		for (Integer newRow : is) {
 
-			if (forwardOrBackwards == Constants.FORWARD) {
+			if (forwardOrBackward == Constants.FORWARD) {
 				previousNewRow = newRow + 1;
 				if (previousNewRow > checkersBoard.getNumOfRows() - 1) {
 					previousNewRow = checkersBoard.getNumOfRows() - 1;
 				}
-			} else if (forwardOrBackwards == Constants.BACKWARDS) {
+			} else if (forwardOrBackward == Constants.BACKWARD) {
 				previousNewRow = newRow - 1;
 				if (previousNewRow < 0) {
 					previousNewRow = 0;

@@ -61,21 +61,21 @@ public abstract class Checker {
 		}
 
 		if (this.getAllegiance() == Allegiance.BLACK || this instanceof King) {
-			// Find all the backwards right diagonal positions.
+			// Find all the backward right diagonal positions.
 			getDiagonalNoCapturePositionsGivenDirection(
 					nextNoCapturePositions,
 					currentPosition,
 					checkersBoard,
-					Constants.BACKWARDS,
+					Constants.BACKWARD,
 					Constants.RIGHT
 			);
 
-			// Find all the backwards left diagonal positions.
+			// Find all the backward left diagonal positions.
 			getDiagonalNoCapturePositionsGivenDirection(
 					nextNoCapturePositions,
 					currentPosition,
 					checkersBoard,
-					Constants.BACKWARDS,
+					Constants.BACKWARD,
 					Constants.LEFT
 			);
 		}
@@ -85,7 +85,7 @@ public abstract class Checker {
 			Map<String, Set<String>> nextNoCapturePositions,
 			String currentPosition,
 			CheckersBoard checkersBoard,
-			boolean forwardOrBackwards,
+			boolean forwardOrBackward,
 			boolean leftOrRight
 	) {
 		String newPosition;
@@ -100,7 +100,7 @@ public abstract class Checker {
 
 		counter = 1;
 		List<Integer> is;
-		if (forwardOrBackwards == Constants.FORWARD) {
+		if (forwardOrBackward == Constants.FORWARD) {
 			is = Utilities.intRange(0, currentRow);
 			Collections.reverse(is);
 		} else {
@@ -108,7 +108,7 @@ public abstract class Checker {
 		}
 
 		for (Integer newRow : is) {
-			if (forwardOrBackwards == Constants.FORWARD) {
+			if (forwardOrBackward == Constants.FORWARD) {
 				previousNewRow = newRow + 1;
 				if (previousNewRow > checkersBoard.getNumOfRows() - 1) {
 					previousNewRow = checkersBoard.getNumOfRows() - 1;
@@ -192,21 +192,21 @@ public abstract class Checker {
 				Constants.RIGHT
 		);
 
-		// Two steps diagonally backwards right.
+		// Two steps diagonally backward right.
 		getDiagonalCapturePositionsGivenDirection(
 				nextAndCapturePositions,
 				currentPosition,
 				checkersBoard,
-				Constants.BACKWARDS,
+				Constants.BACKWARD,
 				Constants.RIGHT
 		);
 
-		// Two steps diagonally backwards left.
+		// Two steps diagonally backward left.
 		getDiagonalCapturePositionsGivenDirection(
 				nextAndCapturePositions,
 				currentPosition,
 				checkersBoard,
-				Constants.BACKWARDS,
+				Constants.BACKWARD,
 				Constants.LEFT
 		);
 	}
@@ -215,7 +215,7 @@ public abstract class Checker {
 			Map<String, Set<String>> nextAndCapturePositions,
 			String currentPosition,
 			CheckersBoard checkersBoard,
-			boolean forwardOrBackwards,
+			boolean forwardOrBackward,
 			boolean leftOrRight
 	) {
 		int currentRow = checkersBoard.getRowFromPosition(currentPosition);
@@ -226,13 +226,13 @@ public abstract class Checker {
 		int opponentRow = 0;
 		int opponentColumn = 0;
 
-		if (forwardOrBackwards == Constants.FORWARD) {
+		if (forwardOrBackward == Constants.FORWARD) {
 			newRow = currentRow - 2;
 			opponentRow = currentRow - 1;
 			if (newRow < 0) {
 				return;
 			}
-		} else if (forwardOrBackwards == Constants.BACKWARDS) {
+		} else if (forwardOrBackward == Constants.BACKWARD) {
 			newRow = currentRow + 2;
 			opponentRow = currentRow + 1;
 			if (newRow > checkersBoard.getNumOfRows() - 1) {

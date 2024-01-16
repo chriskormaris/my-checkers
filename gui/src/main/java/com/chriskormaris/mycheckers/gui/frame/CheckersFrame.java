@@ -221,7 +221,7 @@ public abstract class CheckersFrame extends JFrame {
                     bw = new BufferedWriter(new FileWriter(exportedFenPositionsFilename));
                     bw.write(currentPosition + "\n");
                 } catch (IOException ex) {
-                    ex.printStackTrace();
+                    throw new RuntimeException(ex);
                 } finally {
                     try {
                         if (bw != null) {
@@ -229,7 +229,7 @@ public abstract class CheckersFrame extends JFrame {
                             bw.close();
                         }
                     } catch (IOException ex) {
-                        ex.printStackTrace();
+                        throw new RuntimeException(ex);
                     }
                 }
             }
@@ -277,7 +277,7 @@ public abstract class CheckersFrame extends JFrame {
 
                 JOptionPane.showMessageDialog(this, label, "About", PLAIN_MESSAGE, imageIcon);
             } catch (IOException ex) {
-                ex.printStackTrace();
+                throw new RuntimeException(ex);
             }
         });
 
@@ -325,7 +325,7 @@ public abstract class CheckersFrame extends JFrame {
             try {
                 UIManager.setLookAndFeel(UIManager.getCrossPlatformLookAndFeelClassName());
             } catch (Exception ex2) {
-                ex2.printStackTrace();
+                throw new RuntimeException(ex2);
             }
         }
     }
@@ -569,7 +569,7 @@ public abstract class CheckersFrame extends JFrame {
                 try {
                     Thread.sleep(Constants.AI_MOVE_MILLISECONDS);
                 } catch (InterruptedException ex) {
-                    ex.printStackTrace();
+                    throw new RuntimeException(ex);
                 }
 
                 aiVsAiMove(ai2);
@@ -579,7 +579,7 @@ public abstract class CheckersFrame extends JFrame {
                 try {
                     Thread.sleep(Constants.AI_MOVE_MILLISECONDS);
                 } catch (InterruptedException ex) {
-                    ex.printStackTrace();
+                    throw new RuntimeException(ex);
                 }
             }
         }

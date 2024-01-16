@@ -80,7 +80,7 @@ public class ButtonsFrame extends CheckersFrame {
 			icon = ImageIO.read(ResourceLoader.load(GuiConstants.ICON_PATH));
 			super.setIconImage(icon);
 		} catch (IOException ex) {
-			ex.printStackTrace();
+			throw new RuntimeException(ex);
 		}
 	}
 

@@ -119,8 +119,7 @@ public class ButtonsFrame extends CheckersFrame {
 
 		// fill the top row
 		// Remember: ASCII decimal character code for the character 'A' is 65
-		if (gameParameters.getGameMode() == GameMode.HUMAN_VS_AI
-				&& gameParameters.getHumanPlayerAllegiance() == Allegiance.BLACK) {
+		if (flipBoard) {
 			for (int j = checkersBoard.getNumOfColumns() - 1; j >= 0; j--) {
 				checkersPanel.add(new JLabel(String.valueOf((char) ((int) 'A' + j)), SwingConstants.CENTER));
 			}
@@ -137,8 +136,7 @@ public class ButtonsFrame extends CheckersFrame {
 			for (int j = 0; j < checkersBoard.getNumOfColumns() + 1; j++) {
 				if (j == 0 || j == checkersBoard.getNumOfColumns()) {
 					int rankNumber = checkersBoard.getNumOfRows() - i;
-					if (gameParameters.getGameMode() == GameMode.HUMAN_VS_AI
-							&& gameParameters.getHumanPlayerAllegiance() == Allegiance.BLACK) {
+					if (flipBoard) {
 						rankNumber = i + 1;
 					}
 					checkersPanel.add(new JLabel(String.valueOf(rankNumber), SwingConstants.CENTER));
@@ -153,8 +151,7 @@ public class ButtonsFrame extends CheckersFrame {
 
 		// fill the bottom row
 		checkersPanel.add(new JLabel(""));
-		if (gameParameters.getGameMode() == GameMode.HUMAN_VS_AI
-				&& gameParameters.getHumanPlayerAllegiance() == Allegiance.BLACK) {
+		if (flipBoard) {
 			for (int j = checkersBoard.getNumOfColumns() - 1; j >= 0; j--) {
 				checkersPanel.add(new JLabel(String.valueOf((char) ((int) 'A' + j)), SwingConstants.CENTER));
 			}
@@ -291,8 +288,7 @@ public class ButtonsFrame extends CheckersFrame {
 
 				int row;
 				int column;
-				if (gameParameters.getGameMode() == GameMode.HUMAN_VS_AI
-						&& gameParameters.getHumanPlayerAllegiance() == Allegiance.BLACK) {
+				if (flipBoard) {
 					row = checkersBoard.getNumOfRows() - 1 - i;
 					column = checkersBoard.getNumOfColumns() - 1 - j;
 				} else {
@@ -325,6 +321,9 @@ public class ButtonsFrame extends CheckersFrame {
 
 		gameParameters = new GameParameters(newGameParameters);
 
+		flipBoard = gameParameters.getGameMode() == GameMode.HUMAN_VS_AI
+				&& gameParameters.getHumanPlayerAllegiance() == Allegiance.BLACK;
+
 		if (undoItem != null) {
 			undoItem.setEnabled(false);
 		}
@@ -333,13 +332,13 @@ public class ButtonsFrame extends CheckersFrame {
 		}
 
 		/* If running "CheckersGUI.java", you must use this! */
-		checkersPanel.removeAll();
+		guiPanel.removeAll();
 
 		restoreDefaultValues(fenPosition);
 
 		initializeGUI();
 
-		redrawCheckersButtons();
+		redrawCheckersBoard();
 
 		initializeAI();
 
@@ -583,8 +582,7 @@ public class ButtonsFrame extends CheckersFrame {
 
 			int hintPositionButtonRow = hintPositionRow;
 			int hintPositionButtonColumn = hintPositionColumn;
-			if (gameParameters.getGameMode() == GameMode.HUMAN_VS_AI
-					&& gameParameters.getHumanPlayerAllegiance() == Allegiance.BLACK) {
+			if (flipBoard) {
 				hintPositionButtonRow = checkersBoard.getNumOfRows() - 1 - hintPositionRow;
 				hintPositionButtonColumn = checkersBoard.getNumOfColumns() - 1 - hintPositionColumn;
 			}
@@ -599,12 +597,10 @@ public class ButtonsFrame extends CheckersFrame {
 			}
 
 			if (checker instanceof Piece &&
-					(gameParameters.getGameMode() == GameMode.HUMAN_VS_AI && hintPositionRow == 0
-							||
-							gameParameters.getGameMode() != GameMode.HUMAN_VS_AI
-									&& (checker.getAllegiance() == Allegiance.WHITE && hintPositionRow == 0
-									|| checker.getAllegiance() == Allegiance.BLACK
-									&& hintPositionRow == checkersBoard.getNumOfRows() - 1))) {
+					(checker.getAllegiance() == Allegiance.WHITE
+							&& hintPositionRow == 0
+							|| checker.getAllegiance() == Allegiance.BLACK
+							&& hintPositionRow == checkersBoard.getNumOfRows() - 1)) {
 				hintPositionButton.setBackground(Color.GREEN);
 			}
 		}
@@ -616,8 +612,7 @@ public class ButtonsFrame extends CheckersFrame {
 			int startingPositionRow = checkersBoard.getRowFromPosition(startingPosition);
 			int startingPositionColumn = checkersBoard.getColumnFromPosition(startingPosition);
 
-			if (gameParameters.getGameMode() == GameMode.HUMAN_VS_AI
-					&& gameParameters.getHumanPlayerAllegiance() == Allegiance.BLACK) {
+			if (flipBoard) {
 				startingPositionRow = checkersBoard.getNumOfRows() - 1 - startingPositionRow;
 				startingPositionColumn = checkersBoard.getNumOfColumns() - 1 - startingPositionColumn;
 			}
@@ -630,8 +625,7 @@ public class ButtonsFrame extends CheckersFrame {
 				int row = checkersBoard.getRowFromPosition(hintPosition);
 				int column = checkersBoard.getColumnFromPosition(hintPosition);
 
-				if (gameParameters.getGameMode() == GameMode.HUMAN_VS_AI
-						&& gameParameters.getHumanPlayerAllegiance() == Allegiance.BLACK) {
+				if (flipBoard) {
 					row = checkersBoard.getNumOfRows() - 1 - row;
 					column = checkersBoard.getNumOfColumns() - 1 - column;
 				}
@@ -653,8 +647,7 @@ public class ButtonsFrame extends CheckersFrame {
 		String imagePath = GuiUtils.getImagePath(checker);
 		ImageIcon checkerImage = GuiUtils.prepareCheckerIcon(imagePath, GuiConstants.CHECKER_SQUARE_PIXEL_SIZE);
 
-		if (gameParameters.getGameMode() == GameMode.HUMAN_VS_AI
-				&& gameParameters.getHumanPlayerAllegiance() == Allegiance.BLACK) {
+		if (flipBoard) {
 			row = checkersBoard.getNumOfRows() - 1 - row;
 			column = checkersBoard.getNumOfColumns() - 1 - column;
 		}
@@ -669,8 +662,7 @@ public class ButtonsFrame extends CheckersFrame {
 
 		checkersBoard.getGameBoard()[row][column] = new EmptySquare();
 
-		if (gameParameters.getGameMode() == GameMode.HUMAN_VS_AI
-				&& gameParameters.getHumanPlayerAllegiance() == Allegiance.BLACK) {
+		if (flipBoard) {
 			row = checkersBoard.getNumOfRows() - 1 - row;
 			column = checkersBoard.getNumOfColumns() - 1 - column;
 		}
@@ -685,7 +677,8 @@ public class ButtonsFrame extends CheckersFrame {
 		checkersButtons[row][column].setIcon(imageIcon);
 	}
 
-	private void redrawCheckersButtons() {
+	@Override
+	void redrawCheckersBoard() {
 		for (int i = 0; i < checkersBoard.getNumOfRows(); i++) {
 			for (int j = 0; j < checkersBoard.getNumOfColumns(); j++) {
 				Checker checker = checkersBoard.getGameBoard()[i][j];
@@ -729,8 +722,7 @@ public class ButtonsFrame extends CheckersFrame {
 
 				int row;
 				int column;
-				if (gameParameters.getGameMode() == GameMode.HUMAN_VS_AI
-						&& gameParameters.getHumanPlayerAllegiance() == Allegiance.BLACK) {
+				if (flipBoard) {
 					row = checkersBoard.getNumOfRows() - 1 - i;
 					column = checkersBoard.getNumOfColumns() - 1 - j;
 				} else {

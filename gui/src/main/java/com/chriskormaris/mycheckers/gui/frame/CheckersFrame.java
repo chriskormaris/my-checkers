@@ -93,6 +93,8 @@ public abstract class CheckersFrame extends JFrame {
     // This variable is used for the implementation of "AI vs AI".
     boolean isGameOver;
 
+    boolean flipBoard;
+
     Map<String, Set<String>> nextAndCapturePositions;
     Set<String> hintPositions;
 
@@ -124,6 +126,10 @@ public abstract class CheckersFrame extends JFrame {
         }
     };
 
+    public CheckersFrame() {
+        this(GuiConstants.TITLE);
+    }
+
     public CheckersFrame(String title) throws HeadlessException {
         super(title);
 
@@ -145,6 +151,10 @@ public abstract class CheckersFrame extends JFrame {
         startingPosition = "";
         endingPosition = "";
 
+        isGameOver = false;
+
+        flipBoard = false;
+
         hintPositions = new HashSet<>();
 
         JMenuBar menuBar = new JMenuBar();
@@ -158,6 +168,7 @@ public abstract class CheckersFrame extends JFrame {
         exportFenPositionItem = new JMenuItem("Export FEN position to file");
         saveCheckpointItem = new JMenuItem("Save checkpoint");
         loadCheckpointItem = new JMenuItem("Load checkpoint");
+        JMenuItem flipBoardItem = new JMenuItem("Flip board");
         JMenuItem exitItem = new JMenuItem("Exit");
 
         JMenu helpMenu = new JMenu("Help");
@@ -248,6 +259,21 @@ public abstract class CheckersFrame extends JFrame {
             }
         });
 
+        flipBoardItem.addActionListener(e -> {
+            flipBoard = !flipBoard;
+
+            guiPanel.removeAll();
+            initializeGUI();
+
+            guiPanel.revalidate();
+            guiPanel.repaint();
+            super.paint(getGraphics());
+            super.repaint();
+
+            redrawCheckersBoard();
+            super.revalidate();
+        });
+
         exitItem.addActionListener(e -> System.exit(0));
 
         howToPlayItem.addActionListener(e -> JOptionPane.showMessageDialog(
@@ -290,6 +316,7 @@ public abstract class CheckersFrame extends JFrame {
         fileMenu.add(exportFenPositionItem);
         fileMenu.add(saveCheckpointItem);
         fileMenu.add(loadCheckpointItem);
+        fileMenu.add(flipBoardItem);
         fileMenu.add(exitItem);
 
         helpMenu.add(howToPlayItem);
@@ -785,6 +812,8 @@ public abstract class CheckersFrame extends JFrame {
 
     abstract void initializeGUI();
 
+    abstract void redrawCheckersBoard();
+
     abstract void initializeCheckersPanel();
 
     abstract void undo();
@@ -794,6 +823,10 @@ public abstract class CheckersFrame extends JFrame {
     abstract void startNewGame();
 
     abstract void startNewGame(String fenPosition);
+
+    void restoreDefaultValues() {
+        restoreDefaultValues(Constants.DEFAULT_STARTING_FEN_POSITION);
+    }
 
     abstract void restoreDefaultValues(String fenPosition);
 

@@ -157,7 +157,15 @@ public abstract class CheckersFrame extends JFrame {
 
         hintPositions = new HashSet<>();
 
+        addMenus();
+
+        super.setVisible(true);
+        super.addKeyListener(undoRedoKeyListener);
+    }
+
+    private void addMenus() {
         JMenuBar menuBar = new JMenuBar();
+
         JMenu fileMenu = new JMenu("File");
         JMenuItem newGameItem = new JMenuItem("New Game");
         undoItem = new JMenuItem("Undo    Ctrl+Z");
@@ -214,7 +222,7 @@ public abstract class CheckersFrame extends JFrame {
         });
 
         exportFenPositionItem.addActionListener(e -> {
-            String exportedFenPositionsFilename = (String) JOptionPane.showInputDialog(
+            String exportedFenPositionFilename = (String) JOptionPane.showInputDialog(
                     this,
                     "Please type the name of the export file:",
                     "Export FEN Position",
@@ -224,24 +232,13 @@ public abstract class CheckersFrame extends JFrame {
                     "exported_FEN_position.txt"
             );
 
-            if (exportedFenPositionsFilename != null) {
+            if (exportedFenPositionFilename != null) {
                 String currentPosition = FenUtils.getFenPositionFromCheckersBoard(checkersBoard);
 
-                BufferedWriter bw = null;
-                try {
-                    bw = new BufferedWriter(new FileWriter(exportedFenPositionsFilename));
+                try (BufferedWriter bw = new BufferedWriter(new FileWriter(exportedFenPositionFilename))) {
                     bw.write(currentPosition + "\n");
                 } catch (IOException ex) {
                     throw new RuntimeException(ex);
-                } finally {
-                    try {
-                        if (bw != null) {
-                            bw.flush();
-                            bw.close();
-                        }
-                    } catch (IOException ex) {
-                        throw new RuntimeException(ex);
-                    }
                 }
             }
         });
@@ -326,9 +323,6 @@ public abstract class CheckersFrame extends JFrame {
         menuBar.add(helpMenu);
 
         super.setJMenuBar(menuBar);
-
-        super.setVisible(true);
-        super.addKeyListener(undoRedoKeyListener);
     }
 
     void configureGuiStyle() {

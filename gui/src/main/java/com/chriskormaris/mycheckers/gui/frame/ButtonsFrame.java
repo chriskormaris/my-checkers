@@ -263,16 +263,7 @@ public class ButtonsFrame extends CheckersFrame {
 				JButton button = new JButton();
 				button.setMargin(buttonMargin);
 
-				// Our checkers are 64x64 px in size, so we'll
-				// "fill this in" using a transparent icon...
-				ImageIcon imageIcon = new ImageIcon(
-						new BufferedImage(
-								GuiConstants.CHECKER_SQUARE_PIXEL_SIZE,
-								GuiConstants.CHECKER_SQUARE_PIXEL_SIZE,
-								BufferedImage.TYPE_INT_ARGB
-						)
-				);
-				button.setIcon(imageIcon);
+				button.setIcon(null);
 
 				button.setBackground(getColorByRowCol(i, j));
 
@@ -667,14 +658,7 @@ public class ButtonsFrame extends CheckersFrame {
 			column = checkersBoard.getNumOfColumns() - 1 - column;
 		}
 
-		// Our checkers are 64x64 px in size, so we'll
-		// 'fill this in' using a transparent icon.
-		ImageIcon imageIcon = new ImageIcon(new BufferedImage(
-				GuiConstants.CHECKER_SQUARE_PIXEL_SIZE,
-				GuiConstants.CHECKER_SQUARE_PIXEL_SIZE,
-				BufferedImage.TYPE_INT_ARGB
-		));
-		checkersButtons[row][column].setIcon(imageIcon);
+		checkersButtons[row][column].setIcon(null);
 	}
 
 	@Override

@@ -449,15 +449,7 @@ public abstract class CheckersFrame extends JFrame {
             if (i == checkersBoard.getNumOfCheckers()) {
                 capturedCheckersImages[i].setText(GuiConstants.ZERO_SCORE_TEXT);
             } else {
-                // We'll "fill this in" using a transparent icon...
-                ImageIcon imageIcon = new ImageIcon(
-                        new BufferedImage(
-                                GuiConstants.CAPTURED_CHECKER_PIXEL_SIZE,
-                                GuiConstants.CAPTURED_CHECKER_PIXEL_SIZE,
-                                BufferedImage.TYPE_INT_ARGB
-                        )
-                );
-                capturedCheckersImages[i].setIcon(imageIcon);
+                capturedCheckersImages[i].setIcon(null);
             }
 
             capturedCheckersPanel.add(capturedCheckersImages[i]);

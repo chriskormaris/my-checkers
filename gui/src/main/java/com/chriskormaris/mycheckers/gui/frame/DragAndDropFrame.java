@@ -554,7 +554,7 @@ public class DragAndDropFrame extends CheckersFrame implements MouseListener, Mo
 			Component startingComponent = checkersPanel.getComponent(startingIndex);
 			startingComponent.setBackground(getColorByRowCol(startingPositionRow, startingPositionColumn));
 		}
-		if (gameParameters.isShowHints()) {
+		if (gameParameters.isShowNextMoves()) {
 			for (String hintPosition : hintPositions) {
 				int hintPositionRow = checkersBoard.getRowFromPosition(hintPosition);
 				int hintPositionColumn = checkersBoard.getColumnFromPosition(hintPosition);
@@ -742,7 +742,7 @@ public class DragAndDropFrame extends CheckersFrame implements MouseListener, Mo
 			startingComponent.setBackground(Color.CYAN);
 
 			// Display the hint positions.
-			if (gameParameters.isShowHints()) {
+			if (gameParameters.isShowNextMoves()) {
 				showHintPositions(checker);
 			}
 		}

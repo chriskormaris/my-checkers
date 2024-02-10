@@ -431,7 +431,7 @@ public class ButtonsFrame extends CheckersFrame {
 				button.setBackground(Color.CYAN);
 
 				// Display the hint positions.
-				if (gameParameters.isShowHints()) {
+				if (gameParameters.isShowNextMoves()) {
 					showHintPositions(checker);
 				}
 
@@ -611,7 +611,7 @@ public class ButtonsFrame extends CheckersFrame {
 
 			startingButton.setBackground(getColorByRowCol(startingPositionRow, startingPositionColumn));
 		}
-		if (gameParameters.isShowHints()) {
+		if (gameParameters.isShowNextMoves()) {
 			for (String hintPosition : hintPositions) {
 				int row = checkersBoard.getRowFromPosition(hintPosition);
 				int column = checkersBoard.getColumnFromPosition(hintPosition);

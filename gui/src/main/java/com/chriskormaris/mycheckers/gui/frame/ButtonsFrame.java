@@ -172,7 +172,7 @@ public class ButtonsFrame extends CheckersFrame {
 					enableCheckersButtons();
 				}
 				startingButtonIsClicked = false;
-				hideHintPositions();
+				hideNextPositions();
 			}
 
 			redoCheckersBoards.push(new CheckersBoard(checkersBoard));
@@ -219,7 +219,7 @@ public class ButtonsFrame extends CheckersFrame {
 
 			if (gameParameters.getGameMode() != GameMode.AI_VS_AI) {
 				startingButtonIsClicked = false;
-				hideHintPositions();
+				hideNextPositions();
 			}
 
 			undoCheckersBoards.push(new CheckersBoard(checkersBoard));
@@ -381,7 +381,7 @@ public class ButtonsFrame extends CheckersFrame {
 
 		startingButtonIsClicked = false;
 
-		hintPositions = new HashSet<>();
+		nextPositions = new HashSet<>();
 
 		buttonsEnabled = true;
 
@@ -399,7 +399,7 @@ public class ButtonsFrame extends CheckersFrame {
 
 	// This method is only called from inside a checkers button listener.
 	private void checkersButtonClick(int row, int column, JButton button) {
-		hideHintPositions();
+		hideNextPositions();
 
 		String position = checkersBoard.getPositionByRowCol(row, column);
 		Checker checker = checkersBoard.getGameBoard()[row][column];
@@ -427,12 +427,12 @@ public class ButtonsFrame extends CheckersFrame {
 					checkersBoard.removeNoCapturePositions(nextAndCapturePositions);
 				}
 
-				hintPositions = nextAndCapturePositions.keySet();
+				nextPositions = nextAndCapturePositions.keySet();
 				button.setBackground(Color.CYAN);
 
-				// Display the hint positions.
+				// Display the next positions.
 				if (gameParameters.isShowNextMoves()) {
-					showHintPositions(checker);
+					showNextPositions(checker);
 				}
 
 				startingButtonIsClicked = true;
@@ -445,7 +445,7 @@ public class ButtonsFrame extends CheckersFrame {
 			startingButtonIsClicked = false;
 			endingPosition = position;
 
-			if (hintPositions.contains(endingPosition)) {
+			if (nextPositions.contains(endingPosition)) {
 				Set<String> capturePositions = nextAndCapturePositions.get(endingPosition);
 
 				Move move = new Move(startingPosition, endingPosition, capturePositions);
@@ -566,39 +566,39 @@ public class ButtonsFrame extends CheckersFrame {
 	}
 
 	@Override
-	void showHintPositions(Checker checker) {
-		for (String hintPosition : hintPositions) {
-			int hintPositionRow = checkersBoard.getRowFromPosition(hintPosition);
-			int hintPositionColumn = checkersBoard.getColumnFromPosition(hintPosition);
+	void showNextPositions(Checker checker) {
+		for (String nextPosition : nextPositions) {
+			int nextPositionRow = checkersBoard.getRowFromPosition(nextPosition);
+			int nextPositionColumn = checkersBoard.getColumnFromPosition(nextPosition);
 
-			int hintPositionButtonRow = hintPositionRow;
-			int hintPositionButtonColumn = hintPositionColumn;
+			int nextPositionButtonRow = nextPositionRow;
+			int nextPositionButtonColumn = nextPositionColumn;
 			if (flipBoard) {
-				hintPositionButtonRow = checkersBoard.getNumOfRows() - 1 - hintPositionRow;
-				hintPositionButtonColumn = checkersBoard.getNumOfColumns() - 1 - hintPositionColumn;
+				nextPositionButtonRow = checkersBoard.getNumOfRows() - 1 - nextPositionRow;
+				nextPositionButtonColumn = checkersBoard.getNumOfColumns() - 1 - nextPositionColumn;
 			}
-			JButton hintPositionButton = checkersButtons[hintPositionButtonRow][hintPositionButtonColumn];
-			Checker hintPositionChecker = checkersBoard.getGameBoard()[hintPositionRow][hintPositionColumn];
+			JButton nextPositionButton = checkersButtons[nextPositionButtonRow][nextPositionButtonColumn];
+			Checker nextPositionChecker = checkersBoard.getGameBoard()[nextPositionRow][nextPositionColumn];
 
-			Set<String> capturePositions = nextAndCapturePositions.get(hintPosition);
+			Set<String> capturePositions = nextAndCapturePositions.get(nextPosition);
 			if (!capturePositions.isEmpty()) {
-				hintPositionButton.setBackground(Color.RED);
-			} else if (hintPositionChecker instanceof EmptySquare) {
-				hintPositionButton.setBackground(Color.BLUE);
+				nextPositionButton.setBackground(Color.RED);
+			} else if (nextPositionChecker instanceof EmptySquare) {
+				nextPositionButton.setBackground(Color.BLUE);
 			}
 
 			if (checker instanceof Piece &&
 					(checker.getAllegiance() == Allegiance.WHITE
-							&& hintPositionRow == 0
+							&& nextPositionRow == 0
 							|| checker.getAllegiance() == Allegiance.BLACK
-							&& hintPositionRow == checkersBoard.getNumOfRows() - 1)) {
-				hintPositionButton.setBackground(Color.GREEN);
+							&& nextPositionRow == checkersBoard.getNumOfRows() - 1)) {
+				nextPositionButton.setBackground(Color.GREEN);
 			}
 		}
 	}
 
 	@Override
-	void hideHintPositions() {
+	void hideNextPositions() {
 		if (startingPosition != null && !startingPosition.isEmpty()) {
 			int startingPositionRow = checkersBoard.getRowFromPosition(startingPosition);
 			int startingPositionColumn = checkersBoard.getColumnFromPosition(startingPosition);
@@ -612,9 +612,9 @@ public class ButtonsFrame extends CheckersFrame {
 			startingButton.setBackground(getColorByRowCol(startingPositionRow, startingPositionColumn));
 		}
 		if (gameParameters.isShowNextMoves()) {
-			for (String hintPosition : hintPositions) {
-				int row = checkersBoard.getRowFromPosition(hintPosition);
-				int column = checkersBoard.getColumnFromPosition(hintPosition);
+			for (String nextPosition : nextPositions) {
+				int row = checkersBoard.getRowFromPosition(nextPosition);
+				int column = checkersBoard.getColumnFromPosition(nextPosition);
 
 				if (flipBoard) {
 					row = checkersBoard.getNumOfRows() - 1 - row;

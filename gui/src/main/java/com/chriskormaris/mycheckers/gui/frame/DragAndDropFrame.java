@@ -375,7 +375,7 @@ public class DragAndDropFrame extends CheckersFrame implements MouseListener, Mo
 
 		mouseIsPressed = false;
 
-		hintPositions = new HashSet<>();
+		nextPositions = new HashSet<>();
 
 		if (undoItem != null) {
 			undoItem.setEnabled(false);
@@ -498,46 +498,46 @@ public class DragAndDropFrame extends CheckersFrame implements MouseListener, Mo
 	}
 
 	@Override
-	void showHintPositions(Checker checker) {
-		for (String hintPosition : hintPositions) {
-			int hintPositionRow = checkersBoard.getRowFromPosition(hintPosition);
-			int hintPositionColumn = checkersBoard.getColumnFromPosition(hintPosition);
+	void showNextPositions(Checker checker) {
+		for (String nextPosition : nextPositions) {
+			int nextPositionRow = checkersBoard.getRowFromPosition(nextPosition);
+			int nextPositionColumn = checkersBoard.getColumnFromPosition(nextPosition);
 
 			if (flipBoard) {
-				hintPositionRow = checkersBoard.getNumOfRows() - 1 - hintPositionRow;
-				hintPositionColumn = checkersBoard.getNumOfColumns() - 1 - hintPositionColumn;
+				nextPositionRow = checkersBoard.getNumOfRows() - 1 - nextPositionRow;
+				nextPositionColumn = checkersBoard.getNumOfColumns() - 1 - nextPositionColumn;
 			}
 
-			int hintPositionIndex = getSquareIndex(hintPositionRow + 1, hintPositionColumn + 1);
-			Component hintPositionComponent = checkersPanel.getComponent(hintPositionIndex);
-			Checker hintPositionChecker = checkersBoard.getCheckerFromPosition(hintPosition);
+			int nextPositionIndex = getSquareIndex(nextPositionRow + 1, nextPositionColumn + 1);
+			Component nextPositionComponent = checkersPanel.getComponent(nextPositionIndex);
+			Checker nextPositionChecker = checkersBoard.getCheckerFromPosition(nextPosition);
 
-			Set<String> capturePositions = nextAndCapturePositions.get(hintPosition);
+			Set<String> capturePositions = nextAndCapturePositions.get(nextPosition);
 			if (!capturePositions.isEmpty()) {
-				hintPositionComponent.setBackground(Color.RED);
-			} else if (hintPositionChecker instanceof EmptySquare) {
-				hintPositionComponent.setBackground(Color.BLUE);
+				nextPositionComponent.setBackground(Color.RED);
+			} else if (nextPositionChecker instanceof EmptySquare) {
+				nextPositionComponent.setBackground(Color.BLUE);
 			}
 
 			if (checker instanceof Piece &&
 					(!flipBoard
 							&& (checker.getAllegiance() == Allegiance.WHITE
-							&& hintPositionRow == 0
+							&& nextPositionRow == 0
 							|| checker.getAllegiance() == Allegiance.BLACK
-							&& hintPositionRow == checkersBoard.getNumOfRows() - 1)
+							&& nextPositionRow == checkersBoard.getNumOfRows() - 1)
 							|| flipBoard
 							&& (checker.getAllegiance() == Allegiance.WHITE
-							&& hintPositionRow == checkersBoard.getNumOfRows() - 1
+							&& nextPositionRow == checkersBoard.getNumOfRows() - 1
 							|| checker.getAllegiance() == Allegiance.BLACK
-							&& hintPositionRow == 0))
+							&& nextPositionRow == 0))
 			) {
-				hintPositionComponent.setBackground(Color.GREEN);
+				nextPositionComponent.setBackground(Color.GREEN);
 			}
 		}
 	}
 
 	@Override
-	void hideHintPositions() {
+	void hideNextPositions() {
 		if (startingPosition != null && !startingPosition.isEmpty()) {
 			int startingPositionRow = checkersBoard.getRowFromPosition(startingPosition);
 			int startingPositionColumn = checkersBoard.getColumnFromPosition(startingPosition);
@@ -555,18 +555,18 @@ public class DragAndDropFrame extends CheckersFrame implements MouseListener, Mo
 			startingComponent.setBackground(getColorByRowCol(startingPositionRow, startingPositionColumn));
 		}
 		if (gameParameters.isShowNextMoves()) {
-			for (String hintPosition : hintPositions) {
-				int hintPositionRow = checkersBoard.getRowFromPosition(hintPosition);
-				int hintPositionColumn = checkersBoard.getColumnFromPosition(hintPosition);
+			for (String nextPosition : nextPositions) {
+				int nextPositionRow = checkersBoard.getRowFromPosition(nextPosition);
+				int nextPositionColumn = checkersBoard.getColumnFromPosition(nextPosition);
 
 				if (flipBoard) {
-					hintPositionRow = checkersBoard.getNumOfRows() - 1 - hintPositionRow;
-					hintPositionColumn = checkersBoard.getNumOfColumns() - 1 - hintPositionColumn;
+					nextPositionRow = checkersBoard.getNumOfRows() - 1 - nextPositionRow;
+					nextPositionColumn = checkersBoard.getNumOfColumns() - 1 - nextPositionColumn;
 				}
 
-				int hintPositionIndex = getSquareIndex(hintPositionRow + 1, hintPositionColumn + 1);
-				Component hintPositionComponent = checkersPanel.getComponent(hintPositionIndex);
-				hintPositionComponent.setBackground(getColorByRowCol(hintPositionRow, hintPositionColumn));
+				int nextPositionIndex = getSquareIndex(nextPositionRow + 1, nextPositionColumn + 1);
+				Component nextPositionComponent = checkersPanel.getComponent(nextPositionIndex);
+				nextPositionComponent.setBackground(getColorByRowCol(nextPositionRow, nextPositionColumn));
 			}
 		}
 	}
@@ -728,7 +728,7 @@ public class DragAndDropFrame extends CheckersFrame implements MouseListener, Mo
 			checkersBoard.removeNoCapturePositions(nextAndCapturePositions);
 		}
 
-		hintPositions = nextAndCapturePositions.keySet();
+		nextPositions = nextAndCapturePositions.keySet();
 
 		if (checker.getAllegiance() == Allegiance.WHITE && checkersBoard.whitePlays()
 				&& (gameParameters.getHumanPlayerAllegiance() == Allegiance.WHITE
@@ -741,9 +741,9 @@ public class DragAndDropFrame extends CheckersFrame implements MouseListener, Mo
 			Component startingComponent = checkersPanel.getComponent(startingIndex);
 			startingComponent.setBackground(Color.CYAN);
 
-			// Display the hint positions.
+			// Display the next positions.
 			if (gameParameters.isShowNextMoves()) {
-				showHintPositions(checker);
+				showNextPositions(checker);
 			}
 		}
 
@@ -823,7 +823,7 @@ public class DragAndDropFrame extends CheckersFrame implements MouseListener, Mo
 		int columnStart = checkersBoard.getColumnFromPosition(startingPosition);
 		Checker startingChecker = checkersBoard.getGameBoard()[rowStart][columnStart];
 
-		hideHintPositions();
+		hideNextPositions();
 
 		if ((startingChecker.getAllegiance() == Allegiance.WHITE && checkersBoard.whitePlays()
 				&& (gameParameters.getHumanPlayerAllegiance() == Allegiance.WHITE
@@ -831,7 +831,7 @@ public class DragAndDropFrame extends CheckersFrame implements MouseListener, Mo
 				|| startingChecker.getAllegiance() == Allegiance.BLACK && checkersBoard.blackPlays()
 				&& (gameParameters.getHumanPlayerAllegiance() == Allegiance.BLACK
 				|| gameParameters.getGameMode() == GameMode.HUMAN_VS_HUMAN))
-				&& hintPositions.contains(endingPosition)) {
+				&& nextPositions.contains(endingPosition)) {
 			Component component = checkersPanel.findComponentAt(x, y);
 			Container parent;
 			if (component instanceof JLabel) {
@@ -852,7 +852,7 @@ public class DragAndDropFrame extends CheckersFrame implements MouseListener, Mo
 				SoundUtils.playMoveSound();
 			}
 
-			hintPositions.clear();
+			nextPositions.clear();
 
 			parent.validate();
 

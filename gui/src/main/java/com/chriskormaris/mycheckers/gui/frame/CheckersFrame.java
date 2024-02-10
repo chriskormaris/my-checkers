@@ -96,7 +96,7 @@ public abstract class CheckersFrame extends JFrame {
     boolean flipBoard;
 
     Map<String, Set<String>> nextAndCapturePositions;
-    Set<String> hintPositions;
+    Set<String> nextPositions;
 
     JMenuItem undoItem;
     JMenuItem redoItem;
@@ -155,7 +155,7 @@ public abstract class CheckersFrame extends JFrame {
 
         flipBoard = false;
 
-        hintPositions = new HashSet<>();
+        nextPositions = new HashSet<>();
 
         addMenus();
 
@@ -818,9 +818,9 @@ public abstract class CheckersFrame extends JFrame {
 
     abstract void makeDisplayMove(Move move);
 
-    abstract void showHintPositions(Checker checker);
+    abstract void showNextPositions(Checker checker);
 
-    abstract void hideHintPositions();
+    abstract void hideNextPositions();
 
     abstract void placeCheckerToPosition(String position, Checker checker);
 

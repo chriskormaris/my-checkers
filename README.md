@@ -12,6 +12,11 @@ Download `.jar` executable:
 
 A traditional Checkers game implementation using Minimax AI.
 
+### Minimax Checkers on Google Play
+
+I am using the `api` module for the implementation of the following Android game, which I've also created:
+- https://play.google.com/store/apps/details?id=com.chriskormaris.mycheckers
+
 
 ### Screenshots
 

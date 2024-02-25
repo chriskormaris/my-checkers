@@ -107,6 +107,12 @@ public abstract class CheckersFrame extends JFrame {
     // This variable is used for the implementation of "Human vs AI" game mode.
     AI ai;
 
+    Timer whitePlayerTimer;
+    Timer blackPlayerTimer;
+    int whitePlayerElapsedSeconds;
+    int blackPlayerElapsedSeconds;
+    boolean timeUp;
+
     KeyListener undoRedoKeyListener = new KeyListener() {
         @Override
         public void keyTyped(KeyEvent e) {
@@ -362,13 +368,25 @@ public abstract class CheckersFrame extends JFrame {
         }
     }
 
-    void setScoreMessage() {
+    void setScoreAndTimeMessage() {
+        String message;
         if (score > 0) {
-            capturedCheckersImages[checkersBoard.getNumOfCheckers()].setText("White: +" + score);
+            message = "White: +" + score;
+            capturedCheckersImages[checkersBoard.getNumOfCheckers()].setText(message);
         } else if (score < 0) {
-            capturedCheckersImages[checkersBoard.getNumOfCheckers()].setText("Black: +" + (-score));
+            message = "Black: +" + (-score);
+            capturedCheckersImages[checkersBoard.getNumOfCheckers()].setText(message);
         } else {
-            capturedCheckersImages[checkersBoard.getNumOfCheckers()].setText(GuiConstants.ZERO_SCORE_TEXT);
+            message = GuiConstants.ZERO_SCORE_TEXT;
+            capturedCheckersImages[checkersBoard.getNumOfCheckers()].setText(message);
+        }
+
+        if (gameParameters.getGameMode() == GameMode.HUMAN_VS_HUMAN && gameParameters.isEnableTimeLimit()) {
+            int whiteRemainingSeconds = gameParameters.getTimeLimitSeconds() - whitePlayerElapsedSeconds;
+            message += ", White time: " + whiteRemainingSeconds + "''";
+            int blackRemainingSeconds = gameParameters.getTimeLimitSeconds() - blackPlayerElapsedSeconds;
+            message += ", Black time: " + blackRemainingSeconds + "''";
+            capturedCheckersImages[checkersBoard.getNumOfCheckers()].setText(message);
         }
     }
 
@@ -501,7 +519,7 @@ public abstract class CheckersFrame extends JFrame {
 
         incrementCapturedCheckersCounter(allegiance);
 
-        setScoreMessage();
+        setScoreAndTimeMessage();
     }
 
     void incrementCapturedCheckersCounter(Allegiance allegiance) {
@@ -779,7 +797,7 @@ public abstract class CheckersFrame extends JFrame {
         if (dialogResult == JOptionPane.YES_OPTION) {
             startNewGame();
         } else {
-            if (undoItem != null) {
+            if (!undoCheckersBoards.isEmpty() && undoItem != null) {
                 undoItem.setEnabled(true);
             }
             if (redoItem != null) {
@@ -794,6 +812,44 @@ public abstract class CheckersFrame extends JFrame {
 
             disableCheckersPanelClicks();
         }
+    }
+
+    void initializeTimers() {
+        whitePlayerTimer = new Timer(1000, e -> {
+            if (checkersBoard.whitePlays() && !checkersBoard.isTerminalState() && !timeUp) {
+                if (gameParameters.getTimeLimitSeconds() - whitePlayerElapsedSeconds == 0) {
+                    timeUp = true;
+                    int dialogResult = JOptionPane.showConfirmDialog(
+                            this,
+                            "Time is up! Black wins! Start a new game?",
+                            "Out of Time",
+                            JOptionPane.YES_NO_OPTION
+                    );
+                    startNewGameOrNot(dialogResult);
+                }
+                whitePlayerElapsedSeconds++;
+                setScoreAndTimeMessage();
+            }
+        });
+        whitePlayerTimer.start();
+
+        blackPlayerTimer = new Timer(1000, e -> {
+            if (checkersBoard.blackPlays() && !checkersBoard.isTerminalState() && !timeUp) {
+                if (gameParameters.getTimeLimitSeconds() - blackPlayerElapsedSeconds == 0) {
+                    timeUp = true;
+                    int dialogResult = JOptionPane.showConfirmDialog(
+                            this,
+                            "Time is up! White wins! Start a new game?",
+                            "Out of Time",
+                            JOptionPane.YES_NO_OPTION
+                    );
+                    startNewGameOrNot(dialogResult);
+                }
+                blackPlayerElapsedSeconds++;
+                setScoreAndTimeMessage();
+            }
+        });
+        blackPlayerTimer.start();
     }
 
     abstract void initializeGUI();

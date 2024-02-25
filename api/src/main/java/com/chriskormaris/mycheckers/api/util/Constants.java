@@ -22,6 +22,8 @@ public class Constants {
 
 	public static final long AI_MOVE_MILLISECONDS = 250;
 
+	public static final int DEFAULT_TIME_LIMIT_SECONDS = 300;
+
 	// public static final int MIDDLE_GAME_MOVES_THRESHOLD = 12;
 
 	public static final boolean WHITE = true;

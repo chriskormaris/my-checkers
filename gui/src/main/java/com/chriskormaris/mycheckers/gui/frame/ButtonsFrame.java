@@ -101,7 +101,7 @@ public class ButtonsFrame extends CheckersFrame {
 		initializeCapturedCheckersPanel();
 		initializeCapturedCheckersImages();
 
-		setScoreMessage();
+		setScoreAndTimeMessage();
 	}
 
 	@Override
@@ -183,7 +183,7 @@ public class ButtonsFrame extends CheckersFrame {
 			resetCapturedCheckersPanel();
 
 			resetScore();
-			setScoreMessage();
+			setScoreAndTimeMessage();
 
 			setTurnMessage();
 
@@ -231,7 +231,7 @@ public class ButtonsFrame extends CheckersFrame {
 			resetCapturedCheckersPanel();
 
 			resetScore();
-			setScoreMessage();
+			setScoreAndTimeMessage();
 
 			setTurnMessage();
 
@@ -243,7 +243,7 @@ public class ButtonsFrame extends CheckersFrame {
 			System.out.println(checkersBoard);
 
 			setTurnMessage();
-			setScoreMessage();
+			setScoreAndTimeMessage();
 
 			if (undoItem != null) {
 				undoItem.setEnabled(true);
@@ -333,6 +333,8 @@ public class ButtonsFrame extends CheckersFrame {
 
 		initializeAI();
 
+		setTurnMessage();
+
 		System.out.println();
 		System.out.println(checkersBoard);
 
@@ -394,7 +396,25 @@ public class ButtonsFrame extends CheckersFrame {
 
 		isGameOver = false;
 
-		setTurnMessage();
+		whitePlayerElapsedSeconds = 0;
+		blackPlayerElapsedSeconds = 0;
+		if (gameParameters.getGameMode() == GameMode.HUMAN_VS_HUMAN && gameParameters.isEnableTimeLimit()) {
+			if (whitePlayerTimer == null || blackPlayerTimer == null) {
+				initializeTimers();
+			} else {
+				whitePlayerTimer.restart();
+				blackPlayerTimer.restart();
+			}
+		} else {
+			if (whitePlayerTimer != null) {
+				whitePlayerTimer.stop();
+			}
+			if (blackPlayerTimer != null) {
+				blackPlayerTimer.stop();
+			}
+		}
+
+		timeUp = false;
 	}
 
 	// This method is only called from inside a checkers button listener.
@@ -559,7 +579,7 @@ public class ButtonsFrame extends CheckersFrame {
 		setTurnMessage();
 
 		resetScore();
-		setScoreMessage();
+		setScoreAndTimeMessage();
 
 		System.out.println();
 		System.out.println(checkersBoard);

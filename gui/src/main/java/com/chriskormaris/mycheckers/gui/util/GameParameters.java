@@ -42,6 +42,9 @@ public class GameParameters {
 
 	private boolean showNextMoves;
 
+	private boolean enableTimeLimit;
+	private int timeLimitSeconds;
+
 	// Default constructor
 	public GameParameters() {
 		/* Default values */
@@ -81,6 +84,9 @@ public class GameParameters {
 		this.numOfRowsAndColumns = Constants.DEFAULT_NUM_OF_ROWS_AND_COLUMNS;
 
 		this.showNextMoves = true;
+
+		this.enableTimeLimit = true;
+		this.timeLimitSeconds = Constants.DEFAULT_TIME_LIMIT_SECONDS;
 	}
 
 	// Copy constructor
@@ -99,6 +105,8 @@ public class GameParameters {
 		this.numOfCheckers = otherGameParameters.getNumOfCheckers();
 		this.numOfRowsAndColumns = otherGameParameters.getNumOfRowsAndColumns();
 		this.showNextMoves = otherGameParameters.isShowNextMoves();
+		this.enableTimeLimit = otherGameParameters.isEnableTimeLimit();
+		this.timeLimitSeconds = otherGameParameters.getTimeLimitSeconds();
 	}
 
 }

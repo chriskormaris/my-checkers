@@ -113,7 +113,7 @@ public class DragAndDropFrame extends CheckersFrame implements MouseListener, Mo
 		initializeCapturedCheckersPanel();
 		initializeCapturedCheckersImages();
 
-		setScoreMessage();
+		setScoreAndTimeMessage();
 	}
 
 	@Override
@@ -214,7 +214,7 @@ public class DragAndDropFrame extends CheckersFrame implements MouseListener, Mo
 			resetCapturedCheckersPanel();
 
 			resetScore();
-			setScoreMessage();
+			setScoreAndTimeMessage();
 
 			setTurnMessage();
 
@@ -263,7 +263,7 @@ public class DragAndDropFrame extends CheckersFrame implements MouseListener, Mo
 			resetCapturedCheckersPanel();
 
 			resetScore();
-			setScoreMessage();
+			setScoreAndTimeMessage();
 
 			setTurnMessage();
 
@@ -391,9 +391,28 @@ public class DragAndDropFrame extends CheckersFrame implements MouseListener, Mo
 		}
 
 		checkersPanelEnabled = true;
+
 		isGameOver = false;
 
-		setTurnMessage();
+		whitePlayerElapsedSeconds = 0;
+		blackPlayerElapsedSeconds = 0;
+		if (gameParameters.getGameMode() == GameMode.HUMAN_VS_HUMAN && gameParameters.isEnableTimeLimit()) {
+			if (whitePlayerTimer == null || blackPlayerTimer == null) {
+				initializeTimers();
+			} else {
+				whitePlayerTimer.restart();
+				blackPlayerTimer.restart();
+			}
+		} else {
+			if (whitePlayerTimer != null) {
+				whitePlayerTimer.stop();
+			}
+			if (blackPlayerTimer != null) {
+				blackPlayerTimer.stop();
+			}
+		}
+
+		timeUp = false;
 	}
 
 	@Override
@@ -491,7 +510,7 @@ public class DragAndDropFrame extends CheckersFrame implements MouseListener, Mo
 		setTurnMessage();
 
 		resetScore();
-		setScoreMessage();
+		setScoreAndTimeMessage();
 
 		System.out.println();
 		System.out.println(checkersBoard);

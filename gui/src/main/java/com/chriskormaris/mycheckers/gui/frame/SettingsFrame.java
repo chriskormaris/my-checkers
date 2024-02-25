@@ -30,10 +30,13 @@ public class SettingsFrame extends JFrame {
 	private final JComboBox<Integer> ai2MaxDepthDropDown;
 	private final JComboBox<String> whiteSquareColorDropDown;
 	// private final JComboBox<Integer> numOfRowsAndColumnsDropDown;
-	private final JCheckBox showNextMovesCheckBox;
-
 	private final JComboBox<String> blackSquareColorDropDown;
 	private final JComboBox<Integer> numOfCheckersDropDown;
+	private final JCheckBox showNextMovesCheckBox;
+	private final JCheckBox enableTimeLimitCheckBox;
+
+	private final SpinnerModel timeLimitSecondsSpinnerModel = new SpinnerNumberModel(300, 1, 600, 1);
+	private final JSpinner timeLimitSecondsSpinner = new JSpinner(timeLimitSecondsSpinnerModel);
 
 	private final JButton apply;
 	private final JButton cancel;
@@ -48,7 +51,7 @@ public class SettingsFrame extends JFrame {
 		this.newGameParameters = newGameParameters;
 
 		int width = 525;
-		int height = 600;
+		int height = 650;
 
 		super.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
 		super.setLayout(null);
@@ -70,6 +73,8 @@ public class SettingsFrame extends JFrame {
 		int numOfCheckers = newGameParameters.getNumOfCheckers();
 		// int numOfRowsAndColumns = newGameParameters.getNumOfRowsAndColumns();
 		boolean showNextMoves = newGameParameters.isShowNextMoves();
+		boolean enableTimeLimit = newGameParameters.isEnableTimeLimit();
+		int timeLimitSeconds = newGameParameters.getTimeLimitSeconds();
 
 		List<JLabel> labels = new ArrayList<>();
 		List<JComponent> components = new ArrayList<>();
@@ -88,6 +93,8 @@ public class SettingsFrame extends JFrame {
 		JLabel numOfCheckersLabel = new JLabel("Number of checkers");
 		// JLabel numOfRowsAndColumnsLabel = new JLabel("Number of rows & columns");
 		JLabel showNextMovesLabel = new JLabel("Next moves");
+		JLabel enableTimeLimitLabel = new JLabel("Time limit (Human vs Human)");
+		JLabel timeLimitSecondsLabel = new JLabel("Time limit seconds");
 
 		labels.add(guiTypeLabel);
 		labels.add(guiStyleLabel);
@@ -105,6 +112,8 @@ public class SettingsFrame extends JFrame {
 		//     labels.add(numOfRowsAndColumnsLabel);
 		// }
 		labels.add(showNextMovesLabel);
+		labels.add(enableTimeLimitLabel);
+		labels.add(timeLimitSecondsLabel);
 
 		guiTypeDropDown = new JComboBox<>();
 		guiTypeDropDown.addItem("Drag and Drop");
@@ -261,6 +270,11 @@ public class SettingsFrame extends JFrame {
 		showNextMovesCheckBox = new JCheckBox();
 		showNextMovesCheckBox.setSelected(showNextMoves);
 
+		enableTimeLimitCheckBox = new JCheckBox();
+		enableTimeLimitCheckBox.setSelected(enableTimeLimit);
+
+		timeLimitSecondsSpinnerModel.setValue(timeLimitSeconds);
+
 		components.add(guiTypeDropDown);
 		components.add(guiStyleDropDown);
 		components.add(enableSoundsCheckBox);
@@ -277,6 +291,8 @@ public class SettingsFrame extends JFrame {
 		//     components.add(numOfRowsAndColumnsDropDown);
 		// }
 		components.add(showNextMovesCheckBox);
+		components.add(enableTimeLimitCheckBox);
+		components.add(timeLimitSecondsSpinner);
 
 		int x = 25;
 		int y = 25;
@@ -302,7 +318,7 @@ public class SettingsFrame extends JFrame {
 		cancel = new JButton("Cancel");
 
 		distance = 10;
-		y = 500;
+		y = 550;
 		w = 100;
 		h = 30;
 		EventHandler handler = new EventHandler();
@@ -345,6 +361,8 @@ public class SettingsFrame extends JFrame {
 					// int numOfRowsAndColumns = (int) numOfRowsAndColumnsDropDown.getValue();
 					// numOfRowsAndColumns = Math.max(numOfRowsAncColumns, 8);
 					boolean showNextMoves = showNextMovesCheckBox.isSelected();
+					boolean enableTimeLimit = enableTimeLimitCheckBox.isSelected();
+					int timeLimitSeconds = (int) timeLimitSecondsSpinner.getValue();
 
 					Color whiteSquareColor = null;
 					if (whiteSquareColorDropdownIndex == 0) {
@@ -380,6 +398,8 @@ public class SettingsFrame extends JFrame {
 					newGameParameters.setBlackSquareColor(blackSquareColor);
 					newGameParameters.setNumOfCheckers(numOfCheckers);
 					newGameParameters.setShowNextMoves(showNextMoves);
+					newGameParameters.setEnableTimeLimit(enableTimeLimit);
+					newGameParameters.setTimeLimitSeconds(timeLimitSeconds);
 
 					JOptionPane.showMessageDialog(
 							parentComponent,

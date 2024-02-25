@@ -10,7 +10,7 @@ public class GuiConstants {
 
 	public static final String TITLE = "My Checkers Game";
 
-	public static final String VERSION = "4.6.1";
+	public static final String VERSION = "4.7.0";
 
 	public static final String FIRST_TURN_TEXT = "Turn: 1. White plays first.";
 	public static final String ZERO_SCORE_TEXT = "Score: 0";
@@ -47,9 +47,10 @@ public class GuiConstants {
 			+ "     then the game automatically ends in a draw. This scenario is called fivefold repetition.\n"
 			+ "\nThe Checkers can move on the Checkers board as follows:\n"
 			+ "  1) The \"Piece\" can move one square forward left or right diagonally if not capturing opponent's Checkers.\n"
-			+ "     It can move backward only if it makes a capture move.\n"
+			+ "     It can jump over opponent's Checkers to capture one or more, if possible.\n"
 			+ "     If a \"Piece\" reaches the final row of the opponent's side of the Checkers board, the player can promote it to a \"King\".\n"
-			+ "  2) The \"King\" can move diagonally any number of squares. It is the strongest Checker in the game.\n"
+			+ "  2) The \"King\" can move diagonally any number of squares, forwards or backwards, either to simply move or to make a capture.\n"
+			+ "     It is the strongest Checker in the game.\n"
 			+ "\nIf a player has at least one capture move to make, he must make it and he can't make a no capture move that turn.\n"
 			+ "If there are two Checkers next to each other in the same diagonal, another Checker can't jump over them and thus, it can't make a capture move.";
 

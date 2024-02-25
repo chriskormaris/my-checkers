@@ -174,41 +174,45 @@ public abstract class Checker {
 			String currentPosition,
 			CheckersBoard checkersBoard
 	) {
-		// Two steps diagonally forward left.
-		getDiagonalCapturePositionsGivenDirection(
-				nextAndCapturePositions,
-				currentPosition,
-				checkersBoard,
-				Constants.FORWARD,
-				Constants.LEFT
-		);
+		if (this.getAllegiance() == Allegiance.WHITE || this instanceof King) {
+			// Two steps diagonally forward left.
+			getDiagonalCapturePositionsGivenDirection(
+					nextAndCapturePositions,
+					currentPosition,
+					checkersBoard,
+					Constants.FORWARD,
+					Constants.LEFT
+			);
 
-		// Two steps diagonally forward right.
-		getDiagonalCapturePositionsGivenDirection(
-				nextAndCapturePositions,
-				currentPosition,
-				checkersBoard,
-				Constants.FORWARD,
-				Constants.RIGHT
-		);
+			// Two steps diagonally forward right.
+			getDiagonalCapturePositionsGivenDirection(
+					nextAndCapturePositions,
+					currentPosition,
+					checkersBoard,
+					Constants.FORWARD,
+					Constants.RIGHT
+			);
+		}
 
-		// Two steps diagonally backward right.
-		getDiagonalCapturePositionsGivenDirection(
-				nextAndCapturePositions,
-				currentPosition,
-				checkersBoard,
-				Constants.BACKWARD,
-				Constants.RIGHT
-		);
+		if (this.getAllegiance() == Allegiance.BLACK || this instanceof King) {
+			// Two steps diagonally backward right.
+			getDiagonalCapturePositionsGivenDirection(
+					nextAndCapturePositions,
+					currentPosition,
+					checkersBoard,
+					Constants.BACKWARD,
+					Constants.RIGHT
+			);
 
-		// Two steps diagonally backward left.
-		getDiagonalCapturePositionsGivenDirection(
-				nextAndCapturePositions,
-				currentPosition,
-				checkersBoard,
-				Constants.BACKWARD,
-				Constants.LEFT
-		);
+			// Two steps diagonally backward left.
+			getDiagonalCapturePositionsGivenDirection(
+					nextAndCapturePositions,
+					currentPosition,
+					checkersBoard,
+					Constants.BACKWARD,
+					Constants.LEFT
+			);
+		}
 	}
 
 	void getDiagonalCapturePositionsGivenDirection(

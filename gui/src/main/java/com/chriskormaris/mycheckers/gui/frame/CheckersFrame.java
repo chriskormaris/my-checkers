@@ -54,7 +54,7 @@ public abstract class CheckersFrame extends JFrame {
     JPanel checkersPanel;
     JPanel capturedCheckersPanel;
 
-    JTextPane turnTextPane;
+    JTextPane moveTextPane;
 
     // 2 * checkersBoard.getNumOfCheckers() captured checkers at maximum,
     // plus 1 label for displaying the score.
@@ -140,7 +140,7 @@ public abstract class CheckersFrame extends JFrame {
         super(title);
 
         guiPanel = new JPanel();
-        turnTextPane = new JTextPane();
+        moveTextPane = new JTextPane();
 
         tools = new JToolBar();
 
@@ -357,14 +357,14 @@ public abstract class CheckersFrame extends JFrame {
         }
     }
 
-    void setTurnMessage() {
+    void setMoveMessage() {
         if (checkersBoard.getHalfMoveNumber() == 1) {
-            turnTextPane.setText(GuiConstants.FIRST_TURN_TEXT);
+            moveTextPane.setText(GuiConstants.FIRST_MOVE_TEXT);
         } else {
-            String turnMessage = "Turn: " + (int) Math.ceil((float) checkersBoard.getHalfMoveNumber() / 2) + ". ";
-            turnMessage += (checkersBoard.whitePlays()) ? "White plays." : "Black plays.";
+            String moveMessage = "Move: " + (int) Math.ceil((float) checkersBoard.getHalfMoveNumber() / 2) + ". ";
+            moveMessage += (checkersBoard.whitePlays()) ? "White plays." : "Black plays.";
 
-            turnTextPane.setText(turnMessage);
+            moveTextPane.setText(moveMessage);
         }
     }
 
@@ -406,7 +406,7 @@ public abstract class CheckersFrame extends JFrame {
         }
     }
 
-    void initializeTurnTextPaneBar() {
+    void initializeMoveTextPaneBar() {
         if (tools != null) {
             guiPanel.remove(tools);
         }
@@ -414,11 +414,11 @@ public abstract class CheckersFrame extends JFrame {
         tools = new JToolBar();
         tools.setFloatable(false);
 
-        turnTextPane.setEditable(false);
-        turnTextPane.setFocusable(false);
-        GuiUtils.centerTextPaneAndMakeBold(turnTextPane);
+        moveTextPane.setEditable(false);
+        moveTextPane.setFocusable(false);
+        GuiUtils.centerTextPaneAndMakeBold(moveTextPane);
 
-        tools.add(turnTextPane);
+        tools.add(moveTextPane);
 
         guiPanel.add(tools, BorderLayout.NORTH);
     }
@@ -591,11 +591,11 @@ public abstract class CheckersFrame extends JFrame {
         }
 
         while (!isGameOver) {
-            System.out.println(turnTextPane.getText());
+            System.out.println(moveTextPane.getText());
             aiVsAiMove(ai1);
 
             if (!isGameOver) {
-                System.out.println(turnTextPane.getText());
+                System.out.println(moveTextPane.getText());
 
                 try {
                     Thread.sleep(Constants.AI_MOVE_MILLISECONDS);
@@ -640,9 +640,9 @@ public abstract class CheckersFrame extends JFrame {
         if (checkersBoard.blackPlays()) {
             checkersBoard.checkForWhiteWin();
             if (checkersBoard.getGameResult() == GameResult.WHITE_WIN) {
-                String turnMessage = "Move number: "
+                String moveMessage = "Move number: "
                         + (int) Math.ceil((float) checkersBoard.getHalfMoveNumber() / 2) + ". White wins!";
-                turnTextPane.setText(turnMessage);
+                moveTextPane.setText(moveMessage);
 
                 if (gameParameters.isEnableSounds()) {
                     SoundUtils.playWinSound();
@@ -665,9 +665,9 @@ public abstract class CheckersFrame extends JFrame {
         else {
             checkersBoard.checkForBlackWin();
             if (checkersBoard.getGameResult() == GameResult.BLACK_WIN) {
-                String turnMessage = "Move number: "
+                String moveMessage = "Move number: "
                         + (int) Math.ceil((float) checkersBoard.getHalfMoveNumber() / 2) + ". Black wins!";
-                turnTextPane.setText(turnMessage);
+                moveTextPane.setText(moveMessage);
 
                 if (gameParameters.isEnableSounds()) {
                     SoundUtils.playWinSound();
@@ -688,14 +688,14 @@ public abstract class CheckersFrame extends JFrame {
 
         // 75 full-moves without a checker capture Draw implementation.
         if (checkersBoard.checkForUnconditionalNoCaptureDraw()) {
-            String turnMessage = "Move number: "
+            String moveMessage = "Move number: "
                     + (int) Math.ceil((float) checkersBoard.getHalfMoveNumber() / 2)
                     + ". It is a draw.";
-            turnTextPane.setText(turnMessage);
+            moveTextPane.setText(moveMessage);
 
             int dialogResult = JOptionPane.showConfirmDialog(
                     this,
-                    "It is a draw! 75 full-moves have passed without a checker capture! Start a new game?",
+                    "It is a draw! 75 moves have been played without a checker capture! Start a new game?",
                     "Draw",
                     JOptionPane.YES_NO_OPTION
             );
@@ -715,7 +715,7 @@ public abstract class CheckersFrame extends JFrame {
                     || checkersBoard.whitePlays() && gameParameters.getHumanPlayerAllegiance() == Allegiance.BLACK)) {
                 dialogResult = JOptionPane.showConfirmDialog(
                         this,
-                        "50 full-moves have passed without a checker capture! Do you want to declare a draw?",
+                        "50 moves have been played without a checker capture! Do you want to declare a draw?",
                         "Draw", JOptionPane.YES_NO_OPTION
                 );
             }
@@ -732,10 +732,10 @@ public abstract class CheckersFrame extends JFrame {
         // at any time in the game, not necessarily successively.
         if (checkersBoard.checkForThreefoldRepetitionDraw()) {
             if (checkersBoard.getGameResult() == GameResult.FIVEFOLD_REPETITION_DRAW) {
-                String turnMessage = "Move number: "
+                String moveMessage = "Move number: "
                         + (int) Math.ceil((float) checkersBoard.getHalfMoveNumber() / 2)
                         + ". It is a draw.";
-                turnTextPane.setText(turnMessage);
+                moveTextPane.setText(moveMessage);
 
                 int dialogResult = JOptionPane.showConfirmDialog(
                         this,
@@ -776,10 +776,10 @@ public abstract class CheckersFrame extends JFrame {
     }
 
     private void showDeclareDrawDialog() {
-        String turnMessage = "Move number: "
+        String moveMessage = "Move number: "
                 + (int) Math.ceil((float) checkersBoard.getHalfMoveNumber() / 2)
                 + ". It is a draw.";
-        turnTextPane.setText(turnMessage);
+        moveTextPane.setText(moveMessage);
 
         int dialogResult = JOptionPane.showConfirmDialog(
                 this,

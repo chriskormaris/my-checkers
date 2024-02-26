@@ -92,8 +92,8 @@ public class ButtonsFrame extends CheckersFrame {
 		// guiPanel.setBorder(new EmptyBorder(0, 0, 0, 0));
 		guiPanel.setLayout(new BoxLayout(guiPanel, BoxLayout.Y_AXIS));
 
-		initializeTurnTextPaneBar();
-		setTurnMessage();
+		initializeMoveTextPaneBar();
+		setMoveMessage();
 
 		initializeCheckersButtons();
 		initializeCheckersPanel();
@@ -185,7 +185,7 @@ public class ButtonsFrame extends CheckersFrame {
 			resetScore();
 			setScoreAndTimeMessage();
 
-			setTurnMessage();
+			setMoveMessage();
 
 			System.out.println();
 			System.out.println(checkersBoard);
@@ -233,7 +233,7 @@ public class ButtonsFrame extends CheckersFrame {
 			resetScore();
 			setScoreAndTimeMessage();
 
-			setTurnMessage();
+			setMoveMessage();
 
 			if (redoCheckersBoards.isEmpty()) {
 				redoItem.setEnabled(false);
@@ -242,7 +242,7 @@ public class ButtonsFrame extends CheckersFrame {
 			System.out.println();
 			System.out.println(checkersBoard);
 
-			setTurnMessage();
+			setMoveMessage();
 			setScoreAndTimeMessage();
 
 			if (undoItem != null) {
@@ -333,7 +333,7 @@ public class ButtonsFrame extends CheckersFrame {
 
 		initializeAI();
 
-		setTurnMessage();
+		setMoveMessage();
 
 		System.out.println();
 		System.out.println(checkersBoard);
@@ -576,7 +576,7 @@ public class ButtonsFrame extends CheckersFrame {
 		checkersBoard.getPositionsToRemove().clear();
 		checkersBoard.getCheckersToPlace().clear();
 
-		setTurnMessage();
+		setMoveMessage();
 
 		resetScore();
 		setScoreAndTimeMessage();

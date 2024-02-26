@@ -276,7 +276,7 @@ public class CheckersBoard {
 				this.halfMoveClock = 0;
 			}
 
-			// Change turn.
+			// Change halfMove.
 			halfMoveNumber++;
 			player = getNextPlayer();
 		}

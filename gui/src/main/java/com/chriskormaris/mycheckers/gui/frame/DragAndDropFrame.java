@@ -105,8 +105,8 @@ public class DragAndDropFrame extends CheckersFrame implements MouseListener, Mo
 		// Set up the main GUI.
 		guiPanel.setLayout(new BoxLayout(guiPanel, BoxLayout.Y_AXIS));
 
-		initializeTurnTextPaneBar();
-		setTurnMessage();
+		initializeMoveTextPaneBar();
+		setMoveMessage();
 
 		initializeCheckersPanel();
 
@@ -216,7 +216,7 @@ public class DragAndDropFrame extends CheckersFrame implements MouseListener, Mo
 			resetScore();
 			setScoreAndTimeMessage();
 
-			setTurnMessage();
+			setMoveMessage();
 
 			System.out.println();
 			System.out.println(checkersBoard);
@@ -265,7 +265,7 @@ public class DragAndDropFrame extends CheckersFrame implements MouseListener, Mo
 			resetScore();
 			setScoreAndTimeMessage();
 
-			setTurnMessage();
+			setMoveMessage();
 
 			if (redoCheckersBoards.isEmpty()) {
 				redoItem.setEnabled(false);
@@ -326,7 +326,7 @@ public class DragAndDropFrame extends CheckersFrame implements MouseListener, Mo
 
 		initializeAI();
 
-		setTurnMessage();
+		setMoveMessage();
 
 		System.out.println();
 		System.out.println(checkersBoard);
@@ -507,7 +507,7 @@ public class DragAndDropFrame extends CheckersFrame implements MouseListener, Mo
 		checkersBoard.getPositionsToRemove().clear();
 		checkersBoard.getCheckersToPlace().clear();
 
-		setTurnMessage();
+		setMoveMessage();
 
 		resetScore();
 		setScoreAndTimeMessage();

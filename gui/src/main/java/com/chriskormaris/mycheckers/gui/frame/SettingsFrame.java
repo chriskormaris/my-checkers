@@ -25,8 +25,8 @@ public class SettingsFrame extends JFrame {
 	private final JComboBox<String> humanAllegianceDropDown;
 	private final JComboBox<String> gameModeDropDown;
 	private final JComboBox<String> ai1TypeDropDown;
-	private final JComboBox<String> ai2TypeDropDown;
 	private final JComboBox<Integer> ai1MaxDepthDropDown;
+	private final JComboBox<String> ai2TypeDropDown;
 	private final JComboBox<Integer> ai2MaxDepthDropDown;
 	private final JComboBox<String> whiteSquareColorDropDown;
 	// private final JComboBox<Integer> numOfRowsAndColumnsDropDown;
@@ -65,8 +65,8 @@ public class SettingsFrame extends JFrame {
 		Allegiance humanAllegiance = newGameParameters.getHumanAllegiance();
 		GameMode selectedGameMode = newGameParameters.getGameMode();
 		AiType selectedAi1Mode = newGameParameters.getAi1Type();
-		AiType selectedAi2Mode = newGameParameters.getAi2Type();
 		int ai1MaxDepth = newGameParameters.getAi1MaxDepth() - 1;
+		AiType selectedAi2Mode = newGameParameters.getAi2Type();
 		int ai2MaxDepth = newGameParameters.getAi2MaxDepth() - 1;
 		Color selectedWhiteSquareColor = newGameParameters.getWhiteSquareColor();
 		Color selectedBlackSquareColor = newGameParameters.getBlackSquareColor();
@@ -85,9 +85,9 @@ public class SettingsFrame extends JFrame {
 		JLabel humanAllegianceLabel = new JLabel("Human allegiance (Human vs AI)");
 		JLabel gameModeLabel = new JLabel("Game mode");
 		JLabel ai1TypeLabel = new JLabel("AI 1 type");
-		JLabel ai2TypeLabel = new JLabel("AI 2 type (AI vs AI)");
 		JLabel ai1MaxDepthLabel = new JLabel("Minimax AI 1 depth");
-		JLabel ai2MaxDepthLabel = new JLabel("Minimax AI 2 depth (AI vs AI)");
+		JLabel ai2TypeLabel = new JLabel("AI 2 type (AI vs AI)");
+		JLabel ai2MaxDepthLabel = new JLabel("Minimax AI 2 depth");
 		JLabel whiteSquareColorLabel = new JLabel("White square color");
 		JLabel blackSquareColorLabel = new JLabel("Black square color");
 		JLabel numOfCheckersLabel = new JLabel("Number of checkers");
@@ -102,8 +102,8 @@ public class SettingsFrame extends JFrame {
 		labels.add(humanAllegianceLabel);
 		labels.add(gameModeLabel);
 		labels.add(ai1TypeLabel);
-		labels.add(ai2TypeLabel);
 		labels.add(ai1MaxDepthLabel);
+		labels.add(ai2TypeLabel);
 		labels.add(ai2MaxDepthLabel);
 		labels.add(whiteSquareColorLabel);
 		labels.add(blackSquareColorLabel);
@@ -177,6 +177,15 @@ public class SettingsFrame extends JFrame {
 			ai1TypeDropDown.setSelectedIndex(2);
 		}
 
+		ai1MaxDepthDropDown = new JComboBox<>();
+		ai1MaxDepthDropDown.addItem(1);
+		ai1MaxDepthDropDown.addItem(2);
+		ai1MaxDepthDropDown.addItem(3);
+		ai1MaxDepthDropDown.addItem(4);
+		ai1MaxDepthDropDown.addItem(5);
+
+		ai1MaxDepthDropDown.setSelectedIndex(ai1MaxDepth);
+
 		ai2TypeDropDown = new JComboBox<>();
 		ai2TypeDropDown.addItem("Minimax AI");
 		ai2TypeDropDown.addItem("Minimax Alpha-Beta Pruning AI");
@@ -189,15 +198,6 @@ public class SettingsFrame extends JFrame {
 		} else if (selectedAi2Mode == AiType.RANDOM_AI) {
 			ai2TypeDropDown.setSelectedIndex(2);
 		}
-
-		ai1MaxDepthDropDown = new JComboBox<>();
-		ai1MaxDepthDropDown.addItem(1);
-		ai1MaxDepthDropDown.addItem(2);
-		ai1MaxDepthDropDown.addItem(3);
-		ai1MaxDepthDropDown.addItem(4);
-		ai1MaxDepthDropDown.addItem(5);
-
-		ai1MaxDepthDropDown.setSelectedIndex(ai1MaxDepth);
 
 		ai2MaxDepthDropDown = new JComboBox<>();
 		ai2MaxDepthDropDown.addItem(1);
@@ -281,8 +281,8 @@ public class SettingsFrame extends JFrame {
 		components.add(humanAllegianceDropDown);
 		components.add(gameModeDropDown);
 		components.add(ai1TypeDropDown);
-		components.add(ai2TypeDropDown);
 		components.add(ai1MaxDepthDropDown);
+		components.add(ai2TypeDropDown);
 		components.add(ai2MaxDepthDropDown);
 		components.add(whiteSquareColorDropDown);
 		components.add(blackSquareColorDropDown);
@@ -351,9 +351,9 @@ public class SettingsFrame extends JFrame {
 							.replace(" ", "_"));
 					AiType ai1Type = AiType.valueOf(ai1TypeDropDown.getSelectedItem().toString().toUpperCase()
 							.replace(" ", "_").replace("-", "_"));
+					int ai1MaxDepth = (int) ai1MaxDepthDropDown.getSelectedItem();
 					AiType ai2Type = AiType.valueOf(ai2TypeDropDown.getSelectedItem().toString().toUpperCase()
 							.replace(" ", "_").replace("-", "_"));
-					int ai1MaxDepth = (int) ai1MaxDepthDropDown.getSelectedItem();
 					int ai2MaxDepth = (int) ai2MaxDepthDropDown.getSelectedItem();
 					int whiteSquareColorDropdownIndex = whiteSquareColorDropDown.getSelectedIndex();
 					int blackSquareColorDropdownIndex = blackSquareColorDropDown.getSelectedIndex();
@@ -391,8 +391,8 @@ public class SettingsFrame extends JFrame {
 					newGameParameters.setHumanAllegiance(humanAllegiance);
 					newGameParameters.setGameMode(gameMode);
 					newGameParameters.setAi1Type(ai1Type);
-					newGameParameters.setAi2Type(ai2Type);
 					newGameParameters.setAi1MaxDepth(ai1MaxDepth);
+					newGameParameters.setAi2Type(ai2Type);
 					newGameParameters.setAi2MaxDepth(ai2MaxDepth);
 					newGameParameters.setWhiteSquareColor(whiteSquareColor);
 					newGameParameters.setBlackSquareColor(blackSquareColor);

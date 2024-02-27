@@ -27,9 +27,9 @@ public class GameParameters {
 	private GameMode gameMode;
 
 	private AiType ai1Type;
-	private AiType ai2Type;
-
 	private int ai1MaxDepth;
+
+	private AiType ai2Type;
 	private int ai2MaxDepth;
 
 	private Color whiteSquareColor;
@@ -62,11 +62,10 @@ public class GameParameters {
 		// Other values: GameMode.HUMAN_VS_HUMAN, GameMode.AI_VS_AI
 		this.gameMode = GameMode.HUMAN_VS_AI;
 
-		// Other values: AiType.RANDOM_AI
-		this.ai1Type = AiType.MINIMAX_AI;
-		this.ai2Type = AiType.MINIMAX_AI;
-
+		this.ai1Type = AiType.MINIMAX_AI;  // Other values: AiType.RANDOM_AI
 		this.ai1MaxDepth = Constants.DEFAULT_MAX_DEPTH;
+
+		this.ai2Type = AiType.MINIMAX_AI;
 		this.ai2MaxDepth = Constants.DEFAULT_MAX_DEPTH;
 
 		// Other values: GuiConstants.BRIGHT_PINK
@@ -97,8 +96,8 @@ public class GameParameters {
 		this.humanAllegiance = otherGameParameters.getHumanAllegiance();
 		this.gameMode = otherGameParameters.getGameMode();
 		this.ai1Type = otherGameParameters.getAi1Type();
-		this.ai2Type = otherGameParameters.getAi2Type();
 		this.ai1MaxDepth = otherGameParameters.getAi1MaxDepth();
+		this.ai2Type = otherGameParameters.getAi2Type();
 		this.ai2MaxDepth = otherGameParameters.getAi2MaxDepth();
 		this.whiteSquareColor = otherGameParameters.getWhiteSquareColor();
 		this.blackSquareColor = otherGameParameters.getBlackSquareColor();

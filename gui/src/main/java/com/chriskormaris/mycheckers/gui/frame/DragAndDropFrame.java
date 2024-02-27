@@ -301,7 +301,7 @@ public class DragAndDropFrame extends CheckersFrame implements MouseListener, Mo
 		gameParameters = new GameParameters(newGameParameters);
 
 		flipBoard = gameParameters.getGameMode() == GameMode.HUMAN_VS_AI
-				&& gameParameters.getHumanPlayerAllegiance() == Allegiance.BLACK;
+				&& gameParameters.getHumanAllegiance() == Allegiance.BLACK;
 
 		if (undoItem != null) {
 			undoItem.setEnabled(false);
@@ -431,8 +431,8 @@ public class DragAndDropFrame extends CheckersFrame implements MouseListener, Mo
 		redoCapturedCheckers.clear();
 
 		if (gameParameters.getGameMode() != GameMode.HUMAN_VS_AI
-				|| (gameParameters.getHumanPlayerAllegiance() == Allegiance.WHITE && checkersBoard.whitePlays()
-				|| gameParameters.getHumanPlayerAllegiance() == Allegiance.BLACK && checkersBoard.blackPlays())) {
+				|| (gameParameters.getHumanAllegiance() == Allegiance.WHITE && checkersBoard.whitePlays()
+				|| gameParameters.getHumanAllegiance() == Allegiance.BLACK && checkersBoard.blackPlays())) {
 			undoCheckersBoards.push(new CheckersBoard(checkersBoard));
 			undoCapturedCheckers.push(capturedCheckers.clone());
 		}
@@ -750,10 +750,10 @@ public class DragAndDropFrame extends CheckersFrame implements MouseListener, Mo
 		nextPositions = nextAndCapturePositions.keySet();
 
 		if (checker.getAllegiance() == Allegiance.WHITE && checkersBoard.whitePlays()
-				&& (gameParameters.getHumanPlayerAllegiance() == Allegiance.WHITE
+				&& (gameParameters.getHumanAllegiance() == Allegiance.WHITE
 				|| gameParameters.getGameMode() == GameMode.HUMAN_VS_HUMAN)
 				|| checker.getAllegiance() == Allegiance.BLACK && checkersBoard.blackPlays()
-				&& (gameParameters.getHumanPlayerAllegiance() == Allegiance.BLACK
+				&& (gameParameters.getHumanAllegiance() == Allegiance.BLACK
 				|| gameParameters.getGameMode() == GameMode.HUMAN_VS_HUMAN)) {
 
 			int startingIndex = getSquareIndex(row, column);
@@ -845,10 +845,10 @@ public class DragAndDropFrame extends CheckersFrame implements MouseListener, Mo
 		hideNextPositions();
 
 		if ((startingChecker.getAllegiance() == Allegiance.WHITE && checkersBoard.whitePlays()
-				&& (gameParameters.getHumanPlayerAllegiance() == Allegiance.WHITE
+				&& (gameParameters.getHumanAllegiance() == Allegiance.WHITE
 				|| gameParameters.getGameMode() == GameMode.HUMAN_VS_HUMAN)
 				|| startingChecker.getAllegiance() == Allegiance.BLACK && checkersBoard.blackPlays()
-				&& (gameParameters.getHumanPlayerAllegiance() == Allegiance.BLACK
+				&& (gameParameters.getHumanAllegiance() == Allegiance.BLACK
 				|| gameParameters.getGameMode() == GameMode.HUMAN_VS_HUMAN))
 				&& nextPositions.contains(endingPosition)) {
 			Component component = checkersPanel.findComponentAt(x, y);

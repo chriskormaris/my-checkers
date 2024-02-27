@@ -313,7 +313,7 @@ public class ButtonsFrame extends CheckersFrame {
 		gameParameters = new GameParameters(newGameParameters);
 
 		flipBoard = gameParameters.getGameMode() == GameMode.HUMAN_VS_AI
-				&& gameParameters.getHumanPlayerAllegiance() == Allegiance.BLACK;
+				&& gameParameters.getHumanAllegiance() == Allegiance.BLACK;
 
 		if (undoItem != null) {
 			undoItem.setEnabled(false);
@@ -339,7 +339,7 @@ public class ButtonsFrame extends CheckersFrame {
 		System.out.println(checkersBoard);
 
 		if (gameParameters.getGameMode() == GameMode.HUMAN_VS_AI
-				&& gameParameters.getHumanPlayerAllegiance() == Allegiance.BLACK) {
+				&& gameParameters.getHumanAllegiance() == Allegiance.BLACK) {
 			aiMove(ai);
 		} else if (gameParameters.getGameMode() == GameMode.AI_VS_AI) {
 			playAiVsAi();
@@ -510,8 +510,8 @@ public class ButtonsFrame extends CheckersFrame {
 		redoCapturedCheckers.clear();
 
 		if (gameParameters.getGameMode() != GameMode.HUMAN_VS_AI
-				|| (gameParameters.getHumanPlayerAllegiance() == Allegiance.WHITE && checkersBoard.whitePlays()
-				|| gameParameters.getHumanPlayerAllegiance() == Allegiance.BLACK && checkersBoard.blackPlays())) {
+				|| (gameParameters.getHumanAllegiance() == Allegiance.WHITE && checkersBoard.whitePlays()
+				|| gameParameters.getHumanAllegiance() == Allegiance.BLACK && checkersBoard.blackPlays())) {
 			undoCheckersBoards.push(new CheckersBoard(checkersBoard));
 			undoCapturedCheckers.push(capturedCheckers.clone());
 		}

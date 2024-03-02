@@ -18,6 +18,10 @@ public class GuiConstants {
 	public static final int CHECKER_SQUARE_PIXEL_SIZE = 56;
 	public static final int CAPTURED_CHECKER_PIXEL_SIZE = 16;
 
+	public static final long AI_MOVE_MILLISECONDS = 100L;
+
+	public static final int DEFAULT_TIME_LIMIT_SECONDS = 300;
+
 	public static final Color BROWN = new Color(100, 70, 36);
 	public static final Color BRIGHT_PINK = new Color(240, 207, 207);
 	public static final Color DARK_GREEN = new Color(37, 82, 59);

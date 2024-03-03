@@ -396,13 +396,9 @@ public class DragAndDropFrame extends CheckersFrame implements MouseListener, Mo
 
 		whiteElapsedSeconds = 0;
 		blackElapsedSeconds = 0;
+		timeUp = false;
 		if (gameParameters.getGameMode() == GameMode.HUMAN_VS_HUMAN && gameParameters.isEnableTimeLimit()) {
-			if (whiteTimer == null || blackTimer == null) {
-				initializeTimers();
-			} else {
-				whiteTimer.restart();
-				blackTimer.restart();
-			}
+			initializeTimers();
 		} else {
 			if (whiteTimer != null) {
 				whiteTimer.stop();
@@ -411,8 +407,6 @@ public class DragAndDropFrame extends CheckersFrame implements MouseListener, Mo
 				blackTimer.stop();
 			}
 		}
-
-		timeUp = false;
 	}
 
 	@Override

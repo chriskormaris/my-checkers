@@ -552,6 +552,10 @@ public class ButtonsFrame extends CheckersFrame {
 			checkersBoard.getCheckersToPlace().put(positionEnd, king);
 		}
 
+		// Increase halfMove.
+		checkersBoard.setHalfMoveNumber(checkersBoard.getHalfMoveNumber() + 1);
+		checkersBoard.setPlayer(checkersBoard.getNextPlayer());
+
 		// Add captured pieces to "capturedCheckersPanel".
 		if (!capturePositions.isEmpty()) {
 			Allegiance capturedCheckersAllegiance = Allegiance.NONE;

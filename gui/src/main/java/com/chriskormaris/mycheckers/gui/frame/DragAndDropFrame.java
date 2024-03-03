@@ -482,6 +482,10 @@ public class DragAndDropFrame extends CheckersFrame implements MouseListener, Mo
 			checkersBoard.getCheckersToPlace().put(positionEnd, king);
 		}
 
+		// Increase halfMove.
+		checkersBoard.setHalfMoveNumber(checkersBoard.getHalfMoveNumber() + 1);
+		checkersBoard.setPlayer(checkersBoard.getNextPlayer());
+
 		// Add captured checkers to "capturedCheckersPanel".
 		if (!capturePositions.isEmpty()) {
 			Allegiance capturedCheckersAllegiance = Allegiance.NONE;

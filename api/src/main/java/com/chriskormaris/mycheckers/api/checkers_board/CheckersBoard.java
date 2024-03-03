@@ -275,10 +275,6 @@ public class CheckersBoard {
 			} else {  // a capture has occurred
 				this.halfMoveClock = 0;
 			}
-
-			// Change halfMove.
-			halfMoveNumber++;
-			player = getNextPlayer();
 		}
 
 		this.lastMove = new Move(move);
@@ -315,6 +311,10 @@ public class CheckersBoard {
 						Move move = new Move(startingPosition, nextPosition, capturePositions);
 
 						child.makeMove(move, false);
+
+						// Increase halfMove.
+						child.setHalfMoveNumber(child.getHalfMoveNumber() + 1);
+						child.setPlayer(child.getNextPlayer());
 
 						child.getLastMove().setPositionStart(startingPosition);
 						child.getLastMove().setPositionEnd(nextPosition);

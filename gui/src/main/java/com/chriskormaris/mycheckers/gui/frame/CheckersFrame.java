@@ -357,36 +357,36 @@ public abstract class CheckersFrame extends JFrame {
         }
     }
 
-    void setMoveMessage() {
+    void setMoveText() {
         if (checkersBoard.getHalfMoveNumber() == 1) {
             moveTextPane.setText(GuiConstants.FIRST_MOVE_TEXT);
         } else {
-            String moveMessage = "Move: " + (int) Math.ceil((float) checkersBoard.getHalfMoveNumber() / 2) + ". ";
-            moveMessage += (checkersBoard.whitePlays()) ? "White plays." : "Black plays.";
+            String moveText = "Move: " + (int) Math.ceil((float) checkersBoard.getHalfMoveNumber() / 2) + ". ";
+            moveText += (checkersBoard.whitePlays()) ? "White plays." : "Black plays.";
 
-            moveTextPane.setText(moveMessage);
+            moveTextPane.setText(moveText);
         }
     }
 
-    void setScoreAndTimeMessage() {
-        String message;
+    void setScoreAndTimeText() {
+        String text;
         if (score > 0) {
-            message = "White: +" + score;
-            capturedCheckersImages[checkersBoard.getNumOfCheckers()].setText(message);
+            text = "White: +" + score;
+            capturedCheckersImages[checkersBoard.getNumOfCheckers()].setText(text);
         } else if (score < 0) {
-            message = "Black: +" + (-score);
-            capturedCheckersImages[checkersBoard.getNumOfCheckers()].setText(message);
+            text = "Black: +" + (-score);
+            capturedCheckersImages[checkersBoard.getNumOfCheckers()].setText(text);
         } else {
-            message = GuiConstants.ZERO_SCORE_TEXT;
-            capturedCheckersImages[checkersBoard.getNumOfCheckers()].setText(message);
+            text = GuiConstants.ZERO_SCORE_TEXT;
+            capturedCheckersImages[checkersBoard.getNumOfCheckers()].setText(text);
         }
 
         if (gameParameters.getGameMode() == GameMode.HUMAN_VS_HUMAN && gameParameters.isEnableTimeLimit()) {
             int whiteRemainingSeconds = gameParameters.getTimeLimitSeconds() - whiteElapsedSeconds;
-            message += ", White time: " + whiteRemainingSeconds + "''";
+            text += ", White time: " + whiteRemainingSeconds + "''";
             int blackRemainingSeconds = gameParameters.getTimeLimitSeconds() - blackElapsedSeconds;
-            message += ", Black time: " + blackRemainingSeconds + "''";
-            capturedCheckersImages[checkersBoard.getNumOfCheckers()].setText(message);
+            text += ", Black time: " + blackRemainingSeconds + "''";
+            capturedCheckersImages[checkersBoard.getNumOfCheckers()].setText(text);
         }
     }
 
@@ -519,7 +519,7 @@ public abstract class CheckersFrame extends JFrame {
 
         incrementCapturedCheckersCounter(allegiance);
 
-        setScoreAndTimeMessage();
+        setScoreAndTimeText();
     }
 
     void incrementCapturedCheckersCounter(Allegiance allegiance) {
@@ -640,9 +640,9 @@ public abstract class CheckersFrame extends JFrame {
         if (checkersBoard.blackPlays()) {
             checkersBoard.checkForWhiteWin();
             if (checkersBoard.getGameResult() == GameResult.WHITE_WIN) {
-                String moveMessage = "Move number: "
+                String moveText = "Move number: "
                         + (int) Math.ceil((float) checkersBoard.getHalfMoveNumber() / 2) + ". White wins!";
-                moveTextPane.setText(moveMessage);
+                moveTextPane.setText(moveText);
 
                 if (gameParameters.isEnableSounds()) {
                     SoundUtils.playWinSound();
@@ -665,9 +665,9 @@ public abstract class CheckersFrame extends JFrame {
         else {
             checkersBoard.checkForBlackWin();
             if (checkersBoard.getGameResult() == GameResult.BLACK_WIN) {
-                String moveMessage = "Move number: "
+                String moveText = "Move number: "
                         + (int) Math.ceil((float) checkersBoard.getHalfMoveNumber() / 2) + ". Black wins!";
-                moveTextPane.setText(moveMessage);
+                moveTextPane.setText(moveText);
 
                 if (gameParameters.isEnableSounds()) {
                     SoundUtils.playWinSound();
@@ -688,10 +688,10 @@ public abstract class CheckersFrame extends JFrame {
 
         // 75 full-moves without a checker capture Draw implementation.
         if (checkersBoard.checkForUnconditionalNoCaptureDraw()) {
-            String moveMessage = "Move number: "
+            String moveText = "Move number: "
                     + (int) Math.ceil((float) checkersBoard.getHalfMoveNumber() / 2)
                     + ". It is a draw.";
-            moveTextPane.setText(moveMessage);
+            moveTextPane.setText(moveText);
 
             int dialogResult = JOptionPane.showConfirmDialog(
                     this,
@@ -732,10 +732,10 @@ public abstract class CheckersFrame extends JFrame {
         // at any time in the game, not necessarily successively.
         if (checkersBoard.checkForThreefoldRepetitionDraw()) {
             if (checkersBoard.getGameResult() == GameResult.FIVEFOLD_REPETITION_DRAW) {
-                String moveMessage = "Move number: "
+                String moveText = "Move number: "
                         + (int) Math.ceil((float) checkersBoard.getHalfMoveNumber() / 2)
                         + ". It is a draw.";
-                moveTextPane.setText(moveMessage);
+                moveTextPane.setText(moveText);
 
                 int dialogResult = JOptionPane.showConfirmDialog(
                         this,
@@ -776,10 +776,10 @@ public abstract class CheckersFrame extends JFrame {
     }
 
     private void showDeclareDrawDialog() {
-        String moveMessage = "Move number: "
+        String moveText = "Move number: "
                 + (int) Math.ceil((float) checkersBoard.getHalfMoveNumber() / 2)
                 + ". It is a draw.";
-        moveTextPane.setText(moveMessage);
+        moveTextPane.setText(moveText);
 
         int dialogResult = JOptionPane.showConfirmDialog(
                 this,
@@ -830,7 +830,7 @@ public abstract class CheckersFrame extends JFrame {
                         startNewGameOrNot(dialogResult);
                     } else {
                         whiteElapsedSeconds++;
-                        setScoreAndTimeMessage();
+                        setScoreAndTimeText();
                     }
                 }
             });
@@ -854,7 +854,7 @@ public abstract class CheckersFrame extends JFrame {
                         startNewGameOrNot(dialogResult);
                     } else {
                         blackElapsedSeconds++;
-                        setScoreAndTimeMessage();
+                        setScoreAndTimeText();
                     }
                 }
             });

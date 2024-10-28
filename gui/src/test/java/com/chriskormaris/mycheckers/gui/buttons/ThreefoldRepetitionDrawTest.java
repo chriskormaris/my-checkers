@@ -6,10 +6,10 @@ import com.chriskormaris.mycheckers.gui.frame.ButtonsFrame;
 import org.junit.jupiter.api.Test;
 
 
-public class ThreefoldRepetitionDrawTest {
+class ThreefoldRepetitionDrawTest {
 
 	@Test
-	public void testThreefoldRepetition() {
+	void testThreefoldRepetition() {
 		String title = "Threefold Repetition Test";
 
 		ButtonsFrame buttonsFrame = new ButtonsFrame(title);

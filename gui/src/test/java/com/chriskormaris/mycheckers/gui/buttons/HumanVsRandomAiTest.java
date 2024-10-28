@@ -7,10 +7,10 @@ import com.chriskormaris.mycheckers.gui.frame.ButtonsFrame;
 import org.junit.jupiter.api.Test;
 
 
-public class HumanVsRandomAiTest {
+class HumanVsRandomAiTest {
 
 	@Test
-	public void testHumanVsRandomAi() {
+	void testHumanVsRandomAi() {
 		String title = "Human vs Random AI Test";
 
 		ButtonsFrame buttonsFrame = new ButtonsFrame(title);

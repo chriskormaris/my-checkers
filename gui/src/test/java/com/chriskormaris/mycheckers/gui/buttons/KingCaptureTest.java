@@ -6,10 +6,10 @@ import com.chriskormaris.mycheckers.gui.frame.ButtonsFrame;
 import org.junit.jupiter.api.Test;
 
 
-public class KingCaptureTest {
+class KingCaptureTest {
 
 	@Test
-	public void testKingCapture() {
+	void testKingCapture() {
 		String title = "King Capture Test";
 
 		ButtonsFrame buttonsFrame = new ButtonsFrame(title);

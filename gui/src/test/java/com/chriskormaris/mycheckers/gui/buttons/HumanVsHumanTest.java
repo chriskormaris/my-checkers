@@ -6,10 +6,10 @@ import com.chriskormaris.mycheckers.gui.frame.ButtonsFrame;
 import org.junit.jupiter.api.Test;
 
 
-public class HumanVsHumanTest {
+class HumanVsHumanTest {
 
 	@Test
-	public void testHumanVsHuman() {
+	void testHumanVsHuman() {
 		String title = "Human vs Human Test";
 
 		ButtonsFrame buttonsFrame = new ButtonsFrame(title);

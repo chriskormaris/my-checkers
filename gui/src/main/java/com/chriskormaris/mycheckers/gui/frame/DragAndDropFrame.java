@@ -1,13 +1,12 @@
 package com.chriskormaris.mycheckers.gui.frame;
 
-import com.chriskormaris.mycheckers.api.checker.Checker;
-import com.chriskormaris.mycheckers.api.checker.EmptySquare;
-import com.chriskormaris.mycheckers.api.checker.King;
-import com.chriskormaris.mycheckers.api.checker.Piece;
 import com.chriskormaris.mycheckers.api.checkers_board.CheckersBoard;
 import com.chriskormaris.mycheckers.api.checkers_board.Move;
 import com.chriskormaris.mycheckers.api.enumeration.Allegiance;
 import com.chriskormaris.mycheckers.api.enumeration.GameMode;
+import com.chriskormaris.mycheckers.api.square.EmptySquare;
+import com.chriskormaris.mycheckers.api.square.King;
+import com.chriskormaris.mycheckers.api.square.Square;
 import com.chriskormaris.mycheckers.api.util.Constants;
 import com.chriskormaris.mycheckers.api.util.FenUtils;
 import com.chriskormaris.mycheckers.gui.enumeration.GuiType;
@@ -301,7 +300,7 @@ public class DragAndDropFrame extends CheckersFrame implements MouseListener, Mo
 		gameParameters = new GameParameters(newGameParameters);
 
 		flipBoard = gameParameters.getGameMode() == GameMode.HUMAN_VS_AI
-				&& gameParameters.getHumanAllegiance() == Allegiance.BLACK;
+				&& gameParameters.getHumanAllegiance().isBlack();
 
 		if (undoItem != null) {
 			undoItem.setEnabled(false);
@@ -414,7 +413,7 @@ public class DragAndDropFrame extends CheckersFrame implements MouseListener, Mo
 		String positionStart = move.getPositionStart();
 		int rowStart = checkersBoard.getRowFromPosition(positionStart);
 		int columnStart = checkersBoard.getColumnFromPosition(positionStart);
-		Checker startingChecker = checkersBoard.getGameBoard()[rowStart][columnStart];
+		Square startingSquare = checkersBoard.getGameBoard()[rowStart][columnStart];
 
 		String positionEnd = move.getPositionEnd();
 		int rowEnd = checkersBoard.getRowFromPosition(positionEnd);
@@ -425,8 +424,8 @@ public class DragAndDropFrame extends CheckersFrame implements MouseListener, Mo
 		redoCapturedCheckers.clear();
 
 		if (gameParameters.getGameMode() != GameMode.HUMAN_VS_AI
-				|| (gameParameters.getHumanAllegiance() == Allegiance.WHITE && checkersBoard.whitePlays()
-				|| gameParameters.getHumanAllegiance() == Allegiance.BLACK && checkersBoard.blackPlays())) {
+				|| (gameParameters.getHumanAllegiance().isWhite() && checkersBoard.whitePlays()
+				|| gameParameters.getHumanAllegiance().isBlack() && checkersBoard.blackPlays())) {
 			undoCheckersBoards.push(new CheckersBoard(checkersBoard));
 			undoCapturedCheckers.push(capturedCheckers.clone());
 		}
@@ -443,20 +442,20 @@ public class DragAndDropFrame extends CheckersFrame implements MouseListener, Mo
 		}
 
 		// Implementation of "piece promotion" here.
-		if (startingChecker instanceof Piece
-				&& (startingChecker.getAllegiance() == Allegiance.WHITE && rowEnd == 0
-				|| startingChecker.getAllegiance() == Allegiance.BLACK && rowEnd == checkersBoard.getNumOfRows() - 1)) {
+		if (startingSquare.isPiece()
+				&& (startingSquare.isWhite() && rowEnd == 0
+				|| startingSquare.isBlack() && rowEnd == checkersBoard.getNumOfRows() - 1)) {
 
 			for (String position : checkersBoard.getPositionsToRemove()) {
 				removeCheckerFromPosition(position);
 			}
 			for (String position : checkersBoard.getCheckersToPlace().keySet()) {
 				removeCheckerFromPosition(position);
-				Checker checkerToPlace = checkersBoard.getCheckersToPlace().get(position);
-				placeCheckerToPosition(position, checkerToPlace);
+				Square squareToPlace = checkersBoard.getCheckersToPlace().get(position);
+				placeCheckerToPosition(position, squareToPlace);
 			}
 
-			if (startingChecker.getAllegiance() == Allegiance.WHITE) {
+			if (startingSquare.isWhite()) {
 				JOptionPane.showMessageDialog(
 						this,
 						"Promoting White Piece to King!",
@@ -472,7 +471,7 @@ public class DragAndDropFrame extends CheckersFrame implements MouseListener, Mo
 				);
 			}
 
-			Checker king = new King(startingChecker.getAllegiance());
+			Square king = new King(startingSquare.getAllegiance());
 			checkersBoard.getCheckersToPlace().put(positionEnd, king);
 		}
 
@@ -483,9 +482,9 @@ public class DragAndDropFrame extends CheckersFrame implements MouseListener, Mo
 		// Add captured checkers to "capturedCheckersPanel".
 		if (!capturePositions.isEmpty()) {
 			Allegiance capturedCheckersAllegiance = Allegiance.NONE;
-			if (startingChecker.getAllegiance() == Allegiance.WHITE) {
+			if (startingSquare.isWhite()) {
 				capturedCheckersAllegiance = Allegiance.BLACK;
-			} else if (startingChecker.getAllegiance() == Allegiance.BLACK) {
+			} else if (startingSquare.isBlack()) {
 				capturedCheckersAllegiance = Allegiance.WHITE;
 			}
 			for (int i = 0; i < capturePositions.size(); i++) {
@@ -499,8 +498,8 @@ public class DragAndDropFrame extends CheckersFrame implements MouseListener, Mo
 		}
 		for (String position : checkersBoard.getCheckersToPlace().keySet()) {
 			removeCheckerFromPosition(position);
-			Checker checkerToPlace = checkersBoard.getCheckersToPlace().get(position);
-			placeCheckerToPosition(position, checkerToPlace);
+			Square squareToPlace = checkersBoard.getCheckersToPlace().get(position);
+			placeCheckerToPosition(position, squareToPlace);
 		}
 		checkersBoard.getPositionsToRemove().clear();
 		checkersBoard.getCheckersToPlace().clear();
@@ -515,7 +514,7 @@ public class DragAndDropFrame extends CheckersFrame implements MouseListener, Mo
 	}
 
 	@Override
-	void showNextPositions(Checker checker) {
+	void showNextPositions(Square square) {
 		for (String nextPosition : nextPositions) {
 			int nextPositionRow = checkersBoard.getRowFromPosition(nextPosition);
 			int nextPositionColumn = checkersBoard.getColumnFromPosition(nextPosition);
@@ -527,25 +526,25 @@ public class DragAndDropFrame extends CheckersFrame implements MouseListener, Mo
 
 			int nextPositionIndex = getSquareIndex(nextPositionRow + 1, nextPositionColumn + 1);
 			Component nextPositionComponent = checkersPanel.getComponent(nextPositionIndex);
-			Checker nextPositionChecker = checkersBoard.getCheckerFromPosition(nextPosition);
+			Square nextPositionSquare = checkersBoard.getCheckerFromPosition(nextPosition);
 
 			Set<String> capturePositions = nextAndCapturePositions.get(nextPosition);
 			if (!capturePositions.isEmpty()) {
 				nextPositionComponent.setBackground(Color.RED);
-			} else if (nextPositionChecker instanceof EmptySquare) {
+			} else if (nextPositionSquare.isEmpty()) {
 				nextPositionComponent.setBackground(Color.BLUE);
 			}
 
-			if (checker instanceof Piece &&
+			if (square.isPiece() &&
 					(!flipBoard
-							&& (checker.getAllegiance() == Allegiance.WHITE
+							&& (square.isWhite()
 							&& nextPositionRow == 0
-							|| checker.getAllegiance() == Allegiance.BLACK
+							|| square.isBlack()
 							&& nextPositionRow == checkersBoard.getNumOfRows() - 1)
 							|| flipBoard
-							&& (checker.getAllegiance() == Allegiance.WHITE
+							&& (square.isWhite()
 							&& nextPositionRow == checkersBoard.getNumOfRows() - 1
-							|| checker.getAllegiance() == Allegiance.BLACK
+							|| square.isBlack()
 							&& nextPositionRow == 0))
 			) {
 				nextPositionComponent.setBackground(Color.GREEN);
@@ -592,10 +591,10 @@ public class DragAndDropFrame extends CheckersFrame implements MouseListener, Mo
 	void redrawCheckersBoard() {
 		for (int i = 0; i < checkersBoard.getNumOfRows(); i++) {
 			for (int j = 0; j < checkersBoard.getNumOfColumns(); j++) {
-				Checker checker = checkersBoard.getGameBoard()[i][j];
+				Square square = checkersBoard.getGameBoard()[i][j];
 				String position = checkersBoard.getPositionByRowCol(i, j);
 				removeCheckerFromPosition(position);
-				placeCheckerToPosition(position, checker);
+				placeCheckerToPosition(position, square);
 			}
 		}
 	}
@@ -622,12 +621,12 @@ public class DragAndDropFrame extends CheckersFrame implements MouseListener, Mo
 	// It inserts the given checker to the given position on the board
 	// (both the data structure and the GUI).
 	@Override
-	void placeCheckerToPosition(String position, Checker checker) {
+	void placeCheckerToPosition(String position, Square square) {
 		int column = checkersBoard.getColumnFromPosition(position);
 		int row = checkersBoard.getRowFromPosition(position);
-		checkersBoard.getGameBoard()[row][column] = checker;
+		checkersBoard.getGameBoard()[row][column] = square;
 
-		String imagePath = GuiUtils.getImagePath(checker);
+		String imagePath = GuiUtils.getImagePath(square);
 		ImageIcon checkerImage = GuiUtils.prepareCheckerIcon(imagePath, GuiConstants.CHECKER_SQUARE_PIXEL_SIZE);
 		addChecker(checkerImage, row, column);
 	}
@@ -733,13 +732,13 @@ public class DragAndDropFrame extends CheckersFrame implements MouseListener, Mo
 		}
 
 		startingPosition = checkersBoard.getPositionByRowCol(startingRow - 1, startingColumn - 1);
-		Checker checker = checkersBoard.getCheckerFromPosition(startingPosition);
+		Square square = checkersBoard.getCheckerFromPosition(startingPosition);
 
-		if (checker instanceof EmptySquare) return;
+		if (square.isEmpty()) return;
 
 		mouseIsPressed = true;
 
-		boolean captureMoveExists = checkersBoard.checkIfCapturePositionExists(checker.getAllegiance());
+		boolean captureMoveExists = checkersBoard.checkIfCapturePositionExists(square.getAllegiance());
 		nextAndCapturePositions = checkersBoard.getNextAndCapturePositions(startingPosition);
 		if (captureMoveExists) {
 			checkersBoard.removeNoCapturePositions(nextAndCapturePositions);
@@ -747,11 +746,11 @@ public class DragAndDropFrame extends CheckersFrame implements MouseListener, Mo
 
 		nextPositions = nextAndCapturePositions.keySet();
 
-		if (checker.getAllegiance() == Allegiance.WHITE && checkersBoard.whitePlays()
-				&& (gameParameters.getHumanAllegiance() == Allegiance.WHITE
+		if (square.isWhite() && checkersBoard.whitePlays()
+				&& (gameParameters.getHumanAllegiance().isWhite()
 				|| gameParameters.getGameMode() == GameMode.HUMAN_VS_HUMAN)
-				|| checker.getAllegiance() == Allegiance.BLACK && checkersBoard.blackPlays()
-				&& (gameParameters.getHumanAllegiance() == Allegiance.BLACK
+				|| square.isBlack() && checkersBoard.blackPlays()
+				&& (gameParameters.getHumanAllegiance().isBlack()
 				|| gameParameters.getGameMode() == GameMode.HUMAN_VS_HUMAN)) {
 
 			int startingIndex = getSquareIndex(row, column);
@@ -760,7 +759,7 @@ public class DragAndDropFrame extends CheckersFrame implements MouseListener, Mo
 
 			// Display the next positions.
 			if (gameParameters.isShowNextMoves()) {
-				showNextPositions(checker);
+				showNextPositions(square);
 			}
 		}
 
@@ -838,15 +837,15 @@ public class DragAndDropFrame extends CheckersFrame implements MouseListener, Mo
 
 		int rowStart = checkersBoard.getRowFromPosition(startingPosition);
 		int columnStart = checkersBoard.getColumnFromPosition(startingPosition);
-		Checker startingChecker = checkersBoard.getGameBoard()[rowStart][columnStart];
+		Square startingSquare = checkersBoard.getGameBoard()[rowStart][columnStart];
 
 		hideNextPositions();
 
-		if ((startingChecker.getAllegiance() == Allegiance.WHITE && checkersBoard.whitePlays()
-				&& (gameParameters.getHumanAllegiance() == Allegiance.WHITE
+		if ((startingSquare.isWhite() && checkersBoard.whitePlays()
+				&& (gameParameters.getHumanAllegiance().isWhite()
 				|| gameParameters.getGameMode() == GameMode.HUMAN_VS_HUMAN)
-				|| startingChecker.getAllegiance() == Allegiance.BLACK && checkersBoard.blackPlays()
-				&& (gameParameters.getHumanAllegiance() == Allegiance.BLACK
+				|| startingSquare.isBlack() && checkersBoard.blackPlays()
+				&& (gameParameters.getHumanAllegiance().isBlack()
 				|| gameParameters.getGameMode() == GameMode.HUMAN_VS_HUMAN))
 				&& nextPositions.contains(endingPosition)) {
 			Component component = checkersPanel.findComponentAt(x, y);
@@ -884,7 +883,7 @@ public class DragAndDropFrame extends CheckersFrame implements MouseListener, Mo
 				aiMove(ai);
 			}
 		} else {
-			placeCheckerToPosition(startingPosition, startingChecker);
+			placeCheckerToPosition(startingPosition, startingSquare);
 		}
 
 		startingPosition = "";

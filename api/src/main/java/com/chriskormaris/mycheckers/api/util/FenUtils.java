@@ -1,15 +1,14 @@
 package com.chriskormaris.mycheckers.api.util;
 
-import com.chriskormaris.mycheckers.api.checker.Checker;
-import com.chriskormaris.mycheckers.api.checker.EmptySquare;
 import com.chriskormaris.mycheckers.api.checkers_board.CheckersBoard;
 import com.chriskormaris.mycheckers.api.exception.InvalidFenPositionException;
+import com.chriskormaris.mycheckers.api.square.EmptySquare;
+import com.chriskormaris.mycheckers.api.square.Square;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 
 @RequiredArgsConstructor(access = AccessLevel.PRIVATE)
 public final class FenUtils {
-
 
 	public static CheckersBoard getCheckersBoardFromFenPosition(String fenPosition) {
 		return getCheckersBoardFromFenPosition(
@@ -67,7 +66,6 @@ public final class FenUtils {
 		return checkersBoard;
 	}
 
-
 	public static void populateGameBoard(CheckersBoard checkersBoard, String startingCheckers) {
 		for (int i = 0; i < checkersBoard.getNumOfRows(); i++) {
 			for (int j = 0; j < checkersBoard.getNumOfColumns(); j++) {
@@ -104,7 +102,6 @@ public final class FenUtils {
 		}
 	}
 
-
 	public static String getFenPositionFromCheckersBoard(CheckersBoard checkersBoard) {
 		StringBuilder fenPosition = new StringBuilder();
 
@@ -113,9 +110,9 @@ public final class FenUtils {
 			int emptySquaresCounter = 0;
 			for (int j = 0; j < checkersBoard.getNumOfColumns(); j++) {
 				// Get the checker in the indices [i][j], from the gameBoard.
-				Checker checker = checkersBoard.getGameBoard()[i][j];
+				Square square = checkersBoard.getGameBoard()[i][j];
 				// Convert checker value to checker character.
-				char checkerChar = Utilities.getCheckerChar(checker);
+				char checkerChar = Utilities.getCheckerChar(square);
 				if (checkerChar != '-') {
 					if (emptySquaresCounter != 0) {
 						// Append the number of empty consecutive empty squares in a row
@@ -152,7 +149,6 @@ public final class FenUtils {
 		return fenPosition.toString();
 	}
 
-
 	// Returns the position, but without the half-move clock and the full-move number.
 	public static String skipCounters(String fenPosition) {
 		String[] fenPositionParts = fenPosition.split(" ");
@@ -167,6 +163,5 @@ public final class FenUtils {
 		}
 		return formattedFenPosition.toString();
 	}
-
 
 }

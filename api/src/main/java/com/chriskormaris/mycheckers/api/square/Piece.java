@@ -1,4 +1,4 @@
-package com.chriskormaris.mycheckers.api.checker;
+package com.chriskormaris.mycheckers.api.square;
 
 import com.chriskormaris.mycheckers.api.checkers_board.CheckersBoard;
 import com.chriskormaris.mycheckers.api.enumeration.Allegiance;
@@ -22,9 +22,9 @@ public class Piece extends Checker {
 		// that corresponds to the given startingPosition String.
 		int row = checkersBoard.getRowFromPosition(startingPosition);
 		int column = checkersBoard.getColumnFromPosition(startingPosition);
-		Checker checker = checkersBoard.getGameBoard()[row][column];
+		Square piece = checkersBoard.getGameBoard()[row][column];
 
-		if (!(checker instanceof Piece)) {
+		if (!piece.isPiece()) {
 			return nextAndCapturePositions;
 		}
 

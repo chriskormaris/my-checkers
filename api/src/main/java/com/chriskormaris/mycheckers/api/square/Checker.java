@@ -1,11 +1,10 @@
-package com.chriskormaris.mycheckers.api.checker;
+package com.chriskormaris.mycheckers.api.square;
 
 import com.chriskormaris.mycheckers.api.checkers_board.CheckersBoard;
 import com.chriskormaris.mycheckers.api.enumeration.Allegiance;
 import com.chriskormaris.mycheckers.api.util.Constants;
 import com.chriskormaris.mycheckers.api.util.Utilities;
 import lombok.Getter;
-import lombok.Setter;
 
 import java.util.Collections;
 import java.util.HashSet;
@@ -14,33 +13,24 @@ import java.util.Map;
 import java.util.Set;
 
 @Getter
-@Setter
-public abstract class Checker {
-
-	// 3 enumerations: WHITE, BLACK, NONE
-	private Allegiance allegiance;
+public abstract class Checker extends Square {
 
 	// A capital letter if the allegiance is White,
 	// a small letter if the allegiance is Black,
 	// '-' if the allegiance is Empty.
-	private char checkerChar;
+	private final char checkerChar;
 
 	public Checker(Allegiance allegiance) {
-		this.allegiance = allegiance;
+		super(allegiance);
 		this.checkerChar = Utilities.getCheckerChar(this);
 	}
-
-	public abstract Map<String, Set<String>> getNextAndCapturePositions(
-			String startingPosition,
-			CheckersBoard checkersBoard
-	);
 
 	void getDiagonalNoCapturePositions(
 			Map<String, Set<String>> nextNoCapturePositions,
 			String currentPosition,
 			CheckersBoard checkersBoard
 	) {
-		if (this.getAllegiance() == Allegiance.WHITE || this instanceof King) {
+		if (this.isWhite() || isKing()) {
 			// Find all the forward left diagonal positions.
 			getDiagonalNoCapturePositionsGivenDirection(
 					nextNoCapturePositions,
@@ -60,7 +50,7 @@ public abstract class Checker {
 			);
 		}
 
-		if (this.getAllegiance() == Allegiance.BLACK || this instanceof King) {
+		if (this.isBlack() || isKing()) {
 			// Find all the backward right diagonal positions.
 			getDiagonalNoCapturePositionsGivenDirection(
 					nextNoCapturePositions,
@@ -143,9 +133,9 @@ public abstract class Checker {
 			}
 
 			newPosition = checkersBoard.getPositionByRowCol(newRow, newColumn);
-			Checker endSquare = checkersBoard.getGameBoard()[newRow][newColumn];
+			Square endSquare = checkersBoard.getGameBoard()[newRow][newColumn];
 
-			if (endSquare instanceof EmptySquare && !nextNoCapturePositions.containsKey(newPosition)) {
+			if (endSquare.isEmpty() && !nextNoCapturePositions.containsKey(newPosition)) {
 				Set<String> capturePositions;
 				if (nextNoCapturePositions.containsKey(currentPosition)) {
 					capturePositions = new HashSet<>(nextNoCapturePositions.get(currentPosition));
@@ -161,8 +151,8 @@ public abstract class Checker {
 					// in the same diagonal, then stop.
 					|| checkersBoard.getGameBoard()
 					[previousNewRow][previousNewColumn].getAllegiance() == endSquare.getAllegiance()
-					&& endSquare.getAllegiance() != Allegiance.NONE
-					|| this instanceof Piece) {
+					&& endSquare.isChecker()
+					|| isPiece()) {
 				break;
 			}
 			counter++;
@@ -174,7 +164,7 @@ public abstract class Checker {
 			String currentPosition,
 			CheckersBoard checkersBoard
 	) {
-		if (this.getAllegiance() == Allegiance.WHITE || this instanceof King) {
+		if (this.isWhite() || isKing()) {
 			// Two steps diagonally forward left.
 			getDiagonalCapturePositionsGivenDirection(
 					nextAndCapturePositions,
@@ -194,7 +184,7 @@ public abstract class Checker {
 			);
 		}
 
-		if (this.getAllegiance() == Allegiance.BLACK || this instanceof King) {
+		if (this.isBlack() || isKing()) {
 			// Two steps diagonally backward right.
 			getDiagonalCapturePositionsGivenDirection(
 					nextAndCapturePositions,
@@ -259,13 +249,13 @@ public abstract class Checker {
 		}
 
 		String newPosition = checkersBoard.getPositionByRowCol(newRow, newColumn);
-		Checker endSquare = checkersBoard.getGameBoard()[newRow][newColumn];
+		Square endSquare = checkersBoard.getGameBoard()[newRow][newColumn];
 
 		String opponentPosition = checkersBoard.getPositionByRowCol(opponentRow, opponentColumn);
-		Checker opponentSquare = checkersBoard.getGameBoard()[opponentRow][opponentColumn];
+		Square opponentSquare = checkersBoard.getGameBoard()[opponentRow][opponentColumn];
 
-		if (this.getAllegiance() != opponentSquare.getAllegiance() && opponentSquare.getAllegiance() != Allegiance.NONE
-				&& endSquare.getAllegiance() == Allegiance.NONE
+		if (this.getAllegiance() != opponentSquare.getAllegiance() && opponentSquare.isChecker()
+				&& endSquare.isEmpty()
 				&& !nextAndCapturePositions.containsKey(newPosition)) {
 			// || (nextAndCapturePositions.containsKey(newPosition)
 			//     && nextAndCapturePositions.containsKey(currentPosition)
@@ -295,28 +285,6 @@ public abstract class Checker {
 			}
 
 			getDiagonalCapturePositions(nextAndCapturePositions, newPosition, checkersBoard);
-		}
-	}
-
-	@Override
-	public String toString() {
-		if (this instanceof EmptySquare) {
-			return "Empty Square";
-		} else {
-			String returnString = "";
-			if (this.allegiance == Allegiance.WHITE) {
-				returnString += "White ";
-			} else if (this.allegiance == Allegiance.BLACK) {
-				returnString += "Black ";
-			}
-
-			if (this instanceof King) {
-				returnString += "King";
-			} else if (this instanceof Piece) {
-				returnString += "Piece";
-			}
-
-			return returnString;
 		}
 	}
 

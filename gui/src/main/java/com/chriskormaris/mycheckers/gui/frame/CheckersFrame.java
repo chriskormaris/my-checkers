@@ -4,13 +4,13 @@ import com.chriskormaris.mycheckers.api.ai.AI;
 import com.chriskormaris.mycheckers.api.ai.MinimaxAI;
 import com.chriskormaris.mycheckers.api.ai.MinimaxAlphaBetaPruningAI;
 import com.chriskormaris.mycheckers.api.ai.RandomChoiceAI;
-import com.chriskormaris.mycheckers.api.checker.Checker;
 import com.chriskormaris.mycheckers.api.checkers_board.CheckersBoard;
 import com.chriskormaris.mycheckers.api.checkers_board.Move;
 import com.chriskormaris.mycheckers.api.enumeration.AiType;
 import com.chriskormaris.mycheckers.api.enumeration.Allegiance;
 import com.chriskormaris.mycheckers.api.enumeration.GameMode;
 import com.chriskormaris.mycheckers.api.enumeration.GameResult;
+import com.chriskormaris.mycheckers.api.square.Square;
 import com.chriskormaris.mycheckers.api.util.Constants;
 import com.chriskormaris.mycheckers.api.util.FenUtils;
 import com.chriskormaris.mycheckers.api.util.Utilities;
@@ -395,12 +395,12 @@ public abstract class CheckersFrame extends JFrame {
         for (int i = 0; i < checkersBoard.getNumOfRows(); i++) {
             for (int j = 0; j < checkersBoard.getNumOfColumns(); j++) {
                 String position = checkersBoard.getPositionByRowCol(i, j);
-                Checker checker = checkersBoard.getCheckerFromPosition(position);
+                Square square = checkersBoard.getCheckerFromPosition(position);
 
-                if (checker.getAllegiance() == Allegiance.WHITE) {
-                    score += Utilities.getCheckerValue(checker);
-                } else if (checker.getAllegiance() == Allegiance.BLACK) {
-                    score -= Utilities.getCheckerValue(checker);
+                if (square.isWhite()) {
+                    score += Utilities.getCheckerValue(square);
+                } else if (square.isBlack()) {
+                    score -= Utilities.getCheckerValue(square);
                 }
             }
         }
@@ -482,17 +482,17 @@ public abstract class CheckersFrame extends JFrame {
         for (int i = 0; i < 2 * checkersBoard.getNumOfCheckers(); i++) {
             char pieceChar = capturedCheckers[i];
             if (pieceChar != '-') {
-                Checker checker = Utilities.getChecker(pieceChar);
-                addCapturedCheckerImage(checker.getAllegiance());
+                Square square = Utilities.getChecker(pieceChar);
+                addCapturedCheckerImage(square.getAllegiance());
             }
         }
     }
 
     void updateCapturedCheckers(Allegiance allegiance) {
-        if (allegiance == Allegiance.WHITE) {
+        if (allegiance.isWhite()) {
             int index = Math.min(whiteCapturedCheckersCounter, checkersBoard.getNumOfCheckers() - 1);
             capturedCheckers[index] = 'P';
-        } else if (allegiance == Allegiance.BLACK) {
+        } else if (allegiance.isBlack()) {
             int index = Math.min(blackCapturedCheckersCounter, checkersBoard.getNumOfCheckers() - 1);
             index = 2 * checkersBoard.getNumOfCheckers() - index - 1;
             capturedCheckers[index] = 'p';
@@ -500,14 +500,14 @@ public abstract class CheckersFrame extends JFrame {
     }
 
     void addCapturedCheckerImage(Allegiance allegiance) {
-        if (allegiance == Allegiance.WHITE) {
+        if (allegiance.isWhite()) {
             ImageIcon checkerImage = GuiUtils.prepareCheckerIcon(
                     GuiConstants.WHITE_PIECE_IMG_PATH,
                     GuiConstants.CAPTURED_CHECKER_PIXEL_SIZE
             );
             int index = Math.min(whiteCapturedCheckersCounter, checkersBoard.getNumOfCheckers() - 1);
             capturedCheckersImages[index].setIcon(checkerImage);
-        } else if (allegiance == Allegiance.BLACK) {
+        } else if (allegiance.isBlack()) {
             ImageIcon checkerImage = GuiUtils.prepareCheckerIcon(
                     GuiConstants.BLACK_PIECE_IMG_PATH,
                     GuiConstants.CAPTURED_CHECKER_PIXEL_SIZE
@@ -523,9 +523,9 @@ public abstract class CheckersFrame extends JFrame {
     }
 
     void incrementCapturedCheckersCounter(Allegiance allegiance) {
-        if (allegiance == Allegiance.WHITE) {
+        if (allegiance.isWhite()) {
             whiteCapturedCheckersCounter++;
-        } else if (allegiance == Allegiance.BLACK) {
+        } else if (allegiance.isBlack()) {
             blackCapturedCheckersCounter++;
         }
     }
@@ -540,21 +540,21 @@ public abstract class CheckersFrame extends JFrame {
     void initializeAI() {
         if (gameParameters.getGameMode() == GameMode.HUMAN_VS_AI) {
             if (gameParameters.getAi1Type() == AiType.MINIMAX_AI) {
-                if (gameParameters.getHumanAllegiance() == Allegiance.WHITE) {
+                if (gameParameters.getHumanAllegiance().isWhite()) {
                     ai = new MinimaxAI(gameParameters.getAi1MaxDepth(), Constants.BLACK);
-                } else if (gameParameters.getHumanAllegiance() == Allegiance.BLACK) {
+                } else if (gameParameters.getHumanAllegiance().isBlack()) {
                     ai = new MinimaxAI(gameParameters.getAi1MaxDepth(), Constants.WHITE);
                 }
             } else if (gameParameters.getAi1Type() == AiType.MINIMAX_ALPHA_BETA_PRUNING_AI) {
-                if (gameParameters.getHumanAllegiance() == Allegiance.WHITE) {
+                if (gameParameters.getHumanAllegiance().isWhite()) {
                     ai = new MinimaxAlphaBetaPruningAI(gameParameters.getAi1MaxDepth(), Constants.BLACK);
-                } else if (gameParameters.getHumanAllegiance() == Allegiance.BLACK) {
+                } else if (gameParameters.getHumanAllegiance().isBlack()) {
                     ai = new MinimaxAlphaBetaPruningAI(gameParameters.getAi1MaxDepth(), Constants.WHITE);
                 }
             }else if (gameParameters.getAi1Type() == AiType.RANDOM_AI) {
-                if (gameParameters.getHumanAllegiance() == Allegiance.WHITE) {
+                if (gameParameters.getHumanAllegiance().isWhite()) {
                     ai = new RandomChoiceAI(Constants.BLACK);
-                } else if (gameParameters.getHumanAllegiance() == Allegiance.BLACK) {
+                } else if (gameParameters.getHumanAllegiance().isBlack()) {
                     ai = new RandomChoiceAI(Constants.WHITE);
                 }
             }
@@ -711,8 +711,8 @@ public abstract class CheckersFrame extends JFrame {
 
             // In the HUMAN_VS_AI mode, show the draw dialog, only if the AI has just made a move.
             if (gameParameters.getGameMode() != GameMode.HUMAN_VS_AI
-                    || (checkersBoard.blackPlays() && gameParameters.getHumanAllegiance() == Allegiance.WHITE
-                    || checkersBoard.whitePlays() && gameParameters.getHumanAllegiance() == Allegiance.BLACK)) {
+                    || (checkersBoard.blackPlays() && gameParameters.getHumanAllegiance().isWhite()
+                    || checkersBoard.whitePlays() && gameParameters.getHumanAllegiance().isBlack())) {
                 dialogResult = JOptionPane.showConfirmDialog(
                         this,
                         "50 moves have been played without a checker capture! Do you want to declare a draw?",
@@ -754,8 +754,8 @@ public abstract class CheckersFrame extends JFrame {
 
             // In the HUMAN_VS_AI mode, show the draw dialog, only if the AI has just made a move.
             if (gameParameters.getGameMode() != GameMode.HUMAN_VS_AI
-                    || (checkersBoard.blackPlays() && gameParameters.getHumanAllegiance() == Allegiance.WHITE
-                    || checkersBoard.whitePlays() && gameParameters.getHumanAllegiance() == Allegiance.BLACK)) {
+                    || (checkersBoard.blackPlays() && gameParameters.getHumanAllegiance().isWhite()
+                    || checkersBoard.whitePlays() && gameParameters.getHumanAllegiance().isBlack())) {
                 dialogResult = JOptionPane.showConfirmDialog(
                         this,
                         "Threefold repetition of the same Checkers board has occurred! "
@@ -886,11 +886,11 @@ public abstract class CheckersFrame extends JFrame {
 
     abstract void makeDisplayMove(Move move);
 
-    abstract void showNextPositions(Checker checker);
+    abstract void showNextPositions(Square square);
 
     abstract void hideNextPositions();
 
-    abstract void placeCheckerToPosition(String position, Checker checker);
+    abstract void placeCheckerToPosition(String position, Square square);
 
     abstract void removeCheckerFromPosition(String position);
 

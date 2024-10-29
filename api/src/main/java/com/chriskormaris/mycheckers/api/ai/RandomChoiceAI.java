@@ -1,9 +1,9 @@
 package com.chriskormaris.mycheckers.api.ai;
 
-import com.chriskormaris.mycheckers.api.checker.Checker;
 import com.chriskormaris.mycheckers.api.checkers_board.CheckersBoard;
 import com.chriskormaris.mycheckers.api.checkers_board.Move;
 import com.chriskormaris.mycheckers.api.enumeration.Allegiance;
+import com.chriskormaris.mycheckers.api.square.Square;
 import com.chriskormaris.mycheckers.api.util.Constants;
 
 import java.util.ArrayList;
@@ -36,9 +36,9 @@ public class RandomChoiceAI extends AI {
 		if (checkersBoard.whitePlays() && whitePlays() || checkersBoard.blackPlays() && blackPlays()) {
 			for (int i = 0; i < checkersBoard.getNumOfRows(); i++) {
 				for (int j = 0; j < checkersBoard.getNumOfColumns(); j++) {
-					Checker currentChecker = checkersBoard.getGameBoard()[i][j];
-					if (whitePlays() && currentChecker.getAllegiance() == Allegiance.WHITE
-							|| blackPlays() && currentChecker.getAllegiance() == Allegiance.BLACK) {
+					Square currentSquare = checkersBoard.getGameBoard()[i][j];
+					if (whitePlays() && currentSquare.isWhite()
+							|| blackPlays() && currentSquare.isBlack()) {
 
 						String randomStartingPosition = checkersBoard.getPositionByRowCol(i, j);
 

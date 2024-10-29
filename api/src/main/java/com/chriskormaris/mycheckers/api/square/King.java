@@ -1,4 +1,4 @@
-package com.chriskormaris.mycheckers.api.checker;
+package com.chriskormaris.mycheckers.api.square;
 
 import com.chriskormaris.mycheckers.api.checkers_board.CheckersBoard;
 import com.chriskormaris.mycheckers.api.enumeration.Allegiance;
@@ -27,9 +27,9 @@ public class King extends Checker {
 		// that corresponds to the given startingPosition String.
 		int row = checkersBoard.getRowFromPosition(startingPosition);
 		int column = checkersBoard.getColumnFromPosition(startingPosition);
-		Checker checker = checkersBoard.getGameBoard()[row][column];
+		Square king = checkersBoard.getGameBoard()[row][column];
 
-		if (!(checker instanceof King)) {
+		if (!king.isKing()) {
 			return nextAndCapturePositions;
 		}
 
@@ -150,20 +150,20 @@ public class King extends Checker {
 
 			String newPosition = checkersBoard.getPositionByRowCol(newRow, newColumn);
 
-			Checker previousNewChecker = checkersBoard.getGameBoard()[previousNewRow][previousNewColumn];
-			Checker currentChecker = checkersBoard.getGameBoard()[newRow][newColumn];
+			Square previousNewSquare = checkersBoard.getGameBoard()[previousNewRow][previousNewColumn];
+			Square currentSquare = checkersBoard.getGameBoard()[newRow][newColumn];
 
 			// If there are two checkers next to each other, in the same diagonal,
 			// or if the current square contains a checker with the same allegiance as the initial checker, then stop.
-			if (previousNewChecker != this
+			if (previousNewSquare != this
 					&& checkersBoard.getGameBoard()
-					[previousNewRow][previousNewColumn].getAllegiance() != Allegiance.NONE
-					&& currentChecker.getAllegiance() != Allegiance.NONE
-					|| currentChecker.getAllegiance() == this.getAllegiance()) {
+					[previousNewRow][previousNewColumn].isChecker()
+					&& currentSquare.isChecker()
+					|| currentSquare.getAllegiance() == this.getAllegiance()) {
 				return;
 			}
 
-			if (currentChecker.getAllegiance() == Allegiance.NONE) {
+			if (currentSquare.isEmpty()) {
 				mergedNextPositions.put(newPosition, new HashSet<>(capturePositions));
 			} else {
 				capturePositions.add(newPosition);

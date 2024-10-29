@@ -1,10 +1,10 @@
 package com.chriskormaris.mycheckers.api.util;
 
-import com.chriskormaris.mycheckers.api.checker.Checker;
-import com.chriskormaris.mycheckers.api.checker.EmptySquare;
-import com.chriskormaris.mycheckers.api.checker.King;
-import com.chriskormaris.mycheckers.api.checker.Piece;
 import com.chriskormaris.mycheckers.api.enumeration.Allegiance;
+import com.chriskormaris.mycheckers.api.square.EmptySquare;
+import com.chriskormaris.mycheckers.api.square.King;
+import com.chriskormaris.mycheckers.api.square.Piece;
+import com.chriskormaris.mycheckers.api.square.Square;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 
@@ -15,8 +15,7 @@ import java.util.List;
 @RequiredArgsConstructor(access = AccessLevel.PRIVATE)
 public final class Utilities {
 
-
-	public static Checker getChecker(char checkerChar) {
+	public static Square getChecker(char checkerChar) {
 		if (checkerChar == Constants.WHITE_PIECE) {
 			return new Piece(Allegiance.WHITE);
 		} else if (checkerChar == Constants.WHITE_KING) {
@@ -32,49 +31,45 @@ public final class Utilities {
 		return new EmptySquare();
 	}
 
-
-	public static char getCheckerChar(Checker checker) {
-		if (checker.getAllegiance() == Allegiance.WHITE) {
-			if (checker instanceof Piece) {
+	public static char getCheckerChar(Square square) {
+		if (square.isWhite()) {
+			if (square.isPiece()) {
 				return Constants.WHITE_PIECE;
-			} else if (checker instanceof King) {
+			} else if (square.isKing()) {
 				return Constants.WHITE_KING;
 			}
-		} else if (checker.getAllegiance() == Allegiance.BLACK) {
-			if (checker instanceof Piece) {
+		} else if (square.isBlack()) {
+			if (square.isPiece()) {
 				return Constants.BLACK_PIECE;
-			} else if (checker instanceof King) {
+			} else if (square.isKing()) {
 				return Constants.BLACK_KING;
 			}
 		}
-		if (!(checker instanceof EmptySquare)) {
-			System.err.println("Invalid checker value \"" + checker + "\"!");
+		if (square.isChecker()) {
+			System.err.println("Invalid checker value \"" + square + "\"!");
 		}
 		return '-';
 	}
 
-
-	public static Checker[][] copyGameBoard(Checker[][] otherGameBoard) {
+	public static Square[][] copyGameBoard(Square[][] otherGameBoard) {
 		int n1 = otherGameBoard.length;
 		int n2 = otherGameBoard[0].length;
 
-		Checker[][] newGameBoard = new Checker[n1][n2];
+		Square[][] newGameBoard = new Square[n1][n2];
 		for (int i = 0; i < n1; i++) {
 			System.arraycopy(otherGameBoard[i], 0, newGameBoard[i], 0, n2);
 		}
 		return newGameBoard;
 	}
 
-
-	public static int getCheckerValue(Checker checker) {
-		if (checker instanceof Piece) {
+	public static int getCheckerValue(Square square) {
+		if (square.isPiece()) {
 			return Constants.PIECE_VALUE;
-		} else if (checker instanceof King) {
+		} else if (square.isKing()) {
 			return Constants.KING_VALUE;
 		}
 		return 0;
 	}
-
 
 	public static List<Integer> intRange(int startInclusive, int endExclusive) {
 		List<Integer> integerRangeList = new ArrayList<>();
@@ -83,6 +78,5 @@ public final class Utilities {
 		}
 		return integerRangeList;
 	}
-
 
 }

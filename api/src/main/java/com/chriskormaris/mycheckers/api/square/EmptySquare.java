@@ -1,4 +1,4 @@
-package com.chriskormaris.mycheckers.api.checker;
+package com.chriskormaris.mycheckers.api.square;
 
 import com.chriskormaris.mycheckers.api.checkers_board.CheckersBoard;
 import com.chriskormaris.mycheckers.api.enumeration.Allegiance;
@@ -7,8 +7,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Set;
 
-
-public class EmptySquare extends Checker {
+public class EmptySquare extends Square {
 
 	public EmptySquare() {
 		super(Allegiance.NONE);

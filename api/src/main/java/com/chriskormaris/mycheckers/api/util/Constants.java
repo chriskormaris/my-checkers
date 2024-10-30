@@ -58,6 +58,4 @@ public class Constants {
 	// public static final double MOBILITY_MULTIPLIER = 1;
 	// public static final double ATTACK_MULTIPLIER = 1;
 
-	public static final double WIN_VALUE = Integer.MAX_VALUE;
-
 }

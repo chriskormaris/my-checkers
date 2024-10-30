@@ -337,8 +337,8 @@ public class CheckersBoard {
 		int whiteScore = 0;
 		int blackScore = 0;
 
-		if (checkForWhiteWin()) return Constants.WIN_VALUE;
-		if (checkForBlackWin()) return -Constants.WIN_VALUE;
+		if (checkForWhiteWin()) return Integer.MAX_VALUE;
+		if (checkForBlackWin()) return Integer.MIN_VALUE;
 		if (checkForConditionalNoCaptureDraw()) return 0;
 		if (checkForThreefoldRepetitionDraw()) return 0;
 

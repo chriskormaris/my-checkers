@@ -15,6 +15,8 @@ import java.util.Set;
 
 public class RandomChoiceAI extends AI {
 
+	private static final Random RANDOM = new Random();
+
 	public RandomChoiceAI() {
 		super(Constants.BLACK);
 	}
@@ -44,14 +46,15 @@ public class RandomChoiceAI extends AI {
 
 						Allegiance playerAllegiance = checkersBoard.whitePlays() ? Allegiance.WHITE : Allegiance.BLACK;
 						boolean captureMoveExists = checkersBoard.checkIfCapturePositionExists(playerAllegiance);
-						Map<String, Set<String>> nextAndCapturePositions = checkersBoard.getNextAndCapturePositions(randomStartingPosition);
+						Map<String, Set<String>> nextAndCapturePositions = checkersBoard
+								.getNextAndCapturePositions(randomStartingPosition);
 						if (captureMoveExists) {
 							checkersBoard.removeNoCapturePositions(nextAndCapturePositions);
 						}
 
 						Set<String> randomEndingPositions = nextAndCapturePositions.keySet();
 
-						if (randomEndingPositions.size() > 0) {
+						if (!randomEndingPositions.isEmpty()) {
 							randomStartingEndingPositions.put(randomStartingPosition, randomEndingPositions);
 						}
 
@@ -59,10 +62,9 @@ public class RandomChoiceAI extends AI {
 				}
 			}
 
-			Random r = new Random();
 			List<String> keys = new ArrayList<>(randomStartingEndingPositions.keySet());
-			if (randomStartingEndingPositions.size() > 0) {
-				int randomStartingPositionIndex = r.nextInt(randomStartingEndingPositions.size());
+			if (!randomStartingEndingPositions.isEmpty()) {
+				int randomStartingPositionIndex = RANDOM.nextInt(randomStartingEndingPositions.size());
 				randomAiStartingPosition = keys.get(randomStartingPositionIndex);
 			}
 
@@ -72,8 +74,7 @@ public class RandomChoiceAI extends AI {
 		Set<String> possibleEndingPositions = randomStartingEndingPositions.get(randomAiStartingPosition);
 
 		// Get a random element from the set.
-		Random r = new Random();
-		int randomEndingPositionIndex = r.nextInt(possibleEndingPositions.size());
+		int randomEndingPositionIndex = RANDOM.nextInt(possibleEndingPositions.size());
 		int i = 0;
 		for (String possibleEndingPosition : possibleEndingPositions) {
 			if (i == randomEndingPositionIndex) {
@@ -86,7 +87,8 @@ public class RandomChoiceAI extends AI {
 		Allegiance playerAllegiance = checkersBoard.whitePlays() ? Allegiance.WHITE : Allegiance.BLACK;
 		boolean captureMoveExists = checkersBoard.checkIfCapturePositionExists(playerAllegiance);
 
-		Map<String, Set<String>> nextAndCapturePositions = checkersBoard.getNextAndCapturePositions(randomAiStartingPosition);
+		Map<String, Set<String>> nextAndCapturePositions = checkersBoard
+				.getNextAndCapturePositions(randomAiStartingPosition);
 		if (captureMoveExists) {
 			checkersBoard.removeNoCapturePositions(nextAndCapturePositions);
 		}

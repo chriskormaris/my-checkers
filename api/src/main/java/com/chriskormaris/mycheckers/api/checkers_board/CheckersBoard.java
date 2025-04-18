@@ -75,6 +75,8 @@ public class CheckersBoard {
 	// This stack of "String" objects is used to check for a threefold repetition of the current Checkers board position.
 	private Stack<String> previousHalfMoveFenPositions;
 
+	private boolean capture;
+
 	public CheckersBoard() {
 		this(Constants.DEFAULT_NUM_OF_ROWS_AND_COLUMNS, Constants.DEFAULT_NUM_OF_CHECKERS);
 	}
@@ -106,7 +108,6 @@ public class CheckersBoard {
 		this.previousHalfMoveFenPositions = new Stack<>();
 	}
 
-
 	// Copy constructor
 	public CheckersBoard(CheckersBoard otherBoard) {
 		this.numOfRows = otherBoard.getNumOfRows();
@@ -130,6 +131,8 @@ public class CheckersBoard {
 		this.checkersToPlace = new HashMap<>(otherBoard.getCheckersToPlace());
 
 		this.previousHalfMoveFenPositions = (Stack<String>) otherBoard.getPreviousHalfMoveFenPositions().clone();
+
+		this.capture = otherBoard.isCapture();
 	}
 
 	public void placeCheckersToStartingPositions(int numOfCheckers) {
@@ -270,11 +273,18 @@ public class CheckersBoard {
 				}
 			}
 
-			// Increase the halfMoveClock if no capture has occurred and no Piece has been moved.
-			if (!square.isPiece() && capturePositions.isEmpty()) {
-				this.halfMoveClock++;
-			} else {  // a capture has occurred
-				this.halfMoveClock = 0;
+			if (capturePositions.isEmpty()) {
+				capture = false;
+				if (square.isPiece()) {
+					halfMoveClock = 0;
+				}
+				// Increase the halfMoveClock if no capture has occurred and no Piece has been moved.
+				else {
+					halfMoveClock++;
+				}
+			} else {
+				capture = true;
+				halfMoveClock = 0;
 			}
 		}
 

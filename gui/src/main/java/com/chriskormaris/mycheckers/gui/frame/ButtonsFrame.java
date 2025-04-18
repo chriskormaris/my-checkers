@@ -464,10 +464,18 @@ public class ButtonsFrame extends CheckersFrame {
 				Move move = new Move(startingPosition, endingPosition, capturePositions);
 				makeDisplayMove(move);
 
-				if (checkForGameOver()) return;
+				if (checkForGameOver()) {
+					return;
+				} else {
+					setMoveText();
+				}
 
 				if (gameParameters.isEnableSounds()) {
-					SoundUtils.playMoveSound();
+					if (checkersBoard.isCapture()) {
+						SoundUtils.playCaptureSound();
+					} else {
+						SoundUtils.playMoveSound();
+					}
 				}
 
 				if (undoItem != null) {

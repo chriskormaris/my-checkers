@@ -568,7 +568,17 @@ public abstract class CheckersFrame extends JFrame {
         makeDisplayMove(aiMove);
         System.out.println("board value after aiMove -> " + checkersBoard.evaluate());
 
-        checkForGameOver();
+        if (gameParameters.isEnableSounds()) {
+            if (checkersBoard.isCapture()) {
+                SoundUtils.playCaptureSound();
+            } else {
+                SoundUtils.playMoveSound();
+            }
+        }
+
+        if (!checkForGameOver()) {
+            setMoveText();
+        }
     }
 
     void playAiVsAi() {

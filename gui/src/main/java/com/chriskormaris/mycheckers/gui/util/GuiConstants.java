@@ -18,7 +18,7 @@ public class GuiConstants {
 	public static final int CHECKER_SQUARE_PIXEL_SIZE = 56;
 	public static final int CAPTURED_CHECKER_PIXEL_SIZE = 16;
 
-	public static final long AI_MOVE_MILLISECONDS = 100L;
+	public static final long AI_MOVE_DELAY_MILLISECONDS = 100L;
 
 	public static final int DEFAULT_TIME_LIMIT_SECONDS = 300;
 

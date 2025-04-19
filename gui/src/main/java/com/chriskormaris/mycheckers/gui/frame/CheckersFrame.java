@@ -608,7 +608,7 @@ public abstract class CheckersFrame extends JFrame {
                 System.out.println(moveTextPane.getText());
 
                 try {
-                    Thread.sleep(GuiConstants.AI_MOVE_MILLISECONDS);
+                    Thread.sleep(GuiConstants.AI_MOVE_DELAY_MILLISECONDS);
                 } catch (InterruptedException ex) {
                     throw new RuntimeException(ex);
                 }
@@ -618,7 +618,7 @@ public abstract class CheckersFrame extends JFrame {
 
             if (!isGameOver) {
                 try {
-                    Thread.sleep(GuiConstants.AI_MOVE_MILLISECONDS);
+                    Thread.sleep(GuiConstants.AI_MOVE_DELAY_MILLISECONDS);
                 } catch (InterruptedException ex) {
                     throw new RuntimeException(ex);
                 }

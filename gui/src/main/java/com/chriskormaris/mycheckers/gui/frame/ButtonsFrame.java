@@ -232,8 +232,6 @@ public class ButtonsFrame extends CheckersFrame {
 			resetScore();
 			setScoreAndTimeText();
 
-			setMoveText();
-
 			if (redoCheckersBoards.isEmpty()) {
 				redoItem.setEnabled(false);
 			}
@@ -241,14 +239,13 @@ public class ButtonsFrame extends CheckersFrame {
 			System.out.println();
 			System.out.println(checkersBoard);
 
-			setMoveText();
-			setScoreAndTimeText();
-
 			if (undoItem != null) {
 				undoItem.setEnabled(true);
 			}
 
-			checkForGameOver();
+			if (!checkForGameOver()) {
+				setMoveText();
+			}
 		}
 	}
 

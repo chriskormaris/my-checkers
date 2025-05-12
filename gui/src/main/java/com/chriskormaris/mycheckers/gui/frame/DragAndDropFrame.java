@@ -264,8 +264,6 @@ public class DragAndDropFrame extends CheckersFrame implements MouseListener, Mo
 			resetScore();
 			setScoreAndTimeText();
 
-			setMoveText();
-
 			if (redoCheckersBoards.isEmpty()) {
 				redoItem.setEnabled(false);
 			}
@@ -277,7 +275,9 @@ public class DragAndDropFrame extends CheckersFrame implements MouseListener, Mo
 				undoItem.setEnabled(true);
 			}
 
-			checkForGameOver();
+			if (!checkForGameOver()) {
+				setMoveText();
+			}
 		}
 	}
 

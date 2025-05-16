@@ -284,7 +284,7 @@ public class DragAndDropFrame extends CheckersFrame implements MouseListener, Mo
 	@Override
 	public void startNewGame() {
 		if (newGameParameters.getGuiType() == GuiType.DRAG_AND_DROP) {
-			startNewGame(Constants.DEFAULT_STARTING_FEN_POSITION);
+			startNewGame(null);
 		} else if (newGameParameters.getGuiType() == GuiType.BUTTONS) {
 			super.dispose();
 			CheckersFrame buttonsFrame = new ButtonsFrame();
@@ -340,7 +340,7 @@ public class DragAndDropFrame extends CheckersFrame implements MouseListener, Mo
 	// Restores all the default values.
 	@Override
 	void restoreDefaultValues(String fenPosition) {
-		if (fenPosition.equals(Constants.DEFAULT_STARTING_FEN_POSITION)) {
+		if (fenPosition == null) {
 			checkersBoard = new CheckersBoard(
 					gameParameters.getNumOfRowsAndColumns(),
 					gameParameters.getNumOfCheckers()

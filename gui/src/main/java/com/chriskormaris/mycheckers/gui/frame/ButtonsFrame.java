@@ -293,7 +293,7 @@ public class ButtonsFrame extends CheckersFrame {
 	@Override
 	public void startNewGame() {
 		if (newGameParameters.getGuiType() == GuiType.BUTTONS) {
-			startNewGame(Constants.DEFAULT_STARTING_FEN_POSITION);
+			startNewGame(null);
 		} else if (newGameParameters.getGuiType() == GuiType.DRAG_AND_DROP) {
 			super.dispose();
 			CheckersFrame dragAndDropFrame = new DragAndDropFrame();
@@ -345,7 +345,7 @@ public class ButtonsFrame extends CheckersFrame {
 	// Restores all the default values.
 	@Override
 	void restoreDefaultValues(String fenPosition) {
-		if (fenPosition.equals(Constants.DEFAULT_STARTING_FEN_POSITION)) {
+		if (fenPosition == null) {
 			checkersBoard = new CheckersBoard(
 					gameParameters.getNumOfRowsAndColumns(),
 					gameParameters.getNumOfCheckers()

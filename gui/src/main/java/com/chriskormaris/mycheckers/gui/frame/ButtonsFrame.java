@@ -368,7 +368,7 @@ public class ButtonsFrame extends CheckersFrame {
 		undoCheckersBoards.push(new CheckersBoard(checkersBoard));
 		undoCapturedCheckers.push(capturedCheckers.clone());
 
-		if (fenPosition.equals(Constants.DEFAULT_STARTING_FEN_POSITION)) {
+		if (fenPosition == null) {
 			score = 0;
 		} else {
 			resetScore();

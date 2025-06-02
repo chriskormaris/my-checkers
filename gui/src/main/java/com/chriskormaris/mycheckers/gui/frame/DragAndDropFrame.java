@@ -201,7 +201,6 @@ public class DragAndDropFrame extends CheckersFrame implements MouseListener, Mo
 				if (!checkersPanelEnabled) {
 					checkersPanelEnabled = true;
 				}
-				mouseIsPressed = false;
 			}
 
 			redoCheckersBoards.push(new CheckersBoard(checkersBoard));
@@ -240,7 +239,6 @@ public class DragAndDropFrame extends CheckersFrame implements MouseListener, Mo
 		}
 	}
 
-
 	// NOTE: We are not able to perform a redo,
 	// if we are in a terminal state, because the game has ended.
 	@Override
@@ -248,10 +246,6 @@ public class DragAndDropFrame extends CheckersFrame implements MouseListener, Mo
 		if (mouseIsPressed) return;
 		if (!redoCheckersBoards.isEmpty()) {
 			System.out.println("Redo is pressed!");
-
-			if (gameParameters.getGameMode() != GameMode.AI_VS_AI) {
-				mouseIsPressed = false;
-			}
 
 			undoCheckersBoards.push(new CheckersBoard(checkersBoard));
 			checkersBoard = redoCheckersBoards.pop();

@@ -646,9 +646,11 @@ public abstract class CheckersFrame extends JFrame {
     }
 
     boolean checkForGameOver() {
+        checkersBoard.checkForTerminalState();
+        if (checkersBoard.getGameResult() == GameResult.NONE) return false;
+
         /* Check for White win. */
         if (checkersBoard.blackPlays()) {
-            checkersBoard.checkForWhiteWin();
             if (checkersBoard.getGameResult() == GameResult.WHITE_WIN) {
                 String moveText = "Move number: "
                         + (int) Math.ceil((float) checkersBoard.getHalfMoveNumber() / 2) + ". White wins!";
@@ -673,7 +675,6 @@ public abstract class CheckersFrame extends JFrame {
 
         /* Check for Black win. */
         else {
-            checkersBoard.checkForBlackWin();
             if (checkersBoard.getGameResult() == GameResult.BLACK_WIN) {
                 String moveText = "Move number: "
                         + (int) Math.ceil((float) checkersBoard.getHalfMoveNumber() / 2) + ". Black wins!";
@@ -697,7 +698,7 @@ public abstract class CheckersFrame extends JFrame {
         }
 
         // 75 full-moves without a checker capture Draw implementation.
-        if (checkersBoard.checkForUnconditionalNoCaptureDraw()) {
+        if (checkersBoard.getGameResult() == GameResult.UNCONDITIONAL_NO_CAPTURE_DRAW) {
             String moveText = "Move number: "
                     + (int) Math.ceil((float) checkersBoard.getHalfMoveNumber() / 2)
                     + ". It is a draw.";
@@ -716,8 +717,8 @@ public abstract class CheckersFrame extends JFrame {
         }
 
         // 50 full-moves without a checker capture Draw implementation.
-        if (checkersBoard.checkForConditionalNoCaptureDraw()) {
-            int dialogResult = -1;
+        if (checkersBoard.getGameResult() == GameResult.CONDITIONAL_NO_CAPTURE_DRAW) {
+            int dialogResult = JOptionPane.CLOSED_OPTION;
 
             // In the HUMAN_VS_AI mode, show the draw dialog, only if the AI has just made a move.
             if (gameParameters.getGameMode() != GameMode.HUMAN_VS_AI
@@ -731,36 +732,41 @@ public abstract class CheckersFrame extends JFrame {
             }
 
             if (dialogResult == JOptionPane.YES_OPTION) {
-                checkersBoard.setGameResult(GameResult.NO_CAPTURE_DRAW);
                 showDeclareDrawDialog();
                 return true;
+            } else {
+                checkersBoard.setGameResult(GameResult.NONE);
+                return false;
             }
+        }
+
+        // Five-fold repetition draw rule implementation.
+        // This situation occurs when we end up with the same Checkers board 5 different times
+        // at any time in the game, not necessarily successively.
+        if (checkersBoard.getGameResult() == GameResult.FIVEFOLD_REPETITION_DRAW) {
+            String moveText = "Move number: "
+                    + (int) Math.ceil((float) checkersBoard.getHalfMoveNumber() / 2)
+                    + ". It is a draw.";
+            moveTextPane.setText(moveText);
+
+            int dialogResult = JOptionPane.showConfirmDialog(
+                    this,
+                    "It is a draw! Fivefold repetition of the same Checkers board position has occurred! " +
+                            "Start a new game?",
+                    "Draw",
+                    JOptionPane.YES_NO_OPTION
+            );
+
+            startNewGameOrNot(dialogResult);
+
+            return true;
         }
 
         // Three-fold repetition draw rule implementation.
         // This situation occurs when we end up with the same Checkers board 3 different times
         // at any time in the game, not necessarily successively.
-        if (checkersBoard.checkForThreefoldRepetitionDraw()) {
-            if (checkersBoard.getGameResult() == GameResult.FIVEFOLD_REPETITION_DRAW) {
-                String moveText = "Move number: "
-                        + (int) Math.ceil((float) checkersBoard.getHalfMoveNumber() / 2)
-                        + ". It is a draw.";
-                moveTextPane.setText(moveText);
-
-                int dialogResult = JOptionPane.showConfirmDialog(
-                        this,
-                        "It is a draw! Fivefold repetition of the same Checkers board position has occurred! " +
-                                "Start a new game?",
-                        "Draw",
-                        JOptionPane.YES_NO_OPTION
-                );
-
-                startNewGameOrNot(dialogResult);
-
-                return true;
-            }
-
-            int dialogResult = -1;
+        if (checkersBoard.getGameResult() == GameResult.THREEFOLD_REPETITION_DRAW) {
+            int dialogResult = JOptionPane.CLOSED_OPTION;
 
             // In the HUMAN_VS_AI mode, show the draw dialog, only if the AI has just made a move.
             if (gameParameters.getGameMode() != GameMode.HUMAN_VS_AI
@@ -776,9 +782,11 @@ public abstract class CheckersFrame extends JFrame {
             }
 
             if (dialogResult == JOptionPane.YES_OPTION) {
-                checkersBoard.setGameResult(GameResult.THREEFOLD_REPETITION_DRAW);
                 showDeclareDrawDialog();
                 return true;
+            } else {
+                checkersBoard.setGameResult(GameResult.NONE);
+                return false;
             }
         }
 

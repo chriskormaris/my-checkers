@@ -2,6 +2,7 @@ package com.chriskormaris.mycheckers.api.util;
 
 import com.chriskormaris.mycheckers.api.checkers_board.CheckersBoard;
 import com.chriskormaris.mycheckers.api.exception.InvalidFenPositionException;
+import com.chriskormaris.mycheckers.api.square.Checker;
 import com.chriskormaris.mycheckers.api.square.EmptySquare;
 import com.chriskormaris.mycheckers.api.square.Square;
 import lombok.AccessLevel;
@@ -69,7 +70,7 @@ public final class FenUtils {
 	public static void populateGameBoard(CheckersBoard checkersBoard, String startingCheckers) {
 		for (int i = 0; i < checkersBoard.getNumOfRows(); i++) {
 			for (int j = 0; j < checkersBoard.getNumOfColumns(); j++) {
-				checkersBoard.getGameBoard()[i][j] = new EmptySquare();
+				checkersBoard.getGameBoard()[i][j] = EmptySquare.getInstance();
 			}
 		}
 
@@ -112,15 +113,15 @@ public final class FenUtils {
 				// Get the checker in the indices [i][j], from the gameBoard.
 				Square square = checkersBoard.getGameBoard()[i][j];
 				// Convert checker value to checker character.
-				char checkerChar = Utilities.getCheckerChar(square);
-				if (checkerChar != '-') {
+				if (square.isPiece()) {
+					char symbol = ((Checker) square).getSymbol();
 					if (emptySquaresCounter != 0) {
 						// Append the number of empty consecutive empty squares in a row
 						// and then, the checker character.
-						fenPosition.append(emptySquaresCounter).append(checkerChar);
+						fenPosition.append(emptySquaresCounter).append(symbol);
 					} else {
 						// Append the checker character.
-						fenPosition.append(checkerChar);
+						fenPosition.append(symbol);
 					}
 					emptySquaresCounter = 0;
 				} else {

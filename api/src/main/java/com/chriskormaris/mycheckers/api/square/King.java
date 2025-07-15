@@ -172,4 +172,9 @@ public class King extends Checker {
 		}
 	}
 
+	@Override
+	public char getSymbol() {
+		return isWhite() ? Constants.WHITE_KING_CHAR : Constants.BLACK_KING_CHAR;
+	}
+
 }

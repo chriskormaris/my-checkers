@@ -2,6 +2,7 @@ package com.chriskormaris.mycheckers.api.square;
 
 import com.chriskormaris.mycheckers.api.checkers_board.CheckersBoard;
 import com.chriskormaris.mycheckers.api.enumeration.Allegiance;
+import com.chriskormaris.mycheckers.api.util.Constants;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -33,6 +34,11 @@ public class Piece extends Checker {
 		getDiagonalCapturePositions(nextAndCapturePositions, startingPosition, checkersBoard);
 
 		return nextAndCapturePositions;
+	}
+
+	@Override
+	public char getSymbol() {
+		return isWhite() ? Constants.WHITE_PIECE_CHAR : Constants.BLACK_PIECE_CHAR;
 	}
 
 }

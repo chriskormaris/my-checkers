@@ -15,14 +15,8 @@ import java.util.Set;
 @Getter
 public abstract class Checker extends Square {
 
-	// A capital letter if the allegiance is White,
-	// a small letter if the allegiance is Black,
-	// '-' if the allegiance is Empty.
-	private final char checkerChar;
-
 	public Checker(Allegiance allegiance) {
 		super(allegiance);
-		this.checkerChar = Utilities.getCheckerChar(this);
 	}
 
 	void getDiagonalNoCapturePositions(
@@ -287,5 +281,9 @@ public abstract class Checker extends Square {
 			getDiagonalCapturePositions(nextAndCapturePositions, newPosition, checkersBoard);
 		}
 	}
+
+	// A capital letter if the allegiance is White,
+	// a small letter if the allegiance is Black.
+	public abstract char getSymbol();
 
 }

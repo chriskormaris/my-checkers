@@ -15,40 +15,23 @@ import java.util.List;
 @RequiredArgsConstructor(access = AccessLevel.PRIVATE)
 public final class Utilities {
 
-	public static Square getChecker(char checkerChar) {
-		if (checkerChar == Constants.WHITE_PIECE) {
+	public static Square getChecker(char symbol) {
+		if (symbol == Constants.WHITE_PIECE_CHAR) {
 			return new Piece(Allegiance.WHITE);
-		} else if (checkerChar == Constants.WHITE_KING) {
+		} else if (symbol == Constants.WHITE_KING_CHAR) {
 			return new King(Allegiance.WHITE);
 		}
 
-		if (checkerChar == Constants.BLACK_PIECE) {
+		if (symbol == Constants.BLACK_PIECE_CHAR) {
 			return new Piece(Allegiance.BLACK);
-		} else if (checkerChar == Constants.BLACK_KING) {
+		} else if (symbol == Constants.BLACK_KING_CHAR) {
 			return new King(Allegiance.BLACK);
 		}
-		System.err.println("Invalid checker character \"" + checkerChar + "\"!");
-		return new EmptySquare();
-	}
 
-	public static char getCheckerChar(Square square) {
-		if (square.isWhite()) {
-			if (square.isPiece()) {
-				return Constants.WHITE_PIECE;
-			} else if (square.isKing()) {
-				return Constants.WHITE_KING;
-			}
-		} else if (square.isBlack()) {
-			if (square.isPiece()) {
-				return Constants.BLACK_PIECE;
-			} else if (square.isKing()) {
-				return Constants.BLACK_KING;
-			}
+		if (symbol != '-') {
+			System.err.println("Invalid checker character \"" + symbol + "\"!");
 		}
-		if (square.isChecker()) {
-			System.err.println("Invalid checker value \"" + square + "\"!");
-		}
-		return '-';
+		return EmptySquare.getInstance();
 	}
 
 	public static Square[][] copyGameBoard(Square[][] otherGameBoard) {

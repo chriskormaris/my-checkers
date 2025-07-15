@@ -138,41 +138,41 @@ public class CheckersBoard {
 	public void placeCheckersToStartingPositions(int numOfCheckers) {
 		if (numOfCheckers == 12) {
 			this.gameBoard = new Square[][]{
-					{new EmptySquare(), new Piece(Allegiance.BLACK), new EmptySquare(), new Piece(Allegiance.BLACK),
-							new EmptySquare(), new Piece(Allegiance.BLACK), new EmptySquare(), new Piece(Allegiance.BLACK)},
-					{new Piece(Allegiance.BLACK), new EmptySquare(), new Piece(Allegiance.BLACK), new EmptySquare(),
-							new Piece(Allegiance.BLACK), new EmptySquare(), new Piece(Allegiance.BLACK), new EmptySquare()},
-					{new EmptySquare(), new Piece(Allegiance.BLACK), new EmptySquare(), new Piece(Allegiance.BLACK),
-							new EmptySquare(), new Piece(Allegiance.BLACK), new EmptySquare(), new Piece(Allegiance.BLACK)},
-					{new EmptySquare(), new EmptySquare(), new EmptySquare(), new EmptySquare(),
-							new EmptySquare(), new EmptySquare(), new EmptySquare(), new EmptySquare()},
-					{new EmptySquare(), new EmptySquare(), new EmptySquare(), new EmptySquare(),
-							new EmptySquare(), new EmptySquare(), new EmptySquare(), new EmptySquare()},
-					{new Piece(Allegiance.WHITE), new EmptySquare(), new Piece(Allegiance.WHITE), new EmptySquare(),
-							new Piece(Allegiance.WHITE), new EmptySquare(), new Piece(Allegiance.WHITE), new EmptySquare()},
-					{new EmptySquare(), new Piece(Allegiance.WHITE), new EmptySquare(), new Piece(Allegiance.WHITE),
-							new EmptySquare(), new Piece(Allegiance.WHITE), new EmptySquare(), new Piece(Allegiance.WHITE)},
-					{new Piece(Allegiance.WHITE), new EmptySquare(), new Piece(Allegiance.WHITE), new EmptySquare(),
-							new Piece(Allegiance.WHITE), new EmptySquare(), new Piece(Allegiance.WHITE), new EmptySquare()},
+					{EmptySquare.getInstance(), new Piece(Allegiance.BLACK), EmptySquare.getInstance(), new Piece(Allegiance.BLACK),
+							EmptySquare.getInstance(), new Piece(Allegiance.BLACK), EmptySquare.getInstance(), new Piece(Allegiance.BLACK)},
+					{new Piece(Allegiance.BLACK), EmptySquare.getInstance(), new Piece(Allegiance.BLACK), EmptySquare.getInstance(),
+							new Piece(Allegiance.BLACK), EmptySquare.getInstance(), new Piece(Allegiance.BLACK), EmptySquare.getInstance()},
+					{EmptySquare.getInstance(), new Piece(Allegiance.BLACK), EmptySquare.getInstance(), new Piece(Allegiance.BLACK),
+							EmptySquare.getInstance(), new Piece(Allegiance.BLACK), EmptySquare.getInstance(), new Piece(Allegiance.BLACK)},
+					{EmptySquare.getInstance(), EmptySquare.getInstance(), EmptySquare.getInstance(), EmptySquare.getInstance(),
+							EmptySquare.getInstance(), EmptySquare.getInstance(), EmptySquare.getInstance(), EmptySquare.getInstance()},
+					{EmptySquare.getInstance(), EmptySquare.getInstance(), EmptySquare.getInstance(), EmptySquare.getInstance(),
+							EmptySquare.getInstance(), EmptySquare.getInstance(), EmptySquare.getInstance(), EmptySquare.getInstance()},
+					{new Piece(Allegiance.WHITE), EmptySquare.getInstance(), new Piece(Allegiance.WHITE), EmptySquare.getInstance(),
+							new Piece(Allegiance.WHITE), EmptySquare.getInstance(), new Piece(Allegiance.WHITE), EmptySquare.getInstance()},
+					{EmptySquare.getInstance(), new Piece(Allegiance.WHITE), EmptySquare.getInstance(), new Piece(Allegiance.WHITE),
+							EmptySquare.getInstance(), new Piece(Allegiance.WHITE), EmptySquare.getInstance(), new Piece(Allegiance.WHITE)},
+					{new Piece(Allegiance.WHITE), EmptySquare.getInstance(), new Piece(Allegiance.WHITE), EmptySquare.getInstance(),
+							new Piece(Allegiance.WHITE), EmptySquare.getInstance(), new Piece(Allegiance.WHITE), EmptySquare.getInstance()},
 			};
 		} else {
 			this.gameBoard = new Square[][]{
-					{new EmptySquare(), new Piece(Allegiance.BLACK), new EmptySquare(), new Piece(Allegiance.BLACK),
-							new EmptySquare(), new Piece(Allegiance.BLACK), new EmptySquare(), new Piece(Allegiance.BLACK)},
-					{new Piece(Allegiance.BLACK), new EmptySquare(), new Piece(Allegiance.BLACK), new EmptySquare(),
-							new Piece(Allegiance.BLACK), new EmptySquare(), new Piece(Allegiance.BLACK), new EmptySquare()},
-					{new EmptySquare(), new EmptySquare(), new EmptySquare(), new EmptySquare(),
-							new EmptySquare(), new EmptySquare(), new EmptySquare(), new EmptySquare()},
-					{new EmptySquare(), new EmptySquare(), new EmptySquare(), new EmptySquare(),
-							new EmptySquare(), new EmptySquare(), new EmptySquare(), new EmptySquare()},
-					{new EmptySquare(), new EmptySquare(), new EmptySquare(), new EmptySquare(),
-							new EmptySquare(), new EmptySquare(), new EmptySquare(), new EmptySquare()},
-					{new EmptySquare(), new EmptySquare(), new EmptySquare(), new EmptySquare(),
-							new EmptySquare(), new EmptySquare(), new EmptySquare(), new EmptySquare()},
-					{new EmptySquare(), new Piece(Allegiance.WHITE), new EmptySquare(), new Piece(Allegiance.WHITE),
-							new EmptySquare(), new Piece(Allegiance.WHITE), new EmptySquare(), new Piece(Allegiance.WHITE)},
-					{new Piece(Allegiance.WHITE), new EmptySquare(), new Piece(Allegiance.WHITE), new EmptySquare(),
-							new Piece(Allegiance.WHITE), new EmptySquare(), new Piece(Allegiance.WHITE), new EmptySquare()}
+					{EmptySquare.getInstance(), new Piece(Allegiance.BLACK), EmptySquare.getInstance(), new Piece(Allegiance.BLACK),
+							EmptySquare.getInstance(), new Piece(Allegiance.BLACK), EmptySquare.getInstance(), new Piece(Allegiance.BLACK)},
+					{new Piece(Allegiance.BLACK), EmptySquare.getInstance(), new Piece(Allegiance.BLACK), EmptySquare.getInstance(),
+							new Piece(Allegiance.BLACK), EmptySquare.getInstance(), new Piece(Allegiance.BLACK), EmptySquare.getInstance()},
+					{EmptySquare.getInstance(), EmptySquare.getInstance(), EmptySquare.getInstance(), EmptySquare.getInstance(),
+							EmptySquare.getInstance(), EmptySquare.getInstance(), EmptySquare.getInstance(), EmptySquare.getInstance()},
+					{EmptySquare.getInstance(), EmptySquare.getInstance(), EmptySquare.getInstance(), EmptySquare.getInstance(),
+							EmptySquare.getInstance(), EmptySquare.getInstance(), EmptySquare.getInstance(), EmptySquare.getInstance()},
+					{EmptySquare.getInstance(), EmptySquare.getInstance(), EmptySquare.getInstance(), EmptySquare.getInstance(),
+							EmptySquare.getInstance(), EmptySquare.getInstance(), EmptySquare.getInstance(), EmptySquare.getInstance()},
+					{EmptySquare.getInstance(), EmptySquare.getInstance(), EmptySquare.getInstance(), EmptySquare.getInstance(),
+							EmptySquare.getInstance(), EmptySquare.getInstance(), EmptySquare.getInstance(), EmptySquare.getInstance()},
+					{EmptySquare.getInstance(), new Piece(Allegiance.WHITE), EmptySquare.getInstance(), new Piece(Allegiance.WHITE),
+							EmptySquare.getInstance(), new Piece(Allegiance.WHITE), EmptySquare.getInstance(), new Piece(Allegiance.WHITE)},
+					{new Piece(Allegiance.WHITE), EmptySquare.getInstance(), new Piece(Allegiance.WHITE), EmptySquare.getInstance(),
+							new Piece(Allegiance.WHITE), EmptySquare.getInstance(), new Piece(Allegiance.WHITE), EmptySquare.getInstance()}
 			};
 		}
 	}
@@ -182,7 +182,7 @@ public class CheckersBoard {
     public void placeCheckersToStartingPositions(int numOfCheckers) {
         for (int i = 0; i < numOfRows; i++) {
             for (int j = 0; j < numOfColumns; j++) {
-                this.gameBoard[i][j] = new EmptySquare();
+                this.gameBoard[i][j] = EmptySquare.getInstance();
             }
         }
 
@@ -246,7 +246,7 @@ public class CheckersBoard {
 				if (!capturePosition.equals(positionEnd)) {
 					int row = getRowFromPosition(capturePosition);
 					int column = getColumnFromPosition(capturePosition);
-					this.gameBoard[row][column] = new EmptySquare();
+					this.gameBoard[row][column] = EmptySquare.getInstance();
 				}
 			}
 
@@ -258,7 +258,7 @@ public class CheckersBoard {
 				this.lastCapturedCheckersValue += Utilities.getCheckerValue(captureSquare);
 			}
 
-			this.gameBoard[rowStart][columnStart] = new EmptySquare();
+			this.gameBoard[rowStart][columnStart] = EmptySquare.getInstance();
 			this.gameBoard[rowEnd][columnEnd] = square;
 			if (displayMove) {
 				positionsToRemove.add(positionStart);
@@ -641,7 +641,7 @@ public class CheckersBoard {
 			for (int j = 0; j < numOfColumns; j++) {
 				output.append(" ");
 				if (gameBoard[i][j].isChecker()) {
-					output.append(((Checker) gameBoard[i][j]).getCheckerChar());
+					output.append(((Checker) gameBoard[i][j]).getSymbol());
 				} else {
 					output.append("-");
 				}

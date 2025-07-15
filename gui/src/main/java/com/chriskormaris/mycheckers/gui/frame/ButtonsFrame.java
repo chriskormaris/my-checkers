@@ -8,7 +8,6 @@ import com.chriskormaris.mycheckers.api.enumeration.GameMode;
 import com.chriskormaris.mycheckers.api.square.EmptySquare;
 import com.chriskormaris.mycheckers.api.square.King;
 import com.chriskormaris.mycheckers.api.square.Square;
-import com.chriskormaris.mycheckers.api.util.Constants;
 import com.chriskormaris.mycheckers.api.util.FenUtils;
 import com.chriskormaris.mycheckers.gui.enumeration.GuiStyle;
 import com.chriskormaris.mycheckers.gui.enumeration.GuiType;
@@ -520,7 +519,7 @@ public class ButtonsFrame extends CheckersFrame {
 		if (!capturePositions.isEmpty()) {
 			for (String capturePosition : capturePositions) {
 				if (!capturePosition.equals(positionEnd)) {
-					checkersBoard.getCheckersToPlace().put(capturePosition, new EmptySquare());
+					checkersBoard.getCheckersToPlace().put(capturePosition, EmptySquare.getInstance());
 				}
 			}
 		}
@@ -673,7 +672,7 @@ public class ButtonsFrame extends CheckersFrame {
 		int row = checkersBoard.getRowFromPosition(position);
 		int column = checkersBoard.getColumnFromPosition(position);
 
-		checkersBoard.getGameBoard()[row][column] = new EmptySquare();
+		checkersBoard.getGameBoard()[row][column] = EmptySquare.getInstance();
 
 		if (flipBoard) {
 			row = checkersBoard.getNumOfRows() - 1 - row;

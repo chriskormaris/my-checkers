@@ -480,9 +480,9 @@ public abstract class CheckersFrame extends JFrame {
         whiteCapturedCheckersCounter = 0;
         blackCapturedCheckersCounter = 0;
         for (int i = 0; i < 2 * checkersBoard.getNumOfCheckers(); i++) {
-            char pieceChar = capturedCheckers[i];
-            if (pieceChar != '-') {
-                Square square = Utilities.getChecker(pieceChar);
+            char symbol = capturedCheckers[i];
+            if (symbol != '-') {
+                Square square = Utilities.getChecker(symbol);
                 addCapturedCheckerImage(square.getAllegiance());
             }
         }
@@ -491,11 +491,11 @@ public abstract class CheckersFrame extends JFrame {
     void updateCapturedCheckers(Allegiance allegiance) {
         if (allegiance.isWhite()) {
             int index = Math.min(whiteCapturedCheckersCounter, checkersBoard.getNumOfCheckers() - 1);
-            capturedCheckers[index] = 'P';
+            capturedCheckers[index] = Constants.WHITE_PIECE_CHAR;
         } else if (allegiance.isBlack()) {
             int index = Math.min(blackCapturedCheckersCounter, checkersBoard.getNumOfCheckers() - 1);
             index = 2 * checkersBoard.getNumOfCheckers() - index - 1;
-            capturedCheckers[index] = 'p';
+            capturedCheckers[index] = Constants.BLACK_PIECE_CHAR;
         }
     }
 

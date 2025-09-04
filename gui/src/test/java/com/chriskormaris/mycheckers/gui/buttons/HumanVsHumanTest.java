@@ -15,6 +15,7 @@ class HumanVsHumanTest {
 		ButtonsFrame buttonsFrame = new ButtonsFrame(title);
 
 		buttonsFrame.newGameParameters.setGameMode(GameMode.HUMAN_VS_HUMAN);
+		buttonsFrame.newGameParameters.setEnableTimeLimit(false);
 
 		buttonsFrame.startNewGame();
 

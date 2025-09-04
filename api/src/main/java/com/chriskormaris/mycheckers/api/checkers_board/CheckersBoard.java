@@ -239,7 +239,7 @@ public class CheckersBoard {
 		// Move only if the square is empty or the square contains an opponent checker.
 		// Also allow promotion moves.
 		if (endSquare.isEmpty() || square.getAllegiance() != endSquare.getAllegiance()) {
-			previousHalfMoveFenPositions.push(FenUtils.getFenPositionFromCheckersBoard(this));
+			previousHalfMoveFenPositions.push(FenUtils.skipCounters(FenUtils.getFenPositionFromCheckersBoard(this)));
 
 			// Remove captured checkers implementation here.
 			for (String capturePosition : capturePositions) {
@@ -546,15 +546,13 @@ public class CheckersBoard {
 	public boolean checkForThreefoldRepetitionDraw() {
 		int numOfRepeats = 1;
 		if (!previousHalfMoveFenPositions.isEmpty()) {
-			String currentHalfMoveFenPosition = FenUtils.getFenPositionFromCheckersBoard(this);
-			currentHalfMoveFenPosition = FenUtils.skipCounters(currentHalfMoveFenPosition);
+			String currentHalfMoveFenPosition = FenUtils.skipCounters(FenUtils.getFenPositionFromCheckersBoard(this));
 			int N = previousHalfMoveFenPositions.size();
 			for (int i = N - 1; i >= 0; i--) {
 				// Skip the last 2 iterations, if the number of repeats is 1.
-				// and there are less 2 or fewer iterations left.
+				// and there are 2 or fewer iterations left.
 				if (!(numOfRepeats == 1 && i < 2)) {
 					String otherHalfMoveFenPosition = previousHalfMoveFenPositions.get(i);
-					otherHalfMoveFenPosition = FenUtils.skipCounters(otherHalfMoveFenPosition);
 					if (currentHalfMoveFenPosition.equals(otherHalfMoveFenPosition)) {
 						numOfRepeats++;
 						if (numOfRepeats == 3) {

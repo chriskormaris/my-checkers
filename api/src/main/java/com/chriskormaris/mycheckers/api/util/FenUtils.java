@@ -35,21 +35,32 @@ public final class FenUtils {
 		String startingCheckers = fenPositionTokens[0];
 
 		String nextPlayerChar = fenPositionTokens[1];
-		boolean playerFlag;
+		boolean whitePlays;
 		if (nextPlayerChar.equals("w")) {
-			playerFlag = true;
+			whitePlays = true;
 		} else if (nextPlayerChar.equals("b")) {
-			playerFlag = false;
+			whitePlays = false;
 		} else {
 			throw new InvalidFenPositionException(
 					"Invalid player character. It should be \"w\" or \"b\", NOT: \"" + nextPlayerChar + "\"!");
 		}
 
-		int halfMoveClock = Integer.parseInt(fenPositionTokens[2]);
+		int halfMoveClock;
+		try {
+			halfMoveClock = Integer.parseInt(fenPositionTokens[2]);
+		} catch (NumberFormatException ex) {
+			throw new InvalidFenPositionException("Provided half-move clock value is not a number!");
+		}
 
-		int fullMoveNumber = Integer.parseInt(fenPositionTokens[3]);
+		int fullMoveNumber;
+		try {
+			fullMoveNumber = Integer.parseInt(fenPositionTokens[3]);
+		} catch (NumberFormatException ex) {
+			throw new InvalidFenPositionException("Provided full-move counter value is not a number!");
+		}
+
 		int halfMoveNumber = fullMoveNumber * 2;
-		if (playerFlag) {
+		if (whitePlays) {
 			halfMoveNumber -= 1;
 		}
 
@@ -58,7 +69,7 @@ public final class FenUtils {
 		// set the CheckerBoard parameters, according to the given position
 		populateGameBoard(checkersBoard, startingCheckers);
 
-		checkersBoard.setPlayer(playerFlag);
+		checkersBoard.setPlayer(whitePlays);
 
 		checkersBoard.setHalfMoveClock(halfMoveClock);
 
@@ -111,10 +122,10 @@ public final class FenUtils {
 			int emptySquaresCounter = 0;
 			for (int j = 0; j < checkersBoard.getNumOfColumns(); j++) {
 				// Get the checker in the indices [i][j], from the gameBoard.
-				Square square = checkersBoard.getGameBoard()[i][j];
+				Square checkersSquare = checkersBoard.getGameBoard()[i][j];
 				// Convert checker value to checker character.
-				if (square.isPiece()) {
-					char symbol = ((Checker) square).getSymbol();
+				if (checkersSquare.isChecker()) {
+					char symbol = ((Checker) checkersSquare).getSymbol();
 					if (emptySquaresCounter != 0) {
 						// Append the number of empty consecutive empty squares in a row
 						// and then, the checker character.
@@ -155,10 +166,10 @@ public final class FenUtils {
 		String[] fenPositionParts = fenPosition.split(" ");
 		StringBuilder formattedFenPosition = new StringBuilder();
 		for (int i = 0; i < fenPositionParts.length; i++) {
-			if (i > 0) {
-				formattedFenPosition.append(" ");
-			}
 			if (i < fenPositionParts.length - 2) {
+				if (i > 0) {
+					formattedFenPosition.append(" ");
+				}
 				formattedFenPosition.append(fenPositionParts[i]);
 			}
 		}

@@ -15,6 +15,7 @@ class KingCaptureTest {
 		ButtonsFrame buttonsFrame = new ButtonsFrame(title);
 
 		buttonsFrame.newGameParameters.setGameMode(GameMode.HUMAN_VS_HUMAN);
+		buttonsFrame.newGameParameters.setEnableTimeLimit(false);
 		buttonsFrame.startNewGame();
 
 		// String fenPosition = "1k1k1k1k/k1k1k1k1/1k1k1k1k/8/8/K1K1K1K1/1K1K1K1K/K1K1K1K1 w 0 1";

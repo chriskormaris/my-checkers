@@ -146,7 +146,7 @@ public abstract class Checker extends Square {
 					|| checkersBoard.getGameBoard()
 					[previousNewRow][previousNewColumn].getAllegiance() == endSquare.getAllegiance()
 					&& endSquare.isChecker()
-					|| isPiece()) {
+					|| isMan()) {
 				break;
 			}
 			counter++;

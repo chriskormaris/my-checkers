@@ -3,7 +3,7 @@ package com.chriskormaris.mycheckers.api.util;
 import com.chriskormaris.mycheckers.api.enumeration.Allegiance;
 import com.chriskormaris.mycheckers.api.square.EmptySquare;
 import com.chriskormaris.mycheckers.api.square.King;
-import com.chriskormaris.mycheckers.api.square.Piece;
+import com.chriskormaris.mycheckers.api.square.Man;
 import com.chriskormaris.mycheckers.api.square.Square;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
@@ -16,14 +16,14 @@ import java.util.List;
 public final class Utilities {
 
 	public static Square getChecker(char symbol) {
-		if (symbol == Constants.WHITE_PIECE_CHAR) {
-			return new Piece(Allegiance.WHITE);
+		if (symbol == Constants.WHITE_MAN_CHAR) {
+			return new Man(Allegiance.WHITE);
 		} else if (symbol == Constants.WHITE_KING_CHAR) {
 			return new King(Allegiance.WHITE);
 		}
 
-		if (symbol == Constants.BLACK_PIECE_CHAR) {
-			return new Piece(Allegiance.BLACK);
+		if (symbol == Constants.BLACK_MAN_CHAR) {
+			return new Man(Allegiance.BLACK);
 		} else if (symbol == Constants.BLACK_KING_CHAR) {
 			return new King(Allegiance.BLACK);
 		}
@@ -46,8 +46,8 @@ public final class Utilities {
 	}
 
 	public static int getCheckerValue(Square square) {
-		if (square.isPiece()) {
-			return Constants.PIECE_VALUE;
+		if (square.isMan()) {
+			return Constants.MAN_VALUE;
 		} else if (square.isKing()) {
 			return Constants.KING_VALUE;
 		}

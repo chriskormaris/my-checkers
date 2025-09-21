@@ -524,23 +524,23 @@ public class ButtonsFrame extends CheckersFrame {
 			}
 		}
 
-		// Implementation of "piece promotion" here.
-		if (startingSquare.isPiece()
+		// Implementation of "man promotion" here.
+		if (startingSquare.isMan()
 				&& (startingSquare.isWhite() && rowEnd == 0
 				|| startingSquare.isBlack() && rowEnd == checkersBoard.getNumOfRows() - 1)) {
 
 			if (startingSquare.isWhite()) {
 				JOptionPane.showMessageDialog(
 						this,
-						"Promoting White Piece to King!",
-						"White Piece Promotion",
+						"Promoting White Man to King!",
+						"White Man Promotion",
 						JOptionPane.INFORMATION_MESSAGE
 				);
 			} else {
 				JOptionPane.showMessageDialog(
 						this,
-						"Promoting Black Piece to King!",
-						"Black Piece Promotion",
+						"Promoting Black Man to King!",
+						"Black Man Promotion",
 						JOptionPane.INFORMATION_MESSAGE
 				);
 			}
@@ -553,7 +553,7 @@ public class ButtonsFrame extends CheckersFrame {
 		checkersBoard.setHalfMoveNumber(checkersBoard.getHalfMoveNumber() + 1);
 		checkersBoard.setPlayer(checkersBoard.getNextPlayer());
 
-		// Add captured pieces to "capturedCheckersPanel".
+		// Add captured checkers to "capturedCheckersPanel".
 		if (!capturePositions.isEmpty()) {
 			Allegiance capturedCheckersAllegiance = Allegiance.NONE;
 			if (startingSquare.isWhite()) {
@@ -608,7 +608,7 @@ public class ButtonsFrame extends CheckersFrame {
 				nextPositionButton.setBackground(Color.BLUE);
 			}
 
-			if (square.isPiece() &&
+			if (square.isMan() &&
 					(square.isWhite()
 							&& nextPositionRow == 0
 							|| square.isBlack()

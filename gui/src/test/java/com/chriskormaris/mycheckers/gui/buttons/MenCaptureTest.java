@@ -5,11 +5,11 @@ import com.chriskormaris.mycheckers.gui.frame.ButtonsFrame;
 import org.junit.jupiter.api.Test;
 
 
-class PiecesCaptureTest {
+class MenCaptureTest {
 
 	@Test
-	void testPiecesCapture() {
-		String title = "Pieces Capture Test";
+	void testMenCapture() {
+		String title = "Men Capture Test";
 
 		ButtonsFrame buttonsFrame = new ButtonsFrame(title);
 

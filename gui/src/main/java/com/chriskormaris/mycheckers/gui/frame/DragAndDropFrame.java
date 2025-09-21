@@ -47,7 +47,7 @@ public class DragAndDropFrame extends CheckersFrame implements MouseListener, Mo
 
 	JLayeredPane layeredPane;
 
-	JLabel pieceLabel;
+	JLabel checkerLabel;
 
 	int xAdjustment;
 	int yAdjustment;
@@ -91,10 +91,10 @@ public class DragAndDropFrame extends CheckersFrame implements MouseListener, Mo
 		super.setResizable(false);
 
 		int cornerPosition = getSquareIndex(checkersBoard.getNumOfRows(), checkersBoard.getNumOfColumns());
-		JPanel piecePanel = (JPanel) checkersPanel.getComponent(cornerPosition);
+		JPanel checkerPanel = (JPanel) checkersPanel.getComponent(cornerPosition);
 
-		squareHeight = (int) piecePanel.getLocation().getY() / checkersBoard.getNumOfRows();
-		squareWidth = (int) piecePanel.getLocation().getX() / checkersBoard.getNumOfColumns();
+		squareHeight = (int) checkerPanel.getLocation().getY() / checkersBoard.getNumOfRows();
+		squareWidth = (int) checkerPanel.getLocation().getX() / checkersBoard.getNumOfColumns();
 	}
 
 	@Override
@@ -435,8 +435,8 @@ public class DragAndDropFrame extends CheckersFrame implements MouseListener, Mo
 			}
 		}
 
-		// Implementation of "piece promotion" here.
-		if (startingSquare.isPiece()
+		// Implementation of "man promotion" here.
+		if (startingSquare.isMan()
 				&& (startingSquare.isWhite() && rowEnd == 0
 				|| startingSquare.isBlack() && rowEnd == checkersBoard.getNumOfRows() - 1)) {
 
@@ -452,15 +452,15 @@ public class DragAndDropFrame extends CheckersFrame implements MouseListener, Mo
 			if (startingSquare.isWhite()) {
 				JOptionPane.showMessageDialog(
 						this,
-						"Promoting White Piece to King!",
-						"White Piece Promotion",
+						"Promoting White Man to King!",
+						"White Man Promotion",
 						JOptionPane.INFORMATION_MESSAGE
 				);
 			} else {
 				JOptionPane.showMessageDialog(
 						this,
-						"Promoting Black Piece to King!",
-						"Black Piece Promotion",
+						"Promoting Black Man to King!",
+						"Black Man Promotion",
 						JOptionPane.INFORMATION_MESSAGE
 				);
 			}
@@ -529,7 +529,7 @@ public class DragAndDropFrame extends CheckersFrame implements MouseListener, Mo
 				nextPositionComponent.setBackground(Color.BLUE);
 			}
 
-			if (square.isPiece() &&
+			if (square.isMan() &&
 					(!flipBoard
 							&& (square.isWhite()
 							&& nextPositionRow == 0
@@ -603,11 +603,11 @@ public class DragAndDropFrame extends CheckersFrame implements MouseListener, Mo
 		squareIndex += 11;  // skip the first row (10 JLabels) + 1 column
 
 		try {
-			JPanel piecePanel = (JPanel) checkersPanel.getComponent(squareIndex);
-			JLabel pieceLabel = new JLabel(checker);
-			piecePanel.add(pieceLabel);
+			JPanel checkerPanel = (JPanel) checkersPanel.getComponent(squareIndex);
+			JLabel checkerLabel = new JLabel(checker);
+			checkerPanel.add(checkerLabel);
 
-			piecePanel.setBackground(getColorByRowCol(row, column));
+			checkerPanel.setBackground(getColorByRowCol(row, column));
 		} catch (ClassCastException ignored) {
 		}
 	}
@@ -662,9 +662,9 @@ public class DragAndDropFrame extends CheckersFrame implements MouseListener, Mo
 		);
 
 		try {
-			pieceLabel = (JLabel) component;
-			pieceLabel.setVisible(false);
-			layeredPane.remove(pieceLabel);
+			checkerLabel = (JLabel) component;
+			checkerLabel.setVisible(false);
+			layeredPane.remove(checkerLabel);
 		} catch (ClassCastException ignored) {
 		}
 	}
@@ -704,7 +704,7 @@ public class DragAndDropFrame extends CheckersFrame implements MouseListener, Mo
 		// we'll put it on the dragging layer.
 		Component component = checkersPanel.findComponentAt(event.getX(), event.getY());
 		try {
-			pieceLabel = (JLabel) component;
+			checkerLabel = (JLabel) component;
 		} catch (ClassCastException ex) {
 			return;
 		}
@@ -759,16 +759,16 @@ public class DragAndDropFrame extends CheckersFrame implements MouseListener, Mo
 
 		// Get the location of the panel containing the image panel, i.e.,
 		// the square's panel. we adjust the location to which we move the
-		// piece by this amount so the piece doesn't 'snap to' the cursor location.
+		// checker by this amount so the checker doesn't 'snap to' the cursor location.
 		// Point parentLocation = component.getParent().getLocation();
 
 		Point componentLocation = component.getLocation();
 		xAdjustment = componentLocation.x - GuiConstants.CHECKER_SQUARE_PIXEL_SIZE * 2 / 3;
 		yAdjustment = componentLocation.y - GuiConstants.CHECKER_SQUARE_PIXEL_SIZE * 2 / 3;
-		pieceLabel.setLocation(event.getX() + xAdjustment, event.getY() + yAdjustment);
+		checkerLabel.setLocation(event.getX() + xAdjustment, event.getY() + yAdjustment);
 
 		// Evidently, this removes it from the default layer also.
-		layeredPane.add(pieceLabel, JLayeredPane.DRAG_LAYER);
+		layeredPane.add(checkerLabel, JLayeredPane.DRAG_LAYER);
 		layeredPane.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
 	}
 
@@ -776,23 +776,23 @@ public class DragAndDropFrame extends CheckersFrame implements MouseListener, Mo
 	@Override
 	public void mouseDragged(MouseEvent event) {
 		removeKeyListener(undoRedoKeyListener);
-		if (!mouseIsPressed || pieceLabel == null || startingPosition.isEmpty()) return;
+		if (!mouseIsPressed || checkerLabel == null || startingPosition.isEmpty()) return;
 
 		// The drag location should be within the bounds of the Checkers board.
 
 		int x = event.getX() + xAdjustment;
-		int xMax = layeredPane.getWidth() - pieceLabel.getWidth();
+		int xMax = layeredPane.getWidth() - checkerLabel.getWidth();
 		x = Math.min(x, xMax);
 		x = Math.max(x, 0);
 
 		int y = event.getY() + yAdjustment;
-		int yMax = layeredPane.getHeight() - pieceLabel.getHeight();
+		int yMax = layeredPane.getHeight() - checkerLabel.getHeight();
 		y = Math.min(y, yMax);
 		y = Math.max(y, 0);
 
-		// Evidently this works for whatever layer contains the piece.
+		// Evidently this works for whatever layer contains the checker.
 		// Also, the layout manager of its new home is evidently not the same as lower layers.
-		pieceLabel.setLocation(x, y);
+		checkerLabel.setLocation(x, y);
 	}
 
 	//  Drop the checker back onto the Checkers board.
@@ -802,7 +802,7 @@ public class DragAndDropFrame extends CheckersFrame implements MouseListener, Mo
 
 		addKeyListener(undoRedoKeyListener);
 
-		if (!mouseIsPressed || pieceLabel == null || startingPosition.isEmpty()) return;
+		if (!mouseIsPressed || checkerLabel == null || startingPosition.isEmpty()) return;
 
 		mouseIsPressed = false;
 
@@ -817,15 +817,15 @@ public class DragAndDropFrame extends CheckersFrame implements MouseListener, Mo
 		endingPosition = checkersBoard.getPositionByRowCol(row - 1, column - 1);
 
 		// Make sure the checker is no longer painted on the layered pane.
-		pieceLabel.setVisible(false);
-		layeredPane.remove(pieceLabel);
+		checkerLabel.setVisible(false);
+		layeredPane.remove(checkerLabel);
 
 		// The drop location should be within the bounds of the Checkers board.
-		int xMax = layeredPane.getWidth() - pieceLabel.getWidth();
+		int xMax = layeredPane.getWidth() - checkerLabel.getWidth();
 		int x = Math.min(event.getX(), xMax);
 		x = Math.max(x, 0);
 
-		int yMax = layeredPane.getHeight() - pieceLabel.getHeight();
+		int yMax = layeredPane.getHeight() - checkerLabel.getHeight();
 		int y = Math.min(event.getY(), yMax);
 		y = Math.max(y, 0);
 
@@ -845,7 +845,7 @@ public class DragAndDropFrame extends CheckersFrame implements MouseListener, Mo
 			Component component = checkersPanel.findComponentAt(x, y);
 			Container parent;
 			if (component instanceof JLabel) {
-				// If there's a piece on the square already; remove it from the panel.
+				// If there's a checker on the square already; remove it from the panel.
 				parent = component.getParent();
 				parent.remove(0);
 			} else {
@@ -889,7 +889,7 @@ public class DragAndDropFrame extends CheckersFrame implements MouseListener, Mo
 		}
 
 		startingPosition = "";
-		pieceLabel = null;
+		checkerLabel = null;
 	}
 
 	@Override

@@ -5,7 +5,7 @@ import com.chriskormaris.mycheckers.api.enumeration.GameResult;
 import com.chriskormaris.mycheckers.api.square.Checker;
 import com.chriskormaris.mycheckers.api.square.EmptySquare;
 import com.chriskormaris.mycheckers.api.square.King;
-import com.chriskormaris.mycheckers.api.square.Piece;
+import com.chriskormaris.mycheckers.api.square.Man;
 import com.chriskormaris.mycheckers.api.square.Square;
 import com.chriskormaris.mycheckers.api.util.Constants;
 import com.chriskormaris.mycheckers.api.util.FenUtils;
@@ -91,7 +91,7 @@ public class CheckersBoard {
 		this.gameBoard = new Square[numOfRows][numOfColumns];
 		placeCheckersToStartingPositions(numOfCheckers);
 
-		// this.gameBoard = PositionUtilities.createGameBoard(this, Constants.DEFAULT_STARTING_PIECES);
+		// this.gameBoard = PositionUtilities.createGameBoard(this, Constants.DEFAULT_STARTING_CHECKERS);
 
 		this.player = Constants.WHITE;  // White plays first.
 
@@ -138,29 +138,29 @@ public class CheckersBoard {
 	public void placeCheckersToStartingPositions(int numOfCheckers) {
 		if (numOfCheckers == 12) {
 			this.gameBoard = new Square[][]{
-					{EmptySquare.getInstance(), new Piece(Allegiance.BLACK), EmptySquare.getInstance(), new Piece(Allegiance.BLACK),
-							EmptySquare.getInstance(), new Piece(Allegiance.BLACK), EmptySquare.getInstance(), new Piece(Allegiance.BLACK)},
-					{new Piece(Allegiance.BLACK), EmptySquare.getInstance(), new Piece(Allegiance.BLACK), EmptySquare.getInstance(),
-							new Piece(Allegiance.BLACK), EmptySquare.getInstance(), new Piece(Allegiance.BLACK), EmptySquare.getInstance()},
-					{EmptySquare.getInstance(), new Piece(Allegiance.BLACK), EmptySquare.getInstance(), new Piece(Allegiance.BLACK),
-							EmptySquare.getInstance(), new Piece(Allegiance.BLACK), EmptySquare.getInstance(), new Piece(Allegiance.BLACK)},
+					{EmptySquare.getInstance(), new Man(Allegiance.BLACK), EmptySquare.getInstance(), new Man(Allegiance.BLACK),
+							EmptySquare.getInstance(), new Man(Allegiance.BLACK), EmptySquare.getInstance(), new Man(Allegiance.BLACK)},
+					{new Man(Allegiance.BLACK), EmptySquare.getInstance(), new Man(Allegiance.BLACK), EmptySquare.getInstance(),
+							new Man(Allegiance.BLACK), EmptySquare.getInstance(), new Man(Allegiance.BLACK), EmptySquare.getInstance()},
+					{EmptySquare.getInstance(), new Man(Allegiance.BLACK), EmptySquare.getInstance(), new Man(Allegiance.BLACK),
+							EmptySquare.getInstance(), new Man(Allegiance.BLACK), EmptySquare.getInstance(), new Man(Allegiance.BLACK)},
 					{EmptySquare.getInstance(), EmptySquare.getInstance(), EmptySquare.getInstance(), EmptySquare.getInstance(),
 							EmptySquare.getInstance(), EmptySquare.getInstance(), EmptySquare.getInstance(), EmptySquare.getInstance()},
 					{EmptySquare.getInstance(), EmptySquare.getInstance(), EmptySquare.getInstance(), EmptySquare.getInstance(),
 							EmptySquare.getInstance(), EmptySquare.getInstance(), EmptySquare.getInstance(), EmptySquare.getInstance()},
-					{new Piece(Allegiance.WHITE), EmptySquare.getInstance(), new Piece(Allegiance.WHITE), EmptySquare.getInstance(),
-							new Piece(Allegiance.WHITE), EmptySquare.getInstance(), new Piece(Allegiance.WHITE), EmptySquare.getInstance()},
-					{EmptySquare.getInstance(), new Piece(Allegiance.WHITE), EmptySquare.getInstance(), new Piece(Allegiance.WHITE),
-							EmptySquare.getInstance(), new Piece(Allegiance.WHITE), EmptySquare.getInstance(), new Piece(Allegiance.WHITE)},
-					{new Piece(Allegiance.WHITE), EmptySquare.getInstance(), new Piece(Allegiance.WHITE), EmptySquare.getInstance(),
-							new Piece(Allegiance.WHITE), EmptySquare.getInstance(), new Piece(Allegiance.WHITE), EmptySquare.getInstance()},
+					{new Man(Allegiance.WHITE), EmptySquare.getInstance(), new Man(Allegiance.WHITE), EmptySquare.getInstance(),
+							new Man(Allegiance.WHITE), EmptySquare.getInstance(), new Man(Allegiance.WHITE), EmptySquare.getInstance()},
+					{EmptySquare.getInstance(), new Man(Allegiance.WHITE), EmptySquare.getInstance(), new Man(Allegiance.WHITE),
+							EmptySquare.getInstance(), new Man(Allegiance.WHITE), EmptySquare.getInstance(), new Man(Allegiance.WHITE)},
+					{new Man(Allegiance.WHITE), EmptySquare.getInstance(), new Man(Allegiance.WHITE), EmptySquare.getInstance(),
+							new Man(Allegiance.WHITE), EmptySquare.getInstance(), new Man(Allegiance.WHITE), EmptySquare.getInstance()},
 			};
 		} else {
 			this.gameBoard = new Square[][]{
-					{EmptySquare.getInstance(), new Piece(Allegiance.BLACK), EmptySquare.getInstance(), new Piece(Allegiance.BLACK),
-							EmptySquare.getInstance(), new Piece(Allegiance.BLACK), EmptySquare.getInstance(), new Piece(Allegiance.BLACK)},
-					{new Piece(Allegiance.BLACK), EmptySquare.getInstance(), new Piece(Allegiance.BLACK), EmptySquare.getInstance(),
-							new Piece(Allegiance.BLACK), EmptySquare.getInstance(), new Piece(Allegiance.BLACK), EmptySquare.getInstance()},
+					{EmptySquare.getInstance(), new Man(Allegiance.BLACK), EmptySquare.getInstance(), new Man(Allegiance.BLACK),
+							EmptySquare.getInstance(), new Man(Allegiance.BLACK), EmptySquare.getInstance(), new Man(Allegiance.BLACK)},
+					{new Man(Allegiance.BLACK), EmptySquare.getInstance(), new Man(Allegiance.BLACK), EmptySquare.getInstance(),
+							new Man(Allegiance.BLACK), EmptySquare.getInstance(), new Man(Allegiance.BLACK), EmptySquare.getInstance()},
 					{EmptySquare.getInstance(), EmptySquare.getInstance(), EmptySquare.getInstance(), EmptySquare.getInstance(),
 							EmptySquare.getInstance(), EmptySquare.getInstance(), EmptySquare.getInstance(), EmptySquare.getInstance()},
 					{EmptySquare.getInstance(), EmptySquare.getInstance(), EmptySquare.getInstance(), EmptySquare.getInstance(),
@@ -169,10 +169,10 @@ public class CheckersBoard {
 							EmptySquare.getInstance(), EmptySquare.getInstance(), EmptySquare.getInstance(), EmptySquare.getInstance()},
 					{EmptySquare.getInstance(), EmptySquare.getInstance(), EmptySquare.getInstance(), EmptySquare.getInstance(),
 							EmptySquare.getInstance(), EmptySquare.getInstance(), EmptySquare.getInstance(), EmptySquare.getInstance()},
-					{EmptySquare.getInstance(), new Piece(Allegiance.WHITE), EmptySquare.getInstance(), new Piece(Allegiance.WHITE),
-							EmptySquare.getInstance(), new Piece(Allegiance.WHITE), EmptySquare.getInstance(), new Piece(Allegiance.WHITE)},
-					{new Piece(Allegiance.WHITE), EmptySquare.getInstance(), new Piece(Allegiance.WHITE), EmptySquare.getInstance(),
-							new Piece(Allegiance.WHITE), EmptySquare.getInstance(), new Piece(Allegiance.WHITE), EmptySquare.getInstance()}
+					{EmptySquare.getInstance(), new Man(Allegiance.WHITE), EmptySquare.getInstance(), new Man(Allegiance.WHITE),
+							EmptySquare.getInstance(), new Man(Allegiance.WHITE), EmptySquare.getInstance(), new Man(Allegiance.WHITE)},
+					{new Man(Allegiance.WHITE), EmptySquare.getInstance(), new Man(Allegiance.WHITE), EmptySquare.getInstance(),
+							new Man(Allegiance.WHITE), EmptySquare.getInstance(), new Man(Allegiance.WHITE), EmptySquare.getInstance()}
 			};
 		}
 	}
@@ -186,35 +186,35 @@ public class CheckersBoard {
             }
         }
 
-        this.gameBoard[0][1] = new Piece(Allegiance.BLACK);  // B8
-        this.gameBoard[0][3] = new Piece(Allegiance.BLACK);  // D8
-        this.gameBoard[0][5] = new Piece(Allegiance.BLACK);  // F8
-        this.gameBoard[0][7] = new Piece(Allegiance.BLACK);  // H8
-        this.gameBoard[1][0] = new Piece(Allegiance.BLACK);  // A7
-        this.gameBoard[1][2] = new Piece(Allegiance.BLACK);  // C7
-        this.gameBoard[1][4] = new Piece(Allegiance.BLACK);  // E7
-        this.gameBoard[1][6] = new Piece(Allegiance.BLACK);  // G7
+        this.gameBoard[0][1] = new Man(Allegiance.BLACK);  // B8
+        this.gameBoard[0][3] = new Man(Allegiance.BLACK);  // D8
+        this.gameBoard[0][5] = new Man(Allegiance.BLACK);  // F8
+        this.gameBoard[0][7] = new Man(Allegiance.BLACK);  // H8
+        this.gameBoard[1][0] = new Man(Allegiance.BLACK);  // A7
+        this.gameBoard[1][2] = new Man(Allegiance.BLACK);  // C7
+        this.gameBoard[1][4] = new Man(Allegiance.BLACK);  // E7
+        this.gameBoard[1][6] = new Man(Allegiance.BLACK);  // G7
         if (numOfCheckers == 12) {
-            this.gameBoard[2][1] = new Piece(Allegiance.BLACK);  // B6
-            this.gameBoard[2][3] = new Piece(Allegiance.BLACK);  // D6
-            this.gameBoard[2][5] = new Piece(Allegiance.BLACK);  // F6
-            this.gameBoard[2][7] = new Piece(Allegiance.BLACK);  // H6
+            this.gameBoard[2][1] = new Man(Allegiance.BLACK);  // B6
+            this.gameBoard[2][3] = new Man(Allegiance.BLACK);  // D6
+            this.gameBoard[2][5] = new Man(Allegiance.BLACK);  // F6
+            this.gameBoard[2][7] = new Man(Allegiance.BLACK);  // H6
         }
 
         if (numOfCheckers == 12) {
-            this.gameBoard[5][0] = new Piece(Allegiance.WHITE);  // A3
-            this.gameBoard[5][2] = new Piece(Allegiance.WHITE);  // C3
-            this.gameBoard[5][4] = new Piece(Allegiance.WHITE);  // E3
-            this.gameBoard[5][6] = new Piece(Allegiance.WHITE);  // G3
+            this.gameBoard[5][0] = new Man(Allegiance.WHITE);  // A3
+            this.gameBoard[5][2] = new Man(Allegiance.WHITE);  // C3
+            this.gameBoard[5][4] = new Man(Allegiance.WHITE);  // E3
+            this.gameBoard[5][6] = new Man(Allegiance.WHITE);  // G3
         }
-        this.gameBoard[6][1] = new Piece(Allegiance.WHITE);  // B2
-        this.gameBoard[6][3] = new Piece(Allegiance.WHITE);  // D2
-        this.gameBoard[6][5] = new Piece(Allegiance.WHITE);  // F2
-        this.gameBoard[6][7] = new Piece(Allegiance.WHITE);  // H2
-        this.gameBoard[7][0] = new Piece(Allegiance.WHITE);  // A1
-        this.gameBoard[7][2] = new Piece(Allegiance.WHITE);  // C1
-        this.gameBoard[7][4] = new Piece(Allegiance.WHITE);  // E1
-        this.gameBoard[7][6] = new Piece(Allegiance.WHITE);  // G1
+        this.gameBoard[6][1] = new Man(Allegiance.WHITE);  // B2
+        this.gameBoard[6][3] = new Man(Allegiance.WHITE);  // D2
+        this.gameBoard[6][5] = new Man(Allegiance.WHITE);  // F2
+        this.gameBoard[6][7] = new Man(Allegiance.WHITE);  // H2
+        this.gameBoard[7][0] = new Man(Allegiance.WHITE);  // A1
+        this.gameBoard[7][2] = new Man(Allegiance.WHITE);  // C1
+        this.gameBoard[7][4] = new Man(Allegiance.WHITE);  // E1
+        this.gameBoard[7][6] = new Man(Allegiance.WHITE);  // G1
     }
     */
 
@@ -265,8 +265,8 @@ public class CheckersBoard {
 				checkersToPlace.put(positionEnd, square);
 			}
 
-			// Implementation of "piece promotion" here.
-			if (square.isPiece()) {
+			// Implementation of "man promotion" here.
+			if (square.isMan()) {
 				if ((square.isWhite() && rowEnd == numOfRows - 1
 						|| square.isBlack() && rowEnd == 0) && !displayMove) {
 					this.gameBoard[rowEnd][columnEnd] = new King(square.getAllegiance());
@@ -275,10 +275,10 @@ public class CheckersBoard {
 
 			if (capturePositions.isEmpty()) {
 				capture = false;
-				if (square.isPiece()) {
+				if (square.isMan()) {
 					halfMoveClock = 0;
 				}
-				// Increase the halfMoveClock if no capture has occurred and no Piece has been moved.
+				// Increase the halfMoveClock if no capture has occurred and no Checker has been moved.
 				else {
 					halfMoveClock++;
 				}

@@ -27,14 +27,14 @@ public final class GuiUtils {
 		String imagePath = "";
 
 		if (square.isWhite()) {
-			if (square.isPiece()) {
-				imagePath = GuiConstants.WHITE_PIECE_IMG_PATH;
+			if (square.isMan()) {
+				imagePath = GuiConstants.WHITE_MAN_IMG_PATH;
 			} else if (square.isKing()) {
 				imagePath = GuiConstants.WHITE_KING_IMG_PATH;
 			}
 		} else if (square.isBlack()) {
-			if (square.isPiece()) {
-				imagePath = GuiConstants.BLACK_PIECE_IMG_PATH;
+			if (square.isMan()) {
+				imagePath = GuiConstants.BLACK_MAN_IMG_PATH;
 			} else if (square.isKing()) {
 				imagePath = GuiConstants.BLACK_KING_IMG_PATH;
 			}

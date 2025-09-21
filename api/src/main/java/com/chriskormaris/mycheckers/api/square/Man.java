@@ -9,9 +9,9 @@ import java.util.Map;
 import java.util.Set;
 
 
-public class Piece extends Checker {
+public class Man extends Checker {
 
-	public Piece(Allegiance allegiance) {
+	public Man(Allegiance allegiance) {
 		super(allegiance);
 	}
 
@@ -23,9 +23,9 @@ public class Piece extends Checker {
 		// that corresponds to the given startingPosition String.
 		int row = checkersBoard.getRowFromPosition(startingPosition);
 		int column = checkersBoard.getColumnFromPosition(startingPosition);
-		Square piece = checkersBoard.getGameBoard()[row][column];
+		Square square = checkersBoard.getGameBoard()[row][column];
 
-		if (!piece.isPiece()) {
+		if (!square.isMan()) {
 			return nextAndCapturePositions;
 		}
 
@@ -38,7 +38,7 @@ public class Piece extends Checker {
 
 	@Override
 	public char getSymbol() {
-		return isWhite() ? Constants.WHITE_PIECE_CHAR : Constants.BLACK_PIECE_CHAR;
+		return isWhite() ? Constants.WHITE_MAN_CHAR : Constants.BLACK_MAN_CHAR;
 	}
 
 }

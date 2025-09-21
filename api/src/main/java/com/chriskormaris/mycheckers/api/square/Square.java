@@ -25,8 +25,8 @@ public abstract class Square {
 		return this instanceof EmptySquare;
 	}
 
-	public boolean isPiece() {
-		return this instanceof Piece;
+	public boolean isMan() {
+		return this instanceof Man;
 	}
 
 	public boolean isKing() {
@@ -58,8 +58,8 @@ public abstract class Square {
 				returnString += "Black ";
 			}
 
-			if (isPiece()) {
-				returnString += "Piece";
+			if (isMan()) {
+				returnString += "Man";
 			} else if (isKing()) {
 				returnString += "King";
 			}

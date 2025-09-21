@@ -81,7 +81,7 @@ public abstract class CheckersFrame extends JFrame {
     // The length of this array is 12 (or 8) elements.
     // The first 12 (or 8) elements represent White captured checkers and are capital chars.
     // The last 12 (or 8) elements represent Black captured checkers and are lowercase chars.
-    // The elements could also be '-', which is a placeholder for future captured pieces.
+    // The elements could also be '-', which is a placeholder for future captured checkers.
     char[] capturedCheckers;
 
     // These stacks of "char" arrays are used to handle the "undo" and "redo" functionality.
@@ -491,25 +491,25 @@ public abstract class CheckersFrame extends JFrame {
     void updateCapturedCheckers(Allegiance allegiance) {
         if (allegiance.isWhite()) {
             int index = Math.min(whiteCapturedCheckersCounter, checkersBoard.getNumOfCheckers() - 1);
-            capturedCheckers[index] = Constants.WHITE_PIECE_CHAR;
+            capturedCheckers[index] = Constants.WHITE_MAN_CHAR;
         } else if (allegiance.isBlack()) {
             int index = Math.min(blackCapturedCheckersCounter, checkersBoard.getNumOfCheckers() - 1);
             index = 2 * checkersBoard.getNumOfCheckers() - index - 1;
-            capturedCheckers[index] = Constants.BLACK_PIECE_CHAR;
+            capturedCheckers[index] = Constants.BLACK_MAN_CHAR;
         }
     }
 
     void addCapturedCheckerImage(Allegiance allegiance) {
         if (allegiance.isWhite()) {
             ImageIcon checkerImage = GuiUtils.prepareCheckerIcon(
-                    GuiConstants.WHITE_PIECE_IMG_PATH,
+                    GuiConstants.WHITE_MAN_IMG_PATH,
                     GuiConstants.CAPTURED_CHECKER_PIXEL_SIZE
             );
             int index = Math.min(whiteCapturedCheckersCounter, checkersBoard.getNumOfCheckers() - 1);
             capturedCheckersImages[index].setIcon(checkerImage);
         } else if (allegiance.isBlack()) {
             ImageIcon checkerImage = GuiUtils.prepareCheckerIcon(
-                    GuiConstants.BLACK_PIECE_IMG_PATH,
+                    GuiConstants.BLACK_MAN_IMG_PATH,
                     GuiConstants.CAPTURED_CHECKER_PIXEL_SIZE
             );
             int index = Math.min(blackCapturedCheckersCounter, checkersBoard.getNumOfCheckers() - 1);

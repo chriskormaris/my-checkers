@@ -44,15 +44,15 @@ public class Constants {
 	public static final boolean LEFT = true;
 	public static final boolean RIGHT = false;
 
-	public static final char WHITE_PIECE_CHAR = 'P';
+	public static final char WHITE_MAN_CHAR = 'P';
 	public static final char WHITE_KING_CHAR = 'K';
-	public static final char BLACK_PIECE_CHAR = 'p';
+	public static final char BLACK_MAN_CHAR = 'p';
 	public static final char BLACK_KING_CHAR = 'k';
 
-	public static final String DEFAULT_STARTING_PIECES = "1p1p1p1p/p1p1p1p1/1p1p1p1p/8/8/P1P1P1P1/1P1P1P1P/P1P1P1P1";
-	public static final String DEFAULT_STARTING_FEN_POSITION = DEFAULT_STARTING_PIECES + " w 0 1";
+	public static final String DEFAULT_STARTING_CHECKERS = "1p1p1p1p/p1p1p1p1/1p1p1p1p/8/8/P1P1P1P1/1P1P1P1P/P1P1P1P1";
+	public static final String DEFAULT_STARTING_FEN_POSITION = DEFAULT_STARTING_CHECKERS + " w 0 1";
 
-	public static final int PIECE_VALUE = 1;
+	public static final int MAN_VALUE = 1;
 	public static final int KING_VALUE = 10;
 
 	// public static final double MOBILITY_MULTIPLIER = 1;

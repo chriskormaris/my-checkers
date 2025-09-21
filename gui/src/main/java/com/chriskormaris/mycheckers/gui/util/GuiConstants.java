@@ -10,7 +10,7 @@ public class GuiConstants {
 
 	public static final String TITLE = "My Checkers Game";
 
-	public static final String VERSION = "5.3.0";
+	public static final String VERSION = "5.4.0";
 
 	public static final String FIRST_MOVE_TEXT = "Move: 1. White plays first.";
 	public static final String ZERO_SCORE_TEXT = "Score: 0";
@@ -29,15 +29,15 @@ public class GuiConstants {
 	public static final String IMG_PATH = "images/";
 	public static final String ICON_PATH = IMG_PATH + "icon.png";
 	public static final String WHITE_IMG_PATH = IMG_PATH + "white/";
-	public static final String WHITE_PIECE_IMG_PATH = WHITE_IMG_PATH + "piece.png";
+	public static final String WHITE_MAN_IMG_PATH = WHITE_IMG_PATH + "man.png";
 	public static final String WHITE_KING_IMG_PATH = WHITE_IMG_PATH + "king.png";
 	public static final String BLACK_IMG_PATH = IMG_PATH + "black/";
-	public static final String BLACK_PIECE_IMG_PATH = BLACK_IMG_PATH + "piece.png";
+	public static final String BLACK_MAN_IMG_PATH = BLACK_IMG_PATH + "man.png";
 	public static final String BLACK_KING_IMG_PATH = BLACK_IMG_PATH + "king.png";
 
 	public static final String RULES = "The game of Checkers is strictly played by 2 players, White and Black.\n"
 			+ "In this variation the Checkers board is 8x8 and it consists of 8, or 12 (the default) for each player.\n"
-			+ "There are 2 different Checker types: 1) \"Piece\", 2) \"King\". White always plays first.\n"
+			+ "There are 2 different Checker types: 1) \"Man\", 2) \"King\". White always plays first.\n"
 			+ "A Checker can only move to an empty diagonal square, capturing one or more opponent's Checkers or none at all.\n"
 			+ "It can jump diagonally over opponent's Checkers, to capture them.\n"
 			+ "\nTo win the game you must:\n"
@@ -50,9 +50,9 @@ public class GuiConstants {
 			+ "  4) If the exact Checkers board position is repeated 5 times, at any time in the game, not necessarily successively,\n"
 			+ "     then the game automatically ends in a draw. This scenario is called fivefold repetition.\n"
 			+ "\nThe Checkers can move on the Checkers board as follows:\n"
-			+ "  1) The \"Piece\" can move one square forward left or right diagonally if not capturing opponent's Checkers.\n"
+			+ "  1) The \"Man\" can move one square forward left or right diagonally if not capturing opponent's Checkers.\n"
 			+ "     It can jump over opponent's Checkers to capture one or more, if possible.\n"
-			+ "     If a \"Piece\" reaches the final row of the opponent's side of the Checkers board, the player can promote it to a \"King\".\n"
+			+ "     If a \"Man\" reaches the final row of the opponent's side of the Checkers board, the player can promote it to a \"King\".\n"
 			+ "  2) The \"King\" can move diagonally any number of squares, forwards or backwards, either to simply move or to make a capture.\n"
 			+ "     It is the strongest Checker in the game.\n"
 			+ "\nIf a player has at least one capture move to make, he must make it and he can't make a no capture move that time.\n"

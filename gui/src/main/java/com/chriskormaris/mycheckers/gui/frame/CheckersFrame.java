@@ -467,7 +467,7 @@ public abstract class CheckersFrame extends JFrame {
             if (i == checkersBoard.getNumOfCheckers()) {
                 capturedCheckersImages[i].setText(GuiConstants.ZERO_SCORE_TEXT);
             } else {
-                capturedCheckersImages[i].setIcon(null);
+                capturedCheckersImages[i].setText(" ");
             }
 
             capturedCheckersPanel.add(capturedCheckersImages[i]);

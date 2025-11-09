@@ -330,7 +330,8 @@ public class DragAndDropFrame extends CheckersFrame implements MouseListener, Mo
 		System.out.println();
 		System.out.println(checkersBoard);
 
-		if (flipBoard) {
+		if (gameParameters.getGameMode() == GameMode.HUMAN_VS_AI
+				&& gameParameters.getHumanAllegiance() == Allegiance.BLACK) {
 			aiMove(ai);
 		} else if (gameParameters.getGameMode() == GameMode.AI_VS_AI) {
 			playAiVsAi();

@@ -190,10 +190,12 @@ public class ButtonsFrame extends CheckersFrame {
 
 			if (undoCheckersBoards.isEmpty()) {
 				undoItem.setEnabled(false);
+				undoButton.setEnabled(false);
 			}
 
 			if (redoItem != null) {
 				redoItem.setEnabled(true);
+				redoButton.setEnabled(true);
 			}
 
 			if (exportFenPositionItem != null) {
@@ -233,6 +235,7 @@ public class ButtonsFrame extends CheckersFrame {
 
 			if (redoCheckersBoards.isEmpty()) {
 				redoItem.setEnabled(false);
+				redoButton.setEnabled(false);
 			}
 
 			System.out.println();
@@ -240,6 +243,7 @@ public class ButtonsFrame extends CheckersFrame {
 
 			if (undoItem != null) {
 				undoItem.setEnabled(true);
+				undoButton.setEnabled(true);
 			}
 
 			if (!checkForGameOver()) {
@@ -312,9 +316,11 @@ public class ButtonsFrame extends CheckersFrame {
 
 		if (undoItem != null) {
 			undoItem.setEnabled(false);
+			undoButton.setEnabled(false);
 		}
 		if (redoItem != null) {
 			redoItem.setEnabled(false);
+			redoButton.setEnabled(false);
 		}
 
 		/* If running "CheckersGUI.java", you must use this! */
@@ -364,9 +370,6 @@ public class ButtonsFrame extends CheckersFrame {
 		undoCapturedCheckers.clear();
 		redoCapturedCheckers.clear();
 
-		undoCheckersBoards.push(new CheckersBoard(checkersBoard));
-		undoCapturedCheckers.push(capturedCheckers.clone());
-
 		if (fenPosition == null) {
 			score = 0;
 		} else {
@@ -384,9 +387,11 @@ public class ButtonsFrame extends CheckersFrame {
 
 		if (undoItem != null) {
 			undoItem.setEnabled(false);
+			undoButton.setEnabled(false);
 		}
 		if (redoItem != null) {
 			redoItem.setEnabled(false);
+			redoButton.setEnabled(false);
 		}
 
 		isGameOver = false;
@@ -476,9 +481,11 @@ public class ButtonsFrame extends CheckersFrame {
 
 				if (undoItem != null) {
 					undoItem.setEnabled(true);
+					undoButton.setEnabled(true);
 				}
 				if (redoItem != null) {
 					redoItem.setEnabled(false);
+					redoButton.setEnabled(false);
 				}
 
 				if (gameParameters.getGameMode() == GameMode.HUMAN_VS_AI) {

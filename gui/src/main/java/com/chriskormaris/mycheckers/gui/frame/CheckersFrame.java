@@ -56,6 +56,9 @@ public abstract class CheckersFrame extends JFrame {
 
     JTextPane moveTextPane;
 
+    JButton undoButton;
+    JButton redoButton;
+
     // 2 * checkersBoard.getNumOfCheckers() captured checkers at maximum,
     // plus 1 label for displaying the score.
     JLabel[] capturedCheckersImages;
@@ -414,11 +417,25 @@ public abstract class CheckersFrame extends JFrame {
         tools = new JToolBar();
         tools.setFloatable(false);
 
+        undoButton = new JButton("Undo");
+        undoButton.setFocusable(false);
+        undoButton.setEnabled(false);
+        undoButton.addActionListener(e -> {
+            undo();
+            saveCheckpointItem.setEnabled(true);
+        });
+        tools.add(undoButton);
+
         moveTextPane.setEditable(false);
         moveTextPane.setFocusable(false);
         GuiUtils.centerTextPaneAndMakeBold(moveTextPane);
-
         tools.add(moveTextPane);
+
+        redoButton = new JButton("Redo");
+        redoButton.setFocusable(false);
+        redoButton.setEnabled(false);
+        redoButton.addActionListener(e -> redo());
+        tools.add(redoButton);
 
         guiPanel.add(tools, BorderLayout.NORTH);
     }
@@ -551,7 +568,7 @@ public abstract class CheckersFrame extends JFrame {
                 } else if (gameParameters.getHumanAllegiance().isBlack()) {
                     ai = new MinimaxAlphaBetaPruningAI(gameParameters.getAi1MaxDepth(), Constants.WHITE);
                 }
-            }else if (gameParameters.getAi1Type() == AiType.RANDOM_AI) {
+            } else if (gameParameters.getAi1Type() == AiType.RANDOM_AI) {
                 if (gameParameters.getHumanAllegiance().isWhite()) {
                     ai = new RandomChoiceAI(Constants.BLACK);
                 } else if (gameParameters.getHumanAllegiance().isBlack()) {
@@ -627,6 +644,7 @@ public abstract class CheckersFrame extends JFrame {
 
         if (undoItem != null) {
             undoItem.setEnabled(true);
+            undoButton.setEnabled(true);
         }
     }
 
@@ -817,9 +835,11 @@ public abstract class CheckersFrame extends JFrame {
         } else {
             if (!undoCheckersBoards.isEmpty() && undoItem != null) {
                 undoItem.setEnabled(true);
+                undoButton.setEnabled(true);
             }
             if (redoItem != null) {
                 redoItem.setEnabled(false);
+                redoButton.setEnabled(false);
             }
             if (exportFenPositionItem != null) {
                 exportFenPositionItem.setEnabled(false);

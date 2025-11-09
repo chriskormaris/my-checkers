@@ -221,10 +221,12 @@ public class DragAndDropFrame extends CheckersFrame implements MouseListener, Mo
 
 			if (undoCheckersBoards.isEmpty()) {
 				undoItem.setEnabled(false);
+				undoButton.setEnabled(false);
 			}
 
 			if (redoItem != null) {
 				redoItem.setEnabled(true);
+				redoButton.setEnabled(true);
 			}
 
 			if (exportFenPositionItem != null) {
@@ -260,6 +262,7 @@ public class DragAndDropFrame extends CheckersFrame implements MouseListener, Mo
 
 			if (redoCheckersBoards.isEmpty()) {
 				redoItem.setEnabled(false);
+				redoButton.setEnabled(false);
 			}
 
 			System.out.println();
@@ -267,6 +270,7 @@ public class DragAndDropFrame extends CheckersFrame implements MouseListener, Mo
 
 			if (undoItem != null) {
 				undoItem.setEnabled(true);
+				undoButton.setEnabled(true);
 			}
 
 			if (!checkForGameOver()) {
@@ -298,9 +302,11 @@ public class DragAndDropFrame extends CheckersFrame implements MouseListener, Mo
 
 		if (undoItem != null) {
 			undoItem.setEnabled(false);
+			undoButton.setEnabled(false);
 		}
 		if (redoItem != null) {
 			redoItem.setEnabled(false);
+			redoButton.setEnabled(false);
 		}
 
 		guiPanel.removeAll();
@@ -354,9 +360,6 @@ public class DragAndDropFrame extends CheckersFrame implements MouseListener, Mo
 		undoCapturedCheckers.clear();
 		redoCapturedCheckers.clear();
 
-		undoCheckersBoards.push(new CheckersBoard(checkersBoard));
-		undoCapturedCheckers.push(capturedCheckers.clone());
-
 		if (fenPosition == null) {
 			score = 0;
 		} else {
@@ -372,9 +375,11 @@ public class DragAndDropFrame extends CheckersFrame implements MouseListener, Mo
 
 		if (undoItem != null) {
 			undoItem.setEnabled(false);
+			undoButton.setEnabled(false);
 		}
 		if (redoItem != null) {
 			redoItem.setEnabled(false);
+			redoButton.setEnabled(false);
 		}
 		if (exportFenPositionItem != null) {
 			exportFenPositionItem.setEnabled(true);
@@ -876,9 +881,11 @@ public class DragAndDropFrame extends CheckersFrame implements MouseListener, Mo
 
 			if (undoItem != null) {
 				undoItem.setEnabled(true);
+				undoButton.setEnabled(true);
 			}
 			if (redoItem != null) {
 				redoItem.setEnabled(false);
+				redoButton.setEnabled(false);
 			}
 
 			if (gameParameters.getGameMode() == GameMode.HUMAN_VS_AI) {

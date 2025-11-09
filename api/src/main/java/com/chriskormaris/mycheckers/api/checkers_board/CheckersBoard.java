@@ -348,8 +348,8 @@ public class CheckersBoard {
 		int whiteScore = 0;
 		int blackScore = 0;
 
-		if (checkForWhiteWin()) return Integer.MAX_VALUE;
-		if (checkForBlackWin()) return Integer.MIN_VALUE;
+		if (blackPlays() && checkForWhiteWin()) return Integer.MAX_VALUE;
+		if (whitePlays() && checkForBlackWin()) return Integer.MIN_VALUE;
 		if (checkForConditionalNoCaptureDraw()) return 0;
 		if (checkForThreefoldRepetitionDraw()) return 0;
 
@@ -413,9 +413,9 @@ public class CheckersBoard {
 	 * A state is terminal if there is a win or draw condition.
 	 */
 	public boolean checkForTerminalState() {
-		if (checkForWhiteWin()) return true;
+		if (blackPlays() && checkForWhiteWin()) return true;
 
-		if (checkForBlackWin()) return true;
+		if (whitePlays() && checkForBlackWin()) return true;
 
 		if (checkForUnconditionalNoCaptureDraw()) return true;
 

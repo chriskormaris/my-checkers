@@ -10,7 +10,7 @@ public class GuiConstants {
 
 	public static final String TITLE = "My Checkers Game";
 
-	public static final String VERSION = "5.4.1";
+	public static final String VERSION = "5.5.0";
 
 	public static final String FIRST_MOVE_TEXT = "Move: 1. White plays first.";
 	public static final String ZERO_SCORE_TEXT = "Score: 0";

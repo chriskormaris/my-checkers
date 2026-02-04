@@ -47,8 +47,8 @@ public class ButtonsFrame extends CheckersFrame {
 		super(title);
 
 		Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
-		height = (int) screenSize.getHeight() - 60;
-		width = height + 60;
+		height = (int) screenSize.getHeight() - 40;
+		width = height + 40;
 
 		gameParameters = new GameParameters();
 		gameParameters.setGuiType(GuiType.BUTTONS);
@@ -69,7 +69,8 @@ public class ButtonsFrame extends CheckersFrame {
 		super.pack();
 		super.setSize(new Dimension(width, height));
 		super.setMinimumSize(super.getSize());
-		super.setLocation((int) (screenSize.getWidth() - super.getWidth()) / 2, 5);
+		super.setLocationRelativeTo(null);
+		// super.setLocation((int) (screenSize.getWidth() - super.getWidth()) / 2, 5);
 		super.setResizable(false);
 		// super.setFocusable(true);
 

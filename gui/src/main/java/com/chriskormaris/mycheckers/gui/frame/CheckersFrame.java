@@ -31,10 +31,11 @@ import java.io.BufferedWriter;
 import java.io.File;
 import java.io.FileWriter;
 import java.io.IOException;
+import java.util.ArrayDeque;
+import java.util.Deque;
 import java.util.HashSet;
 import java.util.Map;
 import java.util.Set;
-import java.util.Stack;
 
 import static javax.swing.JOptionPane.PLAIN_MESSAGE;
 import static javax.swing.JOptionPane.QUESTION_MESSAGE;
@@ -77,9 +78,9 @@ public abstract class CheckersFrame extends JFrame {
     int whiteCapturedCheckersCounter;
     int blackCapturedCheckersCounter;
 
-    // These stacks of "CheckersBoard" objects are used to handle the "undo" and "redo" functionality.
-    Stack<CheckersBoard> undoCheckersBoards;
-    Stack<CheckersBoard> redoCheckersBoards;
+    // These deques of "CheckersBoard" objects are used to handle the "undo" and "redo" functionality.
+    Deque<CheckersBoard> undoCheckersBoards;
+    Deque<CheckersBoard> redoCheckersBoards;
 
     // The length of this array is 12 (or 8) elements.
     // The first 12 (or 8) elements represent White captured checkers and are capital chars.
@@ -87,9 +88,9 @@ public abstract class CheckersFrame extends JFrame {
     // The elements could also be '-', which is a placeholder for future captured checkers.
     char[] capturedCheckers;
 
-    // These stacks of "char" arrays are used to handle the "undo" and "redo" functionality.
-    Stack<char[]> undoCapturedCheckers;
-    Stack<char[]> redoCapturedCheckers;
+    // These deques of "char" arrays are used to handle the "undo" and "redo" functionality.
+    Deque<char[]> undoCapturedCheckers;
+    Deque<char[]> redoCapturedCheckers;
 
     String savedFenPosition;
 
@@ -149,13 +150,13 @@ public abstract class CheckersFrame extends JFrame {
 
         checkersBoard = new CheckersBoard();
 
-        undoCheckersBoards = new Stack<>();
-        redoCheckersBoards = new Stack<>();
+        undoCheckersBoards = new ArrayDeque<>();
+        redoCheckersBoards = new ArrayDeque<>();
 
         initializeCapturedCheckers();
 
-        undoCapturedCheckers = new Stack<>();
-        redoCapturedCheckers = new Stack<>();
+        undoCapturedCheckers = new ArrayDeque<>();
+        redoCapturedCheckers = new ArrayDeque<>();
 
         startingPosition = "";
         endingPosition = "";

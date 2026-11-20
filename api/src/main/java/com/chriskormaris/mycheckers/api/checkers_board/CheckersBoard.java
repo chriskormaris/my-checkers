@@ -13,13 +13,15 @@ import com.chriskormaris.mycheckers.api.util.Utilities;
 import lombok.Getter;
 import lombok.Setter;
 
+import java.util.ArrayDeque;
 import java.util.ArrayList;
+import java.util.Deque;
 import java.util.HashMap;
 import java.util.HashSet;
+import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
-import java.util.Stack;
 
 
 @Getter
@@ -72,8 +74,8 @@ public class CheckersBoard {
 	private Set<String> positionsToRemove;
 	private Map<String, Square> checkersToPlace;
 
-	// This stack of "String" objects is used to check for a threefold repetition of the current Checkers board position.
-	private Stack<String> previousHalfMoveFenPositions;
+	// This deque of "String" objects is used to check for a threefold repetition of the current Checkers board position.
+	private Deque<String> previousHalfMoveFenPositions;
 
 	private boolean capture;
 
@@ -105,7 +107,7 @@ public class CheckersBoard {
 		this.positionsToRemove = new HashSet<>();
 		this.checkersToPlace = new HashMap<>();
 
-		this.previousHalfMoveFenPositions = new Stack<>();
+		this.previousHalfMoveFenPositions = new ArrayDeque<>();
 	}
 
 	// Copy constructor
@@ -130,7 +132,7 @@ public class CheckersBoard {
 		this.positionsToRemove = new HashSet<>(otherBoard.getPositionsToRemove());
 		this.checkersToPlace = new HashMap<>(otherBoard.getCheckersToPlace());
 
-		this.previousHalfMoveFenPositions = (Stack<String>) otherBoard.getPreviousHalfMoveFenPositions().clone();
+		this.previousHalfMoveFenPositions = ((ArrayDeque<String>) otherBoard.getPreviousHalfMoveFenPositions()).clone();
 
 		this.capture = otherBoard.isCapture();
 	}
@@ -548,11 +550,13 @@ public class CheckersBoard {
 		if (!previousHalfMoveFenPositions.isEmpty()) {
 			String currentHalfMoveFenPosition = FenUtils.skipCounters(FenUtils.getFenPositionFromCheckersBoard(this));
 			int N = previousHalfMoveFenPositions.size();
-			for (int i = N - 1; i >= 0; i--) {
+			int i = N - 1;
+			Iterator<String> iterator = previousHalfMoveFenPositions.descendingIterator();
+			while (iterator.hasNext()) {
 				// Skip the last 2 iterations, if the number of repeats is 1.
 				// and there are 2 or fewer iterations left.
 				if (!(numOfRepeats == 1 && i < 2)) {
-					String otherHalfMoveFenPosition = previousHalfMoveFenPositions.get(i);
+					String otherHalfMoveFenPosition = iterator.next();
 					if (currentHalfMoveFenPosition.equals(otherHalfMoveFenPosition)) {
 						numOfRepeats++;
 						if (numOfRepeats == 3) {
@@ -562,6 +566,10 @@ public class CheckersBoard {
 							return true;
 						}
 					}
+				}
+				i--;
+				if (i == 0) {
+					break;
 				}
 			}
 		}

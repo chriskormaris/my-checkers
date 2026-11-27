@@ -1,5 +1,4 @@
-rootProject.name = 'MyCheckers'
+rootProject.name = 'my-checkers'
 
 include 'api'
 include 'gui'
-
